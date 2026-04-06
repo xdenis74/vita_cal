@@ -1,0 +1,784 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:vita_cal/providers/providers.dart';
+import 'package:vita_cal/models/recipe.dart';
+import 'package:vita_cal/core/theme/app_colors.dart';
+import 'package:vita_cal/core/utils/haptics.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
+
+class AddRecipeScreen extends ConsumerStatefulWidget {
+  const AddRecipeScreen({super.key});
+
+  @override
+  ConsumerState<AddRecipeScreen> createState() => _AddRecipeScreenState();
+}
+
+class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _titleController = TextEditingController();
+  final _prepTimeController = TextEditingController();
+  final _servingsController = TextEditingController();
+  final _caloriesController = TextEditingController();
+  final _proteinController = TextEditingController();
+  final _carbsController = TextEditingController();
+  final _fatController = TextEditingController();
+
+  final List<_IngredientEntry> _ingredients = [_IngredientEntry()];
+  final List<TextEditingController> _steps = [TextEditingController()];
+
+  String _selectedCategory = 'Mic dejun';
+  XFile? _pickedImage;
+  bool _isSaving = false;
+  bool _isPublic = true;
+
+  static const _categoryOptions = [
+    'Mic dejun',
+    'Prânz',
+    'Cină',
+    'Gustări',
+    'Desert',
+  ];
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _prepTimeController.dispose();
+    _servingsController.dispose();
+    _caloriesController.dispose();
+    _proteinController.dispose();
+    _carbsController.dispose();
+    _fatController.dispose();
+    for (final entry in _ingredients) {
+      entry.dispose();
+    }
+    for (final controller in _steps) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _pickImage() async {
+    Haptics.light();
+    final picker = ImagePicker();
+    final image = await picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1200,
+      maxHeight: 1200,
+      imageQuality: 85,
+    );
+    if (image != null) {
+      setState(() => _pickedImage = image);
+    }
+  }
+
+  void _addIngredient() {
+    Haptics.light();
+    setState(() => _ingredients.add(_IngredientEntry()));
+  }
+
+  void _removeIngredient(int index) {
+    if (_ingredients.length <= 1) return;
+    Haptics.light();
+    setState(() {
+      _ingredients[index].dispose();
+      _ingredients.removeAt(index);
+    });
+  }
+
+  void _addStep() {
+    Haptics.light();
+    setState(() => _steps.add(TextEditingController()));
+  }
+
+  void _removeStep(int index) {
+    if (_steps.length <= 1) return;
+    Haptics.light();
+    setState(() {
+      _steps[index].dispose();
+      _steps.removeAt(index);
+    });
+  }
+
+  Future<void> _save() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+
+    final hasIngredients =
+        _ingredients.any((e) => e.nameController.text.trim().isNotEmpty);
+    if (!hasIngredients) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).addRecipeAtLeastOneIngredient,
+            style: const TextStyle(fontSize: 15, letterSpacing: -0.2),
+          ),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      );
+      return;
+    }
+
+    final hasSteps = _steps.any((c) => c.text.trim().isNotEmpty);
+    if (!hasSteps) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).addRecipeAtLeastOneStep,
+            style: const TextStyle(fontSize: 15, letterSpacing: -0.2),
+          ),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      );
+      return;
+    }
+
+    Haptics.medium();
+    setState(() => _isSaving = true);
+
+    try {
+      final userId = ref.read(currentUserIdProvider);
+      if (userId == null) {
+        throw Exception(AppLocalizations.of(context).recipeMustBeAuth);
+      }
+
+      final ingredients = _ingredients
+          .where((e) => e.nameController.text.trim().isNotEmpty)
+          .map((e) => RecipeIngredient(
+                name: e.nameController.text.trim(),
+                quantity: e.quantityController.text.trim(),
+              ))
+          .toList();
+
+      final steps = _steps
+          .map((c) => c.text.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+
+      final recipe = Recipe(
+        id: '',
+        authorId: userId,
+        authorName: '',
+        title: _titleController.text.trim(),
+        photoUrl: null,
+        ingredients: ingredients,
+        steps: steps,
+        prepTimeMinutes: int.tryParse(_prepTimeController.text) ?? 0,
+        servings: int.tryParse(_servingsController.text) ?? 1,
+        caloriesPerServing: int.tryParse(_caloriesController.text) ?? 0,
+        protein: double.tryParse(_proteinController.text) ?? 0,
+        carbs: double.tryParse(_carbsController.text) ?? 0,
+        fat: double.tryParse(_fatController.text) ?? 0,
+        category: _selectedCategory,
+        isPublic: _isPublic,
+        createdAt: DateTime.now(),
+      );
+
+      await ref.read(recipeRepositoryProvider).addRecipe(recipe);
+      ref.read(recipesProvider.notifier).refresh();
+
+      if (!mounted) return;
+
+      Haptics.success();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).addRecipeSuccess,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+              letterSpacing: -0.2,
+            ),
+          ),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: AppColors.accent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      );
+      context.pop();
+    } catch (e) {
+      if (!mounted) return;
+      Haptics.error();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).addRecipeError,
+            style: const TextStyle(fontSize: 15, letterSpacing: -0.2),
+          ),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSaving = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context);
+    final secondaryColor =
+        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          l10n.addRecipeTitle,
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.4,
+          ),
+        ),
+      ),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          physics: const BouncingScrollPhysics(),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+          children: [
+            // Latin proverb
+            Text(
+              'Non nobis solum nati sumus',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w600,
+                fontStyle: FontStyle.italic,
+                letterSpacing: -0.4,
+                color: AppColors.accent,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              l10n.addRecipeQuote,
+              style: TextStyle(
+                fontSize: 13,
+                fontStyle: FontStyle.italic,
+                letterSpacing: -0.1,
+                color: secondaryColor,
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            // Title
+            _buildSectionLabel(l10n.addRecipeRecipeName),
+            const SizedBox(height: 6),
+            TextFormField(
+              controller: _titleController,
+              style: const TextStyle(fontSize: 15, letterSpacing: -0.2),
+              decoration: _inputDecoration(l10n.addRecipeRecipeNameHint),
+              validator: (v) =>
+                  v == null || v.trim().isEmpty ? l10n.addRecipeEnterTitle : null,
+            ),
+            const SizedBox(height: 20),
+
+            // Photo
+            _buildSectionLabel(l10n.addRecipePhoto),
+            const SizedBox(height: 6),
+            if (_pickedImage != null)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.file(
+                  File(_pickedImage!.path),
+                  height: 180,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            if (_pickedImage != null) const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _pickImage,
+              icon: const Icon(CupertinoIcons.camera, size: 18),
+              label: Text(
+                _pickedImage == null ? l10n.addRecipeChoosePhoto : l10n.addRecipeChangePhoto,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: -0.2,
+                ),
+              ),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.accent,
+                side: const BorderSide(color: AppColors.accent, width: 1.5),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            // Ingredients
+            _buildSectionLabel(l10n.addRecipeIngredients),
+            const SizedBox(height: 8),
+            Container(
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black
+                        .withValues(alpha: isDark ? 0.3 : 0.05),
+                    blurRadius: 12,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                children: [
+                  ...List.generate(_ingredients.length, (index) {
+                    final entry = _ingredients[index];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 3,
+                            child: TextFormField(
+                              controller: entry.nameController,
+                              style: const TextStyle(
+                                  fontSize: 14, letterSpacing: -0.2),
+                              decoration: _inputDecoration(l10n.addRecipeIngredient),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            flex: 2,
+                            child: TextFormField(
+                              controller: entry.quantityController,
+                              style: const TextStyle(
+                                  fontSize: 14, letterSpacing: -0.2),
+                              decoration: _inputDecoration(l10n.addRecipeQuantity),
+                            ),
+                          ),
+                          if (_ingredients.length > 1)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 4),
+                              child: GestureDetector(
+                                onTap: () => _removeIngredient(index),
+                                child: Icon(
+                                  CupertinoIcons.minus_circle_fill,
+                                  size: 22,
+                                  color: AppColors.destructive
+                                      .withValues(alpha: 0.8),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: CupertinoButton(
+                onPressed: _addIngredient,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(CupertinoIcons.add_circled,
+                        size: 18, color: AppColors.accent),
+                    const SizedBox(width: 6),
+                    Text(
+                      l10n.addRecipeAddIngredient,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: -0.2,
+                        color: AppColors.accent,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            // Steps
+            _buildSectionLabel(l10n.addRecipeSteps),
+            const SizedBox(height: 8),
+            Container(
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black
+                        .withValues(alpha: isDark ? 0.3 : 0.05),
+                    blurRadius: 12,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                children: [
+                  ...List.generate(_steps.length, (index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 14),
+                            child: Container(
+                              width: 24,
+                              height: 24,
+                              decoration: BoxDecoration(
+                                gradient: AppColors.accentGradient,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              alignment: Alignment.center,
+                              child: Text(
+                                '${index + 1}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: TextFormField(
+                              controller: _steps[index],
+                              style: const TextStyle(
+                                  fontSize: 14, letterSpacing: -0.2),
+                              maxLines: 3,
+                              minLines: 1,
+                              decoration:
+                                  _inputDecoration(l10n.addRecipeDescribeStep),
+                            ),
+                          ),
+                          if (_steps.length > 1)
+                            Padding(
+                              padding: const EdgeInsets.only(left: 4, top: 12),
+                              child: GestureDetector(
+                                onTap: () => _removeStep(index),
+                                child: Icon(
+                                  CupertinoIcons.minus_circle_fill,
+                                  size: 22,
+                                  color: AppColors.destructive
+                                      .withValues(alpha: 0.8),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: CupertinoButton(
+                onPressed: _addStep,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(CupertinoIcons.add_circled,
+                        size: 18, color: AppColors.accent),
+                    const SizedBox(width: 6),
+                    Text(
+                      l10n.addRecipeAddStep,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: -0.2,
+                        color: AppColors.accent,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            // Prep time + servings row
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildSectionLabel(l10n.addRecipePrepTime),
+                      const SizedBox(height: 6),
+                      TextFormField(
+                        controller: _prepTimeController,
+                        style: const TextStyle(
+                            fontSize: 14, letterSpacing: -0.2),
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        decoration: _inputDecoration('ex. 30'),
+                        validator: (v) =>
+                            v == null || v.trim().isEmpty ? l10n.addRecipeRequired : null,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildSectionLabel(l10n.addRecipeServingsCount),
+                      const SizedBox(height: 6),
+                      TextFormField(
+                        controller: _servingsController,
+                        style: const TextStyle(
+                            fontSize: 14, letterSpacing: -0.2),
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        decoration: _inputDecoration('ex. 4'),
+                        validator: (v) =>
+                            v == null || v.trim().isEmpty ? l10n.addRecipeRequired : null,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // Calories
+            _buildSectionLabel(l10n.addRecipeCaloriesPerServing),
+            const SizedBox(height: 6),
+            TextFormField(
+              controller: _caloriesController,
+              style: const TextStyle(fontSize: 14, letterSpacing: -0.2),
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              decoration: _inputDecoration('ex. 350'),
+              validator: (v) =>
+                  v == null || v.trim().isEmpty ? l10n.addRecipeRequired : null,
+            ),
+            const SizedBox(height: 20),
+
+            // Macros row
+            _buildSectionLabel(l10n.addRecipeMacrosPerServing),
+            const SizedBox(height: 6),
+            Row(
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    controller: _proteinController,
+                    style:
+                        const TextStyle(fontSize: 14, letterSpacing: -0.2),
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration: _inputDecoration(l10n.addRecipeProteinG),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextFormField(
+                    controller: _carbsController,
+                    style:
+                        const TextStyle(fontSize: 14, letterSpacing: -0.2),
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration: _inputDecoration(l10n.addRecipeCarbsG),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextFormField(
+                    controller: _fatController,
+                    style:
+                        const TextStyle(fontSize: 14, letterSpacing: -0.2),
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration: _inputDecoration(l10n.addRecipeFatG),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            // Category
+            _buildSectionLabel(l10n.addRecipeCategory),
+            const SizedBox(height: 6),
+            DropdownButtonFormField<String>(
+              initialValue: _selectedCategory,
+              items: _categoryOptions
+                  .map((c) => DropdownMenuItem(
+                        value: c,
+                        child: Text(c,
+                            style: const TextStyle(
+                                fontSize: 14, letterSpacing: -0.2)),
+                      ))
+                  .toList(),
+              onChanged: (value) {
+                if (value != null) {
+                  Haptics.selection();
+                  setState(() => _selectedCategory = value);
+                }
+              },
+              decoration: _inputDecoration(null),
+              style: TextStyle(
+                fontSize: 14,
+                letterSpacing: -0.2,
+                color: isDark ? AppColors.darkText : AppColors.lightText,
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            // Public toggle
+            Container(
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.socialPublicRecipe,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: -0.3,
+                          ),
+                        ),
+                        Text(
+                          l10n.socialPublicRecipeDesc,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: secondaryColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  CupertinoSwitch(
+                    value: _isPublic,
+                    activeTrackColor: AppColors.accent,
+                    onChanged: (v) {
+                      Haptics.selection();
+                      setState(() => _isPublic = v);
+                    },
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 32),
+
+            // Save button
+            SizedBox(
+              height: 52,
+              child: ElevatedButton(
+                onPressed: _isSaving ? null : _save,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  elevation: 0,
+                ),
+                child: _isSaving
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : Text(
+                        l10n.addRecipeSave,
+                        style: const TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -0.4,
+                        ),
+                      ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSectionLabel(String text) {
+    return Text(
+      text,
+      style: const TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        letterSpacing: -0.2,
+      ),
+    );
+  }
+
+  InputDecoration _inputDecoration(String? hint) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: TextStyle(
+        fontSize: 14,
+        letterSpacing: -0.2,
+        color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+      ),
+      filled: true,
+      fillColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
+      ),
+      contentPadding:
+          const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    );
+  }
+}
+
+/// Helper class to manage a pair of controllers for each ingredient row.
+class _IngredientEntry {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController quantityController = TextEditingController();
+
+  void dispose() {
+    nameController.dispose();
+    quantityController.dispose();
+  }
+}

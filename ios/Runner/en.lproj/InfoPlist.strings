@@ -1,0 +1,4 @@
+NSCameraUsageDescription = "Calora Ai needs camera access to photograph your meals.";
+NSPhotoLibraryUsageDescription = "Calora Ai needs gallery access to select meal photos.";
+NSHealthShareUsageDescription = "Calora Ai uses Apple Health data (steps, heart rate, HRV) to calculate your longevity score.";
+NSHealthUpdateUsageDescription = "Calora Ai can write activity data to Apple Health.";

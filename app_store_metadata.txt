@@ -1,0 +1,126 @@
+═══════════════════════════════════════════════════════════════════
+APP STORE CONNECT - METADATA CALORA AI
+═══════════════════════════════════════════════════════════════════
+
+APP NAME: Calora Ai
+SUBTITLE: Tracker calorii cu AI
+BUNDLE ID: com.denis.vitacal
+CATEGORY: Health & Fitness
+SUBCATEGORY: Food & Drink
+AGE RATING: 4+
+PRICE: Free
+
+═══════════════════════════════════════════════════════════════════
+DESCRIPTION (Romanian - Primary)
+═══════════════════════════════════════════════════════════════════
+
+Calora Ai transformă modul în care îți monitorizezi alimentația. Fotografiază masa, iar inteligența artificială identifică automat alimentele și calculează caloriile, proteinele, carbohidrații și grăsimile.
+
+FUNCȚII PRINCIPALE:
+
+• Analiză foto cu AI — Fotografiază-ți masa și primești instant valorile nutriționale
+• Scanner cod de bare — Scanează produsele din magazin pentru date nutriționale
+• Estimare AI text — Scrie ce ai mâncat și AI-ul estimează valorile
+• Scor de longevitate — Află cât de sănătos mănânci cu un scor zilnic bazat pe nutriție, hidratare, mișcare, somn și recuperare
+• Tracker apă — Monitorizează-ți hidratarea zilnică
+• Rețete — Explorează 50+ rețete sănătoase sau adaugă-le pe ale tale
+• Exerciții wellness — Urmărește-ți activitatea fizică zilnică
+• Integrare Apple Health — Pași, somn, frecvență cardiacă și HRV sincronizate automat
+• Rapoarte săptămânale și lunare — Vizualizează progresul cu grafice detaliate
+• Comunitate — Urmărește alți utilizatori și descoperă rețetele lor
+• Realizări — Deblochează milestone-uri pe măsură ce progresezi
+
+Calora Ai nu te judecă și nu te culpabilizează. Te încurajează să mănânci bine și să trăiești mult.
+
+Mănâncă bine. Trăiești mult.
+
+═══════════════════════════════════════════════════════════════════
+DESCRIPTION (English)
+═══════════════════════════════════════════════════════════════════
+
+Calora Ai transforms the way you track your nutrition. Take a photo of your meal, and artificial intelligence automatically identifies the foods and calculates calories, protein, carbs, and fat.
+
+KEY FEATURES:
+
+• AI Photo Analysis — Snap a photo and instantly get nutritional values
+• Barcode Scanner — Scan store products for nutrition data
+• AI Text Estimation — Type what you ate and AI estimates the values
+• Longevity Score — See how healthy you eat with a daily score based on nutrition, hydration, movement, sleep, and recovery
+• Water Tracker — Monitor your daily hydration
+• Recipes — Explore 50+ healthy recipes or add your own
+• Wellness Exercises — Track your daily physical activity
+• Apple Health Integration — Steps, sleep, heart rate, and HRV synced automatically
+• Weekly & Monthly Reports — Visualize progress with detailed charts
+• Community — Follow other users and discover their recipes
+• Achievements — Unlock milestones as you progress
+
+Calora Ai doesn't judge or guilt-trip you. It encourages you to eat well and live long.
+
+Eat well. Live long.
+
+═══════════════════════════════════════════════════════════════════
+KEYWORDS (100 characters max)
+═══════════════════════════════════════════════════════════════════
+
+calorii,nutriție,AI,tracker,sănătate,rețete,dieta,macronutrienți,food,longevitate,apă,somn,fitness
+
+═══════════════════════════════════════════════════════════════════
+WHAT'S NEW (Version 1.0.0)
+═══════════════════════════════════════════════════════════════════
+
+Prima versiune Calora Ai! 🎉
+• Analiză foto cu AI pentru mese
+• Scanner cod de bare
+• Tracker calorii, macronutrienți și apă
+• Scor de longevitate cu 6 categorii
+• 50+ rețete sănătoase
+• Integrare Apple Health
+• Comunitate cu profil social
+• 16 limbi suportate
+
+═══════════════════════════════════════════════════════════════════
+PRIVACY POLICY URL
+═══════════════════════════════════════════════════════════════════
+
+Trebuie un URL public. Opțiuni:
+1. GitHub Pages: creează un repo public cu privacy-policy.html
+2. Notion: publică o pagină de privacy policy
+3. Orice hosting static
+
+═══════════════════════════════════════════════════════════════════
+SCREENSHOTS NEEDED (iPhone 6.7" + 6.1")
+═══════════════════════════════════════════════════════════════════
+
+1. Home Screen — calorie ring + meal cards
+2. Camera Analysis — photo with AI results
+3. Recipes — recipe grid view
+4. Longevity Score — wellness screen with score
+5. Reports — weekly charts
+6. Profile — user profile with stats
+
+═══════════════════════════════════════════════════════════════════
+APP REVIEW NOTES
+═══════════════════════════════════════════════════════════════════
+
+Demo account for review:
+Email: review@caloraai.com
+Password: Review2026!
+
+Note: Create this account in Supabase before submitting.
+The app uses AI (Claude API) to analyze food photos.
+Apple Health integration is optional and requested at runtime.
+Apple Sign In and Google Sign In are both available.
+
+═══════════════════════════════════════════════════════════════════
+CHECKLIST BEFORE SUBMIT
+═══════════════════════════════════════════════════════════════════
+
+[ ] Run migration.sql in Supabase SQL Editor
+[ ] Enable Apple Sign-In provider in Supabase Auth → Providers
+[ ] Enable Google Sign-In provider in Supabase Auth → Providers
+[ ] Create review demo account (review@caloraai.com / Review2026!)
+[ ] Create privacy policy page and get URL
+[ ] Take screenshots on iPhone 15 Pro Max (6.7") and iPhone 15 (6.1")
+[ ] Upload app icon (1024x1024) to App Store Connect
+[ ] Build with: flutter build ipa
+[ ] Upload with: xcrun altool --upload-app -f build/ios/ipa/*.ipa -t ios

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter:*)",
+      "Bash(sudo xcode-select:*)",
+      "Bash(gem install:*)",
+      "Bash(brew install:*)",
+      "Bash(true:*)",
+      "Bash(supabase:*)",
+      "Bash(open:*)",
+      "Bash(cd /Users/bungheza/vita_cal/ios && pod install 2>&1)",
+      "Bash(softwareupdate:*)",
+      "Bash(ls:*)",
+      "Bash(pkill:*)",
+      "Bash(curl:*)"
+    ]
+  }
+}

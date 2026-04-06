@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calora Ai - Politica de confidentialitate</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fafafa;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 { font-size: 28px; margin-bottom: 8px; letter-spacing: -0.5px; }
+        h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; color: #64689B; }
+        p, li { font-size: 15px; margin-bottom: 12px; color: #333; }
+        ul { padding-left: 20px; }
+        .date { font-size: 13px; color: #888; margin-bottom: 24px; }
+        .contact { background: #f0f0f5; padding: 16px; border-radius: 12px; margin-top: 24px; }
+    </style>
+</head>
+<body>
+    <h1>Politica de confidentialitate</h1>
+    <p class="date">Ultima actualizare: 20 martie 2026</p>
+
+    <p>Calora Ai ("noi", "aplicatia") respecta confidentialitatea utilizatorilor sai. Aceasta politica explica ce date colectam, cum le folosim si cum le protejam.</p>
+
+    <h2>1. Date pe care le colectam</h2>
+    <ul>
+        <li><strong>Cont:</strong> Adresa de email si numele (la inregistrare sau prin Apple/Google Sign-In)</li>
+        <li><strong>Profil:</strong> Varsta, greutate, inaltime, sex, obiective nutritionale</li>
+        <li><strong>Alimentatie:</strong> Mesele inregistrate, calorii, macronutrienti, scoruri de sanatate</li>
+        <li><strong>Fotografii:</strong> Pozele cu mese, trimise catre AI pentru analiza (nu sunt stocate permanent pe serverele noastre)</li>
+        <li><strong>Apple Health:</strong> Pasi, somn, frecventa cardiaca, HRV (doar cu permisiunea ta explicita)</li>
+        <li><strong>Hidratare:</strong> Consumul zilnic de apa</li>
+    </ul>
+
+    <h2>2. Cum folosim datele</h2>
+    <ul>
+        <li>Pentru a calcula valorile nutritionale si scorul de longevitate</li>
+        <li>Pentru a analiza fotografiile cu mese folosind inteligenta artificiala (Claude API de la Anthropic)</li>
+        <li>Pentru a afisa progresul si rapoartele tale</li>
+        <li>Pentru functiile sociale (profil public, urmarire utilizatori)</li>
+        <li>Nu vindem datele tale niciodata</li>
+    </ul>
+
+    <h2>3. Partajarea datelor</h2>
+    <ul>
+        <li><strong>Supabase:</strong> Stocarea securizata a datelor (baza de date, autentificare)</li>
+        <li><strong>Anthropic (Claude API):</strong> Fotografiile cu mese sunt trimise pentru analiza AI. Anthropic nu stocheaza imaginile</li>
+        <li><strong>Open Food Facts:</strong> Cautarea produselor prin cod de bare (date publice)</li>
+        <li>Nu partajam date cu terti in scopuri publicitare</li>
+    </ul>
+
+    <h2>4. Apple Health</h2>
+    <p>Aplicatia poate citi date din Apple Health (pasi, somn, frecventa cardiaca, variabilitatea ritmului cardiac) doar daca acorzi permisiunea explicita. Aceste date sunt folosite exclusiv pentru calculul scorului de longevitate si nu sunt partajate cu terti.</p>
+
+    <h2>5. Securitatea datelor</h2>
+    <ul>
+        <li>Toate comunicatiile sunt criptate prin HTTPS/TLS</li>
+        <li>Parolele sunt hash-uite si nu sunt niciodata stocate in text clar</li>
+        <li>Row Level Security (RLS) asigura ca fiecare utilizator vede doar datele proprii</li>
+        <li>Fotografiile sunt procesate si nu sunt stocate permanent</li>
+    </ul>
+
+    <h2>6. Drepturile tale</h2>
+    <ul>
+        <li><strong>Stergere cont:</strong> Poti sterge contul si toate datele asociate din setarile aplicatiei</li>
+        <li><strong>Export date:</strong> Contacteaza-ne pentru a solicita o copie a datelor tale</li>
+        <li><strong>Revocare permisiuni:</strong> Poti revoca accesul la Apple Health oricand din setarile telefonului</li>
+    </ul>
+
+    <h2>7. Copii</h2>
+    <p>Calora Ai nu este destinata copiilor sub 13 ani. Nu colectam intentionat date de la minori.</p>
+
+    <h2>8. Modificari</h2>
+    <p>Putem actualiza aceasta politica periodic. Te vom notifica in aplicatie despre schimbarile semnificative.</p>
+
+    <div class="contact">
+        <h2 style="margin-top: 0;">9. Contact</h2>
+        <p>Pentru intrebari despre confidentialitate:</p>
+        <p><strong>Email:</strong> privacy@caloraai.com</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,792 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vita_cal/models/recipe.dart';
+import 'package:vita_cal/core/theme/app_colors.dart';
+import 'package:vita_cal/core/utils/haptics.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
+import 'package:vita_cal/providers/providers.dart';
+import 'data/local_recipes.dart';
+
+class RecipesScreen extends ConsumerStatefulWidget {
+  const RecipesScreen({super.key});
+
+  @override
+  ConsumerState<RecipesScreen> createState() => _RecipesScreenState();
+}
+
+class _RecipesScreenState extends ConsumerState<RecipesScreen> {
+  final _searchController = TextEditingController();
+  String? _selectedCategory;
+  int _tabIndex = 0; // 0 = My Recipes, 1 = Community
+
+  List<String> get _categories => [
+        AppLocalizations.of(context).recipesCategoryAll,
+        AppLocalizations.of(context).recipesCategoryBreakfast,
+        AppLocalizations.of(context).recipesCategoryLunch,
+        AppLocalizations.of(context).recipesCategoryDinner,
+        AppLocalizations.of(context).recipesCategorySnack,
+        AppLocalizations.of(context).recipesCategoryQuick,
+        AppLocalizations.of(context).recipesCategoryVegetarian,
+      ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<Recipe> _getFilteredRecipes() {
+    final l10n = AppLocalizations.of(context);
+    return LocalRecipes.filter(
+      l10n,
+      category: _selectedCategory,
+      query: _searchController.text.isEmpty ? null : _searchController.text,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    _selectedCategory ??= AppLocalizations.of(context).recipesCategoryAll;
+    final recipes = _getFilteredRecipes();
+
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ── Title ──
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              child: Text(
+                AppLocalizations.of(context).recipesTitle,
+                style: TextStyle(
+                  fontSize: 34,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -1,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            // ── My Recipes / Community toggle ──
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SizedBox(
+                width: double.infinity,
+                child: CupertinoSlidingSegmentedControl<int>(
+                  groupValue: _tabIndex,
+                  backgroundColor: isDark
+                      ? AppColors.darkSurface
+                      : AppColors.lightSurface,
+                  thumbColor: AppColors.accent,
+                  children: {
+                    0: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      child: Text(
+                        AppLocalizations.of(context).socialMyRecipes,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: _tabIndex == 0 ? Colors.white : null,
+                        ),
+                      ),
+                    ),
+                    1: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      child: Text(
+                        AppLocalizations.of(context).socialCommunity,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: _tabIndex == 1 ? Colors.white : null,
+                        ),
+                      ),
+                    ),
+                  },
+                  onValueChanged: (value) {
+                    Haptics.selection();
+                    setState(() => _tabIndex = value!);
+                  },
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            // ── Search ──
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: CupertinoSearchTextField(
+                controller: _searchController,
+                placeholder: AppLocalizations.of(context).recipesSearchPlaceholder,
+                onChanged: (_) => setState(() {}),
+                style: TextStyle(
+                  color: isDark ? AppColors.darkText : AppColors.lightText,
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 14),
+
+            // ── Filter chips ──
+            SizedBox(
+              height: 36,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: _categories.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final cat = _categories[index];
+                  final selected = _selectedCategory == cat;
+                  return GestureDetector(
+                    onTap: () {
+                      Haptics.selection();
+                      setState(() => _selectedCategory = cat);
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? AppColors.accent
+                            : (isDark
+                                ? AppColors.darkSurface
+                                : AppColors.lightSurface),
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Text(
+                        cat,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight:
+                              selected ? FontWeight.w600 : FontWeight.w500,
+                          letterSpacing: -0.2,
+                          color: selected ? Colors.white : null,
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            const SizedBox(height: 14),
+
+            // ── Recipe list ──
+            Expanded(
+              child: _tabIndex == 0
+                  ? _buildLocalRecipes(recipes, isDark)
+                  : _buildCommunityRecipes(isDark),
+            ),
+          ],
+        ),
+      ),
+
+      // Search users FAB (community tab) or Add recipe FAB
+      floatingActionButton: _tabIndex == 1
+          ? FloatingActionButton(
+              heroTag: 'search_users_fab',
+              onPressed: () {
+                Haptics.light();
+                context.push('/search-users');
+              },
+              backgroundColor: AppColors.accent,
+              foregroundColor: Colors.white,
+              elevation: 4,
+              child: const Icon(CupertinoIcons.search, size: 24),
+            )
+          : FloatingActionButton(
+        heroTag: 'add_recipe_fab',
+        onPressed: () {
+          Haptics.light();
+          context.push('/recipes/add');
+        },
+        backgroundColor: AppColors.accent,
+        foregroundColor: Colors.white,
+        elevation: 4,
+        child: const Icon(CupertinoIcons.add, size: 24),
+      ),
+    );
+  }
+
+  Widget _buildLocalRecipes(List<Recipe> recipes, bool isDark) {
+    if (recipes.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Container(
+            padding: const EdgeInsets.all(32),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkCard : AppColors.lightCard,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: isDark
+                  ? null
+                  : [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.04),
+                        blurRadius: 20,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 80,
+                  height: 80,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        AppColors.accent.withValues(alpha: 0.12),
+                        AppColors.mintGreen.withValues(alpha: 0.08),
+                      ],
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.menu_book,
+                    size: 36,
+                    color: AppColors.accent.withValues(alpha: 0.7),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  AppLocalizations.of(context).recipesNoResults,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.4,
+                    color: isDark ? AppColors.darkText : AppColors.lightText,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      Haptics.light();
+                      context.push('/recipes/add');
+                    },
+                    icon: const Icon(CupertinoIcons.add, size: 18),
+                    label: Text(AppLocalizations.of(context).addRecipeTitle),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.accent,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      elevation: 0,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      slivers: [
+        CupertinoSliverRefreshControl(
+          onRefresh: () async {
+            ref.invalidate(recipesProvider);
+            setState(() {});
+          },
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
+          sliver: SliverList(
+            delegate: SliverChildBuilderDelegate(
+              (context, index) {
+                if (index.isOdd) return const SizedBox(height: 16);
+                final itemIndex = index ~/ 2;
+                return _RecipeCard(recipe: recipes[itemIndex]);
+              },
+              childCount: recipes.length * 2 - 1,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCommunityRecipes(bool isDark) {
+    final communityAsync = ref.watch(communityRecipesProvider);
+    return communityAsync.when(
+      loading: () => const Center(child: CupertinoActivityIndicator()),
+      error: (err, __) => Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Container(
+            padding: const EdgeInsets.all(32),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkCard : AppColors.lightCard,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: isDark
+                  ? null
+                  : [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.04),
+                        blurRadius: 20,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        AppColors.accent.withValues(alpha: 0.15),
+                        AppColors.mintGreen.withValues(alpha: 0.15),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Icon(
+                    CupertinoIcons.wifi_exclamationmark,
+                    size: 28,
+                    color: AppColors.accent,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  AppLocalizations.of(context).recipesNoResults,
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.3,
+                    color: isDark ? AppColors.darkText : AppColors.lightText,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                CupertinoButton(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                  color: AppColors.accent,
+                  borderRadius: BorderRadius.circular(12),
+                  onPressed: () {
+                    Haptics.light();
+                    ref.invalidate(communityRecipesProvider);
+                  },
+                  child: const Icon(CupertinoIcons.refresh, size: 18, color: Colors.white),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      data: (recipes) {
+        if (recipes.isEmpty) {
+          return Center(
+            child: Text(
+              AppLocalizations.of(context).socialNoCommunityRecipes,
+              style: TextStyle(
+                fontSize: 15,
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.lightTextSecondary,
+              ),
+            ),
+          );
+        }
+        return CustomScrollView(
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
+          ),
+          slivers: [
+            CupertinoSliverRefreshControl(
+              onRefresh: () async {
+                ref.invalidate(communityRecipesProvider);
+              },
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    if (index.isOdd) return const SizedBox(height: 16);
+                    final itemIndex = index ~/ 2;
+                    final recipe = recipes[itemIndex];
+                    return _CommunityRecipeCard(recipe: recipe, isDark: isDark);
+                  },
+                  childCount: recipes.length * 2 - 1,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// ── Community Recipe Card ──
+
+class _CommunityRecipeCard extends StatelessWidget {
+  final Recipe recipe;
+  final bool isDark;
+  const _CommunityRecipeCard({required this.recipe, required this.isDark});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        Haptics.light();
+        context.push('/recipes/${recipe.id}');
+      },
+      child: Container(
+        height: 220,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.12),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            _RecipePhoto(url: recipe.photoUrl),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.3, 1.0],
+                  colors: [Colors.transparent, Colors.black87],
+                ),
+              ),
+            ),
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    recipe.title,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
+                      color: Colors.white,
+                      height: 1.2,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Text(
+                        recipe.authorName,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Colors.white70,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 8),
+                        width: 3,
+                        height: 3,
+                        decoration: const BoxDecoration(
+                          color: Colors.white38,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const Icon(CupertinoIcons.heart_fill,
+                          size: 13, color: Colors.white70),
+                      const SizedBox(width: 4),
+                      Text(
+                        '${recipe.likesCount}',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Colors.white70,
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 8),
+                        width: 3,
+                        height: 3,
+                        decoration: const BoxDecoration(
+                          color: Colors.white38,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      Text(
+                        '${recipe.caloriesPerServing} kcal',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ── Recipe Card (Kitchen Stories style) ──
+
+class _RecipeCard extends StatelessWidget {
+  final Recipe recipe;
+  const _RecipeCard({required this.recipe});
+
+  Color _categoryColor(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final cat = recipe.category;
+    if (cat == l10n.recipeCatBreakfast) return AppColors.warmOrange;
+    if (cat == l10n.recipeCatLunch) return AppColors.mintGreen;
+    if (cat == l10n.recipeCatDinner) return AppColors.lavender;
+    if (cat == l10n.recipeCatSnack) return AppColors.softPink;
+    return AppColors.accent;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final extra = LocalRecipes.getExtra(recipe.id);
+    final catColor = _categoryColor(context);
+
+    return GestureDetector(
+      onTap: () {
+        Haptics.light();
+        context.push('/recipes/${recipe.id}');
+      },
+      child: Container(
+        height: 220,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.12),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            _RecipePhoto(url: recipe.photoUrl),
+
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0.15, 0.5, 1.0],
+                  colors: [
+                    Colors.transparent,
+                    catColor.withValues(alpha: 0.15),
+                    Colors.black.withValues(alpha: 0.85),
+                  ],
+                ),
+              ),
+            ),
+
+            Positioned(
+              left: 12,
+              top: 12,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: catColor.withValues(alpha: 0.9),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  recipe.category,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                    letterSpacing: 0.2,
+                  ),
+                ),
+              ),
+            ),
+
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 16,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    recipe.title,
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.5,
+                      color: Colors.white,
+                      height: 1.2,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Row(
+                          children: [
+                            const Icon(CupertinoIcons.timer,
+                                size: 14, color: Colors.white70),
+                            const SizedBox(width: 4),
+                            Text(
+                              '${recipe.prepTimeMinutes} min',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: Colors.white70,
+                                letterSpacing: -0.1,
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.symmetric(horizontal: 8),
+                              width: 3,
+                              height: 3,
+                              decoration: const BoxDecoration(
+                                color: Colors.white38,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const Icon(CupertinoIcons.flame,
+                                size: 14, color: Colors.white70),
+                            const SizedBox(width: 4),
+                            Text(
+                              '${recipe.caloriesPerServing} kcal',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: Colors.white70,
+                                letterSpacing: -0.1,
+                              ),
+                            ),
+                            if (extra != null) ...[
+                              Container(
+                                margin: const EdgeInsets.symmetric(horizontal: 8),
+                                width: 3,
+                                height: 3,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white38,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              Flexible(
+                                child: Text(
+                                  '${extra.priceRon.toInt()} RON',
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    color: Colors.white70,
+                                    letterSpacing: -0.1,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                      if (extra != null) ...[
+                        const SizedBox(width: 8),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: List.generate(3, (i) {
+                            return Container(
+                              width: 6,
+                              height: 6,
+                              margin: EdgeInsets.only(left: i > 0 ? 3 : 0),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: i < extra.difficulty
+                                    ? AppColors.accent
+                                    : Colors.white24,
+                              ),
+                            );
+                          }),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ── Photo widget with proper loading/error states ──
+
+class _RecipePhoto extends StatelessWidget {
+  final String? url;
+  const _RecipePhoto({required this.url});
+
+  @override
+  Widget build(BuildContext context) {
+    if (url == null || url!.isEmpty) {
+      return Container(color: AppColors.accentSurface);
+    }
+
+    return Image.network(
+      url!,
+      fit: BoxFit.cover,
+      loadingBuilder: (context, child, loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Container(
+          color: AppColors.accentSurface,
+          child: const Center(
+            child: CupertinoActivityIndicator(),
+          ),
+        );
+      },
+      errorBuilder: (_, _, _) => Container(
+        color: AppColors.accentSurface,
+        child: Icon(
+          CupertinoIcons.photo,
+          size: 32,
+          color: AppColors.accent.withValues(alpha: 0.3),
+        ),
+      ),
+    );
+  }
+}

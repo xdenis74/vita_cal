@@ -1,0 +1,2 @@
+-- Add XP column to profiles
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS total_xp INTEGER DEFAULT 0 NOT NULL;

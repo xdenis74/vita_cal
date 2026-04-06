@@ -1,0 +1,4 @@
+NSCameraUsageDescription = "Calora Ai are nevoie de camera pentru a fotografia mesele tale.";
+NSPhotoLibraryUsageDescription = "Calora Ai are nevoie de acces la galerie pentru a selecta poze cu mese.";
+NSHealthShareUsageDescription = "Calora Ai foloseste datele din Apple Health (pasi, ritm cardiac, HRV) pentru a calcula scorul tau de longevitate.";
+NSHealthUpdateUsageDescription = "Calora Ai poate scrie date de activitate in Apple Health.";
