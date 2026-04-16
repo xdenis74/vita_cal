@@ -53,7 +53,9 @@ class ProgramRepository {
         .from('workout_programs')
         .select()
         .eq('id', programId)
-        .single();
+        .maybeSingle();
+
+    if (programData == null) throw Exception('Program not found');
 
     // Get phases
     final phasesData = await _client
@@ -132,7 +134,9 @@ class ProgramRepository {
           'status': 'active',
         })
         .select('*, workout_programs(*)')
-        .single();
+        .maybeSingle();
+
+    if (data == null) throw Exception('Failed to enroll in program');
 
     return UserEnrollment.fromJson(data);
   }

@@ -72,7 +72,11 @@ class MealRepository {
         .from('meals')
         .insert(mealData)
         .select()
-        .single();
+        .maybeSingle();
+
+    if (mealResult == null) {
+      throw Exception('Failed to insert meal');
+    }
 
     final mealId = mealResult['id'] as String;
 

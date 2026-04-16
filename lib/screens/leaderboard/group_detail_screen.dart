@@ -80,14 +80,286 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
           ),
           CupertinoDialogAction(
             isDestructiveAction: true,
-            onPressed: () {
+            onPressed: () async {
               Navigator.of(ctx).pop();
-              // TODO: Call leave group provider
-              Navigator.of(context).pop();
+              try {
+                final repo = ref.read(leaderboardRepositoryProvider);
+                await repo.leaveGroup(widget.groupId);
+                ref.invalidate(userGroupsProvider);
+                ref.invalidate(groupMembersProvider(widget.groupId));
+                if (mounted) {
+                  Navigator.of(context).pop();
+                }
+              } catch (e) {
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        l10n.groupsError,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      backgroundColor: AppColors.coral,
+                      behavior: SnackBarBehavior.floating,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      duration: const Duration(seconds: 3),
+                    ),
+                  );
+                }
+              }
             },
             child: Text(l10n.groupDetailLeave),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showCreateChallengeSheet() {
+    final titleController = TextEditingController();
+    final targetController = TextEditingController();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context);
+    String selectedType = 'steps';
+    final types = ['steps', 'calories', 'streak', 'workout'];
+    final typeLabels = {
+      'steps': l10n.challengeSteps,
+      'calories': l10n.challengeCalories,
+      'streak': l10n.challengeStreak,
+      'workout': l10n.challengeWorkouts,
+    };
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) => Container(
+          padding: EdgeInsets.fromLTRB(
+            24,
+            24,
+            24,
+            MediaQuery.of(ctx).viewInsets.bottom + 24,
+          ),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.darkCard : AppColors.lightCard,
+            borderRadius:
+                const BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Handle
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? AppColors.darkDivider
+                        : AppColors.lightDivider,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                l10n.groupDetailNewChallenge,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                  color: isDark ? AppColors.darkText : AppColors.lightText,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.challengeCreateMotivation,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: isDark
+                      ? AppColors.darkTextSecondary
+                      : AppColors.lightTextSecondary,
+                ),
+              ),
+              const SizedBox(height: 24),
+              // Title
+              TextField(
+                controller: titleController,
+                autofocus: true,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: isDark ? AppColors.darkText : AppColors.lightText,
+                ),
+                decoration: InputDecoration(
+                  hintText: l10n.groupDetailNewChallenge,
+                  filled: true,
+                  fillColor: isDark
+                      ? AppColors.darkBackground
+                      : AppColors.lightSurface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16, vertical: 14),
+                ),
+              ),
+              const SizedBox(height: 12),
+              // Type selector
+              SizedBox(
+                height: 40,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  children: types.map((type) {
+                    final isSelected = type == selectedType;
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: GestureDetector(
+                        onTap: () =>
+                            setSheetState(() => selectedType = type),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? AppColors.primary
+                                : (isDark
+                                    ? AppColors.darkBackground
+                                    : AppColors.lightSurface),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Center(
+                            child: Text(
+                              typeLabels[type] ?? type,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: isSelected
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: isSelected
+                                    ? Colors.white
+                                    : (isDark
+                                        ? AppColors.darkTextSecondary
+                                        : AppColors.lightTextSecondary),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+              const SizedBox(height: 12),
+              // Target value
+              TextField(
+                controller: targetController,
+                keyboardType: TextInputType.number,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: isDark ? AppColors.darkText : AppColors.lightText,
+                ),
+                decoration: InputDecoration(
+                  hintText: 'Target (e.g. 10000)',
+                  filled: true,
+                  fillColor: isDark
+                      ? AppColors.darkBackground
+                      : AppColors.lightSurface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16, vertical: 14),
+                ),
+              ),
+              const SizedBox(height: 24),
+              // Create button
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton(
+                  onPressed: () async {
+                    final title = titleController.text.trim();
+                    final target =
+                        int.tryParse(targetController.text.trim()) ?? 0;
+                    if (title.isEmpty || target <= 0) return;
+                    HapticFeedback.mediumImpact();
+                    Navigator.of(ctx).pop();
+                    try {
+                      final repo = ref.read(leaderboardRepositoryProvider);
+                      await repo.createChallenge(
+                        groupId: widget.groupId,
+                        title: title,
+                        type: selectedType,
+                        target: target,
+                        startDate: DateTime.now(),
+                        endDate:
+                            DateTime.now().add(const Duration(days: 7)),
+                      );
+                      ref.invalidate(activeChallengesProvider);
+                      if (mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              '${l10n.groupDetailNewChallenge} ✓',
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            backgroundColor: AppColors.teal,
+                            behavior: SnackBarBehavior.floating,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            duration: const Duration(seconds: 2),
+                          ),
+                        );
+                      }
+                    } catch (e) {
+                      if (mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              l10n.groupDetailChallengesError,
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            backgroundColor: AppColors.coral,
+                            behavior: SnackBarBehavior.floating,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            duration: const Duration(seconds: 3),
+                          ),
+                        );
+                      }
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.coral,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(
+                    l10n.groupsCreate,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -372,7 +644,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
   ) {
     return leaderboardAsync.when(
       loading: () => const Center(child: CupertinoActivityIndicator()),
-      error: (_, __) => Center(
+      error: (_, _) => Center(
         child: Text(
           AppLocalizations.of(context).leaderboardError,
           style: TextStyle(
@@ -556,7 +828,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
   ) {
     return challengesAsync.when(
       loading: () => const Center(child: CupertinoActivityIndicator()),
-      error: (_, __) => Center(
+      error: (_, _) => Center(
         child: Text(
           AppLocalizations.of(context).groupDetailChallengesError,
           style: TextStyle(
@@ -591,7 +863,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                   child: ElevatedButton.icon(
                     onPressed: () {
                       HapticFeedback.mediumImpact();
-                      // TODO: Navigate to create challenge
+                      _showCreateChallengeSheet();
                     },
                     icon:
                         const Icon(CupertinoIcons.plus_circle_fill, size: 20),
@@ -634,7 +906,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                   child: ElevatedButton.icon(
                     onPressed: () {
                       HapticFeedback.mediumImpact();
-                      // TODO: Navigate to create challenge
+                      _showCreateChallengeSheet();
                     },
                     icon: const Icon(CupertinoIcons.plus_circle_fill,
                         size: 20),
@@ -680,7 +952,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
   ) {
     return membersAsync.when(
       loading: () => const Center(child: CupertinoActivityIndicator()),
-      error: (_, __) => Center(
+      error: (_, _) => Center(
         child: Text(
           AppLocalizations.of(context).groupDetailMembersError,
           style: TextStyle(
@@ -988,7 +1260,9 @@ class _ChallengeCard extends StatelessWidget {
   double get _progress {
     if (challenge.targetValue == null ||
         challenge.targetValue == 0 ||
-        challenge.currentUserValue == null) return 0;
+        challenge.currentUserValue == null) {
+      return 0;
+    }
     return (challenge.currentUserValue! / challenge.targetValue!)
         .clamp(0.0, 1.0);
   }

@@ -15,19 +15,61 @@ class AuthScreen extends ConsumerStatefulWidget {
   ConsumerState<AuthScreen> createState() => _AuthScreenState();
 }
 
-class _AuthScreenState extends ConsumerState<AuthScreen> {
+class _AuthScreenState extends ConsumerState<AuthScreen>
+    with SingleTickerProviderStateMixin {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  final _emailFocusNode = FocusNode();
+  final _passwordFocusNode = FocusNode();
 
   bool _isLogin = true;
   bool _isLoading = false;
   bool _obscurePassword = true;
+  bool _emailFocused = false;
+  bool _passwordFocused = false;
+
+  late final AnimationController _entranceController;
+  late final Animation<double> _entranceOpacity;
+  late final Animation<Offset> _entranceSlide;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailFocusNode.addListener(() {
+      setState(() => _emailFocused = _emailFocusNode.hasFocus);
+    });
+    _passwordFocusNode.addListener(() {
+      setState(() => _passwordFocused = _passwordFocusNode.hasFocus);
+    });
+
+    _entranceController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    );
+    _entranceOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _entranceController,
+        curve: Curves.easeOutCubic,
+      ),
+    );
+    _entranceSlide =
+        Tween<Offset>(begin: const Offset(0, 0.04), end: Offset.zero).animate(
+      CurvedAnimation(
+        parent: _entranceController,
+        curve: Curves.easeOutCubic,
+      ),
+    );
+    _entranceController.forward();
+  }
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
+    _emailFocusNode.dispose();
+    _passwordFocusNode.dispose();
+    _entranceController.dispose();
     super.dispose();
   }
 
@@ -161,7 +203,11 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     return Scaffold(
       body: SafeArea(
         child: Center(
-          child: SingleChildScrollView(
+          child: FadeTransition(
+            opacity: _entranceOpacity,
+            child: SlideTransition(
+              position: _entranceSlide,
+              child: SingleChildScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.symmetric(horizontal: 32),
             child: Form(
@@ -313,8 +359,25 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   const SizedBox(height: 28),
 
                   // ── Email field ──
-                  TextFormField(
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeOutCubic,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: _emailFocused
+                          ? [
+                              BoxShadow(
+                                color:
+                                    AppColors.accent.withValues(alpha: 0.15),
+                                blurRadius: 16,
+                                spreadRadius: 1,
+                              ),
+                            ]
+                          : [],
+                    ),
+                    child: TextFormField(
                     controller: _emailController,
+                    focusNode: _emailFocusNode,
                     keyboardType: TextInputType.emailAddress,
                     autocorrect: false,
                     textInputAction: TextInputAction.next,
@@ -395,11 +458,29 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                       return null;
                     },
                   ),
+                  ),
                   const SizedBox(height: 14),
 
                   // ── Password field ──
-                  TextFormField(
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeOutCubic,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: _passwordFocused
+                          ? [
+                              BoxShadow(
+                                color:
+                                    AppColors.accent.withValues(alpha: 0.15),
+                                blurRadius: 16,
+                                spreadRadius: 1,
+                              ),
+                            ]
+                          : [],
+                    ),
+                    child: TextFormField(
                     controller: _passwordController,
+                    focusNode: _passwordFocusNode,
                     obscureText: _obscurePassword,
                     textInputAction: TextInputAction.done,
                     onFieldSubmitted: (_) => _submit(),
@@ -507,6 +588,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                       }
                       return null;
                     },
+                  ),
                   ),
                   const SizedBox(height: 28),
 
@@ -617,6 +699,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               ),
             ),
           ),
+            ),
+          ),
         ),
       ),
     );
@@ -627,7 +711,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 // Social Sign-In Button
 // ─────────────────────────────────────────────────
 
-class _SocialSignInButton extends StatelessWidget {
+class _SocialSignInButton extends StatefulWidget {
   final VoidCallback? onPressed;
   final Widget icon;
   final String label;
@@ -647,39 +731,79 @@ class _SocialSignInButton extends StatelessWidget {
   });
 
   @override
+  State<_SocialSignInButton> createState() => _SocialSignInButtonState();
+}
+
+class _SocialSignInButtonState extends State<_SocialSignInButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _scaleController;
+  late final Animation<double> _scale;
+
+  @override
+  void initState() {
+    super.initState();
+    _scaleController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 120),
+      reverseDuration: const Duration(milliseconds: 200),
+      lowerBound: 0.0,
+      upperBound: 1.0,
+    );
+    _scale = Tween<double>(begin: 1.0, end: 0.965).animate(
+      CurvedAnimation(parent: _scaleController, curve: Curves.easeOutCubic),
+    );
+  }
+
+  @override
+  void dispose() {
+    _scaleController.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails _) => _scaleController.forward();
+  void _onTapUp(TapUpDetails _) {
+    _scaleController.reverse();
+    widget.onPressed?.call();
+  }
+
+  void _onTapCancel() => _scaleController.reverse();
+
+  @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 54,
-      child: Material(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(14),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
+    return GestureDetector(
+      onTapDown: widget.onPressed != null ? _onTapDown : null,
+      onTapUp: widget.onPressed != null ? _onTapUp : null,
+      onTapCancel: widget.onPressed != null ? _onTapCancel : null,
+      child: ScaleTransition(
+        scale: _scale,
+        child: SizedBox(
+          width: double.infinity,
+          height: 54,
+          child: Material(
+            color: widget.backgroundColor,
             borderRadius: BorderRadius.circular(14),
-            border: border,
-            boxShadow: shadow != null ? [shadow!] : null,
-          ),
-          child: InkWell(
-            onTap: onPressed,
-            borderRadius: BorderRadius.circular(14),
-            splashColor: textColor.withValues(alpha: 0.08),
-            highlightColor: textColor.withValues(alpha: 0.04),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                icon,
-                const SizedBox(width: 12),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                    color: textColor,
-                    letterSpacing: -0.3,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                border: widget.border,
+                boxShadow: widget.shadow != null ? [widget.shadow!] : null,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  widget.icon,
+                  const SizedBox(width: 12),
+                  Text(
+                    widget.label,
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: widget.textColor,
+                      letterSpacing: -0.3,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

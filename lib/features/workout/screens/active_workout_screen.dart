@@ -19,25 +19,39 @@ class ActiveWorkoutScreen extends ConsumerStatefulWidget {
       _ActiveWorkoutScreenState();
 }
 
-class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
+class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
+    with TickerProviderStateMixin {
   final ScrollController _scrollController = ScrollController();
+  late final DateTime _startTime;
   late final Stream<int> _timerStream;
   late final StreamSubscription<int> _timerSub;
   int _elapsedSeconds = 0;
 
+  late AnimationController _entryController;
+
   @override
   void initState() {
     super.initState();
-    _timerStream = Stream.periodic(const Duration(seconds: 1), (i) => i + 1);
-    _timerSub = _timerStream.listen((s) {
-      if (mounted) setState(() => _elapsedSeconds = s);
+    _startTime = DateTime.now();
+    _timerStream = Stream.periodic(const Duration(seconds: 1), (_) => 0);
+    _timerSub = _timerStream.listen((_) {
+      if (mounted) {
+        setState(() => _elapsedSeconds = DateTime.now().difference(_startTime).inSeconds);
+      }
     });
+
+    _entryController = AnimationController(
+      duration: const Duration(milliseconds: 600),
+      vsync: this,
+    );
+    _entryController.forward();
   }
 
   @override
   void dispose() {
     _timerSub.cancel();
     _scrollController.dispose();
+    _entryController.dispose();
     super.dispose();
   }
 
@@ -52,7 +66,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   }
 
   Future<void> _showDiscardDialog() async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final result = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -104,8 +118,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
 
   Future<void> _handleFinish() async {
     final workout = ref.read(workoutProvider);
+    final l10n = AppLocalizations.of(context);
 
-    final l10n = AppLocalizations.of(context)!;
     if (workout.remainingSets > 0) {
       final confirm = await showDialog<bool>(
         context: context,
@@ -161,8 +175,8 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
 
     if (mounted) {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (_) => WorkoutCompleteScreen(
+        PageRouteBuilder(
+          pageBuilder: (_, _, _) => WorkoutCompleteScreen(
             workoutName: workout.workoutName,
             duration: _elapsedSeconds,
             exerciseCount: workout.totalExercises,
@@ -170,6 +184,24 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
             totalVolume: workout.totalVolume,
             estimatedCalories: workout.estimatedCalories,
           ),
+          transitionsBuilder: (_, animation, _, child) {
+            return FadeTransition(
+              opacity: CurvedAnimation(
+                parent: animation,
+                curve: Curves.easeOut,
+              ),
+              child: ScaleTransition(
+                scale: Tween<double>(begin: 0.95, end: 1.0).animate(
+                  CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeOutCubic,
+                  ),
+                ),
+                child: child,
+              ),
+            );
+          },
+          transitionDuration: const Duration(milliseconds: 500),
         ),
       );
     }
@@ -197,9 +229,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) {
-          _showDiscardDialog();
-        }
+        if (!didPop) _showDiscardDialog();
       },
       child: Scaffold(
         backgroundColor: const Color(0xFF0D0F13),
@@ -210,134 +240,194 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                 // Fixed header
                 SafeArea(
                   bottom: false,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
-                    child: Row(
-                      children: [
-                        // Close button
-                        GestureDetector(
-                          onTap: _showDiscardDialog,
-                          child: Container(
-                            width: 36,
-                            height: 36,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Color(0xFF1E2128),
-                            ),
-                            alignment: Alignment.center,
-                            child: const Icon(
-                              Icons.close,
-                              color: Colors.white,
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-
-                        // Workout name
-                        Expanded(
-                          child: Text(
-                            workout.workoutName,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-
-                        // Timer
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(
-                              Icons.timer_outlined,
-                              size: 16,
-                              color: Color(0xFF888888),
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              _formatTime(_elapsedSeconds),
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF888888),
+                  child: FadeTransition(
+                    opacity: CurvedAnimation(
+                      parent: _entryController,
+                      curve: Curves.easeOut,
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      child: Row(
+                        children: [
+                          // Close button
+                          GestureDetector(
+                            onTap: _showDiscardDialog,
+                            child: Container(
+                              width: 36,
+                              height: 36,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Color(0xFF1E2128),
+                              ),
+                              alignment: Alignment.center,
+                              child: const Icon(
+                                Icons.close,
+                                color: Colors.white,
+                                size: 18,
                               ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(width: 12),
+                          ),
+                          const SizedBox(width: 12),
 
-                        // Finish button
-                        GestureDetector(
-                          onTap: _handleFinish,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF464B65),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
+                          // Workout name
+                          Expanded(
                             child: Text(
-                              AppLocalizations.of(context)!.workoutFinishBtn,
-                              style: TextStyle(
-                                fontSize: 13,
+                              workout.workoutName,
+                              style: const TextStyle(
+                                fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.white,
                               ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 8),
+
+                          // Timer with pulse effect
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF1E2128),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(
+                                  Icons.timer_outlined,
+                                  size: 14,
+                                  color: Color(0xFF464B65),
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  _formatTime(_elapsedSeconds),
+                                  style: const TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                    fontFeatures: [FontFeature.tabularFigures()],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+
+                          // Finish button
+                          GestureDetector(
+                            onTap: _handleFinish,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 8),
+                              decoration: BoxDecoration(
+                                gradient: const LinearGradient(
+                                  colors: [
+                                    Color(0xFF464B65),
+                                    Color(0xFF3A3F55),
+                                  ],
+                                ),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                AppLocalizations.of(context).workoutFinishBtn,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
 
-                // Progress bar
-                Container(
-                  height: 3,
-                  margin: const EdgeInsets.symmetric(horizontal: 16),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(2),
-                    child: LinearProgressIndicator(
-                      value: progressValue,
-                      backgroundColor: const Color(0xFF1E2128),
-                      valueColor: const AlwaysStoppedAnimation<Color>(
-                        Color(0xFF464B65),
-                      ),
-                    ),
+                // Animated progress bar
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: progressValue),
+                    duration: const Duration(milliseconds: 400),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, value, _) {
+                      return SizedBox(
+                        height: 4,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(2),
+                          child: LinearProgressIndicator(
+                            value: value,
+                            backgroundColor: const Color(0xFF1E2128),
+                            valueColor:
+                                const AlwaysStoppedAnimation<Color>(
+                              Color(0xFF464B65),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
 
                 // Progress text
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 8),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      '${workout.completedExercises}/${workout.totalExercises} ${AppLocalizations.of(context)!.workoutExercises.toLowerCase()}',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Color(0xFF666666),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  child: Row(
+                    children: [
+                      Text(
+                        '${workout.completedExercises}/${workout.totalExercises} ${AppLocalizations.of(context).workoutExercises.toLowerCase()}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF666666),
+                        ),
                       ),
-                    ),
+                      const Spacer(),
+                      Text(
+                        '${workout.completedSets}/${workout.totalSets} sets',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF666666),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
 
-                // Scroll area with exercises
+                // Exercise list with staggered animation
                 Expanded(
-                  child: ListView.builder(
-                    controller: _scrollController,
-                    padding: const EdgeInsets.only(bottom: 100),
-                    itemCount: workout.exercises.length,
-                    itemBuilder: (_, i) => ExerciseCard(
-                      exerciseData: workout.exercises[i],
-                      exerciseIndex: i,
-                      scrollController: _scrollController,
+                  child: AnimatedBuilder(
+                    animation: _entryController,
+                    builder: (context, child) => child!,
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.only(bottom: 100),
+                      itemCount: workout.exercises.length,
+                      itemBuilder: (_, i) {
+                        return TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0.0, end: 1.0),
+                          duration: Duration(milliseconds: 400 + i * 100),
+                          curve: Curves.easeOutCubic,
+                          builder: (context, value, child) {
+                            return Opacity(
+                              opacity: value,
+                              child: Transform.translate(
+                                offset: Offset(0, 20 * (1 - value)),
+                                child: child,
+                              ),
+                            );
+                          },
+                          child: ExerciseCard(
+                            exerciseData: workout.exercises[i],
+                            exerciseIndex: i,
+                            scrollController: _scrollController,
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),

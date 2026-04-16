@@ -309,52 +309,93 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                       if (!isOwnProfile)
                         isFollowingAsync.when(
                           loading: () => const CupertinoActivityIndicator(),
-                          error: (_, __) => const SizedBox.shrink(),
+                          error: (_, _) => const SizedBox.shrink(),
                           data: (isFollowing) => Padding(
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 40),
-                            child: SizedBox(
-                              width: double.infinity,
-                              height: 44,
-                              child: _isFollowLoading
-                                  ? const Center(
-                                      child: CupertinoActivityIndicator())
-                                  : isFollowing
-                                      ? OutlinedButton(
-                                          onPressed: _toggleFollow,
-                                          style: OutlinedButton.styleFrom(
-                                            side: const BorderSide(
-                                                color: AppColors.accent),
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                            ),
-                                          ),
-                                          child: Text(
-                                            l10n.socialUnfollow,
-                                            style: const TextStyle(
-                                              color: AppColors.accent,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        )
-                                      : ElevatedButton(
-                                          onPressed: _toggleFollow,
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: AppColors.accent,
-                                            foregroundColor: Colors.white,
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                            ),
-                                          ),
-                                          child: Text(
-                                            l10n.socialFollow,
-                                            style: const TextStyle(
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: SizedBox(
+                                    height: 44,
+                                    child: _isFollowLoading
+                                        ? const Center(
+                                            child: CupertinoActivityIndicator())
+                                        : isFollowing
+                                            ? OutlinedButton(
+                                                onPressed: _toggleFollow,
+                                                style: OutlinedButton.styleFrom(
+                                                  side: const BorderSide(
+                                                      color: AppColors.accent),
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(12),
+                                                  ),
+                                                ),
+                                                child: Text(
+                                                  l10n.socialUnfollow,
+                                                  style: const TextStyle(
+                                                    color: AppColors.accent,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              )
+                                            : ElevatedButton(
+                                                onPressed: _toggleFollow,
+                                                style: ElevatedButton.styleFrom(
+                                                  backgroundColor: AppColors.accent,
+                                                  foregroundColor: Colors.white,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(12),
+                                                  ),
+                                                ),
+                                                child: Text(
+                                                  l10n.socialFollow,
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                SizedBox(
+                                  height: 44,
+                                  width: 44,
+                                  child: OutlinedButton(
+                                    onPressed: () async {
+                                      Haptics.light();
+                                      final userId = ref.read(currentUserIdProvider);
+                                      if (userId == null) return;
+                                      try {
+                                        final conv = await ref
+                                            .read(messageRepositoryProvider)
+                                            .getOrCreateConversation(
+                                                userId, widget.userId);
+                                        if (!context.mounted) return;
+                                        context.push('/chat/${conv['id']}');
+                                      } catch (_) {
+                                        Haptics.error();
+                                      }
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                      side: BorderSide(
+                                        color: AppColors.accent.withValues(alpha: 0.5),
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      padding: EdgeInsets.zero,
+                                    ),
+                                    child: const Icon(
+                                      CupertinoIcons.chat_bubble,
+                                      size: 18,
+                                      color: AppColors.accent,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
@@ -387,7 +428,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                 loading: () => const SliverToBoxAdapter(
                   child: Center(child: CupertinoActivityIndicator()),
                 ),
-                error: (_, __) => SliverToBoxAdapter(
+                error: (_, _) => SliverToBoxAdapter(
                   child: Center(child: Text(l10n.commonError)),
                 ),
                 data: (recipes) => recipes.isEmpty

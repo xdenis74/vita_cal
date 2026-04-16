@@ -14,31 +14,36 @@ class AppConstants {
   static const String cina = 'Cină';
   static const String gustare = 'Gustare';
 
-  static String mealTypeFromHour(int hour) {
-    if (hour >= 5 && hour < 11) return micDejun;
-    if (hour >= 11 && hour < 16) return pranz;
-    if (hour >= 16 && hour < 21) return cina;
-    return gustare;
+  static const String breakfast = 'Breakfast';
+  static const String lunch = 'Lunch';
+  static const String dinner = 'Dinner';
+  static const String snack = 'Snack';
+
+  static String mealTypeFromHour(int hour, {bool isRo = true}) {
+    if (hour >= 5 && hour < 11) return isRo ? micDejun : breakfast;
+    if (hour >= 11 && hour < 16) return isRo ? pranz : lunch;
+    if (hour >= 16 && hour < 21) return isRo ? cina : dinner;
+    return isRo ? gustare : snack;
   }
 
-  static String greetingFromHour(int hour) {
-    if (hour >= 5 && hour < 12) return 'Bună dimineața';
-    if (hour >= 12 && hour < 18) return 'Bună ziua';
-    return 'Bună seara';
+  static String greetingFromHour(int hour, {bool isRo = true}) {
+    if (hour >= 5 && hour < 12) return isRo ? 'Bună dimineața' : 'Good morning';
+    if (hour >= 12 && hour < 18) return isRo ? 'Bună ziua' : 'Good afternoon';
+    return isRo ? 'Bună seara' : 'Good evening';
   }
 
   // Health score label
-  static String healthScoreLabel(int score) {
-    if (score >= 7) return 'Excelent';
-    if (score >= 4) return 'Bine';
-    return 'De îmbunătățit';
+  static String healthScoreLabel(int score, {bool isRo = true}) {
+    if (score >= 7) return isRo ? 'Excelent' : 'Excellent';
+    if (score >= 4) return isRo ? 'Bine' : 'Good';
+    return isRo ? 'De îmbunătățit' : 'Needs improvement';
   }
 
   // Streak milestones
   static const List<int> streakMilestones = [7, 14, 30, 50, 100, 365];
 
   // Achievement definitions
-  static const Map<String, String> achievements = {
+  static const Map<String, String> achievementsRo = {
     'primul_pas': 'Primul pas',
     '7_zile': '7 zile consecutive',
     '30_zile': '30 de zile',
@@ -46,4 +51,16 @@ class AppConstants {
     'prima_reteta': 'Prima rețetă',
     '100_zile': '100 de zile',
   };
+
+  static const Map<String, String> achievementsEn = {
+    'primul_pas': 'First step',
+    '7_zile': '7 consecutive days',
+    '30_zile': '30 days',
+    '50_mese': '50 meals logged',
+    'prima_reteta': 'First recipe',
+    '100_zile': '100 days',
+  };
+
+  static Map<String, String> achievements({bool isRo = true}) =>
+      isRo ? achievementsRo : achievementsEn;
 }

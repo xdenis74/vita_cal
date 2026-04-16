@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -14,6 +16,7 @@ import '../repositories/daily_health_repository.dart';
 import '../repositories/gym_repository.dart';
 import '../repositories/program_repository.dart';
 import '../repositories/leaderboard_repository.dart';
+import '../repositories/message_repository.dart';
 import '../models/leaderboard.dart';
 import '../models/profile.dart';
 import '../models/workout_program.dart';
@@ -109,7 +112,12 @@ class ProfileNotifier extends AsyncNotifier<Profile?> {
   Future<Profile?> build() async {
     final userId = ref.watch(currentUserIdProvider);
     if (userId == null) return null;
-    return ref.read(profileRepositoryProvider).getProfile(userId);
+    try {
+      return await ref.read(profileRepositoryProvider).getProfile(userId);
+    } catch (e) {
+      if (kDebugMode) debugPrint('Profile fetch error: $e');
+      return null;
+    }
   }
 
   Future<void> saveProfile(Profile profile) async {
@@ -137,7 +145,12 @@ class TodayMealsNotifier extends AsyncNotifier<List<Meal>> {
   Future<List<Meal>> build() async {
     final userId = ref.watch(currentUserIdProvider);
     if (userId == null) return [];
-    return ref.read(mealRepositoryProvider).getTodayMeals(userId);
+    try {
+      return await ref.read(mealRepositoryProvider).getTodayMeals(userId);
+    } catch (e) {
+      if (kDebugMode) debugPrint('Today meals fetch error: $e');
+      return [];
+    }
   }
 
   Future<void> addMeal(Meal meal) async {
@@ -219,7 +232,12 @@ final todayWellnessProvider =
     FutureProvider<Set<String>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return {};
-  return ref.read(wellnessRepositoryProvider).getTodayCompletions(userId);
+  try {
+    return await ref.read(wellnessRepositoryProvider).getTodayCompletions(userId);
+  } catch (e) {
+    if (kDebugMode) debugPrint('Wellness fetch error: $e');
+    return {};
+  }
 });
 
 // ── Weight logs ──
@@ -227,36 +245,56 @@ final weightLogsProvider =
     FutureProvider<List<WeightLog>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
-  return ref.read(weightRepositoryProvider).getWeightLogs(userId);
+  try {
+    return await ref.read(weightRepositoryProvider).getWeightLogs(userId);
+  } catch (e) {
+    if (kDebugMode) debugPrint('Weight logs fetch error: $e');
+    return [];
+  }
 });
 
 // ── Stats ──
 final totalMealsLoggedProvider = FutureProvider<int>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return 0;
-  return ref.read(mealRepositoryProvider).totalMealsLogged(userId);
+  try {
+    return await ref.read(mealRepositoryProvider).totalMealsLogged(userId);
+  } catch (e) {
+    if (kDebugMode) debugPrint('Total meals fetch error: $e');
+    return 0;
+  }
 });
 
 final averageCaloriesProvider = FutureProvider<double>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return 0;
-  return ref.read(mealRepositoryProvider).averageCalories(userId, 7);
+  try {
+    return await ref.read(mealRepositoryProvider).averageCalories(userId, 7);
+  } catch (e) {
+    if (kDebugMode) debugPrint('Average calories fetch error: $e');
+    return 0;
+  }
 });
 
 // ── Active days (days with at least one meal) ──
 final activeDaysProvider = FutureProvider<int>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return 0;
-  final meals = await ref.read(mealRepositoryProvider).getMealsForDateRange(
-    userId,
-    DateTime.now().subtract(const Duration(days: 365)),
-    DateTime.now().add(const Duration(days: 1)),
-  );
-  final uniqueDays = meals
-      .map((m) =>
-          '${m.loggedAt.year}-${m.loggedAt.month}-${m.loggedAt.day}')
-      .toSet();
-  return uniqueDays.length;
+  try {
+    final meals = await ref.read(mealRepositoryProvider).getMealsForDateRange(
+      userId,
+      DateTime.now().subtract(const Duration(days: 365)),
+      DateTime.now().add(const Duration(days: 1)),
+    );
+    final uniqueDays = meals
+        .map((m) =>
+            '${m.loggedAt.year}-${m.loggedAt.month}-${m.loggedAt.day}')
+        .toSet();
+    return uniqueDays.length;
+  } catch (e) {
+    if (kDebugMode) debugPrint('Active days fetch error: $e');
+    return 0;
+  }
 });
 
 // ── Social ──
@@ -275,12 +313,32 @@ final userProfileProvider =
   return ref.read(socialRepositoryProvider).getUserProfile(userId);
 });
 
-/// Get community recipes (public, sorted by likes).
+/// Sort mode for community recipes: 'popular', 'rating', 'new'.
+final communitySortProvider = StateProvider<String>((ref) => 'popular');
+
+/// Get community recipes (public, sorted by selected mode).
 final communityRecipesProvider =
     FutureProvider<List<Recipe>>((ref) async {
+  final sortBy = ref.watch(communitySortProvider);
   final data =
-      await ref.read(socialRepositoryProvider).getCommunityRecipes();
+      await ref.read(socialRepositoryProvider).getCommunityRecipes(sortBy: sortBy);
   return data.map((json) => Recipe.fromJson(json)).toList();
+});
+
+/// Get ratings for a recipe.
+final recipeRatingsProvider =
+    FutureProvider.family<List<Map<String, dynamic>>, String>(
+        (ref, recipeId) async {
+  return ref.read(recipeRepositoryProvider).getRecipeRatings(recipeId);
+});
+
+/// Get current user's rating for a recipe.
+final userRatingProvider =
+    FutureProvider.family<Map<String, dynamic>?, String>(
+        (ref, recipeId) async {
+  final userId = ref.watch(currentUserIdProvider);
+  if (userId == null) return null;
+  return ref.read(recipeRepositoryProvider).getUserRating(recipeId, userId);
 });
 
 /// Get recipes by a specific user.
@@ -315,57 +373,67 @@ final followingProvider =
 final weeklyReportProvider = FutureProvider<ReportData>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return ReportData.empty(7);
-  final repo = ref.read(mealRepositoryProvider);
-  final profile = ref.read(profileProvider).valueOrNull;
+  try {
+    final repo = ref.read(mealRepositoryProvider);
+    final profile = ref.read(profileProvider).valueOrNull;
 
-  final now = DateTime.now();
-  final weekStart =
-      DateTime(now.year, now.month, now.day).subtract(const Duration(days: 6));
-  final weekEnd =
-      DateTime(now.year, now.month, now.day).add(const Duration(days: 1));
-  final prevStart = weekStart.subtract(const Duration(days: 7));
+    final now = DateTime.now();
+    final weekStart =
+        DateTime(now.year, now.month, now.day).subtract(const Duration(days: 6));
+    final weekEnd =
+        DateTime(now.year, now.month, now.day).add(const Duration(days: 1));
+    final prevStart = weekStart.subtract(const Duration(days: 7));
 
-  final meals = await repo.getMealsForDateRange(userId, weekStart, weekEnd);
-  final prevMeals =
-      await repo.getMealsForDateRange(userId, prevStart, weekStart);
+    final meals = await repo.getMealsForDateRange(userId, weekStart, weekEnd);
+    final prevMeals =
+        await repo.getMealsForDateRange(userId, prevStart, weekStart);
 
-  return ReportData.compute(
-    meals: meals,
-    previousMeals: prevMeals,
-    periodDays: 7,
-    calorieTarget: profile?.dailyCalorieTarget ?? 2000,
-    proteinTarget: profile?.proteinTarget ?? 150,
-    carbsTarget: profile?.carbsTarget ?? 200,
-    fatTarget: profile?.fatTarget ?? 65,
-  );
+    return ReportData.compute(
+      meals: meals,
+      previousMeals: prevMeals,
+      periodDays: 7,
+      calorieTarget: profile?.dailyCalorieTarget ?? 2000,
+      proteinTarget: profile?.proteinTarget ?? 150,
+      carbsTarget: profile?.carbsTarget ?? 200,
+      fatTarget: profile?.fatTarget ?? 65,
+    );
+  } catch (e) {
+    if (kDebugMode) debugPrint('Weekly report fetch error: $e');
+    return ReportData.empty(7);
+  }
 });
 
 final monthlyReportProvider = FutureProvider<ReportData>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return ReportData.empty(30);
-  final repo = ref.read(mealRepositoryProvider);
-  final profile = ref.read(profileProvider).valueOrNull;
+  try {
+    final repo = ref.read(mealRepositoryProvider);
+    final profile = ref.read(profileProvider).valueOrNull;
 
-  final now = DateTime.now();
-  final monthStart =
-      DateTime(now.year, now.month, now.day).subtract(const Duration(days: 29));
-  final monthEnd =
-      DateTime(now.year, now.month, now.day).add(const Duration(days: 1));
-  final prevStart = monthStart.subtract(const Duration(days: 30));
+    final now = DateTime.now();
+    final monthStart =
+        DateTime(now.year, now.month, now.day).subtract(const Duration(days: 29));
+    final monthEnd =
+        DateTime(now.year, now.month, now.day).add(const Duration(days: 1));
+    final prevStart = monthStart.subtract(const Duration(days: 30));
 
-  final meals = await repo.getMealsForDateRange(userId, monthStart, monthEnd);
-  final prevMeals =
-      await repo.getMealsForDateRange(userId, prevStart, monthStart);
+    final meals = await repo.getMealsForDateRange(userId, monthStart, monthEnd);
+    final prevMeals =
+        await repo.getMealsForDateRange(userId, prevStart, monthStart);
 
-  return ReportData.compute(
-    meals: meals,
-    previousMeals: prevMeals,
-    periodDays: 30,
-    calorieTarget: profile?.dailyCalorieTarget ?? 2000,
-    proteinTarget: profile?.proteinTarget ?? 150,
-    carbsTarget: profile?.carbsTarget ?? 200,
-    fatTarget: profile?.fatTarget ?? 65,
-  );
+    return ReportData.compute(
+      meals: meals,
+      previousMeals: prevMeals,
+      periodDays: 30,
+      calorieTarget: profile?.dailyCalorieTarget ?? 2000,
+      proteinTarget: profile?.proteinTarget ?? 150,
+      carbsTarget: profile?.carbsTarget ?? 200,
+      fatTarget: profile?.fatTarget ?? 65,
+    );
+  } catch (e) {
+    if (kDebugMode) debugPrint('Monthly report fetch error: $e');
+    return ReportData.empty(30);
+  }
 });
 
 // ── Water ──
@@ -378,9 +446,14 @@ class TodayWaterNotifier extends AsyncNotifier<int> {
   Future<int> build() async {
     final userId = ref.watch(currentUserIdProvider);
     if (userId == null) return 0;
-    final repo = ref.read(waterRepositoryProvider);
-    final log = await repo.getWaterLog(userId, DateTime.now());
-    return log?.glasses ?? 0;
+    try {
+      final repo = ref.read(waterRepositoryProvider);
+      final log = await repo.getWaterLog(userId, DateTime.now());
+      return log?.glasses ?? 0;
+    } catch (e) {
+      if (kDebugMode) debugPrint('Water log fetch error: $e');
+      return 0;
+    }
   }
 
   Future<void> updateGlasses(int glasses) async {
@@ -431,8 +504,14 @@ class ManualSleepNotifier extends AsyncNotifier<double?> {
 final longevityScoreProvider = FutureProvider<LongevityResult>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return LongevityResult.empty;
-  final service = ref.read(dailySnapshotServiceProvider);
-  return service.captureAndScore(userId);
+  try {
+    final service = ref.read(dailySnapshotServiceProvider);
+    return await service.captureAndScore(userId)
+        .timeout(const Duration(seconds: 15));
+  } catch (e) {
+    if (kDebugMode) debugPrint('Longevity score error: $e');
+    return LongevityResult.empty;
+  }
 });
 
 // ── Achievements ──
@@ -520,7 +599,12 @@ final mealPatternsProvider =
     FutureProvider<List<MealPattern>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
-  return ref.read(mealPatternServiceProvider).getPatterns(userId);
+  try {
+    return await ref.read(mealPatternServiceProvider).getPatterns(userId);
+  } catch (e) {
+    if (kDebugMode) debugPrint('Meal patterns fetch error: $e');
+    return [];
+  }
 });
 
 final mealSuggestionProvider = Provider<MealPattern?>((ref) {
@@ -566,8 +650,13 @@ final unreadActivityCountProvider = FutureProvider<int>((ref) async {
 // ── Gym ──
 
 // Exercise library (all exercises, cached)
-final exerciseLibraryProvider = FutureProvider<List<GymExercise>>((ref) {
-  return ref.read(gymRepositoryProvider).getExercises();
+final exerciseLibraryProvider = FutureProvider<List<GymExercise>>((ref) async {
+  try {
+    return await ref.read(gymRepositoryProvider).getExercises();
+  } catch (e) {
+    if (kDebugMode) debugPrint('Exercise library fetch error: $e');
+    return [];
+  }
 });
 
 // Exercise library filtered by muscle group
@@ -708,7 +797,8 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
     required String name,
     WorkoutTemplate? template,
   }) async {
-    final userId = ref.read(currentUserIdProvider)!;
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null) return;
     final repo = ref.read(gymRepositoryProvider);
 
     final session = await repo.startSession(
@@ -771,7 +861,8 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
     if (current == null || current.session == null) return;
 
     final repo = ref.read(gymRepositoryProvider);
-    final userId = ref.read(currentUserIdProvider)!;
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null) return;
 
     // Create initial empty sets for the exercise
     final sets = <WorkoutSet>[];
@@ -983,7 +1074,8 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
     required ProgramDay programDay,
     required UserEnrollment enrollment,
   }) async {
-    final userId = ref.read(currentUserIdProvider)!;
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null) return;
     final repo = ref.read(gymRepositoryProvider);
 
     final session = await repo.startSession(
@@ -1056,8 +1148,10 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
         );
 
         // Advance to next day
+        final enrollmentUserId = ref.read(currentUserIdProvider);
+        if (enrollmentUserId == null) return finished;
         final enrollment = await programRepo.getActiveEnrollment(
-          ref.read(currentUserIdProvider)!,
+          enrollmentUserId,
         );
         if (enrollment != null) {
           final program = await ref
@@ -1120,10 +1214,15 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
 }
 
 // Workout history (paginated)
-final workoutHistoryProvider = FutureProvider<List<GymSession>>((ref) {
+final workoutHistoryProvider = FutureProvider<List<GymSession>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
-  return ref.read(gymRepositoryProvider).getSessionHistory(userId);
+  try {
+    return await ref.read(gymRepositoryProvider).getSessionHistory(userId);
+  } catch (e) {
+    if (kDebugMode) debugPrint('Workout history fetch error: $e');
+    return [];
+  }
 });
 
 // PRs for a specific exercise
@@ -1150,15 +1249,20 @@ final exerciseHistoryProvider =
 final gymStatsProvider = FutureProvider<GymStats>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return const GymStats();
-  final repo = ref.read(gymRepositoryProvider);
-  final totalWorkouts = await repo.getTotalWorkouts(userId);
-  final totalVolume = await repo.getTotalVolume(userId);
-  final streak = await repo.getWorkoutStreak(userId);
-  return GymStats(
-    totalWorkouts: totalWorkouts,
-    totalVolume: totalVolume,
-    streak: streak,
-  );
+  try {
+    final repo = ref.read(gymRepositoryProvider);
+    final totalWorkouts = await repo.getTotalWorkouts(userId);
+    final totalVolume = await repo.getTotalVolume(userId);
+    final streak = await repo.getWorkoutStreak(userId);
+    return GymStats(
+      totalWorkouts: totalWorkouts,
+      totalVolume: totalVolume,
+      streak: streak,
+    );
+  } catch (e) {
+    if (kDebugMode) debugPrint('Gym stats fetch error: $e');
+    return const GymStats();
+  }
 });
 
 class GymStats {
@@ -1204,7 +1308,12 @@ final availableProgramsProvider = FutureProvider<List<WorkoutProgram>>((ref) asy
 final activeEnrollmentProvider = FutureProvider<UserEnrollment?>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return null;
-  return ref.read(programRepositoryProvider).getActiveEnrollment(userId);
+  try {
+    return await ref.read(programRepositoryProvider).getActiveEnrollment(userId);
+  } catch (e) {
+    if (kDebugMode) debugPrint('Active enrollment fetch error: $e');
+    return null;
+  }
 });
 
 // Program detail with all phases/days/exercises
@@ -1283,4 +1392,30 @@ final challengeLeaderboardProvider =
   return ref
       .read(leaderboardRepositoryProvider)
       .getChallengeLeaderboard(challengeId);
+});
+
+// ── Messages ──
+final messageRepositoryProvider = Provider<MessageRepository>((ref) {
+  return MessageRepository(ref.watch(supabaseProvider));
+});
+
+final conversationsProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
+  final userId = ref.watch(currentUserIdProvider);
+  if (userId == null) return [];
+  try {
+    return await ref.read(messageRepositoryProvider).getConversations(userId);
+  } catch (_) {
+    return [];
+  }
+});
+
+final unreadMessagesProvider = FutureProvider<int>((ref) async {
+  final userId = ref.watch(currentUserIdProvider);
+  if (userId == null) return 0;
+  try {
+    return await ref.read(messageRepositoryProvider).getUnreadCount(userId);
+  } catch (_) {
+    return 0;
+  }
 });

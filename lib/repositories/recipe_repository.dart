@@ -18,7 +18,10 @@ class RecipeRepository {
     }
 
     if (search != null && search.isNotEmpty) {
-      query = query.ilike('title', '%$search%');
+      final sanitized = search.replaceAll(RegExp(r'[%_\\]'), '');
+      if (sanitized.isNotEmpty) {
+        query = query.ilike('title', '%$sanitized%');
+      }
     }
 
     final data = await query.order('created_at', ascending: false);
@@ -38,7 +41,8 @@ class RecipeRepository {
 
   Future<Recipe> getRecipeById(String id) async {
     final data =
-        await _client.from('recipes').select().eq('id', id).single();
+        await _client.from('recipes').select().eq('id', id).maybeSingle();
+    if (data == null) throw Exception('Recipe not found');
     return Recipe.fromJson(data);
   }
 
@@ -47,7 +51,8 @@ class RecipeRepository {
         .from('recipes')
         .insert(recipe.toJson())
         .select()
-        .single();
+        .maybeSingle();
+    if (result == null) throw Exception('Failed to insert recipe');
     return Recipe.fromJson(result);
   }
 
@@ -85,5 +90,39 @@ class RecipeRepository {
     return (data as List)
         .map((e) => e['recipe_id'] as String)
         .toSet();
+  }
+
+  // ── Ratings ──
+
+  Future<List<Map<String, dynamic>>> getRecipeRatings(String recipeId) async {
+    final data = await _client
+        .from('recipe_ratings')
+        .select('*, profiles:user_id(name, avatar_url)')
+        .eq('recipe_id', recipeId)
+        .order('created_at', ascending: false);
+    return List<Map<String, dynamic>>.from(data);
+  }
+
+  Future<void> rateRecipe(String recipeId, String userId, int rating, String? review) async {
+    await _client.from('recipe_ratings').upsert({
+      'recipe_id': recipeId,
+      'user_id': userId,
+      'rating': rating,
+      'review': review,
+    });
+  }
+
+  Future<Map<String, dynamic>?> getUserRating(String recipeId, String userId) async {
+    final data = await _client
+        .from('recipe_ratings')
+        .select()
+        .eq('recipe_id', recipeId)
+        .eq('user_id', userId)
+        .maybeSingle();
+    return data;
+  }
+
+  Future<void> deleteRating(String ratingId) async {
+    await _client.from('recipe_ratings').delete().eq('id', ratingId);
   }
 }

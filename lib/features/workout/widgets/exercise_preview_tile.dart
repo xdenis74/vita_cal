@@ -5,11 +5,13 @@ import '../models/exercise_template.dart';
 class ExercisePreviewTile extends StatelessWidget {
   final ExerciseTemplate exercise;
   final int index;
+  final Color accentColor;
 
   const ExercisePreviewTile({
     super.key,
     required this.exercise,
     required this.index,
+    this.accentColor = const Color(0xFF464B65),
   });
 
   String _localizedName(BuildContext context) {
@@ -31,88 +33,153 @@ class ExercisePreviewTile extends StatelessWidget {
     };
   }
 
+  static IconData _equipmentIcon(String equipment) {
+    return switch (equipment) {
+      'machine' => Icons.precision_manufacturing_rounded,
+      'dumbbell' => Icons.fitness_center,
+      'barbell' => Icons.fitness_center,
+      'cable' => Icons.settings_input_component_rounded,
+      'bodyweight' => Icons.self_improvement_rounded,
+      'cardio' => Icons.directions_run_rounded,
+      _ => Icons.fitness_center,
+    };
+  }
+
+  static String _equipmentLabel(String equipment, bool isRo) {
+    return switch (equipment) {
+      'machine' => isRo ? 'Aparat' : 'Machine',
+      'dumbbell' => isRo ? 'Gantere' : 'Dumbbell',
+      'barbell' => isRo ? 'Bară' : 'Barbell',
+      'cable' => isRo ? 'Cablu' : 'Cable',
+      'bodyweight' => isRo ? 'Corp' : 'Bodyweight',
+      'cardio' => 'Cardio',
+      _ => equipment,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          child: Row(
-            children: [
-              Container(
-                width: 28,
-                height: 28,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0xFF1E2128),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  '${index + 1}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF464B65),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 2),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+            child: Row(
+              children: [
+                // Number + equipment icon
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: accentColor.withValues(alpha: 0.08),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        _equipmentIcon(exercise.equipment),
+                        size: 16,
+                        color: accentColor.withValues(alpha: 0.7),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        '${index + 1}',
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                          color: accentColor.withValues(alpha: 0.5),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _localizedName(context),
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.white,
+                const SizedBox(width: 12),
+                // Info
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _localizedName(context),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      _buildDetailsText(l10n),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Color(0xFF888888),
+                      const SizedBox(height: 3),
+                      Row(
+                        children: [
+                          // Sets x reps
+                          Text(
+                            _buildDetailsText(l10n),
+                            style: const TextStyle(
+                              fontSize: 11,
+                              color: Color(0xFF777777),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          // Equipment pill
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.04),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              _equipmentLabel(exercise.equipment, isRo),
+                              style: const TextStyle(
+                                fontSize: 9,
+                                color: Color(0xFF555555),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1E2640),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  _localizedMuscleGroup(l10n),
-                  style: const TextStyle(
-                    fontSize: 10,
-                    color: Color(0xFF6B7AAA),
-                    fontWeight: FontWeight.w500,
+                    ],
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 6),
+                // Muscle tag
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: accentColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    _localizedMuscleGroup(l10n),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: accentColor.withValues(alpha: 0.7),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        const Padding(
-          padding: EdgeInsets.only(left: 56),
-          child: Divider(
-            height: 1,
-            thickness: 1,
-            color: Color(0xFF1A1D24),
+          Padding(
+            padding: const EdgeInsets.only(left: 68),
+            child: Container(
+              height: 1,
+              color: const Color(0xFF1A1D24),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -126,10 +193,10 @@ class ExercisePreviewTile extends StatelessWidget {
         : '${exercise.defaultRepsMin}-${exercise.defaultRepsMax}';
 
     var details =
-        '${exercise.defaultSets} ${l10n.workoutSets.toLowerCase()} \u00d7 $repsRange rep';
+        '${exercise.defaultSets} sets × $repsRange rep';
 
     if (exercise.suggestedWeightKg != null) {
-      details += ' \u00b7 ${exercise.suggestedWeightKg}kg';
+      details += ' · ${exercise.suggestedWeightKg}kg';
     }
 
     return details;

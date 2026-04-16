@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/models/leaderboard.dart';
 import 'package:vita_cal/providers/providers.dart';
@@ -106,7 +107,7 @@ class _ChallengeDetailScreenState
       body: SafeArea(
         child: challengesAsync.when(
           loading: () => const Center(child: CupertinoActivityIndicator()),
-          error: (_, __) => Center(
+          error: (_, _) => Center(
             child: Text(
               l10n.challengeLoadError,
               style: TextStyle(
@@ -244,7 +245,7 @@ class _ChallengeDetailScreenState
                       ),
                     ),
                   ),
-                  error: (_, __) => SliverToBoxAdapter(
+                  error: (_, _) => SliverToBoxAdapter(
                     child: Center(
                       child: Padding(
                         padding: const EdgeInsets.all(40),
@@ -348,7 +349,15 @@ class _ChallengeDetailScreenState
               GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
-                  // TODO: Share challenge
+                  final isRo = Localizations.localeOf(context).languageCode == 'ro';
+                  final typeLabel = _typeLabel(challenge.challengeType, AppLocalizations.of(context));
+                  final target = challenge.targetValue != null
+                      ? ' - ${challenge.targetValue} $typeLabel'
+                      : '';
+                  final text = isRo
+                      ? '${challenge.title}$target\n\nAccepti provocarea? Hai sa vedem ce poti! 💪\n\nCalora Ai'
+                      : '${challenge.title}$target\n\nUp for the challenge? Let\'s see what you\'ve got! 💪\n\nCalora Ai';
+                  Share.share(text);
                 },
                 child: Container(
                   width: 40,

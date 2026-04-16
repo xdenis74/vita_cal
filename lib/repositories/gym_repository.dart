@@ -24,10 +24,12 @@ class GymRepository {
 
   /// Search exercises by name
   Future<List<GymExercise>> searchExercises(String query) async {
+    final sanitized = query.replaceAll(RegExp(r'[%_\\]'), '');
+    if (sanitized.isEmpty) return [];
     final data = await _client
         .from('exercise_library')
         .select()
-        .ilike('name', '%$query%')
+        .ilike('name', '%$sanitized%')
         .order('name')
         .limit(20);
     return (data as List)
@@ -41,7 +43,8 @@ class GymRepository {
         .from('exercise_library')
         .insert(exercise.toJson())
         .select()
-        .single();
+        .maybeSingle();
+    if (data == null) throw Exception('Failed to create exercise');
     return GymExercise.fromJson(data);
   }
 
@@ -65,7 +68,9 @@ class GymRepository {
         .from('workout_templates')
         .insert(template.toJson())
         .select()
-        .single();
+        .maybeSingle();
+
+    if (data == null) throw Exception('Failed to create template');
 
     if (template.exercises.isNotEmpty) {
       final templateId = data['id'] as String;
@@ -111,7 +116,8 @@ class GymRepository {
           'started_at': DateTime.now().toUtc().toIso8601String(),
         })
         .select()
-        .single();
+        .maybeSingle();
+    if (data == null) throw Exception('Failed to start session');
     return GymSession.fromJson(data);
   }
 
@@ -136,7 +142,9 @@ class GymRepository {
         .from('workout_sessions')
         .select()
         .eq('id', sessionId)
-        .single();
+        .maybeSingle();
+
+    if (session == null) throw Exception('Session not found');
 
     final startedAt = DateTime.parse(session['started_at'] as String);
     final now = DateTime.now().toUtc();
@@ -168,7 +176,9 @@ class GymRepository {
         })
         .eq('id', sessionId)
         .select()
-        .single();
+        .maybeSingle();
+
+    if (updated == null) throw Exception('Failed to finish session');
 
     return GymSession.fromJson(updated);
   }
@@ -205,7 +215,8 @@ class GymRepository {
         .from('workout_sessions')
         .select('*, workout_sets(*, exercise_library(*))')
         .eq('id', sessionId)
-        .single();
+        .maybeSingle();
+    if (data == null) throw Exception('Session not found');
     return GymSession.fromJson(data);
   }
 
@@ -230,7 +241,8 @@ class GymRepository {
         .from('workout_sets')
         .insert(set.toJson())
         .select()
-        .single();
+        .maybeSingle();
+    if (data == null) throw Exception('Failed to add set');
     return WorkoutSet.fromJson(data);
   }
 
@@ -263,7 +275,9 @@ class GymRepository {
         .update(updateData)
         .eq('id', setId)
         .select('*, workout_sessions(*)')
-        .single();
+        .maybeSingle();
+
+    if (data == null) throw Exception('Failed to complete set');
 
     // Check for PR if weight and reps are provided
     if (weight != null && reps != null && weight > 0 && reps > 0) {

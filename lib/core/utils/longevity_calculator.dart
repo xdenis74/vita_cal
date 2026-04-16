@@ -312,7 +312,7 @@ class LongevityCalculator {
       avgStrength += log.scoreStrength;
     }
 
-    final divisor = min(daysWithData, 7).toDouble();
+    final divisor = max(min(daysWithData, 7), 1).toDouble();
     avgNutrition /= divisor;
     avgHydration /= divisor;
     avgMovement /= divisor;

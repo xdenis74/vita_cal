@@ -60,10 +60,12 @@ class SocialRepository {
 
   /// Search users by name.
   Future<List<Profile>> searchUsers(String query) async {
+    final sanitized = query.replaceAll(RegExp(r'[%_\\]'), '');
+    if (sanitized.isEmpty) return [];
     final data = await _client
         .from('profiles')
         .select()
-        .ilike('name', '%$query%')
+        .ilike('name', '%$sanitized%')
         .limit(20);
     return (data as List)
         .map((e) => Profile.fromJson(e as Map<String, dynamic>))
@@ -81,16 +83,29 @@ class SocialRepository {
     return Profile.fromJson(data);
   }
 
-  /// Get community recipes (all public recipes, newest first).
+  /// Get community recipes (all public recipes).
+  /// [sortBy]: 'popular' (likes), 'rating' (avg_rating), 'new' (created_at)
   Future<List<Map<String, dynamic>>> getCommunityRecipes({
     int limit = 30,
     int offset = 0,
+    String sortBy = 'popular',
   }) async {
+    final String orderColumn;
+    switch (sortBy) {
+      case 'rating':
+        orderColumn = 'avg_rating';
+        break;
+      case 'new':
+        orderColumn = 'created_at';
+        break;
+      default:
+        orderColumn = 'likes_count';
+    }
     final data = await _client
         .from('recipes')
         .select()
         .eq('is_public', true)
-        .order('likes_count', ascending: false)
+        .order(orderColumn, ascending: false)
         .range(offset, offset + limit - 1);
     return List<Map<String, dynamic>>.from(data);
   }
@@ -128,7 +143,8 @@ class SocialRepository {
 
   /// Add a comment to a recipe and notify the recipe author.
   Future<void> addComment(String recipeId, String content) async {
-    final userId = _client.auth.currentUser!.id;
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
     await _client.from('recipe_comments').insert({
       'recipe_id': recipeId,
       'user_id': userId,
@@ -140,7 +156,8 @@ class SocialRepository {
           .from('recipes')
           .select('author_id, title')
           .eq('id', recipeId)
-          .single();
+          .maybeSingle();
+      if (recipe == null) return;
       if (recipe['author_id'] != userId) {
         await _client.from('activity_feed').insert({
           'user_id': recipe['author_id'],
@@ -164,27 +181,33 @@ class SocialRepository {
 
   /// Save (bookmark) a recipe.
   Future<void> saveRecipe(String recipeId) async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
     await _client.from('saved_recipes').insert({
-      'user_id': _client.auth.currentUser!.id,
+      'user_id': userId,
       'recipe_id': recipeId,
     });
   }
 
   /// Remove a saved recipe.
   Future<void> unsaveRecipe(String recipeId) async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
     await _client
         .from('saved_recipes')
         .delete()
-        .eq('user_id', _client.auth.currentUser!.id)
+        .eq('user_id', userId)
         .eq('recipe_id', recipeId);
   }
 
   /// Check if a recipe is saved by the current user.
   Future<bool> isRecipeSaved(String recipeId) async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return false;
     final response = await _client
         .from('saved_recipes')
         .select('id')
-        .eq('user_id', _client.auth.currentUser!.id)
+        .eq('user_id', userId)
         .eq('recipe_id', recipeId)
         .maybeSingle();
     return response != null;
@@ -192,10 +215,12 @@ class SocialRepository {
 
   /// Get all saved recipe IDs for the current user.
   Future<List<String>> getSavedRecipeIds() async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return [];
     final response = await _client
         .from('saved_recipes')
         .select('recipe_id')
-        .eq('user_id', _client.auth.currentUser!.id);
+        .eq('user_id', userId);
     return (response as List).map((r) => r['recipe_id'] as String).toList();
   }
 
@@ -203,7 +228,8 @@ class SocialRepository {
 
   /// Get the activity feed for the current user.
   Future<List<Map<String, dynamic>>> getActivityFeed() async {
-    final userId = _client.auth.currentUser!.id;
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return [];
     final response = await _client
         .from('activity_feed')
         .select('*, profiles!actor_id(name, avatar_url)')
@@ -215,19 +241,23 @@ class SocialRepository {
 
   /// Mark all activity feed items as read.
   Future<void> markFeedAsRead() async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
     await _client
         .from('activity_feed')
         .update({'read': true})
-        .eq('user_id', _client.auth.currentUser!.id)
+        .eq('user_id', userId)
         .eq('read', false);
   }
 
   /// Get count of unread activity feed items.
   Future<int> getUnreadCount() async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return 0;
     final response = await _client
         .from('activity_feed')
         .select('id')
-        .eq('user_id', _client.auth.currentUser!.id)
+        .eq('user_id', userId)
         .eq('read', false);
     return (response as List).length;
   }
@@ -258,8 +288,10 @@ class SocialRepository {
   /// Report content (recipe, comment, or user).
   Future<void> reportContent(
       String contentType, String contentId, String reason) async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
     await _client.from('content_reports').insert({
-      'reporter_id': _client.auth.currentUser!.id,
+      'reporter_id': userId,
       'content_type': contentType,
       'content_id': contentId,
       'reason': reason,

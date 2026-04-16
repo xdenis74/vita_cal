@@ -37,6 +37,8 @@ import '../screens/leaderboard/leaderboard_screen.dart';
 import '../screens/leaderboard/groups_screen.dart';
 import '../screens/leaderboard/group_detail_screen.dart';
 import '../screens/leaderboard/challenge_detail_screen.dart';
+import '../screens/messages/conversations_screen.dart';
+import '../screens/messages/chat_screen.dart';
 import '../widgets/shell_screen.dart';
 import '../models/barcode_product.dart';
 import '../models/fridge_analysis.dart';
@@ -105,17 +107,17 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
             routes: [
               GoRoute(
+                path: 'add',
+                pageBuilder: (context, state) => const CupertinoPage(
+                  child: AddRecipeScreen(),
+                ),
+              ),
+              GoRoute(
                 path: ':id',
                 pageBuilder: (context, state) => CupertinoPage(
                   child: RecipeDetailScreen(
                     recipeId: state.pathParameters['id'] ?? '',
                   ),
-                ),
-              ),
-              GoRoute(
-                path: 'add',
-                pageBuilder: (context, state) => const CupertinoPage(
-                  child: AddRecipeScreen(),
                 ),
               ),
             ],
@@ -370,6 +372,22 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => CupertinoPage(
           child: ChallengeDetailScreen(
             challengeId: state.pathParameters['id'] ?? '',
+          ),
+        ),
+      ),
+
+      // ── Messages & Chat ──
+      GoRoute(
+        path: '/messages',
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: ConversationsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/chat/:id',
+        pageBuilder: (context, state) => CupertinoPage(
+          child: ChatScreen(
+            conversationId: state.pathParameters['id'] ?? '',
           ),
         ),
       ),

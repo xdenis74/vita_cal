@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vita_cal/models/recipe.dart';
@@ -327,11 +328,74 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     );
   }
 
+  Widget _buildSortChips(bool isDark) {
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final currentSort = ref.watch(communitySortProvider);
+    final sortOptions = <String, String>{
+      'popular': isRo ? 'Populare' : 'Popular',
+      'rating': 'Rating',
+      'new': isRo ? 'Noi' : 'New',
+    };
+
+    return SizedBox(
+      height: 34,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        itemCount: sortOptions.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, index) {
+          final entry = sortOptions.entries.elementAt(index);
+          final selected = currentSort == entry.key;
+          return GestureDetector(
+            onTap: () {
+              Haptics.selection();
+              ref.read(communitySortProvider.notifier).state = entry.key;
+            },
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: selected
+                    ? AppColors.accent
+                    : (isDark ? AppColors.darkSurface : AppColors.lightSurface),
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (entry.key == 'rating') ...[
+                    Icon(
+                      Icons.star_rounded,
+                      size: 14,
+                      color: selected ? Colors.white : const Color(0xFFF0A83C),
+                    ),
+                    const SizedBox(width: 4),
+                  ],
+                  Text(
+                    entry.value,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                      letterSpacing: -0.2,
+                      color: selected ? Colors.white : null,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   Widget _buildCommunityRecipes(bool isDark) {
     final communityAsync = ref.watch(communityRecipesProvider);
     return communityAsync.when(
       loading: () => const Center(child: CupertinoActivityIndicator()),
-      error: (err, __) => Center(
+      error: (err, _) => Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32),
           child: Container(
@@ -400,13 +464,91 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
       data: (recipes) {
         if (recipes.isEmpty) {
           return Center(
-            child: Text(
-              AppLocalizations.of(context).socialNoCommunityRecipes,
-              style: TextStyle(
-                fontSize: 15,
-                color: isDark
-                    ? AppColors.darkTextSecondary
-                    : AppColors.lightTextSecondary,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Container(
+                padding: const EdgeInsets.all(32),
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: isDark
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.04),
+                            blurRadius: 20,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 80,
+                      height: 80,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            AppColors.accent.withValues(alpha: 0.15),
+                            AppColors.mintGreen.withValues(alpha: 0.10),
+                          ],
+                        ),
+                      ),
+                      child: Icon(
+                        CupertinoIcons.person_3_fill,
+                        size: 36,
+                        color: AppColors.accent.withValues(alpha: 0.7),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      AppLocalizations.of(context).socialNoCommunityRecipes,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.4,
+                        color: isDark ? AppColors.darkText : AppColors.lightText,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      AppLocalizations.of(context).socialPublicRecipeDesc,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.lightTextSecondary,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 24),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          Haptics.light();
+                          context.push('/recipes/add');
+                        },
+                        icon: const Icon(CupertinoIcons.share, size: 18),
+                        label: Text(AppLocalizations.of(context).addRecipeTitle),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.accent,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          elevation: 0,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           );
@@ -421,6 +563,12 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                 ref.invalidate(communityRecipesProvider);
               },
             ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: _buildSortChips(isDark),
+              ),
+            ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
               sliver: SliverList(
@@ -429,7 +577,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                     if (index.isOdd) return const SizedBox(height: 16);
                     final itemIndex = index ~/ 2;
                     final recipe = recipes[itemIndex];
-                    return _CommunityRecipeCard(recipe: recipe, isDark: isDark);
+                    return _AnimatedCommunityCard(
+                      index: itemIndex,
+                      child: _CommunityRecipeCard(recipe: recipe, isDark: isDark),
+                    );
                   },
                   childCount: recipes.length * 2 - 1,
                 ),
@@ -442,29 +593,134 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   }
 }
 
-// ── Community Recipe Card ──
+// ── Staggered fade-in animation wrapper ──
 
-class _CommunityRecipeCard extends StatelessWidget {
+class _AnimatedCommunityCard extends StatefulWidget {
+  final int index;
+  final Widget child;
+  const _AnimatedCommunityCard({required this.index, required this.child});
+
+  @override
+  State<_AnimatedCommunityCard> createState() => _AnimatedCommunityCardState();
+}
+
+class _AnimatedCommunityCardState extends State<_AnimatedCommunityCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _opacity;
+  late final Animation<Offset> _slide;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
+    _opacity = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    );
+    _slide = Tween<Offset>(
+      begin: const Offset(0, 0.08),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    ));
+
+    Future.delayed(Duration(milliseconds: 80 * widget.index), () {
+      if (mounted) _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _opacity,
+      child: SlideTransition(
+        position: _slide,
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+// ── Community Recipe Card (premium layout) ──
+
+class _CommunityRecipeCard extends ConsumerStatefulWidget {
   final Recipe recipe;
   final bool isDark;
   const _CommunityRecipeCard({required this.recipe, required this.isDark});
 
   @override
+  ConsumerState<_CommunityRecipeCard> createState() =>
+      _CommunityRecipeCardState();
+}
+
+class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
+  late bool _liked;
+  late int _likeCount;
+  bool _likeLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _liked = widget.recipe.isLiked;
+    _likeCount = widget.recipe.likesCount;
+  }
+
+  Future<void> _toggleLike() async {
+    if (_likeLoading) return;
+    HapticFeedback.lightImpact();
+    setState(() {
+      _likeLoading = true;
+      _liked = !_liked;
+      _likeCount += _liked ? 1 : -1;
+    });
+
+    try {
+      final userId = ref.read(currentUserIdProvider);
+      if (userId == null) return;
+      await ref.read(recipeRepositoryProvider).toggleLike(userId, widget.recipe.id);
+    } catch (_) {
+      // Revert on error
+      if (mounted) {
+        setState(() {
+          _liked = !_liked;
+          _likeCount += _liked ? 1 : -1;
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _likeLoading = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final recipe = widget.recipe;
+    final isDark = widget.isDark;
+
     return GestureDetector(
       onTap: () {
         Haptics.light();
         context.push('/recipes/${recipe.id}');
       },
       child: Container(
-        height: 220,
+        height: 240,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.12),
-              blurRadius: 16,
-              offset: const Offset(0, 4),
+              color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.14),
+              blurRadius: 20,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
@@ -478,11 +734,62 @@ class _CommunityRecipeCard extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  stops: [0.3, 1.0],
-                  colors: [Colors.transparent, Colors.black87],
+                  stops: [0.2, 0.6, 1.0],
+                  colors: [
+                    Colors.transparent,
+                    Colors.black26,
+                    Colors.black87,
+                  ],
                 ),
               ),
             ),
+
+            // ── Like button (top right) ──
+            Positioned(
+              top: 12,
+              right: 12,
+              child: GestureDetector(
+                onTap: _toggleLike,
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        transitionBuilder: (child, animation) =>
+                            ScaleTransition(scale: animation, child: child),
+                        child: Icon(
+                          _liked
+                              ? CupertinoIcons.heart_fill
+                              : CupertinoIcons.heart,
+                          key: ValueKey(_liked),
+                          size: 18,
+                          color: _liked
+                              ? const Color(0xFFFF6B6B)
+                              : Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        '$_likeCount',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            // ── Bottom info ──
             Positioned(
               left: 16,
               right: 16,
@@ -502,52 +809,45 @@ class _CommunityRecipeCard extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 4),
+                  // Author name
+                  Text(
+                    '${AppLocalizations.of(context).recipeByAuthor} ${recipe.authorName}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Colors.white60,
+                      fontWeight: FontWeight.w500,
+                      letterSpacing: -0.1,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  // Info chips row
                   Row(
                     children: [
-                      Text(
-                        recipe.authorName,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.white70,
-                          fontWeight: FontWeight.w500,
+                      if (recipe.avgRating > 0) ...[
+                        _InfoChip(
+                          icon: Icons.star_rounded,
+                          text: '${recipe.avgRating.toStringAsFixed(1)} (${recipe.ratingsCount})',
+                          iconColor: const Color(0xFFF0A83C),
                         ),
+                        const SizedBox(width: 8),
+                      ],
+                      _InfoChip(
+                        icon: CupertinoIcons.flame,
+                        text: '${recipe.caloriesPerServing} kcal',
                       ),
-                      Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 8),
-                        width: 3,
-                        height: 3,
-                        decoration: const BoxDecoration(
-                          color: Colors.white38,
-                          shape: BoxShape.circle,
+                      const SizedBox(width: 8),
+                      _InfoChip(
+                        icon: CupertinoIcons.timer,
+                        text: '${recipe.prepTimeMinutes} min',
+                      ),
+                      if (recipe.protein > 0) ...[
+                        const SizedBox(width: 8),
+                        _InfoChip(
+                          icon: CupertinoIcons.bolt_fill,
+                          text: '${recipe.protein.toStringAsFixed(0)}g P',
                         ),
-                      ),
-                      const Icon(CupertinoIcons.heart_fill,
-                          size: 13, color: Colors.white70),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${recipe.likesCount}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.white70,
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 8),
-                        width: 3,
-                        height: 3,
-                        decoration: const BoxDecoration(
-                          color: Colors.white38,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      Text(
-                        '${recipe.caloriesPerServing} kcal',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.white70,
-                        ),
-                      ),
+                      ],
                     ],
                   ),
                 ],
@@ -555,6 +855,42 @@ class _CommunityRecipeCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ── Info chip for community card ──
+
+class _InfoChip extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final Color? iconColor;
+  const _InfoChip({required this.icon, required this.text, this.iconColor});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 12, color: iconColor ?? Colors.white70),
+          const SizedBox(width: 4),
+          Text(
+            text,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: Colors.white70,
+              letterSpacing: -0.1,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -96,12 +96,13 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
             ),
           ),
           if (widget.progressCurrent != null &&
-              widget.progressTotal != null) ...[
+              widget.progressTotal != null &&
+              widget.progressTotal! > 0) ...[
             const SizedBox(height: 16),
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
               child: LinearProgressIndicator(
-                value: widget.progressCurrent! / widget.progressTotal!,
+                value: (widget.progressCurrent ?? 0) / (widget.progressTotal ?? 1),
                 backgroundColor: theme.dividerColor,
                 valueColor: const AlwaysStoppedAnimation(AppColors.accent),
                 minHeight: 6,
@@ -109,7 +110,7 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
             ),
             const SizedBox(height: 6),
             Text(
-              '${widget.progressCurrent}/${widget.progressTotal}',
+              '${widget.progressCurrent ?? 0}/${widget.progressTotal ?? 0}',
               style: TextStyle(
                 fontSize: 13,
                 color: theme.textTheme.bodySmall?.color,
@@ -133,7 +134,7 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
-                    config.buttonText!,
+                    config.buttonText ?? '',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -147,7 +148,7 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
           if (config.footerText != null) ...[
             const SizedBox(height: 12),
             Text(
-              config.footerText!,
+              config.footerText ?? '',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,

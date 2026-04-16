@@ -21,6 +21,18 @@ class ExerciseCard extends ConsumerStatefulWidget {
 }
 
 class _ExerciseCardState extends ConsumerState<ExerciseCard> {
+  static IconData _equipmentIcon(String equipment) {
+    return switch (equipment) {
+      'machine' => Icons.precision_manufacturing_rounded,
+      'dumbbell' => Icons.fitness_center,
+      'barbell' => Icons.fitness_center,
+      'cable' => Icons.settings_input_component_rounded,
+      'bodyweight' => Icons.self_improvement_rounded,
+      'cardio' => Icons.directions_run_rounded,
+      _ => Icons.fitness_center,
+    };
+  }
+
   String _localizedName(BuildContext context) {
     final locale = Localizations.localeOf(context).languageCode;
     if (locale == 'ro') return widget.exerciseData.template.name;
@@ -42,7 +54,7 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final isRo = Localizations.localeOf(context).languageCode == 'ro';
     final exerciseData = widget.exerciseData;
     final template = exerciseData.template;
@@ -61,6 +73,22 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
           // Header
           Row(
             children: [
+              // Equipment icon
+              Container(
+                width: 32,
+                height: 32,
+                margin: const EdgeInsets.only(right: 10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(9),
+                  color: const Color(0xFF1A1D24),
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  _equipmentIcon(template.equipment),
+                  size: 16,
+                  color: const Color(0xFF464B65),
+                ),
+              ),
               Expanded(
                 child: Text(
                   _localizedName(context),
@@ -238,14 +266,16 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                     .read(workoutProvider.notifier)
                     .addSet(widget.exerciseIndex);
                 // Scroll down after adding set
-                if (widget.scrollController != null &&
-                    widget.scrollController!.hasClients) {
+                final sc = widget.scrollController;
+                if (sc != null && sc.hasClients) {
                   Future.delayed(const Duration(milliseconds: 100), () {
-                    widget.scrollController!.animateTo(
-                      widget.scrollController!.position.maxScrollExtent,
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeOut,
-                    );
+                    if (sc.hasClients) {
+                      sc.animateTo(
+                        sc.position.maxScrollExtent,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeOut,
+                      );
+                    }
                   });
                 }
               },
@@ -256,8 +286,8 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                 ),
               ),
               child: Text(
-                '+ ${AppLocalizations.of(context)!.workoutAddSet}',
-                style: TextStyle(
+                '+ ${AppLocalizations.of(context).workoutAddSet}',
+                style: const TextStyle(
                   fontSize: 14,
                   color: Color(0xFF464B65),
                   fontWeight: FontWeight.w600,

@@ -37,19 +37,21 @@ Future<void> main() async {
     if (kDebugMode) debugPrint('RevenueCat init error: $e');
   }
 
-  // iOS-style status bar
+  // Transparent status bar — theme-aware brightness set in VitaCalApp
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark,
-      statusBarBrightness: Brightness.light,
     ),
   );
 
   await NotificationService.initialize();
 
   // Initialize offline sync
-  SyncService.init();
+  try {
+    SyncService.init();
+  } catch (e) {
+    if (kDebugMode) debugPrint('SyncService init error: $e');
+  }
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -61,7 +63,13 @@ Future<void> main() async {
     FlutterError.presentError(details);
   };
 
-  runApp(const ProviderScope(child: VitaCalApp()));
+  // Catch ALL uncaught async errors (prevents crash on iOS 26 simulator)
+  runZonedGuarded(
+    () => runApp(const ProviderScope(child: VitaCalApp())),
+    (error, stack) {
+      if (kDebugMode) debugPrint('Uncaught error: $error');
+    },
+  );
 }
 
 class VitaCalApp extends ConsumerWidget {
@@ -73,6 +81,16 @@ class VitaCalApp extends ConsumerWidget {
     final localeAsync = ref.watch(localeProvider);
     final locale = localeAsync.valueOrNull ?? const Locale('ro');
     final themeMode = ref.watch(themeModeProvider).valueOrNull ?? ThemeMode.system;
+
+    // Ensure status bar adapts to current theme
+    final isDark = themeMode == ThemeMode.dark ||
+        (themeMode == ThemeMode.system &&
+            MediaQuery.platformBrightnessOf(context) == Brightness.dark);
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+    ));
 
     return MaterialApp.router(
       title: 'Calora Ai',

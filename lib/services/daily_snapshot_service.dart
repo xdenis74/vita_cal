@@ -70,6 +70,8 @@ class DailySnapshotService {
       _getGymData(userId, today),
     ]);
 
+    if (results.length < 6) return LongevityResult.empty;
+
     final meals = results[0] as List;
     final waterLog = results[1] as WaterLog?;
     final completedIds = results[2] as Set<String>;

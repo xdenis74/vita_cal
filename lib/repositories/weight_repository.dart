@@ -26,7 +26,8 @@ class WeightRepository {
         .from('weight_logs')
         .insert({'user_id': userId, 'weight': weight})
         .select()
-        .single();
+        .maybeSingle();
+    if (result == null) throw Exception('Failed to add weight log');
     return WeightLog.fromJson(result);
   }
 

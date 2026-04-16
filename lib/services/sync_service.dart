@@ -8,37 +8,85 @@ import 'local_database_service.dart';
 class SyncService {
   static StreamSubscription? _connectivitySub;
   static bool _isSyncing = false;
+  static bool _initialized = false;
+  static int _retryDelaySeconds = 1;
+  static const int _maxRetryDelay = 30;
 
   static void init() {
-    // Listen for connectivity changes
-    _connectivitySub = Connectivity().onConnectivityChanged.listen((results) {
-      final hasConnection = results.any((r) => r != ConnectivityResult.none);
-      if (hasConnection) {
-        syncPendingItems();
-      }
-    });
+    // Prevent double-init
+    if (_initialized) return;
+    _initialized = true;
+
+    // Listen for connectivity changes — wrapped to survive iOS 26 simulator crash
+    try {
+      final connectivity = Connectivity();
+      _connectivitySub = connectivity.onConnectivityChanged.listen(
+        (results) {
+          try {
+            final hasConnection = results.any((r) => r != ConnectivityResult.none);
+            if (hasConnection) {
+              _syncWithBackoff();
+            }
+          } catch (e) {
+            debugPrint('Sync listener callback error: $e');
+          }
+        },
+        onError: (e) {
+          debugPrint('Sync service connectivity error: $e');
+        },
+        cancelOnError: false,
+      );
+    } catch (e) {
+      // Connectivity plugin can crash on iOS 26 simulator — app works without sync
+      debugPrint('Sync service init error (non-fatal): $e');
+    }
+  }
+
+  /// Retry sync with exponential backoff (1s, 2s, 4s, ... max 30s).
+  static Future<void> _syncWithBackoff() async {
+    final success = await syncPendingItems();
+    if (success) {
+      _retryDelaySeconds = 1; // reset on success
+    } else {
+      final delay = _retryDelaySeconds;
+      _retryDelaySeconds = (_retryDelaySeconds * 2).clamp(1, _maxRetryDelay);
+      await Future.delayed(Duration(seconds: delay));
+      // Don't auto-retry here; next connectivity event will pick it up.
+    }
   }
 
   static void dispose() {
     _connectivitySub?.cancel();
+    _connectivitySub = null;
+    _initialized = false;
+    _retryDelaySeconds = 1;
   }
 
   static Future<bool> get isOnline async {
-    final results = await Connectivity().checkConnectivity();
-    return results.any((r) => r != ConnectivityResult.none);
+    try {
+      final results = await Connectivity().checkConnectivity();
+      return results.any((r) => r != ConnectivityResult.none);
+    } catch (e) {
+      // Can crash on iOS simulator; treat as offline
+      debugPrint('Connectivity check error: $e');
+      return false;
+    }
   }
 
-  static Future<void> syncPendingItems() async {
-    if (_isSyncing) return;
+  /// Returns true if sync completed with no errors, false otherwise.
+  static Future<bool> syncPendingItems() async {
+    if (_isSyncing) return true;
     _isSyncing = true;
+
+    bool hadErrors = false;
 
     try {
       final items = await LocalDatabaseService.getPendingSyncItems();
-      if (items.isEmpty) return;
+      if (items.isEmpty) return true;
 
       final supabase = Supabase.instance.client;
       final userId = supabase.auth.currentUser?.id;
-      if (userId == null) return;
+      if (userId == null) return false;
 
       for (final item in items) {
         try {
@@ -76,14 +124,18 @@ class SyncService {
 
           await LocalDatabaseService.removeSyncItem((item['id'] as num).toInt());
         } catch (e) {
+          hadErrors = true;
           if (kDebugMode) debugPrint('Sync error for item ${item['id']}: $e');
           await LocalDatabaseService.incrementRetry((item['id'] as num).toInt());
         }
       }
     } catch (e) {
+      hadErrors = true;
       if (kDebugMode) debugPrint('Sync service error: $e');
     } finally {
       _isSyncing = false;
     }
+
+    return !hadErrors;
   }
 }

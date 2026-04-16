@@ -38,7 +38,7 @@ class FollowersScreen extends ConsumerWidget {
       ),
       body: listAsync.when(
         loading: () => const Center(child: CupertinoActivityIndicator()),
-        error: (_, __) => Center(child: Text(l10n.commonError)),
+        error: (_, _) => Center(child: Text(l10n.commonError)),
         data: (users) {
           if (users.isEmpty) {
             return Center(

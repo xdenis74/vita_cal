@@ -288,12 +288,12 @@ class _NavItem extends StatelessWidget {
       child: SizedBox(
         width: 64,
         child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0.85, end: isSelected ? 1.0 : 0.85),
-          duration: const Duration(milliseconds: 250),
+          tween: Tween(begin: 0.85, end: isSelected ? 1.05 : 0.92),
+          duration: const Duration(milliseconds: 300),
           curve: Curves.easeOutCubic,
           builder: (context, scale, child) {
             return Transform.scale(
-              scale: isSelected ? scale : 1.0,
+              scale: scale,
               child: child,
             );
           },

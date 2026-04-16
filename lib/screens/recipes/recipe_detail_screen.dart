@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vita_cal/providers/providers.dart';
 import 'package:vita_cal/models/recipe.dart';
@@ -66,13 +67,23 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
   bool _saving = false;
   bool _bookmarked = false;
   bool _bookmarkLoading = false;
+  late bool _liked;
+  late int _likeCount;
+  bool _likeLoading = false;
 
   Recipe get r => widget.recipe;
+
+  bool get _isCommunityRecipe {
+    final userId = ref.read(currentUserIdProvider);
+    return r.authorId.isNotEmpty && r.authorId != userId;
+  }
 
   @override
   void initState() {
     super.initState();
     _checked = List.filled(r.ingredients.length, false);
+    _liked = r.isLiked;
+    _likeCount = r.likesCount;
     _loadBookmarkState();
   }
 
@@ -86,6 +97,7 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
 
   Future<void> _toggleBookmark() async {
     if (_bookmarkLoading) return;
+    HapticFeedback.lightImpact();
     setState(() => _bookmarkLoading = true);
     final l10n = AppLocalizations.of(context);
 
@@ -93,7 +105,6 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
       if (_bookmarked) {
         await ref.read(socialRepositoryProvider).unsaveRecipe(r.id);
         if (!mounted) return;
-        Haptics.light();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.recipeUnsaved),
@@ -105,7 +116,7 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
       } else {
         await ref.read(socialRepositoryProvider).saveRecipe(r.id);
         if (!mounted) return;
-        Haptics.success();
+        HapticFeedback.mediumImpact();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.recipeSaved),
@@ -122,6 +133,31 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
       Haptics.error();
     } finally {
       if (mounted) setState(() => _bookmarkLoading = false);
+    }
+  }
+
+  Future<void> _toggleLike() async {
+    if (_likeLoading) return;
+    HapticFeedback.lightImpact();
+    setState(() {
+      _likeLoading = true;
+      _liked = !_liked;
+      _likeCount += _liked ? 1 : -1;
+    });
+
+    try {
+      final userId = ref.read(currentUserIdProvider);
+      if (userId == null) return;
+      await ref.read(recipeRepositoryProvider).toggleLike(userId, r.id);
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _liked = !_liked;
+          _likeCount += _liked ? 1 : -1;
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _likeLoading = false);
     }
   }
 
@@ -220,6 +256,36 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
             stretch: true,
             leading: _BackButton(),
             actions: [
+              // Like button (community recipes)
+              if (_isCommunityRecipe)
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.black26,
+                      shape: BoxShape.circle,
+                    ),
+                    child: IconButton(
+                      icon: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 250),
+                        transitionBuilder: (child, animation) =>
+                            ScaleTransition(scale: animation, child: child),
+                        child: Icon(
+                          _liked
+                              ? CupertinoIcons.heart_fill
+                              : CupertinoIcons.heart,
+                          key: ValueKey(_liked),
+                          color: _liked
+                              ? const Color(0xFFFF6B6B)
+                              : Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                      onPressed: _likeLoading ? null : _toggleLike,
+                    ),
+                  ),
+                ),
+              // Bookmark / Save button
               Padding(
                 padding: const EdgeInsets.all(8),
                 child: Container(
@@ -232,7 +298,7 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                       _bookmarked
                           ? CupertinoIcons.bookmark_fill
                           : CupertinoIcons.bookmark,
-                      color: Colors.white,
+                      color: _bookmarked ? AppColors.accent : Colors.white,
                       size: 20,
                     ),
                     onPressed: _bookmarkLoading ? null : _toggleBookmark,
@@ -290,15 +356,88 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                       letterSpacing: -0.8,
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${l10n.recipeByAuthor} ${r.authorName}',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: isDark
-                          ? AppColors.darkTextSecondary
-                          : AppColors.lightTextSecondary,
-                    ),
+                  const SizedBox(height: 8),
+                  // Author + like row
+                  Row(
+                    children: [
+                      // Author badge
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: AppColors.accent.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              CupertinoIcons.person_fill,
+                              size: 14,
+                              color: AppColors.accent,
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              '${l10n.recipeByAuthor} ${r.authorName}',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.accent,
+                                letterSpacing: -0.2,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Spacer(),
+                      // Like count indicator
+                      if (_isCommunityRecipe || r.likesCount > 0)
+                        GestureDetector(
+                          onTap: _isCommunityRecipe ? _toggleLike : null,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: _liked
+                                  ? const Color(0xFFFF6B6B)
+                                      .withValues(alpha: 0.10)
+                                  : (isDark
+                                      ? AppColors.darkSurface
+                                      : AppColors.lightSurface),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  _liked
+                                      ? CupertinoIcons.heart_fill
+                                      : CupertinoIcons.heart,
+                                  size: 15,
+                                  color: _liked
+                                      ? const Color(0xFFFF6B6B)
+                                      : (isDark
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.lightTextSecondary),
+                                ),
+                                const SizedBox(width: 5),
+                                Text(
+                                  '$_likeCount',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w600,
+                                    color: _liked
+                                        ? const Color(0xFFFF6B6B)
+                                        : (isDark
+                                            ? AppColors.darkTextSecondary
+                                            : AppColors.lightTextSecondary),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
 
                   const SizedBox(height: 20),
@@ -397,6 +536,12 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                       ),
                     );
                   }),
+
+                  const SizedBox(height: 28),
+
+                  // ── Ratings & Reviews ──
+                  if (_isCommunityRecipe || r.ratingsCount > 0)
+                    _ReviewsSection(recipe: r),
 
                   const SizedBox(height: 28),
 
@@ -717,5 +862,773 @@ class _IngredientsList extends StatelessWidget {
         }),
       ),
     );
+  }
+}
+
+// ── Reviews Section ──
+
+class _ReviewsSection extends ConsumerStatefulWidget {
+  final Recipe recipe;
+  const _ReviewsSection({required this.recipe});
+
+  @override
+  ConsumerState<_ReviewsSection> createState() => _ReviewsSectionState();
+}
+
+class _ReviewsSectionState extends ConsumerState<_ReviewsSection> {
+  String _timeAgo(DateTime date) {
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final diff = DateTime.now().difference(date);
+    if (diff.inMinutes < 1) return isRo ? 'acum' : 'just now';
+    if (diff.inMinutes < 60) return '${diff.inMinutes}m';
+    if (diff.inHours < 24) return '${diff.inHours}h';
+    return '${diff.inDays}d';
+  }
+
+  void _showRatingSheet({int initialRating = 0, String? initialReview}) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => _RatingBottomSheet(
+        recipeId: widget.recipe.id,
+        initialRating: initialRating,
+        initialReview: initialReview,
+        onSubmitted: () {
+          ref.invalidate(recipeRatingsProvider(widget.recipe.id));
+          ref.invalidate(userRatingProvider(widget.recipe.id));
+          ref.invalidate(_recipeDetailProvider(widget.recipe.id));
+          ref.invalidate(communityRecipesProvider);
+        },
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final ratingsAsync = ref.watch(recipeRatingsProvider(widget.recipe.id));
+    final userRatingAsync = ref.watch(userRatingProvider(widget.recipe.id));
+    final recipe = widget.recipe;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Section title
+        Text(
+          isRo ? 'Recenzii' : 'Reviews',
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.5,
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // Average rating display
+        if (recipe.ratingsCount > 0)
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Row(
+              children: [
+                Column(
+                  children: [
+                    Text(
+                      recipe.avgRating.toStringAsFixed(1),
+                      style: const TextStyle(
+                        fontSize: 36,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -1,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    _StarRow(rating: recipe.avgRating, size: 18),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${recipe.ratingsCount} ${isRo ? 'recenzii' : 'reviews'}',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.lightTextSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(width: 24),
+                Expanded(
+                  child: ratingsAsync.when(
+                    loading: () => const CupertinoActivityIndicator(),
+                    error: (_, _) => const SizedBox(),
+                    data: (ratings) {
+                      // Distribution bars
+                      final counts = List.filled(5, 0);
+                      for (final r in ratings) {
+                        final val = (r['rating'] as num).toInt();
+                        if (val >= 1 && val <= 5) counts[val - 1]++;
+                      }
+                      final maxCount = counts.reduce((a, b) => a > b ? a : b);
+
+                      return Column(
+                        children: List.generate(5, (i) {
+                          final star = 5 - i;
+                          final count = counts[star - 1];
+                          final fraction = maxCount > 0
+                              ? count / maxCount
+                              : 0.0;
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 2),
+                            child: Row(
+                              children: [
+                                Text(
+                                  '$star',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: isDark
+                                        ? AppColors.darkTextSecondary
+                                        : AppColors.lightTextSecondary,
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                const Icon(
+                                  Icons.star_rounded,
+                                  size: 12,
+                                  color: Color(0xFFF0A83C),
+                                ),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(3),
+                                    child: LinearProgressIndicator(
+                                      value: fraction,
+                                      backgroundColor: isDark
+                                          ? AppColors.darkDivider
+                                          : AppColors.lightDivider,
+                                      valueColor: const AlwaysStoppedAnimation(
+                                          Color(0xFFF0A83C)),
+                                      minHeight: 6,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                SizedBox(
+                                  width: 20,
+                                  child: Text(
+                                    '$count',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: isDark
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.lightTextSecondary,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        }),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+        const SizedBox(height: 12),
+
+        // Rate button
+        userRatingAsync.when(
+          loading: () => const SizedBox(),
+          error: (_, _) => const SizedBox(),
+          data: (existingRating) {
+            final hasRated = existingRating != null;
+            return SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  _showRatingSheet(
+                    initialRating: hasRated
+                        ? (existingRating['rating'] as num).toInt()
+                        : 0,
+                    initialReview: hasRated
+                        ? existingRating['review'] as String?
+                        : null,
+                  );
+                },
+                icon: Icon(
+                  hasRated ? Icons.star_rounded : Icons.star_outline_rounded,
+                  size: 20,
+                  color: hasRated ? const Color(0xFFF0A83C) : AppColors.accent,
+                ),
+                label: Text(
+                  hasRated
+                      ? (isRo ? 'Editează recenzia' : 'Edit review')
+                      : (isRo ? 'Evaluează această rețetă' : 'Rate this recipe'),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.accent,
+                  side: BorderSide(
+                    color: AppColors.accent.withValues(alpha: 0.3),
+                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+
+        const SizedBox(height: 16),
+
+        // Reviews list
+        ratingsAsync.when(
+          loading: () => const Center(
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: CupertinoActivityIndicator(),
+            ),
+          ),
+          error: (_, _) => const SizedBox(),
+          data: (ratings) {
+            if (ratings.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Center(
+                  child: Text(
+                    isRo ? 'Nicio recenzie încă' : 'No reviews yet',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary,
+                    ),
+                  ),
+                ),
+              );
+            }
+            return Column(
+              children: List.generate(ratings.length, (i) {
+                return _AnimatedReviewTile(
+                  index: i,
+                  child: _ReviewTile(
+                    rating: ratings[i],
+                    isDark: isDark,
+                    timeAgo: _timeAgo(
+                        DateTime.parse(ratings[i]['created_at'] as String)),
+                  ),
+                );
+              }),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+// ── Star row widget ──
+
+class _StarRow extends StatelessWidget {
+  final double rating;
+  final double size;
+  const _StarRow({required this.rating, this.size = 16});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(5, (i) {
+        final starValue = i + 1;
+        if (rating >= starValue) {
+          return Icon(Icons.star_rounded,
+              size: size, color: const Color(0xFFF0A83C));
+        } else if (rating >= starValue - 0.5) {
+          return Icon(Icons.star_half_rounded,
+              size: size, color: const Color(0xFFF0A83C));
+        } else {
+          return Icon(Icons.star_outline_rounded,
+              size: size, color: const Color(0xFFF0A83C).withValues(alpha: 0.3));
+        }
+      }),
+    );
+  }
+}
+
+// ── Animated review tile ──
+
+class _AnimatedReviewTile extends StatefulWidget {
+  final int index;
+  final Widget child;
+  const _AnimatedReviewTile({required this.index, required this.child});
+
+  @override
+  State<_AnimatedReviewTile> createState() => _AnimatedReviewTileState();
+}
+
+class _AnimatedReviewTileState extends State<_AnimatedReviewTile>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _opacity;
+  late final Animation<Offset> _slide;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 400),
+    );
+    _opacity = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    );
+    _slide = Tween<Offset>(
+      begin: const Offset(0, 0.06),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    ));
+    Future.delayed(Duration(milliseconds: 60 * widget.index), () {
+      if (mounted) _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _opacity,
+      child: SlideTransition(
+        position: _slide,
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+// ── Review tile ──
+
+class _ReviewTile extends StatelessWidget {
+  final Map<String, dynamic> rating;
+  final bool isDark;
+  final String timeAgo;
+
+  const _ReviewTile({
+    required this.rating,
+    required this.isDark,
+    required this.timeAgo,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final profile = rating['profiles'] as Map<String, dynamic>?;
+    final name = profile?['name'] as String? ?? '';
+    final avatarUrl = profile?['avatar_url'] as String?;
+    final review = rating['review'] as String?;
+    final stars = (rating['rating'] as num).toInt();
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: isDark ? AppColors.darkCard : Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              radius: 18,
+              backgroundColor:
+                  isDark ? AppColors.darkSurface : AppColors.lightSurface,
+              backgroundImage:
+                  avatarUrl != null ? NetworkImage(avatarUrl) : null,
+              child: avatarUrl == null
+                  ? Text(
+                      name.isNotEmpty ? name[0].toUpperCase() : '?',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.accent,
+                      ),
+                    )
+                  : null,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          name,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: -0.2,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        timeAgo,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: isDark
+                              ? AppColors.darkTextSecondary
+                              : AppColors.lightTextSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  _StarRow(rating: stars.toDouble(), size: 14),
+                  if (review != null && review.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      review,
+                      style: TextStyle(
+                        fontSize: 14,
+                        height: 1.35,
+                        letterSpacing: -0.1,
+                        color: isDark
+                            ? AppColors.darkText
+                            : AppColors.lightText,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ── Rating Bottom Sheet ──
+
+class _RatingBottomSheet extends ConsumerStatefulWidget {
+  final String recipeId;
+  final int initialRating;
+  final String? initialReview;
+  final VoidCallback onSubmitted;
+
+  const _RatingBottomSheet({
+    required this.recipeId,
+    this.initialRating = 0,
+    this.initialReview,
+    required this.onSubmitted,
+  });
+
+  @override
+  ConsumerState<_RatingBottomSheet> createState() =>
+      _RatingBottomSheetState();
+}
+
+class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
+    with SingleTickerProviderStateMixin {
+  late int _selectedRating;
+  late final TextEditingController _reviewController;
+  bool _submitting = false;
+  late final AnimationController _glowController;
+  late final Animation<double> _glowAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedRating = widget.initialRating;
+    _reviewController = TextEditingController(text: widget.initialReview ?? '');
+    _glowController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    );
+    _glowAnimation = CurvedAnimation(
+      parent: _glowController,
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  @override
+  void dispose() {
+    _reviewController.dispose();
+    _glowController.dispose();
+    super.dispose();
+  }
+
+  void _selectStar(int star) {
+    HapticFeedback.lightImpact();
+    setState(() => _selectedRating = star);
+    _glowController.forward(from: 0);
+  }
+
+  Future<void> _submit() async {
+    if (_selectedRating == 0) return;
+    HapticFeedback.mediumImpact();
+    setState(() => _submitting = true);
+
+    try {
+      final userId = ref.read(currentUserIdProvider);
+      if (userId == null) return;
+      final review = _reviewController.text.trim();
+      await ref.read(recipeRepositoryProvider).rateRecipe(
+            widget.recipeId,
+            userId,
+            _selectedRating,
+            review.isEmpty ? null : review,
+          );
+      widget.onSubmitted();
+      if (mounted) Navigator.of(context).pop();
+    } catch (e) {
+      if (mounted) {
+        Haptics.error();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $e'),
+            behavior: SnackBarBehavior.floating,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
+    return Container(
+      padding: EdgeInsets.only(bottom: bottomInset),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkBackground : Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Handle bar
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Title
+              Text(
+                isRo ? 'Evaluează rețeta' : 'Rate this recipe',
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.5,
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Star selector
+              AnimatedBuilder(
+                animation: _glowAnimation,
+                builder: (context, child) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(5, (i) {
+                      final star = i + 1;
+                      final selected = star <= _selectedRating;
+                      final isCurrentStar = star == _selectedRating;
+                      final glowOpacity =
+                          isCurrentStar ? _glowAnimation.value * 0.4 : 0.0;
+
+                      return GestureDetector(
+                        onTap: () => _selectStar(star),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              boxShadow: selected
+                                  ? [
+                                      BoxShadow(
+                                        color: const Color(0xFFF0A83C)
+                                            .withValues(
+                                                alpha: 0.3 + glowOpacity),
+                                        blurRadius: 12 + (glowOpacity * 10),
+                                        spreadRadius: glowOpacity * 4,
+                                      ),
+                                    ]
+                                  : null,
+                            ),
+                            child: Icon(
+                              selected
+                                  ? Icons.star_rounded
+                                  : Icons.star_outline_rounded,
+                              size: 44,
+                              color: selected
+                                  ? const Color(0xFFF0A83C)
+                                  : (isDark
+                                      ? AppColors.darkDivider
+                                      : AppColors.lightTextSecondary),
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
+                  );
+                },
+              ),
+              const SizedBox(height: 8),
+
+              // Rating label
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: Text(
+                  _selectedRating == 0
+                      ? (isRo ? 'Atinge o stea' : 'Tap a star')
+                      : _ratingLabel(_selectedRating, isRo),
+                  key: ValueKey(_selectedRating),
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: _selectedRating > 0
+                        ? const Color(0xFFF0A83C)
+                        : (isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.lightTextSecondary),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Review text field
+              Container(
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: TextField(
+                  controller: _reviewController,
+                  decoration: InputDecoration(
+                    hintText: isRo
+                        ? 'Scrie o recenzie (opțional)'
+                        : 'Write a review (optional)',
+                    border: InputBorder.none,
+                    contentPadding: const EdgeInsets.all(16),
+                    hintStyle: TextStyle(
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary,
+                      fontSize: 14,
+                    ),
+                  ),
+                  style: const TextStyle(fontSize: 14),
+                  maxLines: 4,
+                  minLines: 2,
+                  textCapitalization: TextCapitalization.sentences,
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Submit button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed:
+                      _selectedRating == 0 || _submitting ? null : _submit,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _selectedRating > 0
+                        ? AppColors.accent
+                        : (isDark
+                            ? AppColors.darkSurface
+                            : AppColors.lightSurface),
+                    foregroundColor: Colors.white,
+                    disabledBackgroundColor: isDark
+                        ? AppColors.darkSurface
+                        : AppColors.lightSurface,
+                    disabledForegroundColor: isDark
+                        ? AppColors.darkTextSecondary
+                        : AppColors.lightTextSecondary,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: _submitting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: Colors.white),
+                        )
+                      : Text(
+                          isRo ? 'Trimite recenzia' : 'Submit review',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: -0.3,
+                          ),
+                        ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _ratingLabel(int rating, bool isRo) {
+    switch (rating) {
+      case 1:
+        return isRo ? 'Slab' : 'Poor';
+      case 2:
+        return isRo ? 'Mediocru' : 'Fair';
+      case 3:
+        return isRo ? 'Bun' : 'Good';
+      case 4:
+        return isRo ? 'Foarte bun' : 'Very good';
+      case 5:
+        return isRo ? 'Excelent' : 'Excellent';
+      default:
+        return '';
+    }
   }
 }

@@ -83,7 +83,7 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
                 : ref.watch(userSearchProvider(_query)).when(
                       loading: () =>
                           const Center(child: CupertinoActivityIndicator()),
-                      error: (_, __) =>
+                      error: (_, _) =>
                           Center(child: Text(l10n.commonError)),
                       data: (users) {
                         final filtered = users
@@ -106,7 +106,7 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
                           physics: const BouncingScrollPhysics(),
                           padding: const EdgeInsets.symmetric(vertical: 4),
                           itemCount: filtered.length,
-                          separatorBuilder: (_, __) => Divider(
+                          separatorBuilder: (_, _) => Divider(
                             height: 1,
                             indent: 72,
                             color: isDark

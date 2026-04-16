@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/models/leaderboard.dart';
 import 'package:vita_cal/providers/providers.dart';
@@ -95,6 +96,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
     }
   }
 
+  // ignore: unused_element
   IconData _rankIcon(int rank) {
     if (rank <= 3) return CupertinoIcons.flame_fill;
     return CupertinoIcons.circle_fill;
@@ -234,7 +236,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
                         // ── Current User Rank Card ──
                         userRankAsync.when(
                           loading: () => const SizedBox.shrink(),
-                          error: (_, __) => const SizedBox.shrink(),
+                          error: (_, _) => const SizedBox.shrink(),
                           data: (rank) {
                             final currentUser = entries.cast<LeaderboardEntry?>().firstWhere(
                               (e) => e!.isCurrentUser,
@@ -342,7 +344,9 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
               child: ElevatedButton(
                 onPressed: () {
                   HapticFeedback.mediumImpact();
-                  // TODO: Navigate to invite flow
+                  Share.share(
+                    AppLocalizations.of(context).leaderboardInviteSubtitle,
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.coral,

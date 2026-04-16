@@ -1,8 +1,4 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 
@@ -202,6 +198,117 @@ class AppTheme {
           if (states.contains(WidgetState.selected)) return AppColors.primary;
           return isDark ? const Color(0xFF39393D) : const Color(0xFFE9E9EB);
         }),
+      ),
+      // ── Dialog — premium rounded, themed ──
+      dialogTheme: DialogThemeData(
+        backgroundColor: card,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        titleTextStyle: TextStyle(
+          fontFamily: _fontFamily,
+          fontFamilyFallback: _fallback,
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.4,
+          color: text,
+        ),
+        contentTextStyle: TextStyle(
+          fontFamily: _fontFamily,
+          fontFamilyFallback: _fallback,
+          fontSize: 15,
+          fontWeight: FontWeight.w400,
+          letterSpacing: -0.24,
+          color: textSecondary,
+          height: 1.4,
+        ),
+      ),
+      // ── SnackBar — floating pill style ──
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: isDark ? const Color(0xFF272B3D) : const Color(0xFF1C1E27),
+        contentTextStyle: const TextStyle(
+          fontFamily: _fontFamily,
+          fontFamilyFallback: _fallback,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+          color: Colors.white,
+          letterSpacing: -0.15,
+        ),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        elevation: 0,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      ),
+      // ── TabBar — subtle underline style ──
+      tabBarTheme: TabBarThemeData(
+        labelColor: AppColors.primary,
+        unselectedLabelColor: textTertiary,
+        indicatorColor: AppColors.primary,
+        indicatorSize: TabBarIndicatorSize.label,
+        dividerColor: Colors.transparent,
+        labelStyle: const TextStyle(
+          fontFamily: _fontFamily,
+          fontFamilyFallback: _fallback,
+          fontSize: 15,
+          fontWeight: FontWeight.w600,
+          letterSpacing: -0.2,
+        ),
+        unselectedLabelStyle: const TextStyle(
+          fontFamily: _fontFamily,
+          fontFamilyFallback: _fallback,
+          fontSize: 15,
+          fontWeight: FontWeight.w400,
+          letterSpacing: -0.2,
+        ),
+      ),
+      // ── PopupMenu — consistent dark surface ──
+      popupMenuTheme: PopupMenuThemeData(
+        color: card,
+        surfaceTintColor: Colors.transparent,
+        elevation: 8,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        textStyle: TextStyle(
+          fontFamily: _fontFamily,
+          fontFamilyFallback: _fallback,
+          fontSize: 15,
+          color: text,
+        ),
+      ),
+      // ── Tooltip — subtle ──
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF272B3D) : const Color(0xFF1C1E27),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        textStyle: const TextStyle(
+          fontFamily: _fontFamily,
+          fontFamilyFallback: _fallback,
+          fontSize: 13,
+          color: Colors.white,
+        ),
+        waitDuration: const Duration(milliseconds: 500),
+      ),
+      // ── Divider — subtle ──
+      dividerTheme: DividerThemeData(
+        color: divider,
+        thickness: 0.5,
+        space: 0,
+      ),
+      // ── ListTile — consistent padding ──
+      listTileTheme: ListTileThemeData(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+        minLeadingWidth: 24,
+        iconColor: isDark ? AppColors.darkIconPrimary : AppColors.lightIconPrimary,
+        textColor: text,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
       ),
     );
   }

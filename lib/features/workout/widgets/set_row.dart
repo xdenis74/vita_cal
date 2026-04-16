@@ -23,10 +23,15 @@ class SetRow extends ConsumerStatefulWidget {
   ConsumerState<SetRow> createState() => _SetRowState();
 }
 
-class _SetRowState extends ConsumerState<SetRow> {
+class _SetRowState extends ConsumerState<SetRow>
+    with SingleTickerProviderStateMixin {
   late TextEditingController _weightController;
   late TextEditingController _repsController;
   late TextEditingController _durationController;
+  late AnimationController _completeController;
+  late Animation<double> _completeScale;
+  late Animation<Color?> _flashColor;
+  bool _wasCompleted = false;
 
   @override
   void initState() {
@@ -42,13 +47,38 @@ class _SetRowState extends ConsumerState<SetRow> {
     _durationController = TextEditingController(
       text: _formatDuration(widget.setData.durationSeconds),
     );
+
+    _completeController = AnimationController(
+      duration: const Duration(milliseconds: 400),
+      vsync: this,
+    );
+    _completeScale = TweenSequence<double>([
+      TweenSequenceItem(
+        tween: Tween(begin: 1.0, end: 1.03),
+        weight: 40,
+      ),
+      TweenSequenceItem(
+        tween: Tween(begin: 1.03, end: 1.0),
+        weight: 60,
+      ),
+    ]).animate(CurvedAnimation(
+      parent: _completeController,
+      curve: Curves.easeOutCubic,
+    ));
+    _flashColor = ColorTween(
+      begin: Colors.transparent,
+      end: const Color(0xFF464B65).withValues(alpha: 0.15),
+    ).animate(CurvedAnimation(
+      parent: _completeController,
+      curve: Curves.easeOut,
+    ));
+
+    _wasCompleted = widget.setData.isCompleted;
   }
 
   @override
   void didUpdateWidget(covariant SetRow oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Only update controllers if the set data changed externally and fields
-    // are not currently focused.
     if (oldWidget.setData.weightKg != widget.setData.weightKg) {
       final newText = widget.setData.weightKg != null
           ? _formatWeight(widget.setData.weightKg!)
@@ -69,6 +99,12 @@ class _SetRowState extends ConsumerState<SetRow> {
         _durationController.text = newText;
       }
     }
+
+    // Trigger completion animation
+    if (!_wasCompleted && widget.setData.isCompleted) {
+      _completeController.forward(from: 0);
+    }
+    _wasCompleted = widget.setData.isCompleted;
   }
 
   @override
@@ -76,6 +112,7 @@ class _SetRowState extends ConsumerState<SetRow> {
     _weightController.dispose();
     _repsController.dispose();
     _durationController.dispose();
+    _completeController.dispose();
     super.dispose();
   }
 
@@ -93,7 +130,6 @@ class _SetRowState extends ConsumerState<SetRow> {
   }
 
   bool get _isActive {
-    // The active set is the first non-completed set in the exercise
     for (int i = 0; i < widget.allSets.length; i++) {
       if (!widget.allSets[i].isCompleted) {
         return i == widget.setIndex;
@@ -108,39 +144,46 @@ class _SetRowState extends ConsumerState<SetRow> {
     final isCompleted = setData.isCompleted;
     final isActive = _isActive;
 
-    return Container(
-      height: 44,
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      decoration: BoxDecoration(
-        color: isCompleted
-            ? const Color(0xFF464B65).withValues(alpha: 0.06)
-            : Colors.transparent,
-        border: isActive
-            ? const Border(
-                left: BorderSide(
-                  color: Color(0xFF464B65),
-                  width: 2,
-                ),
-              )
-            : null,
-      ),
+    return AnimatedBuilder(
+      animation: _completeController,
+      builder: (context, child) {
+        return Transform.scale(
+          scale: _completeScale.value,
+          child: Container(
+            height: 44,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            decoration: BoxDecoration(
+              color: _completeController.isAnimating
+                  ? _flashColor.value
+                  : isCompleted
+                      ? const Color(0xFF464B65).withValues(alpha: 0.06)
+                      : Colors.transparent,
+              borderRadius: BorderRadius.circular(8),
+              border: isActive && !isCompleted
+                  ? const Border(
+                      left: BorderSide(
+                        color: Color(0xFF464B65),
+                        width: 2,
+                      ),
+                    )
+                  : null,
+            ),
+            child: child,
+          ),
+        );
+      },
       child: Row(
         children: [
-          // Set number badge
           _buildSetBadge(isCompleted, isActive),
           const SizedBox(width: 12),
           if (!widget.isCardio) ...[
-            // Weight input
             _buildWeightInput(isCompleted),
             const SizedBox(width: 12),
-            // Reps input
             _buildRepsInput(isCompleted),
           ] else ...[
-            // Duration display
             _buildDurationInput(isCompleted),
           ],
           const Spacer(),
-          // Check button
           _buildCheckButton(isCompleted, isActive),
         ],
       ),
@@ -148,12 +191,17 @@ class _SetRowState extends ConsumerState<SetRow> {
   }
 
   Widget _buildSetBadge(bool isCompleted, bool isActive) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
       width: 28,
       height: 28,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isCompleted ? const Color(0xFF1E2640) : Colors.transparent,
+        color: isCompleted
+            ? const Color(0xFF464B65).withValues(alpha: 0.2)
+            : isActive
+                ? const Color(0xFF464B65).withValues(alpha: 0.08)
+                : Colors.transparent,
       ),
       alignment: Alignment.center,
       child: Text(
@@ -163,7 +211,9 @@ class _SetRowState extends ConsumerState<SetRow> {
           fontWeight: FontWeight.w600,
           color: isCompleted
               ? const Color(0xFF464B65)
-              : const Color(0xFF888888),
+              : isActive
+                  ? Colors.white
+                  : const Color(0xFF888888),
         ),
       ),
     );
@@ -187,14 +237,13 @@ class _SetRowState extends ConsumerState<SetRow> {
         ],
         style: TextStyle(
           fontSize: 14,
-          color: isCompleted
-              ? const Color(0xFF888888)
-              : Colors.white,
+          color: isCompleted ? const Color(0xFF888888) : Colors.white,
           fontWeight: FontWeight.w500,
         ),
         decoration: const InputDecoration(
           border: InputBorder.none,
-          contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          contentPadding:
+              EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           isDense: true,
         ),
         onChanged: (value) {
@@ -227,14 +276,13 @@ class _SetRowState extends ConsumerState<SetRow> {
         ],
         style: TextStyle(
           fontSize: 14,
-          color: isCompleted
-              ? const Color(0xFF888888)
-              : Colors.white,
+          color: isCompleted ? const Color(0xFF888888) : Colors.white,
           fontWeight: FontWeight.w500,
         ),
         decoration: const InputDecoration(
           border: InputBorder.none,
-          contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          contentPadding:
+              EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           isDense: true,
         ),
         onChanged: (value) {
@@ -264,9 +312,7 @@ class _SetRowState extends ConsumerState<SetRow> {
             _formatDuration(widget.setData.durationSeconds),
             style: TextStyle(
               fontSize: 14,
-              color: isCompleted
-                  ? const Color(0xFF888888)
-                  : Colors.white,
+              color: isCompleted ? const Color(0xFF888888) : Colors.white,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -291,7 +337,6 @@ class _SetRowState extends ConsumerState<SetRow> {
           : () {
               HapticFeedback.mediumImpact();
 
-              // Read current values from text fields
               final kg = double.tryParse(_weightController.text);
               final reps = int.tryParse(_repsController.text);
 
@@ -315,7 +360,8 @@ class _SetRowState extends ConsumerState<SetRow> {
         height: 36,
         alignment: Alignment.center,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
           width: 28,
           height: 28,
           decoration: BoxDecoration(
@@ -331,6 +377,15 @@ class _SetRowState extends ConsumerState<SetRow> {
                       : const Color(0xFF333333),
               width: isCompleted ? 0 : 2,
             ),
+            boxShadow: isCompleted
+                ? [
+                    BoxShadow(
+                      color: const Color(0xFF464B65).withValues(alpha: 0.3),
+                      blurRadius: 6,
+                      spreadRadius: 1,
+                    ),
+                  ]
+                : null,
           ),
           child: isCompleted
               ? const Icon(

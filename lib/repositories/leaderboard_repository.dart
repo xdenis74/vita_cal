@@ -47,10 +47,14 @@ class LeaderboardRepository {
     // Include self
     final allIds = [...followingIds, userId];
 
+    // Validate each ID is a UUID before using in filter
+    final safeIds = allIds.where((id) => RegExp(r'^[a-f0-9\-]{36}$').hasMatch(id)).toList();
+    if (safeIds.isEmpty) return [];
+
     final data = await _client
         .from('profiles')
         .select('id, name, avatar_url, $metric')
-        .filter('id', 'in', '(${allIds.map((id) => '"$id"').join(',')})')
+        .filter('id', 'in', '(${safeIds.map((id) => '"$id"').join(',')})')
         .order(metric, ascending: false);
 
     return (data as List).asMap().entries.map((entry) {
@@ -71,7 +75,9 @@ class LeaderboardRepository {
         .from('profiles')
         .select(metric)
         .eq('id', userId)
-        .single();
+        .maybeSingle();
+
+    if (userData == null) return 1;
 
     final userScore = (userData[metric] as num?)?.toInt() ?? 0;
 
@@ -102,7 +108,8 @@ class LeaderboardRepository {
 
   /// Create a new group and add the creator as admin.
   Future<CommunityGroup> createGroup(String name, String? description) async {
-    final userId = _client.auth.currentUser!.id;
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) throw Exception('User not authenticated');
 
     final data = await _client
         .from('community_groups')
@@ -112,7 +119,9 @@ class LeaderboardRepository {
           'created_by': userId,
         })
         .select()
-        .single();
+        .maybeSingle();
+
+    if (data == null) throw Exception('Failed to create group');
 
     // Add creator as admin member
     await _client.from('group_members').insert({
@@ -126,14 +135,17 @@ class LeaderboardRepository {
 
   /// Join a group by invite code.
   Future<void> joinGroupByCode(String inviteCode) async {
-    final userId = _client.auth.currentUser!.id;
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
 
     // Find the group
     final group = await _client
         .from('community_groups')
         .select('id, max_members')
         .eq('invite_code', inviteCode.trim().toLowerCase())
-        .single();
+        .maybeSingle();
+
+    if (group == null) throw Exception('Group not found');
 
     // Check member count
     final members = await _client
@@ -155,7 +167,8 @@ class LeaderboardRepository {
 
   /// Leave a group.
   Future<void> leaveGroup(String groupId) async {
-    final userId = _client.auth.currentUser!.id;
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
     await _client
         .from('group_members')
         .delete()
@@ -181,10 +194,14 @@ class LeaderboardRepository {
 
     if (memberIds.isEmpty) return [];
 
+    // Validate each ID is a UUID before using in filter
+    final safeMemberIds = memberIds.where((id) => RegExp(r'^[a-f0-9\-]{36}$').hasMatch(id)).toList();
+    if (safeMemberIds.isEmpty) return [];
+
     final data = await _client
         .from('profiles')
         .select('id, name, avatar_url, $metric')
-        .filter('id', 'in', '(${memberIds.map((id) => '"$id"').join(',')})')
+        .filter('id', 'in', '(${safeMemberIds.map((id) => '"$id"').join(',')})')
         .order(metric, ascending: false);
 
     return (data as List).asMap().entries.map((entry) {
@@ -241,7 +258,8 @@ class LeaderboardRepository {
     required DateTime endDate,
     String? description,
   }) async {
-    final userId = _client.auth.currentUser!.id;
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) throw Exception('User not authenticated');
 
     final data = await _client
         .from('challenges')
@@ -257,7 +275,9 @@ class LeaderboardRepository {
           'created_by': userId,
         })
         .select()
-        .single();
+        .maybeSingle();
+
+    if (data == null) throw Exception('Failed to create challenge');
 
     // Auto-join the creator
     await _client.from('challenge_participants').insert({
@@ -270,7 +290,8 @@ class LeaderboardRepository {
 
   /// Join a challenge.
   Future<void> joinChallenge(String challengeId) async {
-    final userId = _client.auth.currentUser!.id;
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
     await _client.from('challenge_participants').insert({
       'challenge_id': challengeId,
       'user_id': userId,
@@ -279,14 +300,17 @@ class LeaderboardRepository {
 
   /// Update the current user's progress on a challenge.
   Future<void> updateChallengeProgress(String challengeId, int value) async {
-    final userId = _client.auth.currentUser!.id;
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) return;
 
     // Get target value
     final challenge = await _client
         .from('challenges')
         .select('target_value')
         .eq('id', challengeId)
-        .single();
+        .maybeSingle();
+
+    if (challenge == null) return;
 
     final targetValue = (challenge['target_value'] as num?)?.toInt();
     final completed = targetValue != null && value >= targetValue;

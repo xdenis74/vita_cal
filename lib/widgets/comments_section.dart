@@ -215,7 +215,7 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
               child: CupertinoActivityIndicator(),
             ),
           ),
-          error: (_, __) => Padding(
+          error: (_, _) => Padding(
             padding: const EdgeInsets.all(20),
             child: Text(l10n.commonError),
           ),

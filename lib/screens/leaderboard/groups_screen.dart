@@ -121,12 +121,54 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen>
               width: double.infinity,
               height: 52,
               child: ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
                   final name = nameController.text.trim();
                   if (name.isEmpty) return;
                   HapticFeedback.mediumImpact();
-                  // TODO: Call create group provider
                   Navigator.of(ctx).pop();
+                  try {
+                    final repo = ref.read(leaderboardRepositoryProvider);
+                    await repo.createGroup(
+                      name,
+                      descController.text.trim().isNotEmpty
+                          ? descController.text.trim()
+                          : null,
+                    );
+                    ref.invalidate(userGroupsProvider);
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            '${l10n.groupsCreate} ✓ $name',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          backgroundColor: AppColors.teal,
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          duration: const Duration(seconds: 2),
+                        ),
+                      );
+                    }
+                  } catch (e) {
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            l10n.groupsError,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          backgroundColor: AppColors.coral,
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          duration: const Duration(seconds: 3),
+                        ),
+                      );
+                    }
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.coral,
@@ -228,12 +270,49 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen>
               width: double.infinity,
               height: 52,
               child: ElevatedButton(
-                onPressed: () {
+                onPressed: () async {
                   final code = codeController.text.trim();
                   if (code.isEmpty) return;
                   HapticFeedback.mediumImpact();
-                  // TODO: Call join group provider
                   Navigator.of(ctx).pop();
+                  try {
+                    final repo = ref.read(leaderboardRepositoryProvider);
+                    await repo.joinGroupByCode(code);
+                    ref.invalidate(userGroupsProvider);
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            '${l10n.groupsJoin} ✓',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          backgroundColor: AppColors.teal,
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          duration: const Duration(seconds: 2),
+                        ),
+                      );
+                    }
+                  } catch (e) {
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            l10n.groupsError,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          backgroundColor: AppColors.coral,
+                          behavior: SnackBarBehavior.floating,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          duration: const Duration(seconds: 3),
+                        ),
+                      );
+                    }
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.teal,
@@ -348,7 +427,7 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen>
               child: groupsAsync.when(
                 loading: () =>
                     const Center(child: CupertinoActivityIndicator()),
-                error: (_, __) => Center(
+                error: (_, _) => Center(
                   child: Text(
                     l10n.groupsError,
                     style: TextStyle(
@@ -587,7 +666,7 @@ class _GroupCard extends StatelessWidget {
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(14),
                       child: Image.network(
-                        group.avatarUrl!,
+                        group.avatarUrl ?? '',
                         fit: BoxFit.cover,
                       ),
                     )
@@ -624,10 +703,10 @@ class _GroupCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   if (group.description != null &&
-                      group.description!.isNotEmpty) ...[
+                      (group.description ?? '').isNotEmpty) ...[
                     const SizedBox(height: 3),
                     Text(
-                      group.description!,
+                      group.description ?? '',
                       style: TextStyle(
                         fontSize: 13,
                         color: isDark

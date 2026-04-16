@@ -104,7 +104,7 @@ class ProfileScreen extends ConsumerWidget {
                     child: CupertinoActivityIndicator(radius: 14),
                   ),
                 ),
-                error: (_, __) => const SizedBox(height: 60),
+                error: (_, _) => const SizedBox(height: 60),
               ),
             ),
           ),
@@ -120,7 +120,7 @@ class ProfileScreen extends ConsumerWidget {
                     ? _BmiSection(weight: profile.weight, height: profile.height)
                     : const SizedBox.shrink(),
                 loading: () => const SizedBox.shrink(),
-                error: (_, __) => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
               ),
             ),
           ),
@@ -136,7 +136,7 @@ class ProfileScreen extends ConsumerWidget {
                     ? _LongevityAgeCard(profile: profile)
                     : const SizedBox.shrink(),
                 loading: () => const SizedBox.shrink(),
-                error: (_, __) => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
               ),
             ),
           ),
@@ -150,7 +150,7 @@ class ProfileScreen extends ConsumerWidget {
                     ? _SocialSection(profile: profile)
                     : const SizedBox.shrink(),
                 loading: () => const SizedBox.shrink(),
-                error: (_, __) => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
               ),
             ),
           ),
@@ -972,22 +972,22 @@ class _StatsGrid extends StatelessWidget {
     final streakValue = profileAsync.when<String>(
       data: (p) => p != null ? '${p.currentStreak}' : '0',
       loading: () => '...',
-      error: (_, __) => '0',
+      error: (_, _) => '0',
     );
     final activeDaysValue = activeDaysAsync.when<String>(
       data: (d) => '$d',
       loading: () => '...',
-      error: (_, __) => '0',
+      error: (_, _) => '0',
     );
     final totalMealsValue = totalMealsAsync.when<String>(
       data: (m) => '$m',
       loading: () => '...',
-      error: (_, __) => '0',
+      error: (_, _) => '0',
     );
     final avgCaloriesValue = averageCaloriesAsync.when<String>(
       data: (a) => '${a.toInt()}',
       loading: () => '...',
-      error: (_, __) => '0',
+      error: (_, _) => '0',
     );
 
     return Column(
@@ -1114,12 +1114,12 @@ class _AchievementBadgesSection extends ConsumerWidget {
     final streak = profileAsync.when<int>(
       data: (p) => p?.currentStreak ?? 0,
       loading: () => 0,
-      error: (_, __) => 0,
+      error: (_, _) => 0,
     );
     final totalMeals = totalMealsAsync.when<int>(
       data: (m) => m,
       loading: () => 0,
-      error: (_, __) => 0,
+      error: (_, _) => 0,
     );
 
     final bmiValue = profileAsync.when<double>(
@@ -1127,7 +1127,7 @@ class _AchievementBadgesSection extends ConsumerWidget {
           ? CalorieCalculator.bmi(weight: p.weight, height: p.height)
           : 0,
       loading: () => 0,
-      error: (_, __) => 0,
+      error: (_, _) => 0,
     );
     final hasHealthyBmi = bmiValue >= 18.5 && bmiValue < 25.0;
 
@@ -1169,7 +1169,7 @@ class _AchievementBadgesSection extends ConsumerWidget {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 24),
             itemCount: badges.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
             itemBuilder: (context, index) =>
                 _BadgeCard(badge: badges[index]),
           ),
@@ -1313,7 +1313,7 @@ class _WeightChartSection extends StatelessWidget {
               child: CupertinoActivityIndicator(radius: 14),
             ),
           ),
-          error: (_, __) => const SizedBox.shrink(),
+          error: (_, _) => const SizedBox.shrink(),
         ),
       ],
     );
@@ -2170,7 +2170,7 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            _localizedGoalDescription(l10n, goal).split('.').first + '.',
+                            '${_localizedGoalDescription(l10n, goal).split('.').first}.',
                             style: TextStyle(fontSize: 13, color: subtextColor),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

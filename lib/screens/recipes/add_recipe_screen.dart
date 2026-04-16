@@ -658,14 +658,46 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
             const SizedBox(height: 20),
 
             // Public toggle
-            Container(
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOutCubic,
               decoration: BoxDecoration(
                 color: isDark ? AppColors.darkCard : AppColors.lightCard,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: _isPublic
+                      ? AppColors.accent.withValues(alpha: 0.4)
+                      : Colors.transparent,
+                  width: 1.5,
+                ),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(
                 children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeOutCubic,
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: _isPublic
+                          ? AppColors.accent.withValues(alpha: 0.12)
+                          : (isDark
+                              ? AppColors.darkSurface
+                              : AppColors.lightSurface),
+                    ),
+                    child: Icon(
+                      _isPublic
+                          ? CupertinoIcons.globe
+                          : CupertinoIcons.lock,
+                      size: 20,
+                      color: _isPublic
+                          ? AppColors.accent
+                          : secondaryColor,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -678,11 +710,23 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                             letterSpacing: -0.3,
                           ),
                         ),
-                        Text(
-                          l10n.socialPublicRecipeDesc,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: secondaryColor,
+                        const SizedBox(height: 2),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 200),
+                          child: Text(
+                            _isPublic
+                                ? l10n.socialPublicRecipeDesc
+                                : l10n.socialPublicRecipe,
+                            key: ValueKey(_isPublic),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: _isPublic
+                                  ? AppColors.accent
+                                  : secondaryColor,
+                              fontWeight: _isPublic
+                                  ? FontWeight.w500
+                                  : FontWeight.w400,
+                            ),
                           ),
                         ),
                       ],
@@ -692,7 +736,7 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                     value: _isPublic,
                     activeTrackColor: AppColors.accent,
                     onChanged: (v) {
-                      Haptics.selection();
+                      HapticFeedback.selectionClick();
                       setState(() => _isPublic = v);
                     },
                   ),

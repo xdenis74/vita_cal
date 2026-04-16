@@ -15,6 +15,8 @@ class Recipe {
   final String category;
   final List<String> tags;
   final int likesCount;
+  final double avgRating;
+  final int ratingsCount;
   final bool isVerified;
   final bool isPublic;
   final DateTime createdAt;
@@ -37,6 +39,8 @@ class Recipe {
     required this.category,
     this.tags = const [],
     this.likesCount = 0,
+    this.avgRating = 0,
+    this.ratingsCount = 0,
     this.isVerified = false,
     this.isPublic = true,
     required this.createdAt,
@@ -87,6 +91,8 @@ class Recipe {
       category: json['category'] as String? ?? 'Toate',
       tags: tags,
       likesCount: (json['likes_count'] as num?)?.toInt() ?? 0,
+      avgRating: (json['avg_rating'] as num?)?.toDouble() ?? 0,
+      ratingsCount: (json['ratings_count'] as num?)?.toInt() ?? 0,
       isVerified: json['is_verified'] as bool? ?? false,
       isPublic: json['is_public'] as bool? ?? true,
       createdAt: DateTime.parse(

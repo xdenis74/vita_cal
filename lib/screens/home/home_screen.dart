@@ -331,7 +331,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     );
                   },
                   loading: () => const SizedBox.shrink(),
-                  error: (_, __) => const SizedBox.shrink(),
+                  error: (_, _) => const SizedBox.shrink(),
                 ),
               ),
             ),
@@ -417,6 +417,65 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                               ],
                             ),
                           ),
+                          // Messages icon
+                          GestureDetector(
+                            onTap: () {
+                              Haptics.light();
+                              context.push('/messages');
+                            },
+                            child: Consumer(
+                              builder: (context, ref, _) {
+                                final unread = ref.watch(unreadMessagesProvider).valueOrNull ?? 0;
+                                return Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    Container(
+                                      width: 40,
+                                      height: 40,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: isDark
+                                            ? Colors.white.withValues(alpha: 0.06)
+                                            : Colors.black.withValues(alpha: 0.04),
+                                      ),
+                                      child: Icon(
+                                        CupertinoIcons.chat_bubble_fill,
+                                        size: 18,
+                                        color: isDark
+                                            ? AppColors.darkIconSecondary
+                                            : AppColors.lightIconSecondary,
+                                      ),
+                                    ),
+                                    if (unread > 0)
+                                      Positioned(
+                                        top: -2,
+                                        right: -2,
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.coral,
+                                            borderRadius: BorderRadius.circular(8),
+                                            border: Border.all(
+                                              color: isDark ? AppColors.darkBackground : AppColors.lightBackground,
+                                              width: 1.5,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            unread > 9 ? '9+' : '$unread',
+                                            style: const TextStyle(
+                                              fontSize: 9,
+                                              fontWeight: FontWeight.w700,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 10),
                           // Avatar & streak
                           GestureDetector(
                             onTap: () => context.go('/profile'),
@@ -532,7 +591,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       );
                     },
                     loading: () => const SizedBox(height: 60),
-                    error: (_, __) => const SizedBox(height: 60),
+                    error: (_, _) => const SizedBox(height: 60),
                   ),
                 ),
               ),
@@ -681,7 +740,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     );
                   },
                   loading: () => const SizedBox.shrink(),
-                  error: (_, __) => const SizedBox.shrink(),
+                  error: (_, _) => const SizedBox.shrink(),
                 ),
               ),
             ),
@@ -802,8 +861,100 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     ),
                     loading: () =>
                         const CalorieRing(consumed: 0, target: 2000),
-                    error: (_, __) =>
+                    error: (_, _) =>
                         const CalorieRing(consumed: 0, target: 2000),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // ── Quick Workout Access ──
+          SliverToBoxAdapter(
+            child: _animated(
+              3,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+                child: GestureDetector(
+                  onTap: () {
+                    Haptics.light();
+                    context.push('/gym');
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF161A28), Color(0xFF111318)],
+                      ),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: AppColors.primary.withValues(alpha: 0.15),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            color: AppColors.primary.withValues(alpha: 0.12),
+                          ),
+                          alignment: Alignment.center,
+                          child: const Icon(
+                            CupertinoIcons.flame_fill,
+                            color: AppColors.primary,
+                            size: 24,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                Localizations.localeOf(context).languageCode == 'ro'
+                                    ? 'Antrenament rapid'
+                                    : 'Quick Workout',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  color: isDark ? AppColors.darkText : AppColors.lightText,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                Localizations.localeOf(context).languageCode == 'ro'
+                                    ? 'Alege un program sau creează-ți propriul'
+                                    : 'Pick a program or build your own',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: isDark
+                                      ? AppColors.darkTextTertiary
+                                      : AppColors.lightTextTertiary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: AppColors.primary.withValues(alpha: 0.1),
+                          ),
+                          alignment: Alignment.center,
+                          child: const Icon(
+                            CupertinoIcons.play_fill,
+                            color: AppColors.primary,
+                            size: 14,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -836,7 +987,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 );
               },
               loading: () => const SizedBox.shrink(),
-              error: (_, __) => const SizedBox.shrink(),
+              error: (_, _) => const SizedBox.shrink(),
             ),
           ),
 
@@ -863,7 +1014,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     carbsTarget: 200,
                     fatTarget: 65,
                   ),
-                  error: (_, __) => const MacroSummary(
+                  error: (_, _) => const MacroSummary(
                     proteinConsumed: 0,
                     carbsConsumed: 0,
                     fatConsumed: 0,
@@ -1131,7 +1282,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     );
                   },
                   loading: () => const SizedBox.shrink(),
-                  error: (_, __) => const SizedBox.shrink(),
+                  error: (_, _) => const SizedBox.shrink(),
                 ),
               ),
             ),
@@ -1393,7 +1544,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 sliver: SliverList.separated(
                   itemCount: meals.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 10),
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     final meal = meals[index];
                     return Dismissible(

@@ -11,7 +11,6 @@ import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/providers/providers.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
-import 'package:vita_cal/providers/subscription_provider.dart';
 
 // ── Data model ──
 
@@ -315,6 +314,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
 
   // ── Empty state with suggestions ──
 
+  // ignore: unused_element
   Widget _buildEmptyState(ThemeData theme, bool isDark) {
     final l10n = AppLocalizations.of(context);
     final suggestions = _suggestions(l10n);
@@ -381,6 +381,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
 
   // ── Messages list ──
 
+  // ignore: unused_element
   Widget _buildMessagesList(ThemeData theme, bool isDark) {
     return ListView.builder(
       controller: _scrollController,
@@ -465,6 +466,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
 
   // ── Input area ──
 
+  // ignore: unused_element
   Widget _buildInputArea(ThemeData theme, bool isDark) {
     return Container(
       padding: EdgeInsets.only(
@@ -551,6 +553,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
 
   // ── Premium gate ──
 
+  // ignore: unused_element
   Widget _buildPremiumGate(ThemeData theme, bool isDark) {
     return Positioned.fill(
       child: ClipRect(
