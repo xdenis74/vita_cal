@@ -166,7 +166,7 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
         items: [
           AnalyzedItem(
             name: r.name,
-            quantity: '${r.servings} porții',
+            quantity: AppLocalizations.of(context).servingsLabel(r.servings),
             calories: r.estimatedCalories,
             protein: r.estimatedProtein,
             carbs: r.estimatedCarbs,

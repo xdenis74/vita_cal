@@ -2129,4 +2129,23 @@
   "workoutCustom": "Своя",
   "workoutCreateYour": "Создай свою",
   "workoutWorkoutName": "Тренировка {name}"
+,
+  "authErrorInvalidCredentials": "Incorrect email or password",
+  "authErrorEmailExists": "This email is already registered",
+  "authErrorEmailNotConfirmed": "Confirm your email to sign in",
+  "authErrorNetwork": "Check your internet connection",
+  "authErrorGeneric": "An error occurred. Please try again.",
+  "weightErrorSave": "Could not save weight. Try again.",
+  "workoutPickExercises": "Pick exercises",
+  "workoutBuildYours": "Build Yours",
+  "scanFoodVoiceHint": "Describe what you ate with your voice",
+  "mealSuggestionYes": "Yes, add",
+  "mealSuggestionNo": "No, something else",
+  "barcodeScanlabel": "Scan the label",
+  "servingsLabel": "{count} servings",
+  "@servingsLabel": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
 }

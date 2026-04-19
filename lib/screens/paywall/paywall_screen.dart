@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
@@ -682,16 +684,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         ),
         const Text('  ·  ', style: separatorStyle),
         GestureDetector(
-          onTap: () {
-            // Terms action — placeholder for URL launcher
-          },
+          onTap: () => launchUrl(
+            Uri.parse(
+                'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'),
+            mode: LaunchMode.externalApplication,
+          ),
           child: Text(l10n.paywallTerms, style: linkStyle),
         ),
         const Text('  ·  ', style: separatorStyle),
         GestureDetector(
-          onTap: () {
-            // Privacy action — placeholder for URL launcher
-          },
+          onTap: () => context.push('/privacy-policy'),
           child: Text(l10n.paywallPrivacy, style: linkStyle),
         ),
       ],

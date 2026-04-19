@@ -26,7 +26,7 @@ class FoodAnalysis {
   factory FoodAnalysis.fromJson(Map<String, dynamic> json) {
     final rawItems = json['items'] as List? ?? [];
     return FoodAnalysis(
-      mealName: json['meal_name'] as String? ?? 'Masă',
+      mealName: json['meal_name'] as String? ?? 'Meal',
       items: rawItems
           .map((e) => AnalyzedItem.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -35,7 +35,7 @@ class FoodAnalysis {
       totalCarbs: (json['total_carbs'] as num?)?.toDouble() ?? 0,
       totalFat: (json['total_fat'] as num?)?.toDouble() ?? 0,
       healthScore: (json['health_score'] as num?)?.toInt() ?? 7,
-      tip: json['tip'] as String? ?? 'Alegere excelentă!',
+      tip: json['tip'] as String? ?? 'Great choice!',
       proverbKey: json['proverb_key'] as String? ?? 'mens_sana',
     );
   }

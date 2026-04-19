@@ -3,6 +3,8 @@ import 'package:flutter/cupertino.dart';
 
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
+import 'package:vita_cal/core/utils/l10n_helpers.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/services/meal_pattern_service.dart';
 
 class MealSuggestionBanner extends StatefulWidget {
@@ -70,21 +72,6 @@ class _MealSuggestionBannerState extends State<MealSuggestionBanner>
     });
   }
 
-  String _mealLabel(String mealType) {
-    switch (mealType.toLowerCase()) {
-      case 'mic dejun':
-        return 'mic dejun';
-      case 'pranz':
-      case 'prânz':
-        return 'pranz';
-      case 'cina':
-      case 'cină':
-        return 'cina';
-      default:
-        return 'gustare';
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -144,7 +131,7 @@ class _MealSuggestionBannerState extends State<MealSuggestionBanner>
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Ai mancat de obicei ${s.foodName} la ${_mealLabel(s.mealType)}. Adaug?',
+                      '${AppLocalizations.of(context).mealTypeName(s.mealType)}: ${s.foodName}?',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
@@ -195,9 +182,9 @@ class _MealSuggestionBannerState extends State<MealSuggestionBanner>
                           ),
                           padding: EdgeInsets.zero,
                         ),
-                        child: const Text(
-                          'Da, adauga',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context).mealSuggestionYes,
+                          style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
@@ -222,9 +209,9 @@ class _MealSuggestionBannerState extends State<MealSuggestionBanner>
                           ),
                           padding: EdgeInsets.zero,
                         ),
-                        child: const Text(
-                          'Nu, altceva',
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context).mealSuggestionNo,
+                          style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),

@@ -6676,10 +6676,54 @@ class AppLocalizationsTr extends AppLocalizations {
   String get workoutCustom => 'Özel';
 
   @override
+  String get workoutHome => 'Acasă';
+
+  @override
   String get workoutCreateYour => 'Kendinkini oluştur';
 
   @override
   String workoutWorkoutName(String name) {
     return '$name Antrenmanı';
+  }
+
+  @override
+  String get authErrorInvalidCredentials => 'Incorrect email or password';
+
+  @override
+  String get authErrorEmailExists => 'This email is already registered';
+
+  @override
+  String get authErrorEmailNotConfirmed => 'Confirm your email to sign in';
+
+  @override
+  String get authErrorNetwork => 'Check your internet connection';
+
+  @override
+  String get authErrorGeneric => 'An error occurred. Please try again.';
+
+  @override
+  String get weightErrorSave => 'Could not save weight. Try again.';
+
+  @override
+  String get workoutPickExercises => 'Pick exercises';
+
+  @override
+  String get workoutBuildYours => 'Build Yours';
+
+  @override
+  String get scanFoodVoiceHint => 'Describe what you ate with your voice';
+
+  @override
+  String get mealSuggestionYes => 'Yes, add';
+
+  @override
+  String get mealSuggestionNo => 'No, something else';
+
+  @override
+  String get barcodeScanlabel => 'Scan the label';
+
+  @override
+  String servingsLabel(int count) {
+    return '$count servings';
   }
 }

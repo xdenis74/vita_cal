@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/timezone.dart' as tz;
+import 'package:timezone/data/latest_all.dart' as tz;
 
 class NotificationService {
   static final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
 
+  static bool _tzInitialized = false;
+
   static Future<void> initialize() async {
+    if (!_tzInitialized) {
+      tz.initializeTimeZones();
+      _tzInitialized = true;
+    }
+
     const androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
     const iosSettings = DarwinInitializationSettings(
@@ -28,6 +37,71 @@ class NotificationService {
         ?.requestPermissions(alert: true, badge: true, sound: true);
   }
 
+  // ── Schedule smart daily notifications ──
+  // 4 notifications per day at optimal times
+
+  static Future<void> scheduleSmartNotifications({
+    required bool enabled,
+    required bool isRo,
+  }) async {
+    // Cancel all existing
+    await _plugin.cancelAll();
+    if (!enabled) return;
+
+    final notifications = <_ScheduledNotif>[
+      // 08:30 — Morning motivation
+      _ScheduledNotif(
+        id: 100,
+        hour: 8,
+        minute: 30,
+        title: isRo ? 'Bună dimineața!' : 'Good morning!',
+        body: isRo
+            ? 'Începe ziua cu un mic dejun sănătos. Loghează ce mănânci!'
+            : 'Start the day with a healthy breakfast. Log what you eat!',
+      ),
+      // 12:30 — Lunch reminder
+      _ScheduledNotif(
+        id: 101,
+        hour: 12,
+        minute: 30,
+        title: isRo ? 'Pauza de prânz' : 'Lunch break',
+        body: isRo
+            ? 'Nu uita să loghezi prânzul. Fiecare masă contează!'
+            : 'Don\'t forget to log lunch. Every meal counts!',
+      ),
+      // 15:00 — Hydration + movement
+      _ScheduledNotif(
+        id: 102,
+        hour: 15,
+        minute: 0,
+        title: isRo ? 'Hidratează-te!' : 'Stay hydrated!',
+        body: isRo
+            ? 'Ai băut suficientă apă azi? O scurtă mișcare te reenergizează.'
+            : 'Had enough water today? A quick stretch re-energizes you.',
+      ),
+      // 20:00 — Evening recap
+      _ScheduledNotif(
+        id: 103,
+        hour: 20,
+        minute: 0,
+        title: isRo ? 'Recap zilnic' : 'Daily recap',
+        body: isRo
+            ? 'Verifică progresul de azi. Ești pe drumul cel bun!'
+            : 'Check today\'s progress. You\'re on the right track!',
+      ),
+    ];
+
+    for (final n in notifications) {
+      await _scheduleDailyAtTime(
+        id: n.id,
+        hour: n.hour,
+        minute: n.minute,
+        title: n.title,
+        body: n.body,
+      );
+    }
+  }
+
   // ── Schedule meal reminders ──
 
   static Future<void> scheduleMealReminders({
@@ -44,26 +118,26 @@ class NotificationService {
     required String title,
     required String body,
   }) async {
-    // Cancel existing meal reminders (IDs 100-105)
-    for (var i = 100; i <= 105; i++) {
+    // Cancel existing meal reminders (IDs 110-115)
+    for (var i = 110; i <= 115; i++) {
       await _plugin.cancel(i);
     }
 
     if (!enabled) return;
 
     final meals = <MapEntry<int, TimeOfDay>>[
-      MapEntry(100, TimeOfDay(hour: breakfastHour, minute: breakfastMinute)),
-      MapEntry(101, TimeOfDay(hour: lunchHour, minute: lunchMinute)),
-      MapEntry(102, TimeOfDay(hour: dinnerHour, minute: dinnerMinute)),
+      MapEntry(110, TimeOfDay(hour: breakfastHour, minute: breakfastMinute)),
+      MapEntry(111, TimeOfDay(hour: lunchHour, minute: lunchMinute)),
+      MapEntry(112, TimeOfDay(hour: dinnerHour, minute: dinnerMinute)),
     ];
 
     if (mealsPerDay >= 4) {
       meals.add(
-          MapEntry(103, TimeOfDay(hour: snackHour, minute: snackMinute)));
+          MapEntry(113, TimeOfDay(hour: snackHour, minute: snackMinute)));
     }
 
     for (final entry in meals) {
-      await _scheduleDailyNotification(
+      await _scheduleDailyAtTime(
         id: entry.key,
         hour: entry.value.hour,
         minute: entry.value.minute,
@@ -90,7 +164,7 @@ class NotificationService {
     // Every 2 hours from 8:00 to 20:00
     final hours = [8, 10, 12, 14, 16, 18, 20];
     for (var i = 0; i < hours.length; i++) {
-      await _scheduleDailyNotification(
+      await _scheduleDailyAtTime(
         id: 200 + i,
         hour: hours[i],
         minute: 0,
@@ -111,7 +185,7 @@ class NotificationService {
 
     if (!enabled) return;
 
-    await _scheduleDailyNotification(
+    await _scheduleDailyAtTime(
       id: 300,
       hour: 20,
       minute: 0,
@@ -126,20 +200,28 @@ class NotificationService {
     await _plugin.cancelAll();
   }
 
-  // ── Private helper ──
+  // ── Private: schedule at exact daily time ──
 
-  static Future<void> _scheduleDailyNotification({
+  static Future<void> _scheduleDailyAtTime({
     required int id,
     required int hour,
     required int minute,
     required String title,
     required String body,
   }) async {
-    await _plugin.periodicallyShowWithDuration(
+    final now = tz.TZDateTime.now(tz.local);
+    var scheduled = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
+
+    // If the time already passed today, schedule for tomorrow
+    if (scheduled.isBefore(now)) {
+      scheduled = scheduled.add(const Duration(days: 1));
+    }
+
+    await _plugin.zonedSchedule(
       id,
       title,
       body,
-      const Duration(hours: 24),
+      scheduled,
       const NotificationDetails(
         iOS: DarwinNotificationDetails(
           presentAlert: true,
@@ -149,15 +231,35 @@ class NotificationService {
         android: AndroidNotificationDetails(
           'calora_reminders',
           'Reminders',
-          channelDescription: 'Meal and water reminders',
+          channelDescription: 'Meal and wellness reminders',
           importance: Importance.high,
           priority: Priority.high,
         ),
       ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+      matchDateTimeComponents: DateTimeComponents.time,
     );
 
     // Store scheduled time for reference
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('notif_schedule_$id', '$hour:$minute');
   }
+}
+
+class _ScheduledNotif {
+  final int id;
+  final int hour;
+  final int minute;
+  final String title;
+  final String body;
+
+  const _ScheduledNotif({
+    required this.id,
+    required this.hour,
+    required this.minute,
+    required this.title,
+    required this.body,
+  });
 }

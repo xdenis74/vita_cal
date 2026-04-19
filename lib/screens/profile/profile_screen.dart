@@ -926,7 +926,7 @@ class _LongevityAgeCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Scor Longevitate: ${profile.longevityScore}/100',
+              '${l10n.homeLongevityScore}: ${profile.longevityScore}/100',
               style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
@@ -1384,61 +1384,78 @@ class _AddWeightButton extends StatelessWidget {
 
 void _showAddWeightDialog(BuildContext context, WidgetRef ref) {
   final controller = TextEditingController();
+  final l10n = AppLocalizations.of(context);
 
   showCupertinoDialog(
     context: context,
     builder: (ctx) => CupertinoAlertDialog(
-      title: Text(AppLocalizations.of(context).profileAddWeight),
+      title: Text(l10n.profileAddWeight),
       content: Padding(
         padding: const EdgeInsets.only(top: 12),
         child: CupertinoTextField(
           controller: controller,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          placeholder: AppLocalizations.of(context).profileWeightKgPlaceholder,
+          placeholder: l10n.profileWeightKgPlaceholder,
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 17),
+          autofocus: true,
         ),
       ),
       actions: [
         CupertinoDialogAction(
           isDefaultAction: true,
           onPressed: () => Navigator.pop(ctx),
-          child: Text(AppLocalizations.of(context).commonCancel),
+          child: Text(l10n.commonCancel),
         ),
         CupertinoDialogAction(
           onPressed: () async {
-            final weight = double.tryParse(controller.text.trim());
-            if (weight == null || weight <= 0) return;
+            // Support comma as decimal separator (Romanian locale)
+            final input = controller.text.trim().replaceAll(',', '.');
+            final weight = double.tryParse(input);
+            if (weight == null || weight <= 0 || weight > 500) return;
             final userId = ref.read(currentUserIdProvider);
             if (userId == null) return;
-            await ref.read(weightRepositoryProvider).addWeightLog(userId, weight);
-            ref.invalidate(weightLogsProvider);
 
-            // Update profile weight and recalculate calorie/macro targets
-            final profile = ref.read(profileProvider).valueOrNull;
-            if (profile != null) {
-              final newCalories = CalorieCalculator.dailyCalories(
-                weight: weight,
-                height: profile.height,
-                age: profile.age,
-                sex: profile.sex,
-                activityLevel: profile.activityLevel,
-                goal: profile.goal,
-              );
-              final newMacros = CalorieCalculator.macroTargets(profile.goal);
-              final updated = profile.copyWith(
-                weight: weight,
-                dailyCalorieTarget: newCalories,
-                proteinTarget: newMacros.proteinGrams(newCalories),
-                carbsTarget: newMacros.carbsGrams(newCalories),
-                fatTarget: newMacros.fatGrams(newCalories),
-              );
-              await ref.read(profileProvider.notifier).updateProfile(updated);
+            try {
+              await ref.read(weightRepositoryProvider).addWeightLog(userId, weight);
+              ref.invalidate(weightLogsProvider);
+
+              // Update profile weight and recalculate calorie/macro targets
+              final profile = ref.read(profileProvider).valueOrNull;
+              if (profile != null) {
+                final newCalories = CalorieCalculator.dailyCalories(
+                  weight: weight,
+                  height: profile.height,
+                  age: profile.age,
+                  sex: profile.sex,
+                  activityLevel: profile.activityLevel,
+                  goal: profile.goal,
+                );
+                final newMacros = CalorieCalculator.macroTargets(profile.goal);
+                final updated = profile.copyWith(
+                  weight: weight,
+                  dailyCalorieTarget: newCalories,
+                  proteinTarget: newMacros.proteinGrams(newCalories),
+                  carbsTarget: newMacros.carbsGrams(newCalories),
+                  fatTarget: newMacros.fatGrams(newCalories),
+                );
+                await ref.read(profileProvider.notifier).updateProfile(updated);
+              }
+
+              if (ctx.mounted) Navigator.pop(ctx);
+            } catch (e) {
+              if (ctx.mounted) {
+                Navigator.pop(ctx);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(l10n.weightErrorSave),
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+              }
             }
-
-            if (ctx.mounted) Navigator.pop(ctx);
           },
-          child: Text(AppLocalizations.of(context).profileSave),
+          child: Text(l10n.profileSave),
         ),
       ],
     ),

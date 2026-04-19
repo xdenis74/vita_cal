@@ -2506,7 +2506,26 @@
   "workoutFullBody": "Full Body",
   "workoutCardio": "Cardio",
   "workoutCustom": "Custom",
+  "workoutHome": "Acasă",
   "workoutCreateYour": "Creează tu",
   "workoutWorkoutName": "Antrenament {name}",
-  "@workoutWorkoutName": {"placeholders": {"name": {"type": "String"}}}
+  "@workoutWorkoutName": {"placeholders": {"name": {"type": "String"}}},
+  "authErrorInvalidCredentials": "Email sau parolă incorectă",
+  "authErrorEmailExists": "Acest email este deja înregistrat",
+  "authErrorEmailNotConfirmed": "Confirmă emailul pentru a te autentifica",
+  "authErrorNetwork": "Verifică conexiunea la internet",
+  "authErrorGeneric": "A apărut o eroare. Încearcă din nou.",
+  "weightErrorSave": "Nu s-a putut salva greutatea. Încearcă din nou.",
+  "workoutPickExercises": "Alege exercițiile",
+  "workoutBuildYours": "Creează tu",
+  "scanFoodVoiceHint": "Descrie ce ai mâncat cu vocea",
+  "mealSuggestionYes": "Da, adaugă",
+  "mealSuggestionNo": "Nu, altceva",
+  "barcodeScanlabel": "Scanează eticheta",
+  "servingsLabel": "{count} porții",
+  "@servingsLabel": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
 }

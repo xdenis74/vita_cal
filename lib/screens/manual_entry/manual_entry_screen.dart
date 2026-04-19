@@ -143,7 +143,7 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
               AnalyzedItem(
                 name: _nameController.text.trim(),
                 quantity: _quantityController.text.trim().isEmpty
-                    ? '1 porție'
+                    ? AppLocalizations.of(context).servingsLabel(1)
                     : _quantityController.text.trim(),
                 calories: calories,
                 protein: protein,

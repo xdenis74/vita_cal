@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -311,14 +312,14 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                 fit: StackFit.expand,
                 children: [
                   if (r.photoUrl != null && r.photoUrl!.isNotEmpty)
-                    Image.network(
-                      r.photoUrl!,
+                    CachedNetworkImage(
+                      imageUrl: r.photoUrl!,
                       fit: BoxFit.cover,
-                      loadingBuilder: (context, child, loadingProgress) {
-                        if (loadingProgress == null) return child;
-                        return Container(color: AppColors.accentSurface);
-                      },
-                      errorBuilder: (_, _, _) => Container(
+                      memCacheHeight: 800,
+                      memCacheWidth: 800,
+                      fadeInDuration: const Duration(milliseconds: 200),
+                      placeholder: (_, _) => Container(color: AppColors.accentSurface),
+                      errorWidget: (_, _, _) => Container(
                         color: AppColors.accentSurface,
                       ),
                     )

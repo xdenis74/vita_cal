@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:intl/intl.dart';
@@ -107,26 +108,16 @@ class _MealCardState extends State<MealCard>
                 width: 56,
                 height: 56,
                 child: meal.photoUrl != null && meal.photoUrl!.isNotEmpty
-                    ? Image.network(
-                        meal.photoUrl!,
+                    ? CachedNetworkImage(
+                        imageUrl: meal.photoUrl!,
                         fit: BoxFit.cover,
-                        loadingBuilder: (context, child, loadingProgress) {
-                          if (loadingProgress == null) return child;
-                          return Container(
-                            color: AppColors.accent.withValues(alpha: 0.1),
-                            child: const Center(
-                              child: SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: AppColors.accent,
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                        errorBuilder: (_, _, _) => _buildPlaceholder(),
+                        memCacheHeight: 120,
+                        memCacheWidth: 120,
+                        fadeInDuration: const Duration(milliseconds: 150),
+                        placeholder: (_, _) => Container(
+                          color: AppColors.accent.withValues(alpha: 0.1),
+                        ),
+                        errorWidget: (_, _, _) => _buildPlaceholder(),
                       )
                     : _buildPlaceholder(),
               ),

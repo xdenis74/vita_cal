@@ -6723,10 +6723,56 @@ class AppLocalizationsRo extends AppLocalizations {
   String get workoutCustom => 'Custom';
 
   @override
+  String get workoutHome => 'Acasă';
+
+  @override
   String get workoutCreateYour => 'Creează tu';
 
   @override
   String workoutWorkoutName(String name) {
     return 'Antrenament $name';
+  }
+
+  @override
+  String get authErrorInvalidCredentials => 'Email sau parolă incorectă';
+
+  @override
+  String get authErrorEmailExists => 'Acest email este deja înregistrat';
+
+  @override
+  String get authErrorEmailNotConfirmed =>
+      'Confirmă emailul pentru a te autentifica';
+
+  @override
+  String get authErrorNetwork => 'Verifică conexiunea la internet';
+
+  @override
+  String get authErrorGeneric => 'A apărut o eroare. Încearcă din nou.';
+
+  @override
+  String get weightErrorSave =>
+      'Nu s-a putut salva greutatea. Încearcă din nou.';
+
+  @override
+  String get workoutPickExercises => 'Alege exercițiile';
+
+  @override
+  String get workoutBuildYours => 'Creează tu';
+
+  @override
+  String get scanFoodVoiceHint => 'Descrie ce ai mâncat cu vocea';
+
+  @override
+  String get mealSuggestionYes => 'Da, adaugă';
+
+  @override
+  String get mealSuggestionNo => 'Nu, altceva';
+
+  @override
+  String get barcodeScanlabel => 'Scanează eticheta';
+
+  @override
+  String servingsLabel(int count) {
+    return '$count porții';
   }
 }

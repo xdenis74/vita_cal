@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/providers/locale_provider.dart';
 import 'package:vita_cal/providers/providers.dart';
+import 'package:vita_cal/services/notification_service.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -105,6 +106,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
           route = '/auth';
         }
       }
+
+      // Schedule smart daily notifications
+      final locale = await ref.read(localeProvider.future);
+      NotificationService.requestPermissions();
+      NotificationService.scheduleSmartNotifications(
+        enabled: true,
+        isRo: locale.languageCode == 'ro',
+      );
 
       if (!mounted) return;
       await _fadeOutController.forward();

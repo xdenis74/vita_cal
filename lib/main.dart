@@ -16,56 +16,58 @@ import 'services/notification_service.dart';
 import 'services/revenue_cat_service.dart';
 import 'services/sync_service.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  try {
-    await initializeDateFormatting();
-  } catch (e) {
-    if (kDebugMode) debugPrint('Date formatting init error: $e');
-  }
-
-  await Supabase.initialize(
-    url: AppConstants.supabaseUrl,
-    anonKey: AppConstants.supabaseAnonKey,
-  );
-
-  // Initialize RevenueCat
-  try {
-    await RevenueCatService.init();
-  } catch (e) {
-    if (kDebugMode) debugPrint('RevenueCat init error: $e');
-  }
-
-  // Transparent status bar — theme-aware brightness set in VitaCalApp
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-    ),
-  );
-
-  await NotificationService.initialize();
-
-  // Initialize offline sync
-  try {
-    SyncService.init();
-  } catch (e) {
-    if (kDebugMode) debugPrint('SyncService init error: $e');
-  }
-
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-  ]);
-
+void main() {
   // Catch Flutter framework errors
   FlutterError.onError = (details) {
     if (kDebugMode) debugPrint('Flutter error: ${details.exceptionAsString()}');
     FlutterError.presentError(details);
   };
 
-  // Catch ALL uncaught async errors (prevents crash on iOS 26 simulator)
+  // Ensure binding + runApp are in the SAME zone to prevent Zone mismatch
   runZonedGuarded(
-    () => runApp(const ProviderScope(child: VitaCalApp())),
+    () async {
+      WidgetsFlutterBinding.ensureInitialized();
+
+      try {
+        await initializeDateFormatting();
+      } catch (e) {
+        if (kDebugMode) debugPrint('Date formatting init error: $e');
+      }
+
+      await Supabase.initialize(
+        url: AppConstants.supabaseUrl,
+        anonKey: AppConstants.supabaseAnonKey,
+      );
+
+      // Initialize RevenueCat
+      try {
+        await RevenueCatService.init();
+      } catch (e) {
+        if (kDebugMode) debugPrint('RevenueCat init error: $e');
+      }
+
+      // Transparent status bar — theme-aware brightness set in VitaCalApp
+      SystemChrome.setSystemUIOverlayStyle(
+        const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+        ),
+      );
+
+      await NotificationService.initialize();
+
+      // Initialize offline sync
+      try {
+        SyncService.init();
+      } catch (e) {
+        if (kDebugMode) debugPrint('SyncService init error: $e');
+      }
+
+      await SystemChrome.setPreferredOrientations([
+        DeviceOrientation.portraitUp,
+      ]);
+
+      runApp(const ProviderScope(child: VitaCalApp()));
+    },
     (error, stack) {
       if (kDebugMode) debugPrint('Uncaught error: $error');
     },

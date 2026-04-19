@@ -599,7 +599,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
 
-          // ── Daily proverb — premium quote card with animated gradient ──
+          // ── Daily proverb — premium quote card (moved to top) ──
           SliverToBoxAdapter(
             child: _animated(
               1,
@@ -647,7 +647,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            // Left accent border
                             Container(
                               width: 4,
                               decoration: BoxDecoration(
@@ -665,7 +664,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                 ),
                               ),
                             ),
-                            // Quote content
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.fromLTRB(16, 18, 12, 18),
@@ -719,6 +717,189 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       ),
                     );
                   },
+                ),
+              ),
+            ),
+          ),
+
+          // ── Calorie Ring ──
+          SliverToBoxAdapter(
+            child: _animated(
+              1,
+              Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: Center(
+                  child: profileAsync.when(
+                    data: (profile) => CalorieRing(
+                      consumed: totalCalories,
+                      target: profile?.dailyCalorieTarget ?? 2000,
+                      proteinConsumed: totalProtein,
+                      proteinTarget: profile?.proteinTarget ?? 150,
+                      carbsConsumed: totalCarbs,
+                      carbsTarget: profile?.carbsTarget ?? 200,
+                      fatConsumed: totalFat,
+                      fatTarget: profile?.fatTarget ?? 65,
+                    ),
+                    loading: () =>
+                        const CalorieRing(consumed: 0, target: 2000),
+                    error: (_, _) =>
+                        const CalorieRing(consumed: 0, target: 2000),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // ── Goal Gradient Message (moved up — context for ring) ──
+          SliverToBoxAdapter(
+            child: profileAsync.when(
+              data: (profile) {
+                if (profile == null) return const SizedBox.shrink();
+                final waterGlasses = ref.watch(todayWaterProvider).valueOrNull ?? 0;
+                final gamState = gamificationAsync.valueOrNull;
+                final completedMissions = gamState?.dailyMissions
+                        .where((m) => m.isCompleted)
+                        .length ??
+                    0;
+                return GoalGradientMessage(
+                  caloriesConsumed: totalCalories,
+                  calorieTarget: profile.dailyCalorieTarget,
+                  proteinConsumed: totalProtein.toInt(),
+                  proteinTarget: profile.proteinTarget,
+                  waterGlasses: waterGlasses,
+                  waterTarget: profile.waterGoalGlasses,
+                  currentStreak: profile.currentStreak,
+                  completedMissions: completedMissions,
+                  totalMissions: 3,
+                  userGoal: profile.goal.name,
+                  hasLoggedToday: mealsAsync.valueOrNull?.isNotEmpty ?? false,
+                );
+              },
+              loading: () => const SizedBox.shrink(),
+              error: (_, _) => const SizedBox.shrink(),
+            ),
+          ),
+
+          // ── Macro Summary (moved up — pairs with ring) ──
+          SliverToBoxAdapter(
+            child: _animated(
+              2,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+                child: profileAsync.when(
+                  data: (profile) => MacroSummary(
+                    proteinConsumed: totalProtein,
+                    carbsConsumed: totalCarbs,
+                    fatConsumed: totalFat,
+                    proteinTarget: profile?.proteinTarget ?? 150,
+                    carbsTarget: profile?.carbsTarget ?? 200,
+                    fatTarget: profile?.fatTarget ?? 65,
+                  ),
+                  loading: () => const MacroSummary(
+                    proteinConsumed: 0,
+                    carbsConsumed: 0,
+                    fatConsumed: 0,
+                    proteinTarget: 150,
+                    carbsTarget: 200,
+                    fatTarget: 65,
+                  ),
+                  error: (_, _) => const MacroSummary(
+                    proteinConsumed: 0,
+                    carbsConsumed: 0,
+                    fatConsumed: 0,
+                    proteinTarget: 150,
+                    carbsTarget: 200,
+                    fatTarget: 65,
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // ── Quick Workout — premium glass card ──
+          SliverToBoxAdapter(
+            child: _animated(
+              2,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+                child: GestureDetector(
+                  onTap: () {
+                    Haptics.medium();
+                    context.push('/gym');
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                    decoration: BoxDecoration(
+                      color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: AppColors.accent.withValues(alpha: 0.15),
+                      ),
+                      boxShadow: isDark
+                          ? null
+                          : [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.06),
+                                blurRadius: 20,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            gradient: AppColors.accentGradient,
+                          ),
+                          alignment: Alignment.center,
+                          child: const Icon(
+                            CupertinoIcons.flame_fill,
+                            color: Colors.white,
+                            size: 22,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                Localizations.localeOf(context).languageCode == 'ro'
+                                    ? 'Antrenament rapid'
+                                    : 'Quick Workout',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: isDark ? AppColors.darkText : AppColors.lightText,
+                                  letterSpacing: -0.3,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                Localizations.localeOf(context).languageCode == 'ro'
+                                    ? 'Alege un program sau creează-ți propriul'
+                                    : 'Pick a program or build your own',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: isDark
+                                      ? AppColors.darkTextTertiary
+                                      : AppColors.lightTextTertiary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          CupertinoIcons.chevron_right,
+                          size: 18,
+                          color: AppColors.accent,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -837,192 +1018,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
                 child: _MiniSleepCard(),
-              ),
-            ),
-          ),
-
-          // ── Calorie Ring ──
-          SliverToBoxAdapter(
-            child: _animated(
-              3,
-              Padding(
-                padding: const EdgeInsets.only(top: 24),
-                child: Center(
-                  child: profileAsync.when(
-                    data: (profile) => CalorieRing(
-                      consumed: totalCalories,
-                      target: profile?.dailyCalorieTarget ?? 2000,
-                      proteinConsumed: totalProtein,
-                      proteinTarget: profile?.proteinTarget ?? 150,
-                      carbsConsumed: totalCarbs,
-                      carbsTarget: profile?.carbsTarget ?? 200,
-                      fatConsumed: totalFat,
-                      fatTarget: profile?.fatTarget ?? 65,
-                    ),
-                    loading: () =>
-                        const CalorieRing(consumed: 0, target: 2000),
-                    error: (_, _) =>
-                        const CalorieRing(consumed: 0, target: 2000),
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          // ── Quick Workout Access ──
-          SliverToBoxAdapter(
-            child: _animated(
-              3,
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
-                child: GestureDetector(
-                  onTap: () {
-                    Haptics.light();
-                    context.push('/gym');
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFF161A28), Color(0xFF111318)],
-                      ),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.15),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(14),
-                            color: AppColors.primary.withValues(alpha: 0.12),
-                          ),
-                          alignment: Alignment.center,
-                          child: const Icon(
-                            CupertinoIcons.flame_fill,
-                            color: AppColors.primary,
-                            size: 24,
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                Localizations.localeOf(context).languageCode == 'ro'
-                                    ? 'Antrenament rapid'
-                                    : 'Quick Workout',
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: isDark ? AppColors.darkText : AppColors.lightText,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                Localizations.localeOf(context).languageCode == 'ro'
-                                    ? 'Alege un program sau creează-ți propriul'
-                                    : 'Pick a program or build your own',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: isDark
-                                      ? AppColors.darkTextTertiary
-                                      : AppColors.lightTextTertiary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: AppColors.primary.withValues(alpha: 0.1),
-                          ),
-                          alignment: Alignment.center,
-                          child: const Icon(
-                            CupertinoIcons.play_fill,
-                            color: AppColors.primary,
-                            size: 14,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          // ── Goal Gradient Message ──
-          SliverToBoxAdapter(
-            child: profileAsync.when(
-              data: (profile) {
-                if (profile == null) return const SizedBox.shrink();
-                final waterGlasses = ref.watch(todayWaterProvider).valueOrNull ?? 0;
-                final gamState = gamificationAsync.valueOrNull;
-                final completedMissions = gamState?.dailyMissions
-                        .where((m) => m.isCompleted)
-                        .length ??
-                    0;
-                return GoalGradientMessage(
-                  caloriesConsumed: totalCalories,
-                  calorieTarget: profile.dailyCalorieTarget,
-                  proteinConsumed: totalProtein.toInt(),
-                  proteinTarget: profile.proteinTarget,
-                  waterGlasses: waterGlasses,
-                  waterTarget: profile.waterGoalGlasses,
-                  currentStreak: profile.currentStreak,
-                  completedMissions: completedMissions,
-                  totalMissions: 3,
-                  userGoal: profile.goal.name,
-                  hasLoggedToday: mealsAsync.valueOrNull?.isNotEmpty ?? false,
-                );
-              },
-              loading: () => const SizedBox.shrink(),
-              error: (_, _) => const SizedBox.shrink(),
-            ),
-          ),
-
-          // ── Macro Summary ──
-          SliverToBoxAdapter(
-            child: _animated(
-              4,
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
-                child: profileAsync.when(
-                  data: (profile) => MacroSummary(
-                    proteinConsumed: totalProtein,
-                    carbsConsumed: totalCarbs,
-                    fatConsumed: totalFat,
-                    proteinTarget: profile?.proteinTarget ?? 150,
-                    carbsTarget: profile?.carbsTarget ?? 200,
-                    fatTarget: profile?.fatTarget ?? 65,
-                  ),
-                  loading: () => const MacroSummary(
-                    proteinConsumed: 0,
-                    carbsConsumed: 0,
-                    fatConsumed: 0,
-                    proteinTarget: 150,
-                    carbsTarget: 200,
-                    fatTarget: 65,
-                  ),
-                  error: (_, _) => const MacroSummary(
-                    proteinConsumed: 0,
-                    carbsConsumed: 0,
-                    fatConsumed: 0,
-                    proteinTarget: 150,
-                    carbsTarget: 200,
-                    fatTarget: 65,
-                  ),
-                ),
               ),
             ),
           ),

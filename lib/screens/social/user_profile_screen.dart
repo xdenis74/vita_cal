@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -551,11 +552,14 @@ class _RecipeCard extends StatelessWidget {
             // Photo
             Expanded(
               child: recipe.photoUrl != null
-                  ? Image.network(
-                      recipe.photoUrl!,
+                  ? CachedNetworkImage(
+                      imageUrl: recipe.photoUrl!,
                       fit: BoxFit.cover,
                       width: double.infinity,
-                      errorBuilder: (_, _, _) => Container(
+                      memCacheHeight: 400,
+                      memCacheWidth: 400,
+                      fadeInDuration: const Duration(milliseconds: 200),
+                      errorWidget: (_, _, _) => Container(
                         color: AppColors.accentSurface,
                         child: const Center(
                           child: Icon(CupertinoIcons.photo,

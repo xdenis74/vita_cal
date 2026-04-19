@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 
 import '../providers/workout_provider.dart';
@@ -67,26 +68,26 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
 
   Future<void> _showDiscardDialog() async {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     final result = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1E2128),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),
         title: Text(
           l10n.workoutDiscardTitle,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w600,
+            color: theme.colorScheme.onSurface,
           ),
         ),
         content: Text(
           l10n.workoutDiscardMessage,
-          style: const TextStyle(
-            color: Color(0xFF888888),
+          style: TextStyle(
             fontSize: 14,
+            color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
         actions: [
@@ -94,7 +95,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
             onPressed: () => Navigator.of(ctx).pop(false),
             child: Text(
               l10n.workoutContinue,
-              style: const TextStyle(color: Color(0xFF888888)),
+              style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),
           TextButton(
@@ -121,26 +122,26 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
     final l10n = AppLocalizations.of(context);
 
     if (workout.remainingSets > 0) {
+      final theme = Theme.of(context);
       final confirm = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
-          backgroundColor: const Color(0xFF1E2128),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
           title: Text(
             l10n.workoutUnfinishedTitle,
-            style: const TextStyle(
-              color: Colors.white,
+            style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
+              color: theme.colorScheme.onSurface,
             ),
           ),
           content: Text(
             l10n.workoutUnfinishedMessage(workout.remainingSets),
-            style: const TextStyle(
-              color: Color(0xFF888888),
+            style: TextStyle(
               fontSize: 14,
+              color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
           actions: [
@@ -148,14 +149,14 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
               onPressed: () => Navigator.of(ctx).pop(false),
               child: Text(
                 l10n.workoutCancel,
-                style: const TextStyle(color: Color(0xFF888888)),
+                style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(true),
               child: Text(
                 l10n.workoutFinishBtn,
-                style: const TextStyle(color: Color(0xFF464B65)),
+                style: const TextStyle(color: AppColors.accent),
               ),
             ),
           ],

@@ -254,7 +254,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                 _PickerOption(
                   icon: CupertinoIcons.mic_fill,
                   label: 'Voice Logging',
-                  subtitle: 'Descrie ce ai mâncat cu vocea',
+                  subtitle: AppLocalizations.of(ctx).scanFoodVoiceHint,
                   onTap: () {
                     Haptics.light();
                     Navigator.pop(ctx, _AddFoodAction.voice);

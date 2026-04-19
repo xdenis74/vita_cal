@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -172,19 +173,16 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
                     width: 72,
                     height: 72,
                     child: p.imageUrl != null
-                        ? Image.network(
-                            p.imageUrl!,
+                        ? CachedNetworkImage(
+                            imageUrl: p.imageUrl!,
                             fit: BoxFit.cover,
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) return child;
-                              return Container(
-                                color: AppColors.accentSurface,
-                                child: const Center(
-                                  child: CupertinoActivityIndicator(),
-                                ),
-                              );
-                            },
-                            errorBuilder: (_, _, _) => _buildPlaceholder(),
+                            memCacheHeight: 150,
+                            memCacheWidth: 150,
+                            fadeInDuration: const Duration(milliseconds: 150),
+                            placeholder: (_, _) => Container(
+                              color: AppColors.accentSurface,
+                            ),
+                            errorWidget: (_, _, _) => _buildPlaceholder(),
                           )
                         : _buildPlaceholder(),
                   ),

@@ -75,7 +75,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
               // Navigate to camera in label mode for AI scanning
               context.push('/camera', extra: {'mode': 'label'});
             },
-            child: const Text('📷 Scanează eticheta'),
+            child: Text('📷 ${l10n.barcodeScanlabel}'),
           ),
           CupertinoDialogAction(
             onPressed: () {

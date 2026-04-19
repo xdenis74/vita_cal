@@ -1,8 +1,10 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:vita_cal/models/recipe.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
@@ -1103,19 +1105,20 @@ class _RecipePhoto extends StatelessWidget {
       return Container(color: AppColors.accentSurface);
     }
 
-    return Image.network(
-      url!,
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return CachedNetworkImage(
+      imageUrl: url!,
       fit: BoxFit.cover,
-      loadingBuilder: (context, child, loadingProgress) {
-        if (loadingProgress == null) return child;
-        return Container(
-          color: AppColors.accentSurface,
-          child: const Center(
-            child: CupertinoActivityIndicator(),
-          ),
-        );
-      },
-      errorBuilder: (_, _, _) => Container(
+      memCacheHeight: 400,
+      memCacheWidth: 400,
+      fadeInDuration: const Duration(milliseconds: 200),
+      placeholder: (context, url) => Shimmer.fromColors(
+        baseColor: isDark ? const Color(0xFF1E2028) : const Color(0xFFE8E9F2),
+        highlightColor: isDark ? const Color(0xFF2A2D3A) : const Color(0xFFF5F5F8),
+        child: Container(color: AppColors.accentSurface),
+      ),
+      errorWidget: (_, _, _) => Container(
         color: AppColors.accentSurface,
         child: Icon(
           CupertinoIcons.photo,

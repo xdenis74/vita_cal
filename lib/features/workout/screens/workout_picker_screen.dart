@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 
 import '../data/exercise_database.dart';
@@ -24,9 +25,10 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
     final historyAsync = ref.watch(workoutHistoryProvider2);
     final l10n = AppLocalizations.of(context);
     final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0F13),
+      backgroundColor: isDark ? AppColors.darkBackground : AppColors.lightBackground,
       body: SafeArea(
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
@@ -40,10 +42,10 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                   children: [
                     Text(
                       l10n.workoutTitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: isDark ? AppColors.darkText : AppColors.lightText,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -51,9 +53,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                       isRo
                           ? 'Alege un program sau creează-ți propriul antrenament'
                           : 'Pick a program or create your own workout',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF666666),
+                        color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
                       ),
                     ),
                   ],
@@ -67,10 +69,10 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 20, 16, 10),
                 child: Text(
                   l10n.workoutSelectProgram,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF888888),
+                    color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -170,16 +172,16 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
 
             // History section
             historyAsync.when(
-              loading: () => const SliverToBoxAdapter(
+              loading: () => SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.all(32),
+                  padding: const EdgeInsets.all(32),
                   child: Center(
                     child: SizedBox(
                       width: 20,
                       height: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        color: Color(0xFF464B65),
+                        color: AppColors.accent,
                       ),
                     ),
                   ),
@@ -203,10 +205,10 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                         padding: const EdgeInsets.fromLTRB(16, 24, 16, 10),
                         child: Text(
                           l10n.workoutContinueWhereLeft,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF888888),
+                            color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
                             letterSpacing: 0.5,
                           ),
                         ),
@@ -233,10 +235,10 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 14, vertical: 10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF111318),
+                                color: isDark ? AppColors.darkCard : AppColors.lightCard,
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                  color: const Color(0xFF1E2128),
+                                  color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
                                 ),
                               ),
                               child: Column(
@@ -248,18 +250,18 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      const Icon(
+                                      Icon(
                                         Icons.replay_rounded,
                                         size: 12,
-                                        color: Color(0xFF464B65),
+                                        color: AppColors.accent,
                                       ),
                                       const SizedBox(width: 4),
                                       Text(
                                         session.name,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500,
-                                          color: Colors.white,
+                                          color: isDark ? AppColors.darkText : AppColors.lightText,
                                         ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -269,9 +271,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                                   const SizedBox(height: 6),
                                   Text(
                                     '$dateStr · $durationStr',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11,
-                                      color: Color(0xFF666666),
+                                      color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
                                     ),
                                   ),
                                 ],

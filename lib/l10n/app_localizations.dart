@@ -12510,6 +12510,12 @@ abstract class AppLocalizations {
   /// **'Custom'**
   String get workoutCustom;
 
+  /// No description provided for @workoutHome.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acasă'**
+  String get workoutHome;
+
   /// No description provided for @workoutCreateYour.
   ///
   /// In ro, this message translates to:
@@ -12521,6 +12527,84 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Antrenament {name}'**
   String workoutWorkoutName(String name);
+
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In ro, this message translates to:
+  /// **'Email sau parolă incorectă'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorEmailExists.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acest email este deja înregistrat'**
+  String get authErrorEmailExists;
+
+  /// No description provided for @authErrorEmailNotConfirmed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă emailul pentru a te autentifica'**
+  String get authErrorEmailNotConfirmed;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Verifică conexiunea la internet'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorGeneric.
+  ///
+  /// In ro, this message translates to:
+  /// **'A apărut o eroare. Încearcă din nou.'**
+  String get authErrorGeneric;
+
+  /// No description provided for @weightErrorSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu s-a putut salva greutatea. Încearcă din nou.'**
+  String get weightErrorSave;
+
+  /// No description provided for @workoutPickExercises.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege exercițiile'**
+  String get workoutPickExercises;
+
+  /// No description provided for @workoutBuildYours.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează tu'**
+  String get workoutBuildYours;
+
+  /// No description provided for @scanFoodVoiceHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Descrie ce ai mâncat cu vocea'**
+  String get scanFoodVoiceHint;
+
+  /// No description provided for @mealSuggestionYes.
+  ///
+  /// In ro, this message translates to:
+  /// **'Da, adaugă'**
+  String get mealSuggestionYes;
+
+  /// No description provided for @mealSuggestionNo.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu, altceva'**
+  String get mealSuggestionNo;
+
+  /// No description provided for @barcodeScanlabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scanează eticheta'**
+  String get barcodeScanlabel;
+
+  /// No description provided for @servingsLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count} porții'**
+  String servingsLabel(int count);
 }
 
 class _AppLocalizationsDelegate

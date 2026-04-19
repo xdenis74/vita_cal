@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
@@ -161,17 +162,18 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
 
   void _showError(String message) {
     Haptics.error();
+    final l10n = AppLocalizations.of(context);
     // Clean up raw exception messages for user-friendly display
     String userMessage = message;
     if (message.contains('Invalid login credentials')) {
-      userMessage = 'Email sau parolă incorectă';
+      userMessage = l10n.authErrorInvalidCredentials;
     } else if (message.contains('User already registered')) {
-      userMessage = 'Acest email este deja înregistrat';
+      userMessage = l10n.authErrorEmailExists;
     } else if (message.contains('Email not confirmed')) {
-      userMessage = 'Confirmă emailul pentru a te autentifica';
+      userMessage = l10n.authErrorEmailNotConfirmed;
     } else if (message.contains('network') ||
         message.contains('SocketException')) {
-      userMessage = 'Verifică conexiunea la internet';
+      userMessage = l10n.authErrorNetwork;
     } else if (message.contains('Exception:')) {
       userMessage = message.replaceAll('Exception:', '').trim();
     }
@@ -295,29 +297,22 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                   // ── Sign in with Google ──
                   _SocialSignInButton(
                     onPressed: _isLoading ? null : _signInWithGoogle,
-                    icon: Icon(
-                      Icons.g_mobiledata,
-                      size: 24,
-                      color: isDark ? Colors.white : const Color(0xFF3C4043),
+                    icon: SvgPicture.asset(
+                      'assets/images/google_logo.svg',
+                      width: 20,
+                      height: 20,
                     ),
                     label: l10n.authSignInWithGoogle,
                     backgroundColor:
-                        isDark ? const Color(0xFF2D2D2D) : const Color(0xFFFFFFFF),
+                        isDark ? const Color(0xFF131314) : const Color(0xFFFFFFFF),
                     textColor:
-                        isDark ? Colors.white : const Color(0xFF3C4043),
-                    border: isDark
-                        ? null
-                        : Border.all(
-                            color: const Color(0xFFDADCE0),
-                            width: 1,
-                          ),
-                    shadow: isDark
-                        ? null
-                        : BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.08),
-                            blurRadius: 3,
-                            offset: const Offset(0, 1),
-                          ),
+                        isDark ? const Color(0xFFE3E3E3) : const Color(0xFF1F1F1F),
+                    border: Border.all(
+                      color: isDark
+                          ? const Color(0xFF8E918F)
+                          : const Color(0xFF747775),
+                      width: 1,
+                    ),
                   ),
 
                   const SizedBox(height: 28),
