@@ -19,8 +19,7 @@ import 'package:vita_cal/models/profile.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/core/utils/l10n_helpers.dart';
 import 'package:vita_cal/providers/theme_provider.dart';
-import 'package:vita_cal/core/theme/pastel_palette.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:vita_cal/services/revenue_cat_service.dart';
 
 String _localizedGoalLabel(AppLocalizations l10n, Goal goal) {
   switch (goal) {
@@ -65,11 +64,23 @@ List<String> _localizedGoalTips(AppLocalizations l10n, Goal goal) {
     case Goal.masa:
       return [l10n.goalTipMasa1, l10n.goalTipMasa2, l10n.goalTipMasa3];
     case Goal.remodelare:
-      return [l10n.goalTipRemodelare1, l10n.goalTipRemodelare2, l10n.goalTipRemodelare3];
+      return [
+        l10n.goalTipRemodelare1,
+        l10n.goalTipRemodelare2,
+        l10n.goalTipRemodelare3,
+      ];
     case Goal.longevitate:
-      return [l10n.goalTipLongevitate1, l10n.goalTipLongevitate2, l10n.goalTipLongevitate3];
+      return [
+        l10n.goalTipLongevitate1,
+        l10n.goalTipLongevitate2,
+        l10n.goalTipLongevitate3,
+      ];
     case Goal.performanta:
-      return [l10n.goalTipPerformanta1, l10n.goalTipPerformanta2, l10n.goalTipPerformanta3];
+      return [
+        l10n.goalTipPerformanta1,
+        l10n.goalTipPerformanta2,
+        l10n.goalTipPerformanta3,
+      ];
   }
 }
 
@@ -119,7 +130,10 @@ class ProfileScreen extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: profileAsync.when(
                 data: (profile) => profile != null
-                    ? _BmiSection(weight: profile.weight, height: profile.height)
+                    ? _BmiSection(
+                        weight: profile.weight,
+                        height: profile.height,
+                      )
                     : const SizedBox.shrink(),
                 loading: () => const SizedBox.shrink(),
                 error: (_, _) => const SizedBox.shrink(),
@@ -442,12 +456,16 @@ class _HeaderSectionState extends ConsumerState<_HeaderSection> {
       if (userId != null) {
         final bytes = await File(savedPath).readAsBytes();
         final storagePath = '$userId/avatar.jpg';
-        await supabase.storage.from('avatars').uploadBinary(
-          storagePath,
-          bytes,
-          fileOptions: FileOptions(upsert: true, contentType: 'image/jpeg'),
-        );
-        final publicUrl = supabase.storage.from('avatars').getPublicUrl(storagePath);
+        await supabase.storage
+            .from('avatars')
+            .uploadBinary(
+              storagePath,
+              bytes,
+              fileOptions: FileOptions(upsert: true, contentType: 'image/jpeg'),
+            );
+        final publicUrl = supabase.storage
+            .from('avatars')
+            .getPublicUrl(storagePath);
         // Save URL to profile
         final p = widget.profile as Profile;
         final updated = p.copyWith(avatarUrl: publicUrl);
@@ -513,12 +531,16 @@ class _HeaderSectionState extends ConsumerState<_HeaderSection> {
     final theme = Theme.of(context);
     if (profile == null) return const SizedBox.shrink();
 
-    final goalLabel = _localizedGoalLabel(AppLocalizations.of(context), profile.goal);
+    final goalLabel = _localizedGoalLabel(
+      AppLocalizations.of(context),
+      profile.goal,
+    );
     final goalIcon = CalorieCalculator.goalIcon(profile.goal);
     final avatarPath = ref.watch(_avatarPathProvider);
     final hasLocalAvatar = avatarPath != null && File(avatarPath).existsSync();
     final remoteUrl = profile.avatarUrl;
-    final hasRemoteAvatar = !hasLocalAvatar && remoteUrl != null && remoteUrl.isNotEmpty;
+    final hasRemoteAvatar =
+        !hasLocalAvatar && remoteUrl != null && remoteUrl.isNotEmpty;
     ImageProvider? avatarImage;
     if (hasLocalAvatar) {
       avatarImage = FileImage(File(avatarPath));
@@ -537,13 +559,12 @@ class _HeaderSectionState extends ConsumerState<_HeaderSection> {
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    gradient: avatarImage == null ? AppColors.accentGradient : null,
+                    gradient: avatarImage == null
+                        ? AppColors.accentGradient
+                        : null,
                     shape: BoxShape.circle,
                     image: avatarImage != null
-                        ? DecorationImage(
-                            image: avatarImage,
-                            fit: BoxFit.cover,
-                          )
+                        ? DecorationImage(image: avatarImage, fit: BoxFit.cover)
                         : null,
                     boxShadow: [
                       BoxShadow(
@@ -595,25 +616,26 @@ class _HeaderSectionState extends ConsumerState<_HeaderSection> {
           const SizedBox(height: 14),
           GestureDetector(
             onTap: _showEditNameDialog,
-            child: Builder(builder: (context) {
-              final p = PastelPalette.of(context);
-              return Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    profile.name,
-                    style: GoogleFonts.instrumentSerif(
-                      fontSize: 34,
-                      color: p.ink1,
-                      height: 1.0,
-                      letterSpacing: -0.6,
-                    ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  profile.name,
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.8,
+                    color: theme.colorScheme.onSurface,
                   ),
-                  const SizedBox(width: 8),
-                  Icon(CupertinoIcons.pencil, size: 16, color: p.ink3),
-                ],
-              );
-            }),
+                ),
+                const SizedBox(width: 6),
+                Icon(
+                  CupertinoIcons.pencil,
+                  size: 18,
+                  color: theme.textTheme.bodySmall?.color,
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 6),
           Row(
@@ -631,33 +653,6 @@ class _HeaderSectionState extends ConsumerState<_HeaderSection> {
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 10),
-          GestureDetector(
-            onTap: () => context.go('/wellness'),
-            child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.biotech, size: 14, color: AppColors.accent),
-                  Text(
-                    '${AppLocalizations.of(context).homeLongevityScore}: ${profile.longevityScore}/100',
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.accent,
-                      letterSpacing: -0.2,
-                    ),
-                  ),
-                ],
-              ),
-            ),
           ),
         ],
       ),
@@ -830,9 +825,27 @@ class _BmiSection extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('18.5', style: TextStyle(fontSize: 10, color: theme.textTheme.bodySmall?.color)),
-              Text('25', style: TextStyle(fontSize: 10, color: theme.textTheme.bodySmall?.color)),
-              Text('30', style: TextStyle(fontSize: 10, color: theme.textTheme.bodySmall?.color)),
+              Text(
+                '18.5',
+                style: TextStyle(
+                  fontSize: 10,
+                  color: theme.textTheme.bodySmall?.color,
+                ),
+              ),
+              Text(
+                '25',
+                style: TextStyle(
+                  fontSize: 10,
+                  color: theme.textTheme.bodySmall?.color,
+                ),
+              ),
+              Text(
+                '30',
+                style: TextStyle(
+                  fontSize: 10,
+                  color: theme.textTheme.bodySmall?.color,
+                ),
+              ),
             ],
           ),
         ],
@@ -912,7 +925,10 @@ class _LongevityAgeCard extends StatelessWidget {
                 ),
                 const Spacer(),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
@@ -1000,33 +1016,41 @@ class _StatsGrid extends StatelessWidget {
         Row(
           children: [
             Expanded(
-                child: _StatCard(
-                    icon: Icons.local_fire_department,
-                    value: streakValue,
-                    label: AppLocalizations.of(context).wellnessScoreStreak)),
+              child: _StatCard(
+                icon: Icons.local_fire_department,
+                value: streakValue,
+                label: AppLocalizations.of(context).wellnessScoreStreak,
+              ),
+            ),
             const SizedBox(width: 12),
             Expanded(
-                child: _StatCard(
-                    icon: Icons.calendar_today,
-                    value: activeDaysValue,
-                    label: AppLocalizations.of(context).profileActiveDays)),
+              child: _StatCard(
+                icon: Icons.calendar_today,
+                value: activeDaysValue,
+                label: AppLocalizations.of(context).profileActiveDays,
+              ),
+            ),
           ],
         ),
         const SizedBox(height: 12),
         Row(
           children: [
             Expanded(
-                child: _StatCard(
-                    icon: Icons.restaurant,
-                    value: totalMealsValue,
-                    label: AppLocalizations.of(context).profileMealsLogged)),
+              child: _StatCard(
+                icon: Icons.restaurant,
+                value: totalMealsValue,
+                label: AppLocalizations.of(context).profileMealsLogged,
+              ),
+            ),
             const SizedBox(width: 12),
             Expanded(
-                child: _StatCard(
-                    icon: Icons.bolt,
-                    value: avgCaloriesValue,
-                    label: AppLocalizations.of(context).profileAverageCalories,
-                    unit: 'kcal')),
+              child: _StatCard(
+                icon: Icons.bolt,
+                value: avgCaloriesValue,
+                label: AppLocalizations.of(context).profileAverageCalories,
+                unit: 'kcal',
+              ),
+            ),
           ],
         ),
       ],
@@ -1073,11 +1097,11 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             unit != null ? '$value $unit' : value,
-            style: GoogleFonts.instrumentSerif(
-              fontSize: 22,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.5,
               color: theme.colorScheme.onSurface,
-              height: 1.1,
-              letterSpacing: -0.3,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -1137,18 +1161,51 @@ class _AchievementBadgesSection extends ConsumerWidget {
     final hasHealthyBmi = bmiValue >= 18.5 && bmiValue < 25.0;
 
     // Read Supabase-backed unlocked achievements
-    final unlockedSet = ref.watch(unlockedAchievementsProvider).valueOrNull ?? {};
+    final unlockedSet =
+        ref.watch(unlockedAchievementsProvider).valueOrNull ?? {};
 
     final l10n = AppLocalizations.of(context);
     final badges = <_Badge>[
-      _Badge(icon: Icons.eco, label: l10n.achievementFirstMeal, unlocked: totalMeals >= 1 || unlockedSet.contains('first_meal')),
-      _Badge(icon: Icons.local_fire_department, label: l10n.achievementStreak7, unlocked: streak >= 7 || unlockedSet.contains('streak_7')),
-      _Badge(icon: Icons.fitness_center, label: l10n.achievementStreak30, unlocked: streak >= 30 || unlockedSet.contains('streak_30')),
-      _Badge(icon: Icons.psychology, label: l10n.achievementMeals100, unlocked: totalMeals >= 100 || unlockedSet.contains('meals_100')),
-      _Badge(icon: Icons.restaurant_menu, label: l10n.achievementFirstRecipe, unlocked: unlockedSet.contains('first_recipe')),
-      _Badge(icon: Icons.people, label: l10n.achievementFirstFollow, unlocked: unlockedSet.contains('first_follow')),
-      _Badge(icon: Icons.favorite, label: l10n.achievementWellnessComplete, unlocked: unlockedSet.contains('wellness_complete')),
-      _Badge(icon: Icons.track_changes, label: l10n.achievementWeightGoal, unlocked: unlockedSet.contains('weight_goal')),
+      _Badge(
+        icon: Icons.eco,
+        label: l10n.achievementFirstMeal,
+        unlocked: totalMeals >= 1 || unlockedSet.contains('first_meal'),
+      ),
+      _Badge(
+        icon: Icons.local_fire_department,
+        label: l10n.achievementStreak7,
+        unlocked: streak >= 7 || unlockedSet.contains('streak_7'),
+      ),
+      _Badge(
+        icon: Icons.fitness_center,
+        label: l10n.achievementStreak30,
+        unlocked: streak >= 30 || unlockedSet.contains('streak_30'),
+      ),
+      _Badge(
+        icon: Icons.psychology,
+        label: l10n.achievementMeals100,
+        unlocked: totalMeals >= 100 || unlockedSet.contains('meals_100'),
+      ),
+      _Badge(
+        icon: Icons.restaurant_menu,
+        label: l10n.achievementFirstRecipe,
+        unlocked: unlockedSet.contains('first_recipe'),
+      ),
+      _Badge(
+        icon: Icons.people,
+        label: l10n.achievementFirstFollow,
+        unlocked: unlockedSet.contains('first_follow'),
+      ),
+      _Badge(
+        icon: Icons.favorite,
+        label: l10n.achievementWellnessComplete,
+        unlocked: unlockedSet.contains('wellness_complete'),
+      ),
+      _Badge(
+        icon: Icons.track_changes,
+        label: l10n.achievementWeightGoal,
+        unlocked: unlockedSet.contains('weight_goal'),
+      ),
       _Badge(icon: Icons.monitor_heart, label: 'BMI', unlocked: hasHealthyBmi),
     ];
 
@@ -1159,11 +1216,11 @@ class _AchievementBadgesSection extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
             l10n.profileAchievements,
-            style: GoogleFonts.instrumentSerif(
-              fontSize: 24,
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.5,
               color: theme.colorScheme.onSurface,
-              height: 1.15,
-              letterSpacing: -0.3,
             ),
           ),
         ),
@@ -1175,8 +1232,7 @@ class _AchievementBadgesSection extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             itemCount: badges.length,
             separatorBuilder: (_, _) => const SizedBox(width: 12),
-            itemBuilder: (context, index) =>
-                _BadgeCard(badge: badges[index]),
+            itemBuilder: (context, index) => _BadgeCard(badge: badges[index]),
           ),
         ),
       ],
@@ -1189,7 +1245,11 @@ class _Badge {
   final String label;
   final bool unlocked;
 
-  const _Badge({required this.icon, required this.label, required this.unlocked});
+  const _Badge({
+    required this.icon,
+    required this.label,
+    required this.unlocked,
+  });
 }
 
 class _BadgeCard extends StatelessWidget {
@@ -1272,19 +1332,20 @@ class _WeightChartSection extends StatelessWidget {
       children: [
         Text(
           AppLocalizations.of(context).profileYourWeight,
-          style: GoogleFonts.instrumentSerif(
-            fontSize: 24,
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.5,
             color: theme.colorScheme.onSurface,
-            height: 1.15,
-            letterSpacing: -0.3,
           ),
         ),
         const SizedBox(height: 14),
         weightLogsAsync.when(
           data: (logs) {
             if (logs.isEmpty) return _WeightEmptyState(ref: ref);
-            final displayLogs =
-                logs.length > 7 ? logs.sublist(logs.length - 7) : logs;
+            final displayLogs = logs.length > 7
+                ? logs.sublist(logs.length - 7)
+                : logs;
             return Column(
               children: [
                 Container(
@@ -1352,11 +1413,18 @@ class _WeightEmptyState extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Icon(CupertinoIcons.chart_bar, size: 40, color: AppColors.accent),
+          const Icon(
+            CupertinoIcons.chart_bar,
+            size: 40,
+            color: AppColors.accent,
+          ),
           const SizedBox(height: 12),
           Text(
             AppLocalizations.of(context).profileNoRecordYet,
-            style: TextStyle(fontSize: 14, color: theme.textTheme.bodySmall?.color),
+            style: TextStyle(
+              fontSize: 14,
+              color: theme.textTheme.bodySmall?.color,
+            ),
           ),
           const SizedBox(height: 16),
           _AddWeightButton(ref: ref),
@@ -1422,7 +1490,9 @@ void _showAddWeightDialog(BuildContext context, WidgetRef ref) {
             if (userId == null) return;
 
             try {
-              await ref.read(weightRepositoryProvider).addWeightLog(userId, weight);
+              await ref
+                  .read(weightRepositoryProvider)
+                  .addWeightLog(userId, weight);
               ref.invalidate(weightLogsProvider);
 
               // Update profile weight and recalculate calorie/macro targets
@@ -1501,8 +1571,12 @@ class _WeightLineChart extends StatelessWidget {
           ),
         ),
         titlesData: FlTitlesData(
-          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
@@ -1522,7 +1596,9 @@ class _WeightLineChart extends StatelessWidget {
               reservedSize: 28,
               getTitlesWidget: (value, meta) {
                 final index = value.toInt();
-                if (index < 0 || index >= logs.length) return const SizedBox.shrink();
+                if (index < 0 || index >= logs.length) {
+                  return const SizedBox.shrink();
+                }
                 return Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
@@ -1607,7 +1683,9 @@ class _CalorieChartSection extends StatelessWidget {
         barRods: [
           BarChartRodData(
             toY: value,
-            color: isToday ? AppColors.accent : AppColors.accent.withValues(alpha: 0.15),
+            color: isToday
+                ? AppColors.accent
+                : AppColors.accent.withValues(alpha: 0.15),
             width: 20,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(8),
@@ -1633,11 +1711,11 @@ class _CalorieChartSection extends StatelessWidget {
       children: [
         Text(
           AppLocalizations.of(context).profileWeeklyCalories,
-          style: GoogleFonts.instrumentSerif(
-            fontSize: 24,
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.5,
             color: theme.colorScheme.onSurface,
-            height: 1.15,
-            letterSpacing: -0.3,
           ),
         ),
         const SizedBox(height: 14),
@@ -1672,8 +1750,12 @@ class _CalorieChartSection extends StatelessWidget {
                   ),
                 ),
                 titlesData: FlTitlesData(
-                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
                   leftTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
@@ -1740,7 +1822,11 @@ class _CalorieChartSection extends StatelessWidget {
 // ═══════════════════════════════════════════════
 
 class _SettingsSection extends ConsumerWidget {
-  void _showEditGoalSheet(BuildContext context, WidgetRef ref, Profile profile) {
+  void _showEditGoalSheet(
+    BuildContext context,
+    WidgetRef ref,
+    Profile profile,
+  ) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -1754,6 +1840,7 @@ class _SettingsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final profile = ref.watch(profileProvider).valueOrNull;
 
     return Column(
@@ -1761,22 +1848,19 @@ class _SettingsSection extends ConsumerWidget {
       children: [
         Text(
           AppLocalizations.of(context).profileSettings,
-          style: GoogleFonts.instrumentSerif(
-            fontSize: 24,
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.5,
             color: theme.colorScheme.onSurface,
-            height: 1.15,
-            letterSpacing: -0.3,
           ),
         ),
         const SizedBox(height: 14),
-        Builder(builder: (context) {
-          final p = PastelPalette.of(context);
-          return Container(
+        Container(
           decoration: BoxDecoration(
-            color: p.card,
+            color: isDark ? AppColors.darkCard : AppColors.lightCard,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: p.line),
-            boxShadow: p.isDark
+            boxShadow: isDark
                 ? null
                 : [
                     BoxShadow(
@@ -1796,7 +1880,10 @@ class _SettingsSection extends ConsumerWidget {
                   children: [
                     if (profile != null)
                       Text(
-                        _localizedGoalLabel(AppLocalizations.of(context), profile.goal),
+                        _localizedGoalLabel(
+                          AppLocalizations.of(context),
+                          profile.goal,
+                        ),
                         style: TextStyle(
                           fontSize: 14,
                           color: theme.textTheme.bodySmall?.color,
@@ -1819,8 +1906,10 @@ class _SettingsSection extends ConsumerWidget {
                 icon: CupertinoIcons.moon_fill,
                 label: AppLocalizations.of(context).profileDarkMode,
                 trailing: CupertinoSlidingSegmentedControl<ThemeMode>(
-                  groupValue: ref.watch(themeModeProvider).valueOrNull ?? ThemeMode.system,
-                  thumbColor: const Color(0xFF4C516C),
+                  groupValue:
+                      ref.watch(themeModeProvider).valueOrNull ??
+                      ThemeMode.system,
+                  thumbColor: AppColors.accent,
                   children: {
                     ThemeMode.system: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -1829,7 +1918,10 @@ class _SettingsSection extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: (ref.watch(themeModeProvider).valueOrNull ?? ThemeMode.system) == ThemeMode.system
+                          color:
+                              (ref.watch(themeModeProvider).valueOrNull ??
+                                      ThemeMode.system) ==
+                                  ThemeMode.system
                               ? Colors.white
                               : theme.textTheme.bodySmall?.color,
                         ),
@@ -1840,7 +1932,10 @@ class _SettingsSection extends ConsumerWidget {
                       child: Icon(
                         CupertinoIcons.sun_max_fill,
                         size: 16,
-                        color: (ref.watch(themeModeProvider).valueOrNull ?? ThemeMode.system) == ThemeMode.light
+                        color:
+                            (ref.watch(themeModeProvider).valueOrNull ??
+                                    ThemeMode.system) ==
+                                ThemeMode.light
                             ? Colors.white
                             : theme.textTheme.bodySmall?.color,
                       ),
@@ -1850,7 +1945,10 @@ class _SettingsSection extends ConsumerWidget {
                       child: Icon(
                         CupertinoIcons.moon_fill,
                         size: 16,
-                        color: (ref.watch(themeModeProvider).valueOrNull ?? ThemeMode.system) == ThemeMode.dark
+                        color:
+                            (ref.watch(themeModeProvider).valueOrNull ??
+                                    ThemeMode.system) ==
+                                ThemeMode.dark
                             ? Colors.white
                             : theme.textTheme.bodySmall?.color,
                       ),
@@ -1911,6 +2009,22 @@ class _SettingsSection extends ConsumerWidget {
                 showDivider: true,
               ),
               _SettingsTile(
+                icon: CupertinoIcons.creditcard_fill,
+                label: Localizations.localeOf(context).languageCode == 'ro'
+                    ? 'Gestionează Abonamentul'
+                    : 'Manage Subscription',
+                trailing: Icon(
+                  CupertinoIcons.chevron_right,
+                  size: 16,
+                  color: theme.textTheme.bodySmall?.color,
+                ),
+                onTap: () async {
+                  Haptics.light();
+                  await RevenueCatService.presentCustomerCenter();
+                },
+                showDivider: true,
+              ),
+              _SettingsTile(
                 icon: CupertinoIcons.square_arrow_right,
                 iconColor: AppColors.destructive,
                 label: AppLocalizations.of(context).profileSignOut,
@@ -1931,8 +2045,7 @@ class _SettingsSection extends ConsumerWidget {
               ),
             ],
           ),
-        );
-        }),
+        ),
       ],
     );
   }
@@ -1999,29 +2112,35 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = PastelPalette.of(context);
+    final theme = Theme.of(context);
 
     return Column(
       children: [
         ListTile(
-          leading: Icon(icon, size: 22, color: iconColor ?? p.crown.deep),
+          leading: Icon(icon, size: 22, color: iconColor ?? AppColors.accent),
           title: Text(
             label,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: labelColor ?? p.ink1,
+              color: labelColor ?? theme.colorScheme.onSurface,
               letterSpacing: -0.3,
             ),
           ),
           trailing: trailing,
           onTap: onTap,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 2,
+          ),
         ),
         if (showDivider)
           Padding(
             padding: const EdgeInsets.only(left: 56),
-            child: Divider(height: 1, color: p.line),
+            child: Divider(
+              height: 1,
+              color: theme.dividerColor.withValues(alpha: 0.5),
+            ),
           ),
       ],
     );
@@ -2037,7 +2156,8 @@ class _GoalSelectionSheet extends ConsumerStatefulWidget {
   const _GoalSelectionSheet({required this.profile});
 
   @override
-  ConsumerState<_GoalSelectionSheet> createState() => _GoalSelectionSheetState();
+  ConsumerState<_GoalSelectionSheet> createState() =>
+      _GoalSelectionSheetState();
 }
 
 class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
@@ -2053,7 +2173,12 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
   }
 
   /// Estimate months to reach target weight based on weekly deficit/surplus
-  String _estimateTime(AppLocalizations l10n, Goal goal, double currentWeight, double targetWeight) {
+  String _estimateTime(
+    AppLocalizations l10n,
+    Goal goal,
+    double currentWeight,
+    double targetWeight,
+  ) {
     final diff = (targetWeight - currentWeight).abs();
     if (diff < 0.5) return l10n.profileAlreadyThere;
 
@@ -2082,7 +2207,6 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
       _selectedGoal == Goal.masa ||
       _selectedGoal == Goal.performanta ||
       _selectedGoal == Goal.remodelare;
-
 
   @override
   void initState() {
@@ -2126,7 +2250,8 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
       children: [
         const SizedBox(height: 12),
         Container(
-          width: 36, height: 4,
+          width: 36,
+          height: 4,
           decoration: BoxDecoration(
             color: Colors.grey.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(2),
@@ -2136,8 +2261,10 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
         Text(
           l10n.profileGoalQuestion,
           style: TextStyle(
-            fontSize: 22, fontWeight: FontWeight.w700,
-            letterSpacing: -0.5, color: textColor,
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.5,
+            color: textColor,
           ),
         ),
         const SizedBox(height: 4),
@@ -2159,21 +2286,29 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
                 });
               },
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 14,
+                ),
                 child: Row(
                   children: [
                     Container(
-                      width: 44, height: 44,
+                      width: 44,
+                      height: 44,
                       decoration: BoxDecoration(
                         color: isSelected
                             ? AppColors.accent.withValues(alpha: 0.15)
-                            : (isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.04)),
+                            : (isDark
+                                  ? Colors.white.withValues(alpha: 0.06)
+                                  : Colors.black.withValues(alpha: 0.04)),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
                         CalorieCalculator.goalIcon(goal),
                         size: 22,
-                        color: isSelected ? AppColors.accent : (isDark ? Colors.white54 : Colors.black45),
+                        color: isSelected
+                            ? AppColors.accent
+                            : (isDark ? Colors.white54 : Colors.black45),
                       ),
                     ),
                     const SizedBox(width: 14),
@@ -2185,7 +2320,9 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
                             _localizedGoalLabel(l10n, goal),
                             style: TextStyle(
                               fontSize: 16,
-                              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                              fontWeight: isSelected
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
                               color: textColor,
                             ),
                           ),
@@ -2200,8 +2337,11 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
                       ),
                     ),
                     if (isSelected)
-                      Icon(CupertinoIcons.checkmark_circle_fill,
-                          color: AppColors.accent, size: 22),
+                      Icon(
+                        CupertinoIcons.checkmark_circle_fill,
+                        color: AppColors.accent,
+                        size: 22,
+                      ),
                   ],
                 ),
               ),
@@ -2237,7 +2377,8 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
       children: [
         const SizedBox(height: 12),
         Container(
-          width: 36, height: 4,
+          width: 36,
+          height: 4,
           decoration: BoxDecoration(
             color: Colors.grey.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(2),
@@ -2254,13 +2395,19 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
             ),
           ),
         ),
-        Icon(CalorieCalculator.goalIcon(goal), size: 40, color: AppColors.accent),
+        Icon(
+          CalorieCalculator.goalIcon(goal),
+          size: 40,
+          color: AppColors.accent,
+        ),
         const SizedBox(height: 10),
         Text(
           _localizedGoalLabel(l10n, goal),
           style: TextStyle(
-            fontSize: 22, fontWeight: FontWeight.w700,
-            letterSpacing: -0.5, color: textColor,
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.5,
+            color: textColor,
           ),
         ),
         const SizedBox(height: 6),
@@ -2280,13 +2427,17 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.03),
+                color: isDark
+                    ? Colors.white.withValues(alpha: 0.05)
+                    : Colors.black.withValues(alpha: 0.03),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
                 children: [
                   Text(
-                    l10n.profileCurrentWeight(widget.profile.weight.toStringAsFixed(1)),
+                    l10n.profileCurrentWeight(
+                      widget.profile.weight.toStringAsFixed(1),
+                    ),
                     style: TextStyle(fontSize: 14, color: subtextColor),
                   ),
                   const SizedBox(height: 12),
@@ -2296,10 +2447,17 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
                         child: CupertinoTextField(
                           controller: _targetWeightController,
                           placeholder: l10n.profileTargetWeight,
-                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
                           decoration: BoxDecoration(
-                            color: isDark ? Colors.white.withValues(alpha: 0.08) : Colors.black.withValues(alpha: 0.05),
+                            color: isDark
+                                ? Colors.white.withValues(alpha: 0.08)
+                                : Colors.black.withValues(alpha: 0.05),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           style: TextStyle(fontSize: 16, color: textColor),
@@ -2315,7 +2473,10 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
                   if (estimate != null && estimate.isNotEmpty) ...[
                     const SizedBox(height: 12),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.accent.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
@@ -2323,12 +2484,17 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(CupertinoIcons.calendar, size: 16, color: AppColors.accent),
+                          Icon(
+                            CupertinoIcons.calendar,
+                            size: 16,
+                            color: AppColors.accent,
+                          ),
                           const SizedBox(width: 6),
                           Text(
                             l10n.profileEstimateLabel(estimate),
                             style: TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.accent,
                             ),
                           ),
@@ -2347,31 +2513,54 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
           child: Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.03),
+              color: isDark
+                  ? Colors.white.withValues(alpha: 0.05)
+                  : Colors.black.withValues(alpha: 0.03),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Column(
               children: [
                 Text(
                   l10n.profileNewPlan,
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: subtextColor),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: subtextColor,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   '$calories',
                   style: TextStyle(
-                    fontSize: 40, fontWeight: FontWeight.w700,
-                    color: AppColors.accent, letterSpacing: -1,
+                    fontSize: 40,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.accent,
+                    letterSpacing: -1,
                   ),
                 ),
-                Text(l10n.profileKcalPerDay, style: TextStyle(fontSize: 14, color: subtextColor)),
+                Text(
+                  l10n.profileKcalPerDay,
+                  style: TextStyle(fontSize: 14, color: subtextColor),
+                ),
                 const SizedBox(height: 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    _MacroChip('P', '${macros.proteinGrams(calories)}g', AppColors.accent),
-                    _MacroChip('C', '${macros.carbsGrams(calories)}g', AppColors.carbs),
-                    _MacroChip('G', '${macros.fatGrams(calories)}g', AppColors.fat),
+                    _MacroChip(
+                      'P',
+                      '${macros.proteinGrams(calories)}g',
+                      AppColors.accent,
+                    ),
+                    _MacroChip(
+                      'C',
+                      '${macros.carbsGrams(calories)}g',
+                      AppColors.carbs,
+                    ),
+                    _MacroChip(
+                      'G',
+                      '${macros.fatGrams(calories)}g',
+                      AppColors.fat,
+                    ),
                   ],
                 ),
               ],
@@ -2384,18 +2573,36 @@ class _GoalSelectionSheetState extends ConsumerState<_GoalSelectionSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l10n.profileTips, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: textColor)),
+              Text(
+                l10n.profileTips,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: textColor,
+                ),
+              ),
               const SizedBox(height: 8),
-              ...tips.map((tip) => Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Row(
-                      children: [
-                        Icon(CupertinoIcons.checkmark_seal_fill, size: 16, color: AppColors.accent),
-                        const SizedBox(width: 8),
-                        Expanded(child: Text(tip, style: TextStyle(fontSize: 14, color: subtextColor))),
-                      ],
-                    ),
-                  )),
+              ...tips.map(
+                (tip) => Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    children: [
+                      Icon(
+                        CupertinoIcons.checkmark_seal_fill,
+                        size: 16,
+                        color: AppColors.accent,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          tip,
+                          style: TextStyle(fontSize: 14, color: subtextColor),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -2439,17 +2646,32 @@ class _MacroChip extends StatelessWidget {
     return Column(
       children: [
         Container(
-          width: 36, height: 36,
+          width: 36,
+          height: 36,
           decoration: BoxDecoration(
             color: color.withValues(alpha: 0.15),
             shape: BoxShape.circle,
           ),
           child: Center(
-            child: Text(label, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color)),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: color,
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 4),
-        Text(value, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color)),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: color,
+          ),
+        ),
       ],
     );
   }
