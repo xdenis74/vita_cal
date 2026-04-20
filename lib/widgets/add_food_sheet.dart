@@ -116,7 +116,7 @@ class AddFoodSheet extends StatelessWidget {
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
-                          context.push('/barcode');
+                          context.push('/barcode-scanner');
                         },
                       ),
                     ),
@@ -134,7 +134,7 @@ class AddFoodSheet extends StatelessWidget {
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
-                          context.push('/camera?mode=label');
+                          context.push('/camera', extra: {'mode': 'label'});
                         },
                       ),
                     ),
@@ -154,7 +154,7 @@ class AddFoodSheet extends StatelessWidget {
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
-                          context.push('/manual-add');
+                          context.push('/manual-entry');
                         },
                       ),
                     ),
@@ -170,7 +170,7 @@ class AddFoodSheet extends StatelessWidget {
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
-                          context.push('/voice-logging');
+                          context.push('/voice-log');
                         },
                       ),
                     ),
@@ -190,7 +190,7 @@ class AddFoodSheet extends StatelessWidget {
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
-                          context.push('/camera?mode=fridge');
+                          context.push('/camera', extra: {'mode': 'fridge'});
                         },
                       ),
                     ),
