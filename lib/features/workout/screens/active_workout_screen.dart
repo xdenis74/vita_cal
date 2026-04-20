@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
+import '../workout_colors.dart';
 
 import '../providers/workout_provider.dart';
 import '../widgets/exercise_card.dart';
@@ -156,7 +156,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
               onPressed: () => Navigator.of(ctx).pop(true),
               child: Text(
                 l10n.workoutFinishBtn,
-                style: const TextStyle(color: AppColors.accent),
+                style: const TextStyle(color: Color(0xFF4C516C)),
               ),
             ),
           ],
@@ -211,15 +211,11 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
   @override
   Widget build(BuildContext context) {
     final workout = ref.watch(workoutProvider);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? const Color(0xFF0D0F13) : AppColors.lightBackground;
-    final surfaceColor = isDark ? const Color(0xFF1E2128) : AppColors.lightSurface;
-    final primaryText = isDark ? Colors.white : AppColors.lightText;
-    final secondaryText = isDark ? const Color(0xFF666666) : AppColors.lightTextTertiary;
+    final c = WorkoutColors.of(context);
 
     if (!workout.isActive) {
       return Scaffold(
-        backgroundColor: bgColor,
+        backgroundColor: c.background,
         body: const Center(
           child: CircularProgressIndicator(
             color: Color(0xFF464B65),
@@ -238,7 +234,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
         if (!didPop) _showDiscardDialog();
       },
       child: Scaffold(
-        backgroundColor: bgColor,
+        backgroundColor: c.background,
         body: Stack(
           children: [
             Column(
@@ -264,12 +260,12 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                               height: 36,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: surfaceColor,
+                                color: c.surface,
                               ),
                               alignment: Alignment.center,
                               child: Icon(
                                 Icons.close,
-                                color: primaryText,
+                                color: c.primaryText,
                                 size: 18,
                               ),
                             ),
@@ -283,7 +279,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
-                                color: primaryText,
+                                color: c.primaryText,
                               ),
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -295,7 +291,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: surfaceColor,
+                              color: c.surface,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Row(
@@ -312,7 +308,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
-                                    color: primaryText,
+                                    color: c.primaryText,
                                     fontFeatures: const [FontFeature.tabularFigures()],
                                   ),
                                 ),
@@ -366,7 +362,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                           borderRadius: BorderRadius.circular(2),
                           child: LinearProgressIndicator(
                             value: value,
-                            backgroundColor: surfaceColor,
+                            backgroundColor: c.surface,
                             valueColor:
                                 const AlwaysStoppedAnimation<Color>(
                               Color(0xFF464B65),
@@ -388,7 +384,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                         '${workout.completedExercises}/${workout.totalExercises} ${AppLocalizations.of(context).workoutExercises.toLowerCase()}',
                         style: TextStyle(
                           fontSize: 12,
-                          color: secondaryText,
+                          color: c.quaternaryText,
                         ),
                       ),
                       const Spacer(),
@@ -396,7 +392,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                         '${workout.completedSets}/${workout.totalSets} sets',
                         style: TextStyle(
                           fontSize: 12,
-                          color: secondaryText,
+                          color: c.quaternaryText,
                         ),
                       ),
                     ],

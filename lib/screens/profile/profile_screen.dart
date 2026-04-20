@@ -1754,7 +1754,6 @@ class _SettingsSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final profile = ref.watch(profileProvider).valueOrNull;
 
     return Column(
@@ -1770,11 +1769,14 @@ class _SettingsSection extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 14),
-        Container(
+        Builder(builder: (context) {
+          final p = PastelPalette.of(context);
+          return Container(
           decoration: BoxDecoration(
-            color: isDark ? AppColors.darkCard : AppColors.lightCard,
+            color: p.card,
             borderRadius: BorderRadius.circular(20),
-            boxShadow: isDark
+            border: Border.all(color: p.line),
+            boxShadow: p.isDark
                 ? null
                 : [
                     BoxShadow(
@@ -1818,7 +1820,7 @@ class _SettingsSection extends ConsumerWidget {
                 label: AppLocalizations.of(context).profileDarkMode,
                 trailing: CupertinoSlidingSegmentedControl<ThemeMode>(
                   groupValue: ref.watch(themeModeProvider).valueOrNull ?? ThemeMode.system,
-                  thumbColor: AppColors.accent,
+                  thumbColor: const Color(0xFF4C516C),
                   children: {
                     ThemeMode.system: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -1929,7 +1931,8 @@ class _SettingsSection extends ConsumerWidget {
               ),
             ],
           ),
-        ),
+        );
+        }),
       ],
     );
   }
@@ -1996,33 +1999,29 @@ class _SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final p = PastelPalette.of(context);
 
     return Column(
       children: [
         ListTile(
-          leading: Icon(icon, size: 22, color: iconColor ?? AppColors.accent),
+          leading: Icon(icon, size: 22, color: iconColor ?? p.crown.deep),
           title: Text(
             label,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: labelColor ?? theme.colorScheme.onSurface,
+              color: labelColor ?? p.ink1,
               letterSpacing: -0.3,
             ),
           ),
           trailing: trailing,
           onTap: onTap,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
         ),
         if (showDivider)
           Padding(
             padding: const EdgeInsets.only(left: 56),
-            child: Divider(
-              height: 1,
-              color: theme.dividerColor.withValues(alpha: 0.5),
-            ),
+            child: Divider(height: 1, color: p.line),
           ),
       ],
     );

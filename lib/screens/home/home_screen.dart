@@ -735,91 +735,83 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
 
-          // ── Quick Workout — premium glass card ──
+          // ── Quick Workout — pastel peach tile ──
           SliverToBoxAdapter(
             child: _animated(
               2,
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
-                child: GestureDetector(
-                  onTap: () {
-                    Haptics.medium();
-                    context.push('/gym');
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                    decoration: BoxDecoration(
-                      color: isDark ? AppColors.darkCard : AppColors.lightCard,
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: AppColors.accent.withValues(alpha: 0.15),
+                child: Builder(builder: (context) {
+                  final p = PastelPalette.of(context);
+                  return GestureDetector(
+                    onTap: () {
+                      Haptics.medium();
+                      context.push('/gym');
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                      decoration: BoxDecoration(
+                        color: p.card,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: p.line),
+                        boxShadow: p.isDark
+                            ? null
+                            : [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.05),
+                                  blurRadius: 20,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
                       ),
-                      boxShadow: isDark
-                          ? null
-                          : [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.06),
-                                blurRadius: 20,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                    ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(14),
-                            gradient: AppColors.accentGradient,
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 48,
+                            height: 48,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14),
+                              color: p.peach.base,
+                            ),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              CupertinoIcons.flame_fill,
+                              color: p.peach.deep,
+                              size: 22,
+                            ),
                           ),
-                          alignment: Alignment.center,
-                          child: const Icon(
-                            CupertinoIcons.flame_fill,
-                            color: Colors.white,
-                            size: 22,
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                Localizations.localeOf(context).languageCode == 'ro'
-                                    ? 'Antrenament rapid'
-                                    : 'Quick Workout',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: isDark ? AppColors.darkText : AppColors.lightText,
-                                  letterSpacing: -0.3,
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  Localizations.localeOf(context).languageCode == 'ro'
+                                      ? 'Antrenament rapid'
+                                      : 'Quick Workout',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: p.ink1,
+                                    letterSpacing: -0.3,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                Localizations.localeOf(context).languageCode == 'ro'
-                                    ? 'Alege un program sau creează-ți propriul'
-                                    : 'Pick a program or build your own',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: isDark
-                                      ? AppColors.darkTextTertiary
-                                      : AppColors.lightTextTertiary,
+                                const SizedBox(height: 2),
+                                Text(
+                                  Localizations.localeOf(context).languageCode == 'ro'
+                                      ? 'Alege un program sau creează-ți propriul'
+                                      : 'Pick a program or build your own',
+                                  style: TextStyle(fontSize: 12, color: p.ink3),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        Icon(
-                          CupertinoIcons.chevron_right,
-                          size: 18,
-                          color: AppColors.accent,
-                        ),
-                      ],
+                          Icon(CupertinoIcons.chevron_right, size: 18, color: p.ink3),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                }),
               ),
             ),
           ),
@@ -846,86 +838,64 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
 
-          // ── Leaderboard Quick Access ──
+          // ── Leaderboard Quick Access — pastel sky tile ──
           SliverToBoxAdapter(
             child: _animated(
               2,
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-                child: GestureDetector(
-                  onTap: () {
-                    Haptics.light();
-                    context.push('/leaderboard');
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 14),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.coral.withValues(alpha: isDark ? 0.15 : 0.08),
-                          AppColors.teal.withValues(alpha: isDark ? 0.10 : 0.05),
+                child: Builder(builder: (context) {
+                  final p = PastelPalette.of(context);
+                  return GestureDetector(
+                    onTap: () {
+                      Haptics.light();
+                      context.push('/leaderboard');
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      decoration: BoxDecoration(
+                        color: p.sky.base.withValues(alpha: p.isDark ? 0.55 : 0.5),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: p.sky.deep.withValues(alpha: 0.18)),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 40,
+                            height: 40,
+                            decoration: BoxDecoration(
+                              color: p.sky.deep.withValues(alpha: 0.15),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Icon(CupertinoIcons.rosette, color: p.sky.deep, size: 20),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppLocalizations.of(context).homeLeaderboardTitle,
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    color: p.ink1,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  AppLocalizations.of(context).homeLeaderboardSubtitle,
+                                  style: TextStyle(fontSize: 13, color: p.ink3),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(CupertinoIcons.chevron_right, size: 16, color: p.ink3),
                         ],
                       ),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: AppColors.coral.withValues(alpha: 0.2),
-                      ),
                     ),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 40,
-                          height: 40,
-                          decoration: BoxDecoration(
-                            color: AppColors.coral.withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Icon(
-                            CupertinoIcons.flame_fill,
-                            color: AppColors.coral,
-                            size: 20,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                AppLocalizations.of(context).homeLeaderboardTitle,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: isDark
-                                      ? AppColors.darkText
-                                      : AppColors.lightText,
-                                ),
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                AppLocalizations.of(context).homeLeaderboardSubtitle,
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: isDark
-                                      ? AppColors.darkTextTertiary
-                                      : AppColors.lightTextTertiary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Icon(
-                          CupertinoIcons.chevron_right,
-                          size: 16,
-                          color: isDark
-                              ? AppColors.darkTextTertiary
-                              : AppColors.lightTextTertiary,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                  );
+                }),
               ),
             ),
           ),
@@ -957,7 +927,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
 
-          // ── Daily Missions Card ──
+          // ── Daily Missions Card — pastel lilac ──
           SliverToBoxAdapter(
             child: _animated(
               6,
@@ -967,19 +937,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   data: (gamState) {
                     final missions = gamState.dailyMissions;
                     if (missions.isEmpty) return const SizedBox.shrink();
+                    final p = PastelPalette.of(context);
                     return Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: isDark
-                            ? AppColors.darkCard
-                            : theme.colorScheme.surface,
+                        color: p.card,
                         borderRadius: BorderRadius.circular(20),
-                        boxShadow: isDark
+                        border: Border.all(color: p.line),
+                        boxShadow: p.isDark
                             ? null
                             : [
                                 BoxShadow(
-                                  color:
-                                      Colors.black.withValues(alpha: 0.05),
+                                  color: Colors.black.withValues(alpha: 0.05),
                                   blurRadius: 12,
                                   offset: const Offset(0, 3),
                                 ),
@@ -990,9 +959,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.track_changes,
-                                  size: 20,
-                                  color: AppColors.accent),
+                              Icon(Icons.track_changes, size: 20, color: p.lilac.deep),
                               const SizedBox(width: 8),
                               Text(
                                 AppLocalizations.of(context).homeDailyMissions,
@@ -1000,7 +967,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                   fontSize: 17,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: -0.3,
-                                  color: theme.colorScheme.onSurface,
+                                  color: p.ink1,
                                 ),
                               ),
                               const Spacer(),
@@ -1009,7 +976,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
-                                  color: AppColors.accent,
+                                  color: p.lilac.deep,
                                 ),
                               ),
                             ],
@@ -1050,22 +1017,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                 CupertinoIcons.gift_fill,
                             };
                             return Padding(
-                              padding:
-                                  const EdgeInsets.only(bottom: 10),
+                              padding: const EdgeInsets.only(bottom: 10),
                               child: Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   color: mission.isCompleted
-                                      ? AppColors.healthGreen
-                                          .withValues(alpha: 0.08)
-                                      : (isDark
-                                          ? Colors.white
-                                              .withValues(alpha: 0.04)
-                                          : Colors.black
-                                              .withValues(
-                                                  alpha: 0.02)),
-                                  borderRadius:
-                                      BorderRadius.circular(14),
+                                      ? p.mint.base.withValues(alpha: 0.6)
+                                      : p.line2,
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                                 child: Row(
                                   children: [
@@ -1074,66 +1033,46 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                       height: 34,
                                       decoration: BoxDecoration(
                                         color: mission.isCompleted
-                                            ? AppColors.healthGreen
-                                                .withValues(
-                                                    alpha: 0.15)
-                                            : AppColors.accent
-                                                .withValues(
-                                                    alpha: 0.10),
-                                        borderRadius:
-                                            BorderRadius.circular(
-                                                10),
+                                            ? p.mint.base
+                                            : p.lilac.base,
+                                        borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Icon(
                                         mission.isCompleted
-                                            ? CupertinoIcons
-                                                .checkmark_alt
+                                            ? CupertinoIcons.checkmark_alt
                                             : iconData,
                                         size: 16,
                                         color: mission.isCompleted
-                                            ? AppColors.healthGreen
-                                            : AppColors.accent,
+                                            ? p.mint.deep
+                                            : p.lilac.deep,
                                       ),
                                     ),
                                     const SizedBox(width: 10),
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment
-                                                .start,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             AppLocalizations.of(context).missionTitle(mission.titleKey),
                                             style: TextStyle(
                                               fontSize: 14,
-                                              fontWeight:
-                                                  FontWeight.w600,
+                                              fontWeight: FontWeight.w600,
                                               letterSpacing: -0.2,
-                                              color: mission
-                                                      .isCompleted
-                                                  ? AppColors
-                                                      .healthGreen
-                                                  : theme
-                                                      .colorScheme
-                                                      .onSurface,
-                                              decoration: mission
-                                                      .isCompleted
-                                                  ? TextDecoration
-                                                      .lineThrough
+                                              color: mission.isCompleted
+                                                  ? p.mint.deep
+                                                  : p.ink1,
+                                              decoration: mission.isCompleted
+                                                  ? TextDecoration.lineThrough
                                                   : null,
                                             ),
                                           ),
                                           const SizedBox(height: 5),
                                           ClipRRect(
-                                            borderRadius:
-                                                BorderRadius
-                                                    .circular(3),
-                                            child:
-                                                LinearProgressIndicator(
-                                              value:
-                                                  mission.progress,
+                                            borderRadius: BorderRadius.circular(3),
+                                            child: LinearProgressIndicator(
+                                              value: mission.progress,
                                               minHeight: 5,
-                                              backgroundColor: isDark
+                                              backgroundColor: p.isDark
                                                   ? Colors.white
                                                       .withValues(
                                                           alpha:
@@ -1143,13 +1082,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                                           alpha:
                                                               0.06),
                                               valueColor:
-                                                  AlwaysStoppedAnimation<
-                                                      Color>(
+                                                  AlwaysStoppedAnimation<Color>(
                                                 mission.isCompleted
-                                                    ? AppColors
-                                                        .healthGreen
-                                                    : AppColors
-                                                        .accent,
+                                                    ? p.mint.deep
+                                                    : p.lilac.deep,
                                               ),
                                             ),
                                           ),
@@ -1158,21 +1094,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                     ),
                                     const SizedBox(width: 10),
                                     Container(
-                                      padding:
-                                          const EdgeInsets.symmetric(
+                                      padding: const EdgeInsets.symmetric(
                                         horizontal: 8,
                                         vertical: 4,
                                       ),
                                       decoration: BoxDecoration(
                                         color: mission.isCompleted
-                                            ? AppColors.healthGreen
-                                                .withValues(
-                                                    alpha: 0.12)
-                                            : AppColors.accent
-                                                .withValues(
-                                                    alpha: 0.08),
-                                        borderRadius:
-                                            BorderRadius.circular(8),
+                                            ? p.mint.base
+                                            : p.lilac.base,
+                                        borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
                                         '+${mission.xpReward} XP',
@@ -1180,8 +1110,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                           fontSize: 11,
                                           fontWeight: FontWeight.w700,
                                           color: mission.isCompleted
-                                              ? AppColors.healthGreen
-                                              : AppColors.accent,
+                                              ? p.mint.deep
+                                              : p.lilac.deep,
                                           letterSpacing: -0.2,
                                         ),
                                       ),
@@ -1202,92 +1132,93 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
 
-          // ── Reports Card with shimmer effect ──
+          // ── Reports Card — pastel mint ──
           SliverToBoxAdapter(
             child: _animated(
               7,
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-                child: GestureDetector(
-                  onTap: () {
-                    Haptics.light();
-                    context.push('/reports');
-                  },
-                  child: AnimatedBuilder(
-                    animation: _reportsShimmerController,
-                    builder: (context, child) {
-                      final shimmerT = _reportsShimmerController.value;
-                      return Container(
-                        decoration: BoxDecoration(
-                          color: isDark ? AppColors.darkCard : AppColors.lightCard,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: isDark
-                              ? null
-                              : [
-                                  BoxShadow(
-                                    color:
-                                        Colors.black.withValues(alpha: 0.05),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: Stack(
-                          children: [
-                            // Shimmer gradient overlay
-                            Positioned.fill(
-                              child: Opacity(
-                                opacity: 0.06,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment(-1.0 + shimmerT * 3.0, -0.3),
-                                      end: Alignment(-0.5 + shimmerT * 3.0, 0.3),
-                                      colors: [
-                                        Colors.transparent,
-                                        AppColors.accent,
-                                        Colors.transparent,
-                                      ],
-                                      stops: const [0.0, 0.5, 1.0],
+                child: Builder(builder: (context) {
+                  final p = PastelPalette.of(context);
+                  return GestureDetector(
+                    onTap: () {
+                      Haptics.light();
+                      context.push('/reports');
+                    },
+                    child: AnimatedBuilder(
+                      animation: _reportsShimmerController,
+                      builder: (context, child) {
+                        final shimmerT = _reportsShimmerController.value;
+                        return Container(
+                          decoration: BoxDecoration(
+                            color: p.card,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: p.line),
+                            boxShadow: p.isDark
+                                ? null
+                                : [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.05),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: Stack(
+                            children: [
+                              // Shimmer gradient overlay
+                              Positioned.fill(
+                                child: Opacity(
+                                  opacity: 0.06,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment(-1.0 + shimmerT * 3.0, -0.3),
+                                        end: Alignment(-0.5 + shimmerT * 3.0, 0.3),
+                                        colors: [
+                                          Colors.transparent,
+                                          p.mint.deep,
+                                          Colors.transparent,
+                                        ],
+                                        stops: const [0.0, 0.5, 1.0],
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                            Row(
-                              children: [
-                                Container(
-                                  width: 4,
-                                  height: 78,
-                                  decoration: const BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                      colors: [AppColors.accent, AppColors.mintGreen],
+                              Row(
+                                children: [
+                                  Container(
+                                    width: 4,
+                                    height: 78,
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [p.mint.deep, p.sky.deep],
+                                      ),
                                     ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 14, horizontal: 12),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: 36,
-                                          height: 36,
-                                          decoration: BoxDecoration(
-                                            color: AppColors.accent
-                                                .withValues(alpha: 0.12),
-                                            borderRadius: BorderRadius.circular(10),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 14, horizontal: 12),
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            width: 36,
+                                            height: 36,
+                                            decoration: BoxDecoration(
+                                              color: p.mint.base,
+                                              borderRadius: BorderRadius.circular(10),
+                                            ),
+                                            child: Icon(
+                                                CupertinoIcons.chart_bar_alt_fill,
+                                                color: p.mint.deep,
+                                                size: 18),
                                           ),
-                                          child: const Icon(
-                                              CupertinoIcons.chart_bar_alt_fill,
-                                              color: AppColors.accent,
-                                              size: 18),
-                                        ),
-                                        const SizedBox(width: 12),
+                                          const SizedBox(width: 12),
                                         Expanded(
                                           child: Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1307,7 +1238,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                                 style: TextStyle(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.w400,
-                                                  color: AppColors.accent.withValues(alpha: 0.7),
+                                                  color: p.mint.deep.withValues(alpha: 0.7),
                                                   letterSpacing: -0.1,
                                                 ),
                                               ),
@@ -1320,15 +1251,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                             vertical: 3,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: AppColors.accent.withValues(alpha: 0.1),
+                                            color: p.mint.base,
                                             borderRadius: BorderRadius.circular(6),
                                           ),
                                           child: Text(
-                                            'NEW',
+                                            'NOU',
                                             style: TextStyle(
                                               fontSize: 10,
                                               fontWeight: FontWeight.w700,
-                                              color: AppColors.accent,
+                                              color: p.mint.deep,
                                               letterSpacing: 0.5,
                                             ),
                                           ),
@@ -1337,9 +1268,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                         Icon(
                                           CupertinoIcons.chevron_right,
                                           size: 16,
-                                          color: isDark
-                                              ? AppColors.darkTextSecondary
-                                              : AppColors.lightTextSecondary,
+                                          color: p.ink3,
                                         ),
                                       ],
                                     ),
@@ -1352,10 +1281,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       );
                     },
                   ),
-                ),
-              ),
+                );
+              }),
             ),
           ),
+        ),
 
           // ── Section title — Today's meals ──
           SliverToBoxAdapter(
@@ -1384,11 +1314,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                         vertical: 7,
                       ),
                       decoration: BoxDecoration(
-                        gradient: AppColors.accentGradient,
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0xFF5A6080), Color(0xFF4C516C), Color(0xFF3D4158)],
+                        ),
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.accent.withValues(alpha: 0.3),
+                            color: const Color(0xFF4C516C).withValues(alpha: 0.35),
                             blurRadius: 8,
                             offset: const Offset(0, 2),
                           ),
@@ -1397,11 +1331,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
-                            CupertinoIcons.plus,
-                            size: 14,
-                            color: Colors.white,
-                          ),
+                          const Icon(CupertinoIcons.plus, size: 14, color: Colors.white),
                           const SizedBox(width: 4),
                           Text(
                             AppLocalizations.of(context).homeAdd,

@@ -123,10 +123,14 @@ class _CameraFABState extends ConsumerState<_CameraFAB>
               height: 64,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: AppColors.accentGradient,
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF5A6080), Color(0xFF4C516C), Color(0xFF3D4158)],
+                ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.accent
+                    color: const Color(0xFF4C516C)
                         .withValues(alpha: _glowAnimation.value),
                     blurRadius: 20,
                     spreadRadius: 2,

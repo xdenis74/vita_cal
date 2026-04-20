@@ -825,15 +825,23 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 6),
-                  // Author name
-                  Text(
-                    '${AppLocalizations.of(context).recipeByAuthor} ${recipe.authorName}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.white.withValues(alpha: 0.7),
-                      fontWeight: FontWeight.w500,
-                      letterSpacing: -0.1,
+                  const SizedBox(height: 8),
+                  // Author pill
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                    ),
+                    child: Text(
+                      '${AppLocalizations.of(context).recipeByAuthor} ${recipe.authorName}',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: -0.1,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 10),
