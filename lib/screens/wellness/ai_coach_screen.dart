@@ -10,6 +10,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/providers/providers.dart';
+import 'package:vita_cal/providers/subscription_provider.dart';
+import 'package:vita_cal/services/revenue_cat_service.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 
 // ── Data model ──
@@ -19,11 +21,8 @@ class _ChatMessage {
   final bool isUser;
   final DateTime timestamp;
 
-  _ChatMessage({
-    required this.text,
-    required this.isUser,
-    DateTime? timestamp,
-  }) : timestamp = timestamp ?? DateTime.now();
+  _ChatMessage({required this.text, required this.isUser, DateTime? timestamp})
+    : timestamp = timestamp ?? DateTime.now();
 }
 
 // ── Screen ──
@@ -101,10 +100,12 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _messages.add(_ChatMessage(
-          text: AppLocalizations.of(context).aiCoachError,
-          isUser: false,
-        ));
+        _messages.add(
+          _ChatMessage(
+            text: AppLocalizations.of(context).aiCoachError,
+            isUser: false,
+          ),
+        );
         _isLoading = false;
       });
       Haptics.error();
@@ -122,13 +123,15 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
     final meals = ref.read(todayMealsProvider).valueOrNull ?? [];
 
     final recentMeals = meals
-        .map((m) => {
-              'type': m.mealType,
-              'calories': m.totalCalories,
-              'protein': m.totalProtein,
-              'carbs': m.totalCarbs,
-              'fat': m.totalFat,
-            })
+        .map(
+          (m) => {
+            'type': m.mealType,
+            'calories': m.totalCalories,
+            'protein': m.totalProtein,
+            'carbs': m.totalCarbs,
+            'fat': m.totalFat,
+          },
+        )
         .toList();
 
     final body = {
@@ -146,10 +149,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
     };
 
     try {
-      final response = await supabase.functions.invoke(
-        'ai-coach',
-        body: body,
-      );
+      final response = await supabase.functions.invoke('ai-coach', body: body);
 
       if (response.status != 200) {
         throw Exception('Edge function returned ${response.status}');
@@ -157,16 +157,18 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
 
       final data = response.data;
       if (data is Map<String, dynamic>) {
-        return data['reply'] as String? ??
-            'Could not generate a response.';
+        return data['reply'] as String? ?? 'Could not generate a response.';
       }
       final decoded = jsonDecode(data.toString());
-      return decoded['reply'] as String? ??
-          'Could not generate a response.';
+      return decoded['reply'] as String? ?? 'Could not generate a response.';
     } catch (e) {
       // Fallback: provide a helpful offline response
-      return _generateFallbackResponse(message, todayCals,
-          profile?.dailyCalorieTarget ?? 2000, recentMeals);
+      return _generateFallbackResponse(
+        message,
+        todayCals,
+        profile?.dailyCalorieTarget ?? 2000,
+        recentMeals,
+      );
     }
   }
 
@@ -182,36 +184,36 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
     if (q.contains('cina') || q.contains('seara')) {
       if (remaining > 400) {
         return 'Mai ai $remaining kcal disponibile azi. '
-            'Pentru cina, iti recomand o portie de peste la gratar '
-            'cu legume la abur si o salata verde. '
-            'Aceasta combinatie iti ofera proteine de calitate si fibre.';
+            'Pentru cină, îți recomand o porție de pește la grătar '
+            'cu legume la abur și o salată verde. '
+            'Această combinație îți oferă proteine de calitate și fibre.';
       }
       return 'Ai deja $todayCalories kcal azi din $target. '
-          'Pentru cina, alege ceva usor: o supa de legume '
-          'sau o salata cu piept de pui la gratar.';
+          'Pentru cină, alege ceva ușor: o supă de legume '
+          'sau o salată cu piept de pui la grătar.';
     }
 
     if (q.contains('sanatos') || q.contains('sanatat')) {
-      return 'Cateva sfaturi pentru o alimentatie mai sanatoasa:\n\n'
-          '1. Mananca cel putin 5 portii de fructe si legume pe zi\n'
-          '2. Alege cereale integrale in loc de cele rafinate\n'
-          '3. Bea minim 2 litri de apa pe zi\n'
-          '4. Limiteaza zaharurile adaugate\n'
-          '5. Include proteine la fiecare masa';
+      return 'Câteva sfaturi pentru o alimentație mai sănătoasă:\n\n'
+          '1. Mănâncă cel puțin 5 porții de fructe și legume pe zi\n'
+          '2. Alege cereale integrale în loc de cele rafinate\n'
+          '3. Bea minim 2 litri de apă pe zi\n'
+          '4. Limitează zaharurile adăugate\n'
+          '5. Include proteine la fiecare masă';
     }
 
     if (q.contains('saptamana') || q.contains('analiz')) {
       final mealCount = meals.length;
       return 'Azi ai logat $mealCount mese, '
-          'totalizand $todayCalories kcal din $target tinta. '
-          '${remaining > 0 ? "Mai ai $remaining kcal disponibile." : "Ai depasit tinta cu ${-remaining} kcal."}\n\n'
-          'Sfat: Incearca sa loghezi toate mesele pentru o analiza mai precisa.';
+          'totalizând $todayCalories kcal din $target țintă. '
+          '${remaining > 0 ? "Mai ai $remaining kcal disponibile." : "Ai depășit ținta cu ${-remaining} kcal."}\n\n'
+          'Sfat: Încearcă să loghezi toate mesele pentru o analiză mai precisă.';
     }
 
     return 'Ai consumat $todayCalories kcal din $target azi. '
-        '${remaining > 0 ? "Mai ai $remaining kcal disponibile." : "Ai depasit tinta cu ${-remaining} kcal."}\n\n'
-        'Intreaba-ma orice despre nutritie, '
-        'si iti voi oferi sfaturi personalizate!';
+        '${remaining > 0 ? "Mai ai $remaining kcal disponibile." : "Ai depășit ținta cu ${-remaining} kcal."}\n\n'
+        'Întreabă-mă orice despre nutriție '
+        'și îți voi oferi sfaturi personalizate!';
   }
 
   void _scrollToBottom() {
@@ -229,6 +231,9 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final isPremium =
+        ref.watch(subscriptionProvider).valueOrNull?.isPremium ?? false;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -239,10 +244,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
         leading: CupertinoButton(
           padding: EdgeInsets.zero,
           onPressed: () => context.pop(),
-          child: Icon(
-            CupertinoIcons.back,
-            color: theme.colorScheme.onSurface,
-          ),
+          child: Icon(CupertinoIcons.back, color: theme.colorScheme.onSurface),
         ),
         title: Row(
           mainAxisSize: MainAxisSize.min,
@@ -262,7 +264,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
             const SizedBox(width: 10),
             Text(
               'AI Coach',
-              style: GoogleFonts.dmSerifDisplay(
+              style: GoogleFonts.instrumentSerif(
                 fontSize: 22,
                 fontWeight: FontWeight.w400,
                 color: theme.colorScheme.onSurface,
@@ -272,233 +274,26 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
         ),
         centerTitle: true,
       ),
-      body: _buildComingSoon(theme),
-    );
-  }
-
-  // ── Coming soon state ──
-
-  Widget _buildComingSoon(ThemeData theme) {
-    // Claude Design AI Coach hero card — premium entry point
-    final isRo = Localizations.localeOf(context).languageCode == 'ro';
-    final suggestions = isRo
-        ? ['Ce mănânc la cină?', 'Idei snack 200 kcal', 'Analizează ziua']
-        : [
-            'What should I eat for dinner?',
-            'Snack ideas under 200 kcal',
-            'Analyze my day'
-          ];
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
-      physics: const BouncingScrollPhysics(),
-      children: [
-        // ── Coach hero (Claude Design: dark gradient with glow) ──
-        Container(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color(0xFF2A2824), Color(0xFF4A3A6A)],
-            ),
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF4A3A6A).withValues(alpha: 0.28),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Stack(
-            clipBehavior: Clip.none,
+      body: Stack(
+        children: [
+          Column(
             children: [
-              // Decorative glow top-right
-              Positioned(
-                top: -40,
-                right: -40,
-                child: Container(
-                  width: 160,
-                  height: 160,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        const Color(0xFFDDD2E9).withValues(alpha: 0.3),
-                        Colors.transparent,
-                      ],
-                    ),
-                  ),
-                ),
+              Expanded(
+                child: _messages.isEmpty
+                    ? _buildEmptyState(theme, isDark)
+                    : _buildMessagesList(theme, isDark),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Coach identity row
-                  Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        alignment: Alignment.center,
-                        child: const Icon(
-                          Icons.auto_awesome,
-                          size: 18,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Coach Calora',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                              letterSpacing: -0.1,
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Container(
-                                width: 6,
-                                height: 6,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFFA3E635),
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 5),
-                              Text(
-                                isRo
-                                    ? 'Activ · răspuns instant'
-                                    : 'Active · instant reply',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: Colors.white.withValues(alpha: 0.55),
-                                  letterSpacing: -0.05,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  // Quote/tip in Instrument Serif
-                  Text.rich(
-                    TextSpan(
-                      style: GoogleFonts.instrumentSerif(
-                        fontSize: 22,
-                        color: Colors.white,
-                        height: 1.25,
-                        letterSpacing: -0.2,
-                      ),
-                      children: isRo
-                          ? const [
-                              TextSpan(text: '„Astăzi ai nevoie de '),
-                              TextSpan(
-                                text: 'mai multe proteine',
-                                style: TextStyle(fontStyle: FontStyle.italic),
-                              ),
-                              TextSpan(
-                                  text:
-                                      '. Încearcă un iaurt grecesc cu nuci?"'),
-                            ]
-                          : const [
-                              TextSpan(text: '„You need '),
-                              TextSpan(
-                                text: 'more protein',
-                                style: TextStyle(fontStyle: FontStyle.italic),
-                              ),
-                              TextSpan(
-                                  text:
-                                      ' today. Try greek yogurt with nuts?"'),
-                            ],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  // Suggestion chips
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: suggestions
-                        .map((q) => GestureDetector(
-                              onTap: () => _sendMessage(q),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 7),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(999),
-                                  border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.18),
-                                  ),
-                                ),
-                                child: Text(
-                                  q,
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.white,
-                                    letterSpacing: -0.1,
-                                  ),
-                                ),
-                              ),
-                            ))
-                        .toList(),
-                  ),
-                  const SizedBox(height: 14),
-                  // Inline "ask anything" input
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.08),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.1),
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            isRo
-                                ? 'Întreabă orice despre nutriție...'
-                                : 'Ask anything about nutrition...',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: Colors.white.withValues(alpha: 0.85),
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          Icons.mic,
-                          size: 16,
-                          color: Colors.white.withValues(alpha: 0.6),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+              if (isPremium) _buildInputArea(theme, isDark),
             ],
           ),
-        ),
-      ],
+          if (!isPremium) _buildPremiumGate(theme, isDark),
+        ],
+      ),
     );
   }
 
   // ── Empty state with suggestions ──
 
-  // ignore: unused_element
   Widget _buildEmptyState(ThemeData theme, bool isDark) {
     final l10n = AppLocalizations.of(context);
     final suggestions = _suggestions(l10n);
@@ -527,7 +322,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
               const SizedBox(height: 20),
               Text(
                 l10n.aiCoachEmptyTitle,
-                style: GoogleFonts.dmSerifDisplay(
+                style: GoogleFonts.instrumentSerif(
                   fontSize: 24,
                   fontWeight: FontWeight.w400,
                   color: theme.colorScheme.onSurface,
@@ -565,7 +360,6 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
 
   // ── Messages list ──
 
-  // ignore: unused_element
   Widget _buildMessagesList(ThemeData theme, bool isDark) {
     return ListView.builder(
       controller: _scrollController,
@@ -576,10 +370,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
           return _buildTypingIndicator(theme, isDark);
         }
         final msg = _messages[index];
-        return _MessageBubble(
-          message: msg,
-          isDark: isDark,
-        );
+        return _MessageBubble(message: msg, isDark: isDark);
       },
     );
   }
@@ -650,7 +441,6 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
 
   // ── Input area ──
 
-  // ignore: unused_element
   Widget _buildInputArea(ThemeData theme, bool isDark) {
     return Container(
       padding: EdgeInsets.only(
@@ -693,8 +483,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
                   hintText: AppLocalizations.of(context).aiCoachHint,
                   hintStyle: TextStyle(
                     fontSize: 16,
-                    color:
-                        theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
                   ),
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(
@@ -737,15 +526,15 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
 
   // ── Premium gate ──
 
-  // ignore: unused_element
   Widget _buildPremiumGate(ThemeData theme, bool isDark) {
     return Positioned.fill(
       child: ClipRect(
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
           child: Container(
-            color: (isDark ? Colors.black : Colors.white)
-                .withValues(alpha: 0.6),
+            color: (isDark ? Colors.black : Colors.white).withValues(
+              alpha: 0.6,
+            ),
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -766,7 +555,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
                   const SizedBox(height: 16),
                   Text(
                     AppLocalizations.of(context).aiCoachPremiumTitle,
-                    style: GoogleFonts.dmSerifDisplay(
+                    style: GoogleFonts.instrumentSerif(
                       fontSize: 24,
                       color: theme.colorScheme.onSurface,
                     ),
@@ -777,17 +566,20 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
-                      color:
-                          theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
                       height: 1.4,
                     ),
                   ),
                   const SizedBox(height: 24),
                   CupertinoButton(
                     padding: EdgeInsets.zero,
-                    onPressed: () {
+                    onPressed: () async {
                       Haptics.light();
-                      context.push('/paywall');
+                      if (RevenueCatService.isInitialized) {
+                        await RevenueCatService.presentPaywall();
+                      } else {
+                        context.push('/paywall');
+                      }
                     },
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -825,10 +617,7 @@ class _MessageBubble extends StatelessWidget {
   final _ChatMessage message;
   final bool isDark;
 
-  const _MessageBubble({
-    required this.message,
-    required this.isDark,
-  });
+  const _MessageBubble({required this.message, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
@@ -844,8 +633,10 @@ class _MessageBubble extends StatelessWidget {
             const SizedBox(width: 48),
             Flexible(
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   gradient: AppColors.accentGradient,
                   borderRadius: const BorderRadius.only(
@@ -893,8 +684,7 @@ class _MessageBubble extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color:
-                        theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
                     letterSpacing: -0.2,
                   ),
                 ),
@@ -921,7 +711,9 @@ class _MessageBubble extends StatelessWidget {
               Flexible(
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 12),
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: isDark
                         ? AppColors.darkSurface
