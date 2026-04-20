@@ -14,6 +14,9 @@ import 'package:vita_cal/core/utils/longevity_calculator.dart';
 import 'package:vita_cal/core/utils/calorie_calculator.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/core/utils/l10n_helpers.dart';
+import 'package:vita_cal/core/theme/pastel_palette.dart';
+import 'package:vita_cal/widgets/design/calora_widgets.dart';
+import 'package:vita_cal/widgets/design/score_ring.dart';
 
 class WellnessScreen extends ConsumerStatefulWidget {
   const WellnessScreen({super.key});
@@ -109,11 +112,33 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
                     longevityAsync.valueOrNull ?? LongevityResult.empty;
 
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 8),
+                      // Header: mono kicker + Instrument Serif title
+                      Builder(builder: (context) {
+                        final p = PastelPalette.of(context);
+                        final isRo = Localizations.localeOf(context).languageCode == 'ro';
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            MonoKicker(isRo ? 'Longevitate' : 'Longevity', color: p.ink3),
+                            const SizedBox(height: 4),
+                            Text(
+                              l10n.navWellness,
+                              style: GoogleFonts.instrumentSerif(
+                                fontSize: 34,
+                                color: p.ink1,
+                                height: 1.0,
+                                letterSpacing: -0.6,
+                              ),
+                            ),
+                          ],
+                        );
+                      }),
+                      const SizedBox(height: 20),
 
                       // 1. Longevity Score Hero with 5 categories
                       _staggeredEntry(
@@ -1319,72 +1344,289 @@ class _BuildingScoreCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final progress = daysWithData / 7.0;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: AppColors.accentGradient,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.accent.withValues(alpha: 0.35),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Column(
+    final daysNeeded = 7;
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final weekday = DateTime.now().weekday - 1; // 0=Mon .. 6=Sun
+    return _ClaudeWellnessHero(
+      building: true,
+      daysLogged: daysWithData,
+      daysNeeded: daysNeeded,
+      weekdayToday: weekday,
+      streak: List.generate(7, (i) => i < daysWithData),
+      rightBuilder: (_) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.auto_awesome, size: 40, color: Colors.white70),
-          const SizedBox(height: 16),
-          Text(
-            l10n.wellnessBuildingScore,
-            style: const TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-              letterSpacing: -0.5,
+          RichText(
+            text: TextSpan(
+              style: GoogleFonts.instrumentSerif(
+                fontSize: 22,
+                color: Colors.white,
+                height: 1.1,
+                letterSpacing: -0.3,
+              ),
+              children: [
+                TextSpan(text: isRo ? 'Se construiește\nscorul ' : 'Building\nyour '),
+                TextSpan(
+                  text: isRo ? 'tău' : 'score',
+                  style: const TextStyle(fontStyle: FontStyle.italic),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            l10n.wellnessBuildingScoreDesc(daysWithData),
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white.withValues(alpha: 0.7),
-              letterSpacing: -0.2,
+          RichText(
+            text: TextSpan(
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.white.withValues(alpha: 0.65),
+                height: 1.45,
+              ),
+              children: [
+                TextSpan(text: isRo ? 'Încă ' : 'Log '),
+                TextSpan(
+                  text: '${daysNeeded - daysWithData} ${isRo ? 'zile' : 'days'}',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                TextSpan(
+                    text: isRo
+                        ? ' de logat pentru a debloca.'
+                        : ' more to unlock.'),
+              ],
             ),
           ),
-          const SizedBox(height: 20),
-          // Progress bar
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: progress),
-              duration: const Duration(milliseconds: 1500),
-              curve: Curves.easeOutCubic,
-              builder: (context, value, _) {
-                return LinearProgressIndicator(
-                  value: value,
-                  minHeight: 10,
-                  backgroundColor: Colors.white.withValues(alpha: 0.15),
-                  valueColor: const AlwaysStoppedAnimation<Color>(
-                      Color(0xFF4ECDC4)),
-                );
-              },
+        ],
+      ),
+    );
+  }
+}
+
+/// Claude Design wellness hero — dark gradient with radial ScoreRing,
+/// right-side message, and week dots at bottom.
+class _ClaudeWellnessHero extends StatelessWidget {
+  final bool building;
+  final int daysLogged;
+  final int daysNeeded;
+  final int weekdayToday;
+  final List<bool> streak;
+  final Widget Function(BuildContext) rightBuilder;
+
+  const _ClaudeWellnessHero({
+    required this.building,
+    required this.daysLogged,
+    required this.daysNeeded,
+    required this.weekdayToday,
+    required this.streak,
+    required this.rightBuilder,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final dayLabels = isRo
+        ? ['L', 'Ma', 'Mi', 'J', 'V', 'S', 'D']
+        : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(22),
+      child: Stack(
+        children: [
+          // Gradient bg
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: building
+                      ? const [
+                          Color(0xFF2E3248),
+                          Color(0xFF3A3E58),
+                          Color(0xFF4A3F52),
+                        ]
+                      : const [
+                          Color(0xFF1E2032),
+                          Color(0xFF2C2E44),
+                          Color(0xFF3A3540),
+                        ],
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: 10),
-          Text(
-            '$daysWithData / 7',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Colors.white.withValues(alpha: 0.8),
+          // Subtle radial glows
+          Positioned.fill(
+            child: IgnorePointer(
+              child: Stack(
+                children: [
+                  Positioned(
+                    top: -60,
+                    right: -40,
+                    child: Container(
+                      width: 180,
+                      height: 180,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            const Color(0xFFFFDCB4).withValues(alpha: 0.18),
+                            Colors.transparent,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: -60,
+                    left: -40,
+                    child: Container(
+                      width: 200,
+                      height: 200,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            const Color(0xFF8A77B5).withValues(alpha: 0.22),
+                            Colors.transparent,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // Content
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 26, 22, 22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Label row
+                Row(
+                  children: [
+                    Container(
+                      width: 22,
+                      height: 22,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Colors.white.withValues(alpha: 0.22),
+                            Colors.white.withValues(alpha: 0.06),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(7),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.1),
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.auto_awesome,
+                        size: 12,
+                        color: Colors.white.withValues(alpha: 0.85),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      isRo ? 'SCOR DE LONGEVITATE' : 'LONGEVITY SCORE',
+                      style: GoogleFonts.jetBrainsMono(
+                        fontSize: 10,
+                        letterSpacing: 1.6,
+                        color: Colors.white.withValues(alpha: 0.6),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 22),
+                // Ring + right content
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    ScoreRing(
+                      value: daysLogged,
+                      max: daysNeeded,
+                      building: building,
+                      size: 124,
+                    ),
+                    const SizedBox(width: 20),
+                    Expanded(child: rightBuilder(context)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                // Divider
+                Container(
+                  height: 1,
+                  color: Colors.white.withValues(alpha: 0.08),
+                ),
+                const SizedBox(height: 18),
+                // Week dots
+                Row(
+                  children: List.generate(7, (i) {
+                    final isToday = i == weekdayToday;
+                    final logged = i < streak.length && streak[i];
+                    return Expanded(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 26,
+                            height: 26,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: logged
+                                  ? const Color(0xFFB8E0C3)
+                                  : Colors.transparent,
+                              border: logged
+                                  ? null
+                                  : Border.all(
+                                      color: isToday
+                                          ? Colors.white.withValues(alpha: 0.5)
+                                          : Colors.white.withValues(alpha: 0.2),
+                                      width: isToday ? 1.5 : 1,
+                                      style: isToday
+                                          ? BorderStyle.solid
+                                          : BorderStyle.solid,
+                                    ),
+                            ),
+                            alignment: Alignment.center,
+                            child: logged
+                                ? const Icon(
+                                    Icons.check,
+                                    size: 12,
+                                    color: Color(0xFF1F3D29),
+                                  )
+                                : (isToday
+                                    ? Container(
+                                        width: 5,
+                                        height: 5,
+                                        decoration: const BoxDecoration(
+                                          color: Colors.white,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      )
+                                    : const SizedBox.shrink()),
+                          ),
+                          const SizedBox(height: 5),
+                          Text(
+                            dayLabels[i],
+                            style: GoogleFonts.jetBrainsMono(
+                              fontSize: 9,
+                              color: Colors.white.withValues(alpha: 0.45),
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+                ),
+              ],
             ),
           ),
         ],
@@ -1403,10 +1645,8 @@ class _ConnectHealthCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
-
+    final p = PastelPalette.of(context);
     return GestureDetector(
       onTap: () {
         Haptics.medium();
@@ -1415,12 +1655,10 @@ class _ConnectHealthCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isDark
-              ? const Color(0xFFE57373).withValues(alpha: 0.08)
-              : const Color(0xFFE57373).withValues(alpha: 0.06),
-          borderRadius: BorderRadius.circular(16),
+          color: p.blush.base.withValues(alpha: p.isDark ? 0.6 : 0.5),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: const Color(0xFFE57373).withValues(alpha: 0.2),
+            color: p.blush.deep.withValues(alpha: 0.2),
             width: 1,
           ),
         ),
@@ -1430,13 +1668,13 @@ class _ConnectHealthCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: const Color(0xFFE57373).withValues(alpha: 0.15),
+                color: p.blush.base.withValues(alpha: 0.9),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.favorite,
                 size: 20,
-                color: Color(0xFFE57373),
+                color: p.blush.deep,
               ),
             ),
             const SizedBox(width: 14),
@@ -1449,7 +1687,7 @@ class _ConnectHealthCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: theme.colorScheme.onSurface,
+                      color: p.ink1,
                       letterSpacing: -0.3,
                     ),
                   ),
@@ -1458,7 +1696,7 @@ class _ConnectHealthCard extends StatelessWidget {
                     l10n.wellnessConnectAppleHealthDesc,
                     style: TextStyle(
                       fontSize: 12,
-                      color: theme.textTheme.bodySmall?.color,
+                      color: p.ink2,
                       letterSpacing: -0.1,
                     ),
                   ),
@@ -1468,7 +1706,7 @@ class _ConnectHealthCard extends StatelessWidget {
             Icon(
               CupertinoIcons.chevron_right,
               size: 16,
-              color: theme.textTheme.bodySmall?.color,
+              color: p.ink3,
             ),
           ],
         ),

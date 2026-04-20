@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/providers/providers.dart';
 import 'package:vita_cal/models/recipe.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
@@ -312,17 +313,24 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                 fit: StackFit.expand,
                 children: [
                   if (r.photoUrl != null && r.photoUrl!.isNotEmpty)
-                    CachedNetworkImage(
-                      imageUrl: r.photoUrl!,
-                      fit: BoxFit.cover,
-                      memCacheHeight: 800,
-                      memCacheWidth: 800,
-                      fadeInDuration: const Duration(milliseconds: 200),
-                      placeholder: (_, _) => Container(color: AppColors.accentSurface),
-                      errorWidget: (_, _, _) => Container(
-                        color: AppColors.accentSurface,
-                      ),
-                    )
+                    r.photoUrl!.startsWith('assets/')
+                        ? Image.asset(
+                            r.photoUrl!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) =>
+                                Container(color: AppColors.accentSurface),
+                          )
+                        : CachedNetworkImage(
+                            imageUrl: r.photoUrl!,
+                            fit: BoxFit.cover,
+                            memCacheHeight: 800,
+                            memCacheWidth: 800,
+                            fadeInDuration: const Duration(milliseconds: 200),
+                            placeholder: (_, _) => Container(color: AppColors.accentSurface),
+                            errorWidget: (_, _, _) => Container(
+                              color: AppColors.accentSurface,
+                            ),
+                          )
                   else
                     Container(color: AppColors.accentSurface),
                   // Gradient
@@ -348,16 +356,16 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title
+                  // Title — Instrument Serif (Claude Design)
                   Text(
                     r.title,
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.8,
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 32,
+                      height: 1.1,
+                      letterSpacing: -0.5,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
                   // Author + like row
                   Row(
                     children: [
@@ -626,10 +634,11 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(
-        fontSize: 20,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
+      style: GoogleFonts.instrumentSerif(
+        fontSize: 24,
+        color: Theme.of(context).colorScheme.onSurface,
+        height: 1.15,
+        letterSpacing: -0.3,
       ),
     );
   }
@@ -673,19 +682,20 @@ class _InfoBar extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       item.value,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.3,
+                      style: GoogleFonts.instrumentSerif(
+                        fontSize: 20,
+                        height: 1.1,
+                        letterSpacing: -0.2,
                       ),
                     ),
                     Text(
                       item.label,
-                      style: TextStyle(
-                        fontSize: 12,
+                      style: GoogleFonts.jetBrainsMono(
+                        fontSize: 10,
                         color: isDark
                             ? AppColors.darkTextSecondary
                             : AppColors.lightTextSecondary,
+                        letterSpacing: 0.8,
                       ),
                     ),
                   ],
@@ -735,20 +745,22 @@ class _MacroPill extends StatelessWidget {
           children: [
             Text(
               '${grams.toStringAsFixed(0)}g',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
+              style: GoogleFonts.instrumentSerif(
+                fontSize: 22,
                 color: color,
+                height: 1.1,
+                letterSpacing: -0.2,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               label,
-              style: TextStyle(
-                fontSize: 12,
+              style: GoogleFonts.jetBrainsMono(
+                fontSize: 10,
                 color: isDark
                     ? AppColors.darkTextSecondary
                     : AppColors.lightTextSecondary,
+                letterSpacing: 0.8,
               ),
             ),
             const SizedBox(height: 8),

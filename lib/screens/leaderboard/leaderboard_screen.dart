@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/models/leaderboard.dart';
@@ -140,10 +141,10 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
                 children: [
                   Text(
                     l10n.leaderboardTitle,
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.8,
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 34,
+                      height: 1.0,
+                      letterSpacing: -0.6,
                     ),
                   ),
                   const Spacer(),

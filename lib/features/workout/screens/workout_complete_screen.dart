@@ -2,7 +2,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
+import '../workout_colors.dart';
 
 class WorkoutCompleteScreen extends StatefulWidget {
   final String workoutName;
@@ -144,11 +146,12 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final c = WorkoutColors.of(context);
 
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: const Color(0xFF0D0F13),
+        backgroundColor: c.background,
         body: Stack(
           children: [
             // Main content
@@ -226,19 +229,20 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                       children: [
                         Text(
                           l10n.workoutCompleteTitle,
-                          style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
+                          style: GoogleFonts.instrumentSerif(
+                            fontSize: 34,
+                            color: c.primaryText,
+                            height: 1.1,
+                            letterSpacing: -0.5,
                           ),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 8),
                         Text(
                           '${widget.workoutName} · ${l10n.workoutMinutes(int.parse(_formatDuration(widget.duration)))}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
-                            color: Color(0xFF888888),
+                            color: c.tertiaryText,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -264,10 +268,10 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                             child: Container(
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF111318),
+                                color: c.card,
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: const Color(0xFF1E2128),
+                                  color: c.border,
                                   width: 1,
                                 ),
                               ),
@@ -422,6 +426,7 @@ class _AnimatedStatTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final displayValue = valueStr ??
         '${(value! * progress).round()}';
+    final c = WorkoutColors.of(context);
 
     return Expanded(
       child: Column(
@@ -434,20 +439,22 @@ class _AnimatedStatTile extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             '$prefix$displayValue$suffix',
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-              fontFeatures: [FontFeature.tabularFigures()],
+            style: GoogleFonts.instrumentSerif(
+              fontSize: 28,
+              color: c.primaryText,
+              height: 1.1,
+              letterSpacing: -0.4,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
           Text(
             label,
-            style: const TextStyle(
-              fontSize: 12,
-              color: Color(0xFF888888),
+            style: GoogleFonts.jetBrainsMono(
+              fontSize: 10,
+              color: c.tertiaryText,
+              letterSpacing: 1.2,
             ),
             textAlign: TextAlign.center,
           ),

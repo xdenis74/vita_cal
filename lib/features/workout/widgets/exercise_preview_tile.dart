@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 import '../models/exercise_template.dart';
+import '../workout_colors.dart';
 
 class ExercisePreviewTile extends StatelessWidget {
   final ExerciseTemplate exercise;
@@ -61,6 +62,7 @@ class ExercisePreviewTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final c = WorkoutColors.of(context);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 2),
@@ -106,10 +108,10 @@ class ExercisePreviewTile extends StatelessWidget {
                     children: [
                       Text(
                         _localizedName(context),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: Colors.white,
+                          color: c.primaryText,
                         ),
                       ),
                       const SizedBox(height: 3),
@@ -118,9 +120,9 @@ class ExercisePreviewTile extends StatelessWidget {
                           // Sets x reps
                           Text(
                             _buildDetailsText(l10n),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF777777),
+                              color: c.tertiaryText,
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -131,14 +133,16 @@ class ExercisePreviewTile extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.04),
+                              color: c.isDark
+                                  ? Colors.white.withValues(alpha: 0.04)
+                                  : Colors.black.withValues(alpha: 0.04),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               _equipmentLabel(exercise.equipment, isRo),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 9,
-                                color: Color(0xFF555555),
+                                color: c.quaternaryText,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -175,7 +179,7 @@ class ExercisePreviewTile extends StatelessWidget {
             padding: const EdgeInsets.only(left: 68),
             child: Container(
               height: 1,
-              color: const Color(0xFF1A1D24),
+              color: c.divider,
             ),
           ),
         ],

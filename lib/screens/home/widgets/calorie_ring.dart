@@ -2,8 +2,9 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:vita_cal/core/theme/app_colors.dart';
+import 'package:vita_cal/core/theme/pastel_palette.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 
 class CalorieRing extends StatefulWidget {
@@ -138,16 +139,7 @@ class _CalorieRingState extends State<CalorieRing>
   Widget build(BuildContext context) {
     final remaining = (widget.target - widget.consumed).clamp(0, 999999);
     final formatter = NumberFormat('#,###');
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    // Adaptive text colors
-    final numberColor = isDark ? AppColors.darkText : AppColors.primary;
-    final labelColor = isDark
-        ? AppColors.darkTextSecondary
-        : AppColors.primary.withValues(alpha: 0.65);
-    final subLabelColor = isDark
-        ? AppColors.darkTextTertiary
-        : AppColors.primary.withValues(alpha: 0.45);
+    final p = PastelPalette.of(context);
 
     // Target ratios
     final calorieRatio = _currentCalorieRatio(widget);
@@ -156,11 +148,11 @@ class _CalorieRingState extends State<CalorieRing>
     final carbsRatio = _macroRatio(widget.carbsConsumed, widget.carbsTarget);
     final fatRatio = _macroRatio(widget.fatConsumed, widget.fatTarget);
 
-    // Brighter ring colors for dark mode
-    final calorieColor = isDark ? AppColors.primary400 : AppColors.primary;
-    final proteinColor = isDark ? const Color(0xFF7DB396) : AppColors.protein;
-    final carbsColor = isDark ? const Color(0xFFE8C9A0) : AppColors.carbs;
-    final fatColor = isDark ? const Color(0xFFB09ABF) : AppColors.fat;
+    // Claude Design pastel ring colors — outer to inner
+    final calorieColor = p.ink1; // strong contrast
+    final proteinColor = p.lilac.deep;
+    final carbsColor = p.peach.deep;
+    final fatColor = p.mint.deep;
 
     return AnimatedBuilder(
       animation: Listenable.merge(_controllers),
@@ -184,37 +176,39 @@ class _CalorieRingState extends State<CalorieRing>
                   fatColor: fatColor,
                 ),
               ),
-              // Center text
+              // Center: Instrument Serif big number
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     formatter.format(remaining),
-                    style: TextStyle(
-                      fontSize: 40,
-                      fontWeight: FontWeight.w700,
-                      color: numberColor,
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 44,
+                      color: p.ink1,
                       height: 1.0,
+                      letterSpacing: -0.8,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   Text(
                     AppLocalizations.of(context).calorieRemaining,
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: labelColor,
+                      color: p.ink2,
                       height: 1.3,
+                      letterSpacing: -0.1,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    AppLocalizations.of(context).calorieOf(formatter.format(widget.target)),
-                    style: TextStyle(
-                      fontSize: 12,
+                    AppLocalizations.of(context)
+                        .calorieOf(formatter.format(widget.target)),
+                    style: GoogleFonts.jetBrainsMono(
+                      fontSize: 10,
                       fontWeight: FontWeight.w400,
-                      color: subLabelColor,
+                      color: p.ink3,
                       height: 1.3,
                     ),
                   ),

@@ -19,6 +19,8 @@ import 'package:vita_cal/models/profile.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/core/utils/l10n_helpers.dart';
 import 'package:vita_cal/providers/theme_provider.dart';
+import 'package:vita_cal/core/theme/pastel_palette.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 String _localizedGoalLabel(AppLocalizations l10n, Goal goal) {
   switch (goal) {
@@ -593,22 +595,25 @@ class _HeaderSectionState extends ConsumerState<_HeaderSection> {
           const SizedBox(height: 14),
           GestureDetector(
             onTap: _showEditNameDialog,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  profile.name,
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.8,
-                    color: theme.colorScheme.onSurface,
+            child: Builder(builder: (context) {
+              final p = PastelPalette.of(context);
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    profile.name,
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 34,
+                      color: p.ink1,
+                      height: 1.0,
+                      letterSpacing: -0.6,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 6),
-                Icon(CupertinoIcons.pencil, size: 18, color: theme.textTheme.bodySmall?.color),
-              ],
-            ),
+                  const SizedBox(width: 8),
+                  Icon(CupertinoIcons.pencil, size: 16, color: p.ink3),
+                ],
+              );
+            }),
           ),
           const SizedBox(height: 6),
           Row(
@@ -1068,11 +1073,11 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             unit != null ? '$value $unit' : value,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.5,
+            style: GoogleFonts.instrumentSerif(
+              fontSize: 22,
               color: theme.colorScheme.onSurface,
+              height: 1.1,
+              letterSpacing: -0.3,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -1154,11 +1159,11 @@ class _AchievementBadgesSection extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
             l10n.profileAchievements,
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.5,
+            style: GoogleFonts.instrumentSerif(
+              fontSize: 24,
               color: theme.colorScheme.onSurface,
+              height: 1.15,
+              letterSpacing: -0.3,
             ),
           ),
         ),
@@ -1267,11 +1272,11 @@ class _WeightChartSection extends StatelessWidget {
       children: [
         Text(
           AppLocalizations.of(context).profileYourWeight,
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.5,
+          style: GoogleFonts.instrumentSerif(
+            fontSize: 24,
             color: theme.colorScheme.onSurface,
+            height: 1.15,
+            letterSpacing: -0.3,
           ),
         ),
         const SizedBox(height: 14),
@@ -1628,11 +1633,11 @@ class _CalorieChartSection extends StatelessWidget {
       children: [
         Text(
           AppLocalizations.of(context).profileWeeklyCalories,
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.5,
+          style: GoogleFonts.instrumentSerif(
+            fontSize: 24,
             color: theme.colorScheme.onSurface,
+            height: 1.15,
+            letterSpacing: -0.3,
           ),
         ),
         const SizedBox(height: 14),
@@ -1757,11 +1762,11 @@ class _SettingsSection extends ConsumerWidget {
       children: [
         Text(
           AppLocalizations.of(context).profileSettings,
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.5,
+          style: GoogleFonts.instrumentSerif(
+            fontSize: 24,
             color: theme.colorScheme.onSurface,
+            height: 1.15,
+            letterSpacing: -0.3,
           ),
         ),
         const SizedBox(height: 14),

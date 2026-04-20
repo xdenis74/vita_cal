@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:vita_cal/core/constants/app_constants.dart';
@@ -21,7 +22,6 @@ import 'package:vita_cal/widgets/mystery_badge_overlay.dart';
 import 'package:vita_cal/services/variable_rewards_service.dart';
 import 'package:vita_cal/providers/gamification_provider.dart';
 import 'package:vita_cal/models/gamification.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AnalysisResultScreen extends ConsumerStatefulWidget {
   final FoodAnalysis analysis;
@@ -277,11 +277,11 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                         padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
                         child: Text(
                           analysis.mealName,
-                          style: TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -0.8,
+                          style: GoogleFonts.instrumentSerif(
+                            fontSize: 32,
                             color: theme.colorScheme.onSurface,
+                            height: 1.1,
+                            letterSpacing: -0.5,
                           ),
                         ),
                       ),
@@ -423,11 +423,11 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                         Expanded(
                           child: Text(
                             AppLocalizations.of(context).analysisModify,
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.5,
+                            style: GoogleFonts.instrumentSerif(
+                              fontSize: 24,
                               color: isDark ? AppColors.darkText : AppColors.lightText,
+                              height: 1.15,
+                              letterSpacing: -0.3,
                             ),
                           ),
                         ),

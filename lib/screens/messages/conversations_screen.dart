@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/providers/providers.dart';
@@ -93,11 +94,11 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
         centerTitle: false,
         title: Text(
           _isRo ? 'Mesaje' : 'Messages',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -0.8,
+          style: GoogleFonts.instrumentSerif(
+            fontSize: 34,
             color: isDark ? AppColors.darkText : AppColors.lightText,
+            height: 1.0,
+            letterSpacing: -0.6,
           ),
         ),
         actions: [

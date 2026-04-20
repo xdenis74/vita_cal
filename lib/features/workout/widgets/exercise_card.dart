@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 import '../providers/workout_provider.dart';
 import 'set_row.dart';
@@ -59,13 +60,29 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
     final exerciseData = widget.exerciseData;
     final template = exerciseData.template;
     final isCardio = template.isCardio;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final cardColor = isDark ? const Color(0xFF111318) : AppColors.lightCard;
+    final fieldColor = isDark ? const Color(0xFF1A1D24) : AppColors.lightSurface;
+    final primaryText = isDark ? Colors.white : AppColors.lightText;
+    final secondaryText = isDark ? const Color(0xFF888888) : AppColors.lightTextSecondary;
+    final tertiaryText = isDark ? const Color(0xFF666666) : AppColors.lightTextTertiary;
+    final dividerColor = isDark ? const Color(0xFF1A1D24) : AppColors.lightDivider;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF111318),
+        color: cardColor,
         borderRadius: BorderRadius.circular(16),
+        boxShadow: isDark
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 12,
+                  offset: const Offset(0, 2),
+                ),
+              ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +97,7 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                 margin: const EdgeInsets.only(right: 10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(9),
-                  color: const Color(0xFF1A1D24),
+                  color: fieldColor,
                 ),
                 alignment: Alignment.center,
                 child: Icon(
@@ -92,10 +109,10 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
               Expanded(
                 child: Text(
                   _localizedName(context),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: primaryText,
                   ),
                 ),
               ),
@@ -107,14 +124,18 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E2640),
+                  color: isDark
+                      ? const Color(0xFF1E2640)
+                      : AppColors.accent.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   _localizedMuscleGroup(l10n),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 10,
-                    color: Color(0xFF6B7AAA),
+                    color: isDark
+                        ? const Color(0xFF6B7AAA)
+                        : AppColors.accent,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -122,12 +143,12 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
               const SizedBox(width: 4),
               // Options menu
               PopupMenuButton<String>(
-                icon: const Icon(
+                icon: Icon(
                   Icons.more_horiz_rounded,
-                  color: Color(0xFF888888),
+                  color: secondaryText,
                   size: 20,
                 ),
-                color: const Color(0xFF1E2128),
+                color: isDark ? const Color(0xFF1E2128) : AppColors.lightCard,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -139,14 +160,14 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                     value: 'notes',
                     child: Text(
                       isRo ? 'Note exercițiu' : 'Exercise notes',
-                      style: const TextStyle(color: Colors.white, fontSize: 14),
+                      style: TextStyle(color: primaryText, fontSize: 14),
                     ),
                   ),
                   PopupMenuItem(
                     value: 'replace',
                     child: Text(
                       isRo ? 'Înlocuiește' : 'Replace',
-                      style: const TextStyle(color: Colors.white, fontSize: 14),
+                      style: TextStyle(color: primaryText, fontSize: 14),
                     ),
                   ),
                   PopupMenuItem(
@@ -174,9 +195,9 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                   child: Text(
                     l10n.workoutSetLabel,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF666666),
+                      color: tertiaryText,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.5,
                     ),
@@ -203,9 +224,9 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                     child: Text(
                       l10n.workoutRepLabel,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF666666),
+                        color: tertiaryText,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.5,
                       ),
@@ -219,7 +240,7 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF666666),
+                        color: tertiaryText,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.5,
                       ),
@@ -227,12 +248,12 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                   ),
                 ],
                 const Spacer(),
-                const SizedBox(
+                SizedBox(
                   width: 36,
                   child: Icon(
                     Icons.check_rounded,
                     size: 14,
-                    color: Color(0xFF666666),
+                    color: tertiaryText,
                   ),
                 ),
               ],
@@ -250,12 +271,12 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
             );
           }),
           // Divider
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Divider(
               height: 1,
               thickness: 1,
-              color: Color(0xFF1A1D24),
+              color: dividerColor,
             ),
           ),
           // Add set button

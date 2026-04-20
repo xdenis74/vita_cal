@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 
 import '../data/exercise_database.dart';
@@ -119,9 +120,19 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
     final isRo = Localizations.localeOf(context).languageCode == 'ro';
     final exercises = _filteredExercises;
     final filterIds = ['chest', 'back', 'legs', 'shoulders', 'arms', 'fullBody', 'cardio'];
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bgColor = isDark ? const Color(0xFF0D0F13) : AppColors.lightBackground;
+    final cardColor = isDark ? const Color(0xFF111318) : AppColors.lightCard;
+    final surfaceColor = isDark ? const Color(0xFF1E2128) : AppColors.lightSurface;
+    final borderColor = isDark ? const Color(0xFF1E2128) : AppColors.lightDivider;
+    final primaryText = isDark ? Colors.white : AppColors.lightText;
+    final secondaryText = isDark ? const Color(0xFFCCCCCC) : AppColors.lightTextSecondary;
+    final tertiaryText = isDark ? const Color(0xFF888888) : AppColors.lightTextTertiary;
+    final hintText = isDark ? const Color(0xFF555555) : AppColors.lightTextDisabled;
+    final subBorder = isDark ? const Color(0xFF1A1D24) : AppColors.lightDivider;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0F13),
+      backgroundColor: bgColor,
       body: Column(
         children: [
           // Header
@@ -136,22 +147,22 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                     child: Container(
                       width: 36,
                       height: 36,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Color(0xFF1E2128),
+                        color: surfaceColor,
                       ),
                       alignment: Alignment.center,
-                      child: const Icon(Icons.close, color: Colors.white, size: 18),
+                      child: Icon(Icons.close, color: primaryText, size: 18),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       isRo ? 'Antrenament personalizat' : 'Custom Workout',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                        color: primaryText,
                       ),
                     ),
                   ),
@@ -170,16 +181,16 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: const Color(0xFF111318),
+                        color: cardColor,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: const Color(0xFF1E2128)),
+                        border: Border.all(color: borderColor),
                       ),
                       child: TextField(
                         controller: _nameController,
-                        style: const TextStyle(color: Colors.white, fontSize: 15),
+                        style: TextStyle(color: primaryText, fontSize: 15),
                         decoration: InputDecoration(
                           hintText: isRo ? 'Nume antrenament (opțional)' : 'Workout name (optional)',
-                          hintStyle: const TextStyle(color: Color(0xFF555555), fontSize: 15),
+                          hintStyle: TextStyle(color: hintText, fontSize: 15),
                           border: InputBorder.none,
                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                           prefixIcon: const Icon(Icons.edit_rounded, color: Color(0xFF464B65), size: 20),
@@ -201,11 +212,13 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                         _FilterChip(
                           label: isRo ? 'Toate' : 'All',
                           isActive: _activeFilter == null,
+                          isDark: isDark,
                           onTap: () => setState(() => _activeFilter = null),
                         ),
                         ...filterIds.map((id) => _FilterChip(
                               label: _localizedFilter(id, l10n),
                               isActive: _activeFilter == id,
+                              isDark: isDark,
                               onTap: () => setState(() =>
                                   _activeFilter = _activeFilter == id ? null : id),
                             )),
@@ -226,7 +239,7 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                         fontSize: 13,
                         color: _selectedIds.isNotEmpty
                             ? const Color(0xFF464B65)
-                            : const Color(0xFF666666),
+                            : tertiaryText,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -259,12 +272,12 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? const Color(0xFF464B65).withValues(alpha: 0.1)
-                                : const Color(0xFF111318),
+                                : cardColor,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: isSelected
                                   ? const Color(0xFF464B65).withValues(alpha: 0.4)
-                                  : const Color(0xFF1A1D24),
+                                  : subBorder,
                             ),
                           ),
                           child: Row(
@@ -282,7 +295,9 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                                   border: Border.all(
                                     color: isSelected
                                         ? const Color(0xFF464B65)
-                                        : const Color(0xFF333333),
+                                        : (isDark
+                                            ? const Color(0xFF333333)
+                                            : AppColors.lightDivider),
                                     width: 2,
                                   ),
                                 ),
@@ -301,15 +316,17 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                                       style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w500,
-                                        color: isSelected ? Colors.white : const Color(0xFFCCCCCC),
+                                        color: isSelected
+                                            ? (isDark ? Colors.white : primaryText)
+                                            : secondaryText,
                                       ),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       '${exercise.defaultSets} sets · ${exercise.defaultRepsMin}-${exercise.defaultRepsMax} rep${exercise.suggestedWeightKg != null ? ' · ${exercise.suggestedWeightKg}kg' : ''}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF666666),
+                                        color: tertiaryText,
                                       ),
                                     ),
                                   ],
@@ -319,14 +336,14 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF1A1D24),
+                                  color: subBorder,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
                                   exercise.equipment,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 10,
-                                    color: Color(0xFF666666),
+                                    color: tertiaryText,
                                   ),
                                 ),
                               ),
@@ -352,10 +369,10 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
               bottom: MediaQuery.of(context).padding.bottom + 12,
               top: 12,
             ),
-            decoration: const BoxDecoration(
-              color: Color(0xFF0D0F13),
+            decoration: BoxDecoration(
+              color: bgColor,
               border: Border(
-                top: BorderSide(color: Color(0xFF1A1D24)),
+                top: BorderSide(color: subBorder),
               ),
             ),
             child: GestureDetector(
@@ -370,7 +387,7 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                           colors: [Color(0xFF464B65), Color(0xFF3A3F55)],
                         )
                       : null,
-                  color: _selectedIds.isEmpty ? const Color(0xFF1E2128) : null,
+                  color: _selectedIds.isEmpty ? surfaceColor : null,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 alignment: Alignment.center,
@@ -390,7 +407,7 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                             Icons.play_arrow_rounded,
                             color: _selectedIds.isNotEmpty
                                 ? Colors.white
-                                : const Color(0xFF555555),
+                                : hintText,
                             size: 22,
                           ),
                           const SizedBox(width: 6),
@@ -405,7 +422,7 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                               fontWeight: FontWeight.w600,
                               color: _selectedIds.isNotEmpty
                                   ? Colors.white
-                                  : const Color(0xFF555555),
+                                  : hintText,
                             ),
                           ),
                         ],
@@ -422,11 +439,13 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
 class _FilterChip extends StatelessWidget {
   final String label;
   final bool isActive;
+  final bool isDark;
   final VoidCallback onTap;
 
   const _FilterChip({
     required this.label,
     required this.isActive,
+    required this.isDark,
     required this.onTap,
   });
 
@@ -439,10 +458,14 @@ class _FilterChip extends StatelessWidget {
         margin: const EdgeInsets.only(right: 8),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isActive ? const Color(0xFF464B65) : const Color(0xFF111318),
+          color: isActive
+              ? const Color(0xFF464B65)
+              : (isDark ? const Color(0xFF111318) : AppColors.lightCard),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isActive ? const Color(0xFF464B65) : const Color(0xFF1E2128),
+            color: isActive
+                ? const Color(0xFF464B65)
+                : (isDark ? const Color(0xFF1E2128) : AppColors.lightDivider),
           ),
         ),
         child: Text(
@@ -450,7 +473,11 @@ class _FilterChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w500,
-            color: isActive ? Colors.white : const Color(0xFF888888),
+            color: isActive
+                ? Colors.white
+                : (isDark
+                    ? const Color(0xFF888888)
+                    : AppColors.lightTextSecondary),
           ),
         ),
       ),

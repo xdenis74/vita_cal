@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
@@ -348,12 +349,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         Text(
           l10n.paywallTitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.w700,
+          style: GoogleFonts.instrumentSerif(
+            fontSize: 34,
             color: AppColors.darkText,
-            letterSpacing: -0.6,
-            height: 1.15,
+            letterSpacing: -0.5,
+            height: 1.1,
           ),
         ),
         const SizedBox(height: 10),

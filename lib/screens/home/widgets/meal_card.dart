@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:vita_cal/models/meal.dart';
 import 'package:vita_cal/widgets/health_score_badge.dart';
 import 'package:vita_cal/widgets/longevity_food_badge.dart';
 import 'package:vita_cal/core/utils/food_classifier.dart';
-import 'package:vita_cal/core/theme/app_colors.dart';
+import 'package:vita_cal/core/theme/pastel_palette.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/core/utils/l10n_helpers.dart';
 
@@ -63,13 +63,15 @@ class _MealCardState extends State<MealCard>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final p = PastelPalette.of(context);
     final timeFormat = DateFormat('HH:mm');
 
     final classification = meal.items.isNotEmpty
         ? FoodClassifier.classifyMeal(meal.items.map((i) => i.name).toList())
         : FoodClassifier.classify(meal.mealType);
+
+    // Pick pastel tone based on meal type
+    final tone = _toneForMealType(meal.mealType, p);
 
     return GestureDetector(
       onTapDown: (_) => _scaleController.forward(),
@@ -85,20 +87,26 @@ class _MealCardState extends State<MealCard>
           children: [
             Container(
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkCard : AppColors.lightCard,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: isDark
+        color: p.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: p.line2),
+        boxShadow: p.isDark
             ? null
             : [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 16,
-                  offset: const Offset(0, 2),
+                  color: const Color(0xFF1B1A17).withValues(alpha: 0.03),
+                  blurRadius: 2,
+                  offset: const Offset(0, 1),
+                ),
+                BoxShadow(
+                  color: const Color(0xFF1B1A17).withValues(alpha: 0.04),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
                 ),
               ],
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.all(12),
         child: Row(
           children: [
             // Thumbnail
@@ -114,12 +122,10 @@ class _MealCardState extends State<MealCard>
                         memCacheHeight: 120,
                         memCacheWidth: 120,
                         fadeInDuration: const Duration(milliseconds: 150),
-                        placeholder: (_, _) => Container(
-                          color: AppColors.accent.withValues(alpha: 0.1),
-                        ),
-                        errorWidget: (_, _, _) => _buildPlaceholder(),
+                        placeholder: (_, _) => Container(color: tone.base),
+                        errorWidget: (_, _, _) => _buildPlaceholder(tone),
                       )
-                    : _buildPlaceholder(),
+                    : _buildPlaceholder(tone),
               ),
             ),
 
@@ -129,40 +135,32 @@ class _MealCardState extends State<MealCard>
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    AppLocalizations.of(context).mealTypeName(meal.mealType),
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: -0.3,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 4),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
                     children: [
                       Flexible(
                         child: Text(
-                          '${meal.totalCalories} kcal',
+                          AppLocalizations.of(context)
+                              .mealTypeName(meal.mealType),
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 15,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.accent,
-                            letterSpacing: -0.2,
+                            letterSpacing: -0.3,
+                            color: p.ink1,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                      const SizedBox(width: 8),
                       Text(
-                        '  \u2022  ${timeFormat.format(meal.loggedAt)}',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: theme.textTheme.bodySmall?.color,
-                          letterSpacing: -0.1,
+                        timeFormat.format(meal.loggedAt),
+                        style: GoogleFonts.jetBrainsMono(
+                          fontSize: 10,
+                          color: p.ink3,
                         ),
                       ),
                     ],
@@ -174,19 +172,19 @@ class _MealCardState extends State<MealCard>
                       _MiniMacroBadge(
                         label: 'P',
                         value: '${meal.totalProtein.round()}g',
-                        color: AppColors.protein,
+                        color: p.lilac.deep,
                       ),
                       const SizedBox(width: 6),
                       _MiniMacroBadge(
                         label: 'C',
                         value: '${meal.totalCarbs.round()}g',
-                        color: AppColors.carbs,
+                        color: p.peach.deep,
                       ),
                       const SizedBox(width: 6),
                       _MiniMacroBadge(
                         label: 'G',
                         value: '${meal.totalFat.round()}g',
-                        color: AppColors.fat,
+                        color: p.mint.deep,
                       ),
                     ],
                   ),
@@ -194,10 +192,36 @@ class _MealCardState extends State<MealCard>
               ),
             ),
 
-            // Health score badge
+            const SizedBox(width: 8),
+
+            // Right side: serif kcal + small kcal label
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '${meal.totalCalories}',
+                  style: GoogleFonts.instrumentSerif(
+                    fontSize: 22,
+                    color: p.ink1,
+                    height: 1.0,
+                    letterSpacing: -0.4,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'kcal',
+                  style: GoogleFonts.jetBrainsMono(
+                    fontSize: 9,
+                    color: p.ink3,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(width: 8),
             HealthScoreBadge(
               score: meal.healthScore,
-              size: 40,
+              size: 36,
             ),
           ],
         ),
@@ -214,15 +238,34 @@ class _MealCardState extends State<MealCard>
     );
   }
 
-  Widget _buildPlaceholder() {
+  Widget _buildPlaceholder(PastelTone tone) {
     return Container(
-      color: AppColors.accent.withValues(alpha: 0.08),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [tone.base, tone.base.withValues(alpha: 0.7)],
+        ),
+      ),
       child: Icon(
         _mealTypeIcon(meal.mealType),
-        color: AppColors.accent,
-        size: 24,
+        color: tone.deep,
+        size: 22,
       ),
     );
+  }
+
+  PastelTone _toneForMealType(String type, PastelPalette p) {
+    switch (type) {
+      case 'Mic dejun':
+        return p.peach;
+      case 'Prânz':
+        return p.mint;
+      case 'Cină':
+        return p.lilac;
+      default:
+        return p.sand;
+    }
   }
 }
 

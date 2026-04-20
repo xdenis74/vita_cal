@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
@@ -217,58 +218,67 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // ── App Logo ──
+                  // ── App Logo (Claude Design: Crown Blue gradient square 92pt) ──
                   Container(
-                    width: 90,
-                    height: 90,
+                    width: 92,
+                    height: 92,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(22),
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color(0xFF5A6080),
+                          Color(0xFF4C516C),
+                          Color(0xFF3D4158),
+                        ],
+                        stops: [0.0, 0.55, 1.0],
+                      ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.accent.withValues(alpha: 0.25),
-                          blurRadius: 32,
-                          offset: const Offset(0, 10),
-                          spreadRadius: 2,
-                        ),
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
+                          color: const Color(0xFF4C516C).withValues(alpha: 0.35),
+                          blurRadius: 40,
+                          offset: const Offset(0, 16),
                         ),
                       ],
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.15),
+                        width: 1,
+                      ),
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(22),
                       child: Image.asset(
                         'assets/images/logo.png',
                         fit: BoxFit.cover,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 22),
 
-                  // ── Title ──
+                  // ── Title — Instrument Serif ──
                   Text(
-                    'Calora Ai',
-                    style: TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -1.5,
+                    'Calora AI',
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 42,
                       color: theme.colorScheme.onSurface,
+                      height: 1.0,
+                      letterSpacing: -0.6,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
 
-                  // ── Tagline ──
+                  // ── Tagline — serif italic editorial ──
                   Text(
                     l10n.authTagline,
-                    style: TextStyle(
+                    style: GoogleFonts.instrumentSerif(
                       fontSize: 16,
+                      fontStyle: FontStyle.italic,
                       color: secondaryTextColor,
-                      letterSpacing: -0.3,
+                      letterSpacing: -0.1,
                     ),
                   ),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 40),
 
                   // ── Sign in with Apple (iOS only) ──
                   if (Platform.isIOS)

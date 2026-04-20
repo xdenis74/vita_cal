@@ -129,6 +129,71 @@ class AppColors {
   static const Color peach = Color(0xFFF4AA8F);
   static const Color skyBlue = Color(0xFF80D8D1);
 
+  // ═══════════════════════════════════════════════════════════════
+  // CLAUDE DESIGN — SOFT PASTEL PALETTE
+  // Warm cream backgrounds, pastel accents, Crown Blue primary
+  // Two tones per accent: base (fill) + deep (text/icon/ring)
+  // ═══════════════════════════════════════════════════════════════
+
+  // Page & canvas (light mode)
+  static const Color pageCream = Color(0xFFEFECE4);
+  static const Color canvasCream = Color(0xFFF5F2EA);
+  static const Color bgGradientA = Color(0xFFE6E2D3);
+  static const Color bgGradientB = Color(0xFFE4DEEA);
+
+  // Ink (text) scale — light mode
+  static const Color inkInverse = Color(0xFFF4F2ED); // dark mode text
+  static const Color inkPrimary = Color(0xFF1B1A17);
+  static const Color inkSecondary = Color(0xFF56544E);
+  static const Color inkTertiary = Color(0xFF8B877E);
+
+  // Page & canvas (dark mode)
+  static const Color pageDark = Color(0xFF121218);
+  static const Color canvasDark = Color(0xFF1A1A22);
+  static const Color cardDark = Color(0xFF1E1E28);
+  static const Color cardDark2 = Color(0xFF24242F);
+  static const Color inkDarkSecondary = Color(0xFFB4B0A8);
+  static const Color inkDarkTertiary = Color(0xFF6E6A62);
+
+  // Pastel accents — base
+  static const Color aMint = Color(0xFFC9E4D1);
+  static const Color aPeach = Color(0xFFF5D4C2);
+  static const Color aLilac = Color(0xFFDDD2E9);
+  static const Color aSand = Color(0xFFEADFC6);
+  static const Color aSky = Color(0xFFCBDBE6);
+  static const Color aBlush = Color(0xFFF1D1D7);
+  static const Color aMoss = Color(0xFFD4DDBF);
+  static const Color aCrown = Color(0xFFC9D1E4);
+
+  // Pastel accents — deep (text/icon/ring)
+  static const Color aMintDeep = Color(0xFF6E9E80);
+  static const Color aPeachDeep = Color(0xFFC98668);
+  static const Color aLilacDeep = Color(0xFF8A77B5);
+  static const Color aSandDeep = Color(0xFFAF9668);
+  static const Color aSkyDeep = Color(0xFF6B8FA8);
+  static const Color aBlushDeep = Color(0xFFB8757E);
+  static const Color aMossDeep = Color(0xFF7B9055);
+  static const Color aCrownDeep = Color(0xFF4C516C); // PRIMARY
+
+  // Dark mode pastel variants (muted, same hue family)
+  static const Color aMintDark = Color(0xFF2D4A3A);
+  static const Color aPeachDark = Color(0xFF4A2F22);
+  static const Color aLilacDark = Color(0xFF3A2F4E);
+  static const Color aSandDark = Color(0xFF3E3626);
+  static const Color aSkyDark = Color(0xFF253847);
+  static const Color aBlushDark = Color(0xFF4A2A32);
+  static const Color aMossDark = Color(0xFF2E3820);
+  static const Color aCrownDark = Color(0xFF2E3348);
+
+  static const Color aMintDeepDark = Color(0xFF9FD4B0);
+  static const Color aPeachDeepDark = Color(0xFFEBB094);
+  static const Color aLilacDeepDark = Color(0xFFC5B0E0);
+  static const Color aSandDeepDark = Color(0xFFD4BF93);
+  static const Color aSkyDeepDark = Color(0xFFA2C2D6);
+  static const Color aBlushDeepDark = Color(0xFFE8A5AE);
+  static const Color aMossDeepDark = Color(0xFFB4C490);
+  static const Color aCrownDeepDark = Color(0xFFA5AAC2);
+
   static const List<List<Color>> categoryGradients = [
     [Color(0xFF464B65), Color(0xFF5A5F7A)], // Crown Blue
     [Color(0xFFE8734A), Color(0xFFF4AA8F)], // Coral

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
@@ -279,10 +280,10 @@ class _StatMiniCard extends StatelessWidget {
         children: [
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.5,
+            style: GoogleFonts.instrumentSerif(
+              fontSize: 24,
+              height: 1.1,
+              letterSpacing: -0.3,
             ),
           ),
           if (subtitle != null)

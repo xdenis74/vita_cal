@@ -19,6 +19,8 @@ import 'package:vita_cal/widgets/goal_gradient_message.dart';
 import 'package:vita_cal/widgets/meal_suggestion_banner.dart';
 import 'package:vita_cal/providers/streak_freeze_provider.dart';
 import 'package:vita_cal/widgets/streak_lost_overlay.dart';
+import 'package:vita_cal/core/theme/pastel_palette.dart';
+import 'package:vita_cal/widgets/design/calora_widgets.dart';
 import 'widgets/calorie_ring.dart';
 import 'widgets/macro_summary.dart';
 import 'widgets/meal_card.dart';
@@ -40,10 +42,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   // Proverb gradient animation controller
   late AnimationController _proverbGradientController;
 
-  // Typewriter greeting animation
+  // Typewriter greeting animation (kept for potential future use)
   late AnimationController _typewriterController;
-  bool _isFirstOpenToday = false;
-  bool _typewriterDone = false;
 
   // Reports shimmer animation
   late AnimationController _reportsShimmerController;
@@ -116,15 +116,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     if (lastOpen != today) {
       await prefs.setString('last_open_date', today);
       if (mounted) {
-        setState(() => _isFirstOpenToday = true);
-        // Start typewriter animation for first daily open
         Future.delayed(const Duration(milliseconds: 400), () {
           if (mounted) {
             _typewriterController.forward().then((_) {
-              if (mounted) {
-                setState(() => _typewriterDone = true);
-                Haptics.light();
-              }
+              if (mounted) Haptics.light();
             });
           }
         });
@@ -180,6 +175,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     }
     await prefs.setBool('water_migrated', true);
     ref.invalidate(todayWaterProvider);
+  }
+
+  /// "Joi · 19 Apr" style in current locale.
+  String _formatClaudeDate(BuildContext context, DateTime now) {
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final daysRo = ['Lun', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâm', 'Dum'];
+    final daysEn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final monthsRo = ['Ian', 'Feb', 'Mar', 'Apr', 'Mai', 'Iun', 'Iul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    final day = (isRo ? daysRo : daysEn)[now.weekday - 1];
+    final month = (isRo ? monthsRo : monthsEn)[now.month - 1];
+    return '$day · ${now.day} $month';
   }
 
   @override
@@ -239,6 +246,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     final level = gamState.currentLevel;
                     final nextLevel = gamState.nextLevel;
                     final progress = gamState.levelProgress;
+                    final p = PastelPalette.of(context);
                     return GestureDetector(
                       onTap: () {
                         Haptics.light();
@@ -258,72 +266,61 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                           vertical: 10,
                         ),
                         decoration: BoxDecoration(
-                          color: isDark
-                              ? AppColors.darkCard
-                              : AppColors.lightCard,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: isDark
-                              ? null
-                              : [
-                                  BoxShadow(
-                                    color: Colors.black
-                                        .withValues(alpha: 0.04),
-                                    blurRadius: 10,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
+                          color: p.isDark
+                              ? Colors.white.withValues(alpha: 0.04)
+                              : Colors.white.withValues(alpha: 0.6),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: p.line2),
                         ),
                         child: Row(
                           children: [
-                            Icon(
-                              level.iconData,
-                              size: 22,
-                              color: AppColors.accent,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              AppLocalizations.of(context).homeLevel(AppLocalizations.of(context).levelName(level.name)),
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: -0.3,
-                                color: theme.colorScheme.onSurface,
+                            Container(
+                              width: 26,
+                              height: 26,
+                              decoration: BoxDecoration(
+                                color: p.moss.base,
+                                borderRadius: BorderRadius.circular(8),
                               ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(4),
-                                child: LinearProgressIndicator(
-                                  value: progress,
-                                  minHeight: 6,
-                                  backgroundColor: isDark
-                                      ? Colors.white
-                                          .withValues(alpha: 0.08)
-                                      : Colors.black
-                                          .withValues(alpha: 0.06),
-                                  valueColor:
-                                      const AlwaysStoppedAnimation<Color>(
-                                    AppColors.accent,
-                                  ),
-                                ),
+                              alignment: Alignment.center,
+                              child: Icon(
+                                level.iconData,
+                                size: 14,
+                                color: p.moss.deep,
                               ),
                             ),
                             const SizedBox(width: 10),
-                            Text(
-                              '${gamState.totalXP} XP',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.accent,
-                                letterSpacing: -0.2,
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        AppLocalizations.of(context).homeLevel(AppLocalizations.of(context).levelName(level.name)),
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
+                                          letterSpacing: -0.2,
+                                          color: p.ink1,
+                                        ),
+                                      ),
+                                      MonoLabel(
+                                        '${gamState.totalXP} / ${nextLevel != null ? gamState.totalXP + ((1 - progress) * 100).round() : gamState.totalXP} XP',
+                                        size: 10,
+                                        color: p.ink3,
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 4),
+                                  CaloraBar(
+                                    progress: progress,
+                                    color: p.moss.deep,
+                                    height: 4,
+                                  ),
+                                ],
                               ),
-                            ),
-                            const SizedBox(width: 4),
-                            Icon(
-                              CupertinoIcons.chevron_right,
-                              size: 14,
-                              color: theme.textTheme.bodySmall?.color,
                             ),
                           ],
                         ),
@@ -344,76 +341,49 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               Transform.translate(
                 offset: Offset(0, _scrollOffset * 0.3),
                 child: Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                 child: Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: isDark
-                          ? [
-                              AppColors.accent.withValues(alpha: 0.08),
-                              AppColors.mintGreen.withValues(alpha: 0.04),
-                            ]
-                          : [
-                              AppColors.accent.withValues(alpha: 0.06),
-                              AppColors.mintGreen.withValues(alpha: 0.03),
-                            ],
-                    ),
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                   child: profileAsync.when(
                     data: (profile) {
                       final greeting = AppLocalizations.of(context)
                           .greetingFromHour(DateTime.now().hour);
                       final name = profile?.name ?? '';
-                      final fullGreeting = '$greeting${name.isNotEmpty ? ',' : ''}';
+                      final p = PastelPalette.of(context);
+                      final now = DateTime.now();
+                      final dateStr = _formatClaudeDate(context, now);
                       return Row(
                         children: [
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                // Typewriter effect for first daily open
-                                if (_isFirstOpenToday && !_typewriterDone)
-                                  AnimatedBuilder(
-                                    animation: _typewriterController,
-                                    builder: (context, child) {
-                                      final charCount = (_typewriterController.value * fullGreeting.length).round();
-                                      return Text(
-                                        fullGreeting.substring(0, charCount),
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.w400,
-                                          color: theme.textTheme.bodySmall?.color,
-                                          letterSpacing: -0.2,
-                                        ),
-                                      );
-                                    },
-                                  )
-                                else
-                                  Text(
-                                    fullGreeting,
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w400,
-                                      color: theme.textTheme.bodySmall?.color,
-                                      letterSpacing: -0.2,
-                                    ),
-                                  ),
-                                if (name.isNotEmpty) ...[
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    name,
-                                    style: TextStyle(
+                                MonoKicker(dateStr, color: p.ink3),
+                                const SizedBox(height: 4),
+                                RichText(
+                                  text: TextSpan(
+                                    style: GoogleFonts.instrumentSerif(
                                       fontSize: 28,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: -0.8,
-                                      color: theme.colorScheme.onSurface,
+                                      color: p.ink1,
+                                      height: 1.1,
+                                      letterSpacing: -0.3,
                                     ),
+                                    children: [
+                                      TextSpan(text: name.isEmpty ? greeting : '$greeting, '),
+                                      if (name.isNotEmpty)
+                                        TextSpan(
+                                          text: name,
+                                          style: GoogleFonts.instrumentSerif(
+                                            fontSize: 28,
+                                            fontStyle: FontStyle.italic,
+                                            color: p.ink1,
+                                            height: 1.1,
+                                            letterSpacing: -0.3,
+                                          ),
+                                        ),
+                                    ],
                                   ),
-                                ],
+                                ),
                               ],
                             ),
                           ),
@@ -599,121 +569,70 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
 
-          // ── Daily proverb — premium quote card (moved to top) ──
+          // ── Daily reflection — editorial quote card (sand → lilac) ──
           SliverToBoxAdapter(
             child: _animated(
               1,
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-                child: AnimatedBuilder(
-                  animation: _proverbGradientController,
-                  builder: (context, child) {
-                    final t = _proverbGradientController.value;
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                child: Builder(
+                  builder: (context) {
+                    final p = PastelPalette.of(context);
                     return Container(
+                      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(22),
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [
-                            Color.lerp(
-                              isDark ? AppColors.darkCard : AppColors.lightCard,
-                              AppColors.accent.withValues(alpha: isDark ? 0.12 : 0.06),
-                              (sin(t * 2 * pi) * 0.5 + 0.5),
-                            )!,
-                            Color.lerp(
-                              isDark ? AppColors.darkCard : AppColors.lightCard,
-                              AppColors.lavender.withValues(alpha: isDark ? 0.10 : 0.05),
-                              (cos(t * 2 * pi) * 0.5 + 0.5),
-                            )!,
-                            Color.lerp(
-                              isDark ? AppColors.darkCard : AppColors.lightCard,
-                              AppColors.mintGreen.withValues(alpha: isDark ? 0.08 : 0.04),
-                              (sin((t + 0.33) * 2 * pi) * 0.5 + 0.5),
-                            )!,
-                          ],
+                          colors: p.isDark
+                              ? [p.sand.base, p.lilac.base]
+                              : const [Color(0xFFF5E8D8), Color(0xFFE8DCEC)],
                         ),
-                        boxShadow: isDark
-                            ? null
-                            : [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.04),
-                                  blurRadius: 16,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
                       ),
-                      child: IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Container(
-                              width: 4,
-                              decoration: BoxDecoration(
-                                borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.circular(16),
-                                  bottomLeft: Radius.circular(16),
-                                ),
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    AppColors.accent,
-                                    AppColors.lavender,
-                                  ],
-                                ),
-                              ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          MonoKicker(
+                            Localizations.localeOf(context).languageCode == 'ro'
+                                ? 'Reflecția zilei'
+                                : 'Daily reflection',
+                            color: p.ink1.withValues(alpha: 0.45),
+                            size: 10,
+                            letterSpacing: 1.5,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            '„${AppLocalizations.of(context).quoteText(proverb.key)}"',
+                            style: GoogleFonts.instrumentSerif(
+                              fontSize: 22,
+                              color: p.ink1,
+                              height: 1.25,
+                              letterSpacing: -0.2,
                             ),
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(16, 18, 12, 18),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      '\u201E${AppLocalizations.of(context).quoteText(proverb.key)}\u201D',
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontStyle: FontStyle.italic,
-                                        fontWeight: FontWeight.w600,
-                                        color: isDark
-                                            ? AppColors.darkText
-                                            : AppColors.primary,
-                                        letterSpacing: 0.1,
-                                        height: 1.35,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      AppLocalizations.of(context).quoteSub(proverb.key),
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        color: isDark
-                                            ? AppColors.darkTextSecondary
-                                            : AppColors.lightTextSecondary,
-                                        height: 1.4,
-                                      ),
-                                    ),
-                                    if (proverb.author.isNotEmpty) ...[
-                                      const SizedBox(height: 8),
-                                      Text(
-                                        '\u2014 ${proverb.author}',
-                                        style: TextStyle(
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w500,
-                                          color: (isDark
-                                                  ? AppColors.darkTextTertiary
-                                                  : AppColors.primary)
-                                              .withValues(alpha: 0.7),
-                                        ),
-                                      ),
-                                    ],
-                                  ],
-                                ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            AppLocalizations.of(context).quoteSub(proverb.key),
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: p.ink2,
+                              height: 1.4,
+                              letterSpacing: -0.1,
+                            ),
+                          ),
+                          if (proverb.author.isNotEmpty) ...[
+                            const SizedBox(height: 10),
+                            Text(
+                              '— ${proverb.author}',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: p.ink2,
+                                fontStyle: FontStyle.italic,
                               ),
                             ),
                           ],
-                        ),
+                        ],
                       ),
                     );
                   },
@@ -1446,11 +1365,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 children: [
                   Text(
                     AppLocalizations.of(context).homeTodaysMeals,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.5,
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 24,
                       color: theme.colorScheme.onSurface,
+                      height: 1.1,
+                      letterSpacing: -0.4,
                     ),
                   ),
                   const Spacer(),
@@ -1772,15 +1691,15 @@ class _StreakLongevityBanner extends StatelessWidget {
                             alignment: Alignment.centerLeft,
                             child: Text(
                               '$streak',
-                              style: TextStyle(
-                                fontSize: _isMilestone ? 22 : 20,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: -0.5,
+                              style: GoogleFonts.instrumentSerif(
+                                fontSize: _isMilestone ? 26 : 24,
                                 color: _isGoldStreak
                                     ? AppColors.goldenYellow
                                     : _isMilestone
                                         ? AppColors.warmOrange
                                         : theme.colorScheme.onSurface,
+                                height: 1.0,
+                                letterSpacing: -0.3,
                               ),
                             ),
                           ),
@@ -1854,11 +1773,11 @@ class _StreakLongevityBanner extends StatelessWidget {
                       child: Center(
                         child: Text(
                           '$longevityScore',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
+                          style: GoogleFonts.instrumentSerif(
+                            fontSize: 16,
                             color: AppColors.accent,
-                            letterSpacing: -0.5,
+                            height: 1.0,
+                            letterSpacing: -0.3,
                           ),
                         ),
                       ),
@@ -2091,8 +2010,7 @@ class _MiniSleepCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final longevityAsync = ref.watch(longevityScoreProvider);
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final p = PastelPalette.of(context);
     final l10n = AppLocalizations.of(context);
 
     final result = longevityAsync.valueOrNull;
@@ -2103,27 +2021,16 @@ class _MiniSleepCard extends ConsumerWidget {
     return GestureDetector(
       onTap: () => context.go('/wellness'),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: isDark
-                ? [
-                    AppColors.darkCard,
-                    const Color(0xFF7B68EE).withValues(alpha: 0.10),
-                  ]
-                : [
-                    AppColors.lightCard,
-                    const Color(0xFF7B68EE).withValues(alpha: 0.06),
-                  ],
-          ),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: isDark
+          color: p.card,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: p.line2),
+          boxShadow: p.isDark
               ? null
               : [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.04),
+                    color: const Color(0xFF1B1A17).withValues(alpha: 0.04),
                     blurRadius: 12,
                     offset: const Offset(0, 2),
                   ),
@@ -2135,12 +2042,10 @@ class _MiniSleepCard extends ConsumerWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF7B68EE), Color(0xFF9B8FFF)],
-                ),
+                color: p.lilac.base,
                 borderRadius: BorderRadius.circular(11),
               ),
-              child: const Icon(Icons.nightlight_round, size: 18, color: Colors.white),
+              child: Icon(Icons.nightlight_round, size: 18, color: p.lilac.deep),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -2150,18 +2055,18 @@ class _MiniSleepCard extends ConsumerWidget {
                       children: [
                         Text(
                           '${result.avgSleepHours.toStringAsFixed(1)}h',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                          style: GoogleFonts.instrumentSerif(
+                            fontSize: 20,
+                            color: p.ink1,
+                            height: 1.1,
                             letterSpacing: -0.3,
-                            color: theme.colorScheme.onSurface,
                           ),
                         ),
                         Text(
                           l10n.sleepAverage7Days(result.avgSleepHours.toStringAsFixed(1)),
                           style: TextStyle(
                             fontSize: 11,
-                            color: theme.textTheme.bodySmall?.color,
+                            color: p.ink3,
                             letterSpacing: -0.1,
                           ),
                           maxLines: 1,
@@ -2174,7 +2079,7 @@ class _MiniSleepCard extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: const Color(0xFF7B68EE),
+                        color: p.lilac.deep,
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -2183,30 +2088,30 @@ class _MiniSleepCard extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFCC8844).withValues(alpha: 0.12),
+                  color: p.peach.base,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   l10n.sleepDebtHours(result.sleepDebtHours.toStringAsFixed(1)),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFFCC8844),
+                    color: p.peach.deep,
                   ),
                 ),
               ),
             ] else if (hasSleep) ...[
-              const Icon(
-                Icons.check_circle,
+              Icon(
+                Icons.check_circle_rounded,
                 size: 18,
-                color: Color(0xFF4ECDC4),
+                color: p.mint.deep,
               ),
             ],
             const SizedBox(width: 4),
             Icon(
               CupertinoIcons.chevron_right,
               size: 14,
-              color: theme.textTheme.bodySmall?.color,
+              color: p.ink3,
             ),
           ],
         ),

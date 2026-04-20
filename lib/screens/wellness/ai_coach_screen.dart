@@ -279,36 +279,220 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
   // ── Coming soon state ──
 
   Widget _buildComingSoon(ThemeData theme) {
+    // Claude Design AI Coach hero card — premium entry point
     final isRo = Localizations.localeOf(context).languageCode == 'ro';
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.auto_awesome, size: 64, color: Color(0xFF464B65)),
-          const SizedBox(height: 24),
-          Text(
-            'AI Coach',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              color: theme.colorScheme.onSurface,
+    final suggestions = isRo
+        ? ['Ce mănânc la cină?', 'Idei snack 200 kcal', 'Analizează ziua']
+        : [
+            'What should I eat for dinner?',
+            'Snack ideas under 200 kcal',
+            'Analyze my day'
+          ];
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
+      physics: const BouncingScrollPhysics(),
+      children: [
+        // ── Coach hero (Claude Design: dark gradient with glow) ──
+        Container(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF2A2824), Color(0xFF4A3A6A)],
             ),
+            borderRadius: BorderRadius.circular(22),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF4A3A6A).withValues(alpha: 0.28),
+                blurRadius: 24,
+                offset: const Offset(0, 10),
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            isRo ? 'Disponibil în curând' : 'Coming soon',
-            style: const TextStyle(fontSize: 16, color: Color(0xFF888888)),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // Decorative glow top-right
+              Positioned(
+                top: -40,
+                right: -40,
+                child: Container(
+                  width: 160,
+                  height: 160,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        const Color(0xFFDDD2E9).withValues(alpha: 0.3),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Coach identity row
+                  Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        alignment: Alignment.center,
+                        child: const Icon(
+                          Icons.auto_awesome,
+                          size: 18,
+                          color: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Coach Calora',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                              letterSpacing: -0.1,
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              Container(
+                                width: 6,
+                                height: 6,
+                                decoration: const BoxDecoration(
+                                  color: Color(0xFFA3E635),
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const SizedBox(width: 5),
+                              Text(
+                                isRo
+                                    ? 'Activ · răspuns instant'
+                                    : 'Active · instant reply',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: Colors.white.withValues(alpha: 0.55),
+                                  letterSpacing: -0.05,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  // Quote/tip in Instrument Serif
+                  Text.rich(
+                    TextSpan(
+                      style: GoogleFonts.instrumentSerif(
+                        fontSize: 22,
+                        color: Colors.white,
+                        height: 1.25,
+                        letterSpacing: -0.2,
+                      ),
+                      children: isRo
+                          ? const [
+                              TextSpan(text: '„Astăzi ai nevoie de '),
+                              TextSpan(
+                                text: 'mai multe proteine',
+                                style: TextStyle(fontStyle: FontStyle.italic),
+                              ),
+                              TextSpan(
+                                  text:
+                                      '. Încearcă un iaurt grecesc cu nuci?"'),
+                            ]
+                          : const [
+                              TextSpan(text: '„You need '),
+                              TextSpan(
+                                text: 'more protein',
+                                style: TextStyle(fontStyle: FontStyle.italic),
+                              ),
+                              TextSpan(
+                                  text:
+                                      ' today. Try greek yogurt with nuts?"'),
+                            ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  // Suggestion chips
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: suggestions
+                        .map((q) => GestureDetector(
+                              onTap: () => _sendMessage(q),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 7),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(999),
+                                  border: Border.all(
+                                    color: Colors.white.withValues(alpha: 0.18),
+                                  ),
+                                ),
+                                child: Text(
+                                  q,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.white,
+                                    letterSpacing: -0.1,
+                                  ),
+                                ),
+                              ),
+                            ))
+                        .toList(),
+                  ),
+                  const SizedBox(height: 14),
+                  // Inline "ask anything" input
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.08),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.1),
+                      ),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            isRo
+                                ? 'Întreabă orice despre nutriție...'
+                                : 'Ask anything about nutrition...',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.white.withValues(alpha: 0.85),
+                            ),
+                          ),
+                        ),
+                        Icon(
+                          Icons.mic,
+                          size: 16,
+                          color: Colors.white.withValues(alpha: 0.6),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
-          const SizedBox(height: 24),
-          Text(
-            isRo
-                ? 'Coach-ul tău personal de nutriție,\nalimentat de inteligență artificială.'
-                : 'Your personal nutrition coach,\npowered by artificial intelligence.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 14, color: Color(0xFF666666)),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 

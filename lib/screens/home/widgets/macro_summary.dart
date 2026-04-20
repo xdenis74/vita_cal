@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:vita_cal/core/theme/app_colors.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:vita_cal/core/theme/pastel_palette.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 
 class MacroSummary extends StatelessWidget {
@@ -22,20 +23,25 @@ class MacroSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final p = PastelPalette.of(context);
 
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkCard : AppColors.lightCard,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: isDark
+        color: p.card,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: p.line2),
+        boxShadow: p.isDark
             ? null
             : [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 20,
+                  color: const Color(0xFF1B1A17).withValues(alpha: 0.03),
+                  blurRadius: 2,
+                  offset: const Offset(0, 1),
+                ),
+                BoxShadow(
+                  color: const Color(0xFF1B1A17).withValues(alpha: 0.04),
+                  blurRadius: 14,
                   offset: const Offset(0, 4),
                 ),
               ],
@@ -47,28 +53,25 @@ class MacroSummary extends StatelessWidget {
               label: AppLocalizations.of(context).macroProtein,
               consumed: proteinConsumed,
               target: proteinTarget,
-              color: AppColors.protein,
-              icon: Icons.fitness_center,
+              color: p.lilac.deep,
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
           Expanded(
             child: _MacroBar(
               label: AppLocalizations.of(context).macroCarbs,
               consumed: carbsConsumed,
               target: carbsTarget,
-              color: AppColors.carbs,
-              icon: Icons.bolt,
+              color: p.peach.deep,
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
           Expanded(
             child: _MacroBar(
               label: AppLocalizations.of(context).macroFat,
               consumed: fatConsumed,
               target: fatTarget,
-              color: AppColors.fat,
-              icon: Icons.opacity,
+              color: p.mint.deep,
             ),
           ),
         ],
@@ -82,108 +85,93 @@ class _MacroBar extends StatelessWidget {
   final double consumed;
   final int target;
   final Color color;
-  final IconData icon;
 
   const _MacroBar({
     required this.label,
     required this.consumed,
     required this.target,
     required this.color,
-    required this.icon,
   });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final p = PastelPalette.of(context);
     final progress = target > 0 ? (consumed / target).clamp(0.0, 1.0) : 0.0;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Uppercase micro label
         Text(
           label.toUpperCase(),
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
-            letterSpacing: 0.8,
+          style: GoogleFonts.jetBrainsMono(
+            fontSize: 10,
+            fontWeight: FontWeight.w500,
+            color: p.ink3,
+            letterSpacing: 1.2,
           ),
-          textAlign: TextAlign.center,
+          textAlign: TextAlign.left,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        const SizedBox(height: 8),
-        // Animated number
-        TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: consumed),
-          duration: const Duration(milliseconds: 1200),
-          curve: Curves.easeOutCubic,
-          builder: (context, value, _) {
-            return Text(
-              '${value.round()}',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                color: color,
-                letterSpacing: -0.3,
-                fontFeatures: const [FontFeature.tabularFigures()],
+        const SizedBox(height: 6),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            // Serif number
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: consumed),
+              duration: const Duration(milliseconds: 1000),
+              curve: Curves.easeOutCubic,
+              builder: (context, value, _) {
+                return Text(
+                  '${value.round()}',
+                  style: GoogleFonts.instrumentSerif(
+                    fontSize: 28,
+                    color: p.ink1,
+                    height: 1.0,
+                    letterSpacing: -0.5,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(width: 2),
+            Text(
+              '/ ${target}g',
+              style: GoogleFonts.jetBrainsMono(
+                fontSize: 10,
+                color: p.ink3,
               ),
-              textAlign: TextAlign.center,
-            );
-          },
+            ),
+          ],
         ),
-        // Unit label
-        Text(
-          '/ ${target}g',
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 10),
-        // Animated progress bar
+        const SizedBox(height: 8),
+        // Progress bar — pastel deep color
         TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: progress),
-          duration: const Duration(milliseconds: 1200),
+          duration: const Duration(milliseconds: 1000),
           curve: Curves.easeOutCubic,
           builder: (context, value, _) {
-            return Stack(
-              children: [
-                // Background track
-                Container(
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-                // Fill
-                FractionallySizedBox(
+            return Container(
+              height: 4,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: FractionallySizedBox(
                   widthFactor: value,
+                  heightFactor: 1,
                   child: Container(
-                    height: 8,
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          color.withValues(alpha: 0.8),
-                          color,
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                      boxShadow: [
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.3),
-                          blurRadius: 4,
-                          offset: const Offset(0, 1),
-                        ),
-                      ],
+                      color: color,
+                      borderRadius: BorderRadius.circular(999),
                     ),
                   ),
                 ),
-              ],
+              ),
             );
           },
         ),

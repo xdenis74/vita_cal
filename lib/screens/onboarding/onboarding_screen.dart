@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/calorie_calculator.dart';
@@ -307,12 +308,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
               index: 0,
               child: Text(
                 l10n.onboardingGoalStepTitle,
-                style: TextStyle(
-                  fontSize: 34,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -1,
-                  height: 1.1,
+                style: GoogleFonts.instrumentSerif(
+                  fontSize: 38,
                   color: theme.colorScheme.onSurface,
+                  letterSpacing: -0.6,
+                  height: 1.05,
                 ),
               ),
             ),
@@ -492,12 +492,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
             index: 0,
             child: Text(
               l10n.onboardingAboutYouTitle,
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -1,
-                height: 1.1,
+              style: GoogleFonts.instrumentSerif(
+                fontSize: 38,
                 color: theme.colorScheme.onSurface,
+                letterSpacing: -0.6,
+                height: 1.05,
               ),
             ),
           ),
@@ -846,12 +845,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
             child: Text(
               l10n.onboardingPlanReady,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -1,
-                height: 1.1,
+              style: GoogleFonts.instrumentSerif(
+                fontSize: 38,
                 color: theme.colorScheme.onSurface,
+                letterSpacing: -0.6,
+                height: 1.05,
               ),
             ),
           ),
@@ -1004,11 +1002,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                           builder: (context, value, _) {
                             return Text(
                               value.toStringAsFixed(1),
-                              style: TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w700,
+                              style: GoogleFonts.instrumentSerif(
+                                fontSize: 32,
                                 color: _bmiColor(bmi),
-                                letterSpacing: -1,
+                                letterSpacing: -0.5,
+                                height: 1.0,
                               ),
                             );
                           },
@@ -1061,11 +1059,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                           builder: (context, value, _) {
                             return Text(
                               '$value',
-                              style: const TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w700,
+                              style: GoogleFonts.instrumentSerif(
+                                fontSize: 32,
                                 color: AppColors.healthGreen,
-                                letterSpacing: -1,
+                                letterSpacing: -0.5,
+                                height: 1.0,
                               ),
                             );
                           },

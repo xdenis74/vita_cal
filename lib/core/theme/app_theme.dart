@@ -16,15 +16,18 @@ class AppTheme {
   static ThemeData _buildTheme(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
 
-    final bg = isDark ? AppColors.darkBackground : AppColors.lightBackground;
+    // Claude Design palette: warm cream page in light mode, near-black in dark.
+    final bg = isDark ? AppColors.pageDark : AppColors.pageCream;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final card = isDark ? AppColors.darkCard : AppColors.lightCard;
-    final text = isDark ? AppColors.darkText : AppColors.lightText;
+    final card = isDark ? AppColors.cardDark : AppColors.lightCard;
+    final text = isDark ? AppColors.inkInverse : AppColors.inkPrimary;
     final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+        isDark ? AppColors.inkDarkSecondary : AppColors.inkSecondary;
     final textTertiary =
-        isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary;
-    final divider = isDark ? AppColors.darkDivider : AppColors.lightDivider;
+        isDark ? AppColors.inkDarkTertiary : AppColors.inkTertiary;
+    final divider = isDark
+        ? AppColors.darkDivider
+        : const Color(0xFF1B1A17).withValues(alpha: 0.08);
 
     final colorScheme = ColorScheme(
       brightness: brightness,

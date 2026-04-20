@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 import '../providers/workout_provider.dart';
+import '../workout_colors.dart';
 
 class RestTimerOverlay extends ConsumerStatefulWidget {
   const RestTimerOverlay({super.key});
@@ -68,6 +69,7 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
     final timeString =
         '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
     final isLow = remaining <= 5;
+    final c = WorkoutColors.of(context);
 
     return Stack(
       children: [
@@ -98,10 +100,10 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
                   vertical: 28,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF111318),
+                  color: c.card,
                   borderRadius: BorderRadius.circular(28),
                   border: Border.all(
-                    color: const Color(0xFF1E2128),
+                    color: c.border,
                     width: 1,
                   ),
                   boxShadow: [
@@ -117,10 +119,10 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
                   children: [
                     Text(
                       AppLocalizations.of(context).workoutPause,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF888888),
+                        color: c.tertiaryText,
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -145,7 +147,7 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
                                 return CircularProgressIndicator(
                                   value: value,
                                   strokeWidth: 4,
-                                  backgroundColor: const Color(0xFF1E2128),
+                                  backgroundColor: c.surface,
                                   valueColor: AlwaysStoppedAnimation<Color>(
                                     isLow
                                         ? const Color(0xFF8E7A2E)
@@ -166,7 +168,7 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
                                   fontWeight: FontWeight.w300,
                                   color: isLow
                                       ? const Color(0xFF8E7A2E)
-                                      : Colors.white,
+                                      : c.primaryText,
                                   fontFeatures: const [
                                     FontFeature.tabularFigures()
                                   ],
@@ -192,7 +194,7 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
                           vertical: 10,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1E2128),
+                          color: c.surface,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(

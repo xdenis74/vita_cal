@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
@@ -256,9 +257,9 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                       // Name
                       Text(
                         profile.name,
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
+                        style: GoogleFonts.instrumentSerif(
+                          fontSize: 30,
+                          height: 1.1,
                           letterSpacing: -0.5,
                         ),
                       ),

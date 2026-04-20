@@ -43,8 +43,7 @@ class _RecipeData {
 class LocalRecipes {
   LocalRecipes._();
 
-  static String _img(String id) =>
-      'https://images.unsplash.com/photo-$id?auto=format&fit=crop&w=800&q=80';
+  static String _img(String recipeId) => 'assets/recipes/$recipeId.jpg';
 
   // ── Extra metadata ──
 
@@ -221,7 +220,7 @@ class LocalRecipes {
       authorId: 'caloraai',
       authorName: 'Calora Ai',
       title: title,
-      photoUrl: _img(d.photoId),
+      photoUrl: _img(d.id),
       ingredients: ingredients,
       steps: steps,
       prepTimeMinutes: d.prepTimeMinutes,

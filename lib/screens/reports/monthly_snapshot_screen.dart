@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/services/monthly_snapshot_service.dart';
 import 'package:vita_cal/services/share_card_service.dart';
@@ -252,10 +253,10 @@ class _SnapshotContent extends StatelessWidget {
             children: [
               Text(
                 '$monthLabel $yearLabel',
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.8,
+                style: GoogleFonts.instrumentSerif(
+                  fontSize: 34,
+                  height: 1.0,
+                  letterSpacing: -0.6,
                 ),
               ),
               const SizedBox(height: 4),

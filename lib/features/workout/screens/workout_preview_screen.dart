@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
 
 import '../models/exercise_template.dart';
 import '../data/exercise_database.dart';
 import '../providers/workout_provider.dart';
 import '../widgets/exercise_preview_tile.dart';
+import '../workout_colors.dart';
 import 'active_workout_screen.dart';
 
 class WorkoutPreviewScreen extends ConsumerStatefulWidget {
@@ -123,7 +125,7 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
             content: Text(Localizations.localeOf(context).languageCode == 'ro'
                 ? 'Eroare la pornire. Încearcă din nou.'
                 : 'Error starting workout. Try again.'),
-            backgroundColor: const Color(0xFF1E2128),
+            backgroundColor: WorkoutColors.of(context).surface,
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -136,9 +138,10 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
     final estimatedMin = getEstimatedDuration(widget.category.exercises);
     final l10n = AppLocalizations.of(context);
     final accentColor = Color(widget.category.accentColor);
+    final c = WorkoutColors.of(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0F13),
+      backgroundColor: c.background,
       body: Column(
         children: [
           // Header
@@ -152,28 +155,29 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                   GestureDetector(
                     onTap: () => Navigator.of(context).pop(),
                     child: Container(
-                      width: 36,
-                      height: 36,
-                      decoration: const BoxDecoration(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Color(0xFF1E2128),
+                        color: c.surface,
                       ),
                       alignment: Alignment.center,
-                      child: const Icon(
-                        Icons.chevron_left,
-                        color: Colors.white,
-                        size: 20,
+                      child: Icon(
+                        Icons.chevron_left_rounded,
+                        color: c.primaryText,
+                        size: 22,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Text(
                       _getLocalizedName(l10n),
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                      style: GoogleFonts.instrumentSerif(
+                        fontSize: 34,
+                        color: c.primaryText,
+                        letterSpacing: -0.6,
+                        height: 1.0,
                       ),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -197,27 +201,35 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                       opacity: _heroFade,
                       child: Container(
                         width: double.infinity,
-                        margin: const EdgeInsets.all(16),
-                        padding: const EdgeInsets.all(24),
+                        margin: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                        padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF111318),
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border(
-                            top: BorderSide(
-                              color: accentColor.withValues(alpha: 0.4),
-                              width: 2,
-                            ),
-                          ),
+                          color: c.card,
+                          borderRadius: BorderRadius.circular(28),
+                          boxShadow: c.isDark
+                              ? null
+                              : [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.05),
+                                    blurRadius: 24,
+                                    offset: const Offset(0, 6),
+                                  ),
+                                ],
                         ),
                         child: Column(
                           children: [
-                            // Animated icon with glow
+                            // Animated icon with halo
                             Container(
-                              width: 72,
-                              height: 72,
+                              width: 80,
+                              height: 80,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: accentColor.withValues(alpha: 0.12),
+                                gradient: RadialGradient(
+                                  colors: [
+                                    accentColor.withValues(alpha: 0.18),
+                                    accentColor.withValues(alpha: 0.04),
+                                  ],
+                                ),
                               ),
                               alignment: Alignment.center,
                               child: Icon(
@@ -226,27 +238,29 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                                 color: accentColor,
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 18),
                             Text(
                               l10n.workoutWorkoutName(
                                   _getLocalizedName(l10n)),
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                              style: GoogleFonts.instrumentSerif(
+                                fontSize: 26,
+                                color: c.primaryText,
+                                letterSpacing: -0.4,
+                                height: 1.15,
                               ),
                               textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 6),
+                            const SizedBox(height: 8),
                             Text(
                               '${l10n.workoutExerciseCount(widget.category.exerciseCount)} · ${l10n.workoutEstimatedMin(estimatedMin)}',
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: Color(0xFF888888),
+                              style: GoogleFonts.jetBrainsMono(
+                                fontSize: 11,
+                                color: c.tertiaryText,
+                                letterSpacing: 1.2,
                               ),
                               textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 24),
+                            const SizedBox(height: 22),
 
                             // Animated start button
                             GestureDetector(
@@ -271,18 +285,20 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                                   height: 56,
                                   decoration: BoxDecoration(
                                     gradient: LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
                                       colors: [
                                         accentColor,
-                                        accentColor.withValues(alpha: 0.8),
+                                        Color.lerp(accentColor, Colors.black, 0.15)!,
                                       ],
                                     ),
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(18),
                                     boxShadow: [
                                       BoxShadow(
                                         color:
-                                            accentColor.withValues(alpha: 0.3),
-                                        blurRadius: 12,
-                                        offset: const Offset(0, 4),
+                                            accentColor.withValues(alpha: 0.32),
+                                        blurRadius: 20,
+                                        offset: const Offset(0, 8),
                                       ),
                                     ],
                                   ),
@@ -331,9 +347,9 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                         horizontal: 16, vertical: 8),
                     child: Text(
                       l10n.workoutExercisesIncluded,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF888888),
+                        color: c.tertiaryText,
                       ),
                     ),
                   ),

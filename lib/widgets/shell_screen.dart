@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../providers/providers.dart';
 import '../providers/subscription_provider.dart';
 import 'achievement_popup.dart';
+import 'add_food_sheet.dart';
 import 'offline_banner.dart';
 
 class ShellScreen extends ConsumerWidget {
@@ -140,7 +141,7 @@ class _CameraFABState extends ConsumerState<_CameraFAB>
             heroTag: 'camera_fab',
             onPressed: () {
               Haptics.medium();
-              context.push('/camera');
+              AddFoodSheet.show(context);
             },
             elevation: 0,
             highlightElevation: 0,

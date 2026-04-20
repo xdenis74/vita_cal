@@ -9,7 +9,10 @@ import 'package:vita_cal/models/recipe.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:vita_cal/core/theme/pastel_palette.dart';
 import 'package:vita_cal/providers/providers.dart';
+import 'package:vita_cal/widgets/design/calora_widgets.dart';
 import 'data/local_recipes.dart';
 
 class RecipesScreen extends ConsumerStatefulWidget {
@@ -61,17 +64,29 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ── Title ──
+            // ── Title (Claude Design: mono kicker + serif h1) ──
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              child: Text(
-                AppLocalizations.of(context).recipesTitle,
-                style: TextStyle(
-                  fontSize: 34,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -1,
-                ),
-              ),
+              child: Builder(builder: (context) {
+                final p = PastelPalette.of(context);
+                final isRo = Localizations.localeOf(context).languageCode == 'ro';
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    MonoKicker(isRo ? 'Bucătărie' : 'Kitchen', color: p.ink3),
+                    const SizedBox(height: 4),
+                    Text(
+                      AppLocalizations.of(context).recipesTitle,
+                      style: GoogleFonts.instrumentSerif(
+                        fontSize: 34,
+                        color: p.ink1,
+                        height: 1.0,
+                        letterSpacing: -0.6,
+                      ),
+                    ),
+                  ],
+                );
+              }),
             ),
 
             const SizedBox(height: 12),
@@ -801,23 +816,22 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
                 children: [
                   Text(
                     recipe.title,
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.5,
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 26,
                       color: Colors.white,
-                      height: 1.2,
+                      height: 1.15,
+                      letterSpacing: -0.3,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   // Author name
                   Text(
                     '${AppLocalizations.of(context).recipeByAuthor} ${recipe.authorName}',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: Colors.white60,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.white.withValues(alpha: 0.7),
                       fontWeight: FontWeight.w500,
                       letterSpacing: -0.1,
                     ),
@@ -904,21 +918,23 @@ class _RecipeCard extends StatelessWidget {
   final Recipe recipe;
   const _RecipeCard({required this.recipe});
 
-  Color _categoryColor(BuildContext context) {
+  PastelTone _categoryTone(BuildContext context, PastelPalette p) {
     final l10n = AppLocalizations.of(context);
     final cat = recipe.category;
-    if (cat == l10n.recipeCatBreakfast) return AppColors.warmOrange;
-    if (cat == l10n.recipeCatLunch) return AppColors.mintGreen;
-    if (cat == l10n.recipeCatDinner) return AppColors.lavender;
-    if (cat == l10n.recipeCatSnack) return AppColors.softPink;
-    return AppColors.accent;
+    if (cat == l10n.recipeCatBreakfast) return p.peach;
+    if (cat == l10n.recipeCatLunch) return p.mint;
+    if (cat == l10n.recipeCatDinner) return p.lilac;
+    if (cat == l10n.recipeCatSnack) return p.blush;
+    return p.crown;
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final extra = LocalRecipes.getExtra(recipe.id);
-    final catColor = _categoryColor(context);
+    final p = PastelPalette.of(context);
+    final tone = _categoryTone(context, p);
+    final catColor = tone.deep;
 
     return GestureDetector(
       onTap: () {
@@ -959,41 +975,40 @@ class _RecipeCard extends StatelessWidget {
             ),
 
             Positioned(
-              left: 12,
-              top: 12,
+              left: 14,
+              top: 14,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: catColor.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(10),
+                  color: tone.base.withValues(alpha: 0.95),
+                  borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
                   recipe.category,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                    letterSpacing: 0.2,
+                    color: tone.deep,
+                    letterSpacing: -0.1,
                   ),
                 ),
               ),
             ),
 
             Positioned(
-              left: 16,
-              right: 16,
-              bottom: 16,
+              left: 18,
+              right: 18,
+              bottom: 18,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     recipe.title,
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.5,
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 26,
                       color: Colors.white,
-                      height: 1.2,
+                      height: 1.15,
+                      letterSpacing: -0.3,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -1103,6 +1118,21 @@ class _RecipePhoto extends StatelessWidget {
   Widget build(BuildContext context) {
     if (url == null || url!.isEmpty) {
       return Container(color: AppColors.accentSurface);
+    }
+
+    if (url!.startsWith('assets/')) {
+      return Image.asset(
+        url!,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => Container(
+          color: AppColors.accentSurface,
+          child: Icon(
+            CupertinoIcons.photo,
+            size: 32,
+            color: AppColors.accent.withValues(alpha: 0.3),
+          ),
+        ),
+      );
     }
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
