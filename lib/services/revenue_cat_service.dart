@@ -1,32 +1,42 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
+import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 
 class RevenueCatService {
-  static const _appleApiKey = 'appl_YOUR_REVENUECAT_API_KEY'; // TODO: Replace with real key
-  static const _googleApiKey = 'goog_YOUR_REVENUECAT_API_KEY'; // TODO: Replace with real key
+  // Sandbox/test key — replace with production key before App Store release
+  static const _appleApiKey = 'test_ptkVAhCBUmPXnnzjiNkWEIBHdhE';
+  // Android not configured yet — use same test key for sandbox testing
+  static const _googleApiKey = 'test_ptkVAhCBUmPXnnzjiNkWEIBHdhE';
 
-  static const entitlementId = 'premium';
+  static const entitlementId = 'Calora Ai Pro';
 
   static bool _initialized = false;
+  static bool get isInitialized => _initialized;
 
   static Future<void> init() async {
     final key = Platform.isIOS ? _appleApiKey : _googleApiKey;
-    // Skip initialization if API keys are not configured yet
-    if (key.contains('YOUR_REVENUECAT')) return;
-
-    await Purchases.setLogLevel(LogLevel.debug);
+    await Purchases.setLogLevel(kDebugMode ? LogLevel.debug : LogLevel.error);
     await Purchases.configure(PurchasesConfiguration(key));
     _initialized = true;
   }
 
   static Future<void> login(String userId) async {
     if (!_initialized) return;
-    await Purchases.logIn(userId);
+    try {
+      await Purchases.logIn(userId);
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat login error: $e');
+    }
   }
 
   static Future<void> logout() async {
     if (!_initialized) return;
-    await Purchases.logOut();
+    try {
+      await Purchases.logOut();
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat logout error: $e');
+    }
   }
 
   static Future<bool> isPremium() async {
@@ -34,7 +44,8 @@ class RevenueCatService {
     try {
       final customerInfo = await Purchases.getCustomerInfo();
       return customerInfo.entitlements.all[entitlementId]?.isActive ?? false;
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat isPremium error: $e');
       return false;
     }
   }
@@ -44,7 +55,8 @@ class RevenueCatService {
     try {
       final offerings = await Purchases.getOfferings();
       return offerings.current?.availablePackages ?? [];
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat getOfferings error: $e');
       return [];
     }
   }
@@ -53,9 +65,10 @@ class RevenueCatService {
     if (!_initialized) return false;
     try {
       final result = await Purchases.purchase(PurchaseParams.package(package));
-      final customerInfo = result.customerInfo;
-      return customerInfo.entitlements.all[entitlementId]?.isActive ?? false;
-    } catch (_) {
+      return result.customerInfo.entitlements.all[entitlementId]?.isActive ??
+          false;
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat purchasePackage error: $e');
       return false;
     }
   }
@@ -65,8 +78,37 @@ class RevenueCatService {
     try {
       final customerInfo = await Purchases.restorePurchases();
       return customerInfo.entitlements.all[entitlementId]?.isActive ?? false;
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat restore error: $e');
       return false;
+    }
+  }
+
+  /// Shows the RevenueCat remote paywall for the [entitlementId] entitlement.
+  /// Returns true if the user purchased or restored, false if cancelled/error.
+  /// Falls back gracefully if RC is not initialized.
+  static Future<bool> presentPaywall() async {
+    if (!_initialized) return false;
+    try {
+      final result = await RevenueCatUI.presentPaywallIfNeeded(
+        entitlementId,
+        displayCloseButton: true,
+      );
+      return result == PaywallResult.purchased ||
+          result == PaywallResult.restored;
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat presentPaywall error: $e');
+      return false;
+    }
+  }
+
+  /// Shows the RevenueCat Customer Center (manage subscription, restore, etc.)
+  static Future<void> presentCustomerCenter() async {
+    if (!_initialized) return;
+    try {
+      await RevenueCatUI.presentCustomerCenter();
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat presentCustomerCenter error: $e');
     }
   }
 }
