@@ -53,16 +53,16 @@ class GymSession {
   }
 
   Map<String, dynamic> toJson() => {
-        'user_id': userId,
-        if (templateId != null) 'template_id': templateId,
-        'name': name,
-        'started_at': startedAt.toIso8601String(),
-        if (finishedAt != null) 'finished_at': finishedAt!.toIso8601String(),
-        if (durationSeconds != null) 'duration_seconds': durationSeconds,
-        if (totalVolume != null) 'total_volume': totalVolume,
-        'total_sets': totalSets,
-        if (notes != null) 'notes': notes,
-      };
+    'user_id': userId,
+    if (templateId != null) 'template_id': templateId,
+    'name': name,
+    'started_at': startedAt.toIso8601String(),
+    if (finishedAt != null) 'finished_at': finishedAt!.toIso8601String(),
+    if (durationSeconds != null) 'duration_seconds': durationSeconds,
+    if (totalVolume != null) 'total_volume': totalVolume,
+    'total_sets': totalSets,
+    if (notes != null) 'notes': notes,
+  };
 
   GymSession copyWith({
     String? templateId,
@@ -117,11 +117,11 @@ class WorkoutSet {
   });
 
   String get setTypeLabel => switch (setType) {
-        'warmup' => 'W',
-        'dropset' => 'D',
-        'failure' => 'F',
-        _ => '$setNumber',
-      };
+    'warmup' => 'W',
+    'dropset' => 'D',
+    'failure' => 'F',
+    _ => '$setNumber',
+  };
 
   factory WorkoutSet.fromJson(Map<String, dynamic> json) {
     return WorkoutSet(
@@ -140,17 +140,17 @@ class WorkoutSet {
   }
 
   Map<String, dynamic> toJson() => {
-        'session_id': sessionId,
-        'exercise_id': exerciseId,
-        'set_number': setNumber,
-        'set_type': setType,
-        if (weight != null) 'weight': weight,
-        if (reps != null) 'reps': reps,
-        if (durationSeconds != null) 'duration_seconds': durationSeconds,
-        'is_completed': isCompleted,
-        'is_pr': isPr,
-        if (notes != null) 'notes': notes,
-      };
+    'session_id': sessionId,
+    'exercise_id': exerciseId,
+    'set_number': setNumber,
+    'set_type': setType,
+    if (weight != null) 'weight': weight,
+    if (reps != null) 'reps': reps,
+    if (durationSeconds != null) 'duration_seconds': durationSeconds,
+    'is_completed': isCompleted,
+    'is_pr': isPr,
+    if (notes != null) 'notes': notes,
+  };
 
   WorkoutSet copyWith({
     int? setNumber,
@@ -210,13 +210,13 @@ class PersonalRecord {
   }
 
   Map<String, dynamic> toJson() => {
-        'user_id': userId,
-        'exercise_id': exerciseId,
-        'rep_count': repCount,
-        'weight': weight,
-        'achieved_at': achievedAt.toIso8601String(),
-        if (sessionId != null) 'session_id': sessionId,
-      };
+    'user_id': userId,
+    'exercise_id': exerciseId,
+    'rep_count': repCount,
+    'weight': weight,
+    'achieved_at': achievedAt.toIso8601String(),
+    if (sessionId != null) 'session_id': sessionId,
+  };
 }
 
 class WorkoutTemplate {
@@ -249,9 +249,10 @@ class WorkoutTemplate {
       folder: json['folder'] as String?,
       exercises: json['exercises'] != null
           ? (json['exercises'] as List<dynamic>)
-              .map((e) =>
-                  TemplateExercise.fromJson(e as Map<String, dynamic>))
-              .toList()
+                .map(
+                  (e) => TemplateExercise.fromJson(e as Map<String, dynamic>),
+                )
+                .toList()
           : [],
       createdAt: DateTime.parse(json['created_at'] as String),
       updatedAt: DateTime.parse(json['updated_at'] as String),
@@ -259,14 +260,14 @@ class WorkoutTemplate {
   }
 
   Map<String, dynamic> toJson() => {
-        'user_id': userId,
-        'name': name,
-        if (description != null) 'description': description,
-        if (folder != null) 'folder': folder,
-        'exercises': exercises.map((e) => e.toJson()).toList(),
-        'created_at': createdAt.toIso8601String(),
-        'updated_at': updatedAt.toIso8601String(),
-      };
+    'user_id': userId,
+    'name': name,
+    if (description != null) 'description': description,
+    if (folder != null) 'folder': folder,
+    'exercises': exercises.map((e) => e.toJson()).toList(),
+    'created_at': createdAt.toIso8601String(),
+    'updated_at': updatedAt.toIso8601String(),
+  };
 
   WorkoutTemplate copyWith({
     String? name,
@@ -320,14 +321,14 @@ class TemplateExercise {
   }
 
   Map<String, dynamic> toJson() => {
-        'exercise_id': exerciseId,
-        'target_sets': targetSets,
-        'target_reps': targetReps,
-        if (targetWeight != null) 'target_weight': targetWeight,
-        'rest_seconds': restSeconds,
-        if (notes != null) 'notes': notes,
-        'order': order,
-      };
+    'exercise_id': exerciseId,
+    'target_sets': targetSets,
+    'target_reps': targetReps,
+    if (targetWeight != null) 'target_weight': targetWeight,
+    'rest_seconds': restSeconds,
+    if (notes != null) 'notes': notes,
+    'order': order,
+  };
 
   TemplateExercise copyWith({
     String? exerciseId,

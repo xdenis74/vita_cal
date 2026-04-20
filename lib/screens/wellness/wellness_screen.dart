@@ -103,8 +103,9 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
 
                 final completedIds = completionsAsync.value ?? <String>{};
                 final exercises = WellnessExercise.forGoal(profile.goal);
-                final completedCount =
-                    exercises.where((e) => completedIds.contains(e.id)).length;
+                final completedCount = exercises
+                    .where((e) => completedIds.contains(e.id))
+                    .length;
                 final totalExercises = exercises.length;
 
                 // Get longevity result (use data if available, fallback to empty)
@@ -118,26 +119,33 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
                     children: [
                       const SizedBox(height: 8),
                       // Header: mono kicker + Instrument Serif title
-                      Builder(builder: (context) {
-                        final p = PastelPalette.of(context);
-                        final isRo = Localizations.localeOf(context).languageCode == 'ro';
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            MonoKicker(isRo ? 'Longevitate' : 'Longevity', color: p.ink3),
-                            const SizedBox(height: 4),
-                            Text(
-                              l10n.navWellness,
-                              style: GoogleFonts.instrumentSerif(
-                                fontSize: 34,
-                                color: p.ink1,
-                                height: 1.0,
-                                letterSpacing: -0.6,
+                      Builder(
+                        builder: (context) {
+                          final p = PastelPalette.of(context);
+                          final isRo =
+                              Localizations.localeOf(context).languageCode ==
+                              'ro';
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              MonoKicker(
+                                isRo ? 'Longevitate' : 'Longevity',
+                                color: p.ink3,
                               ),
-                            ),
-                          ],
-                        );
-                      }),
+                              const SizedBox(height: 4),
+                              Text(
+                                l10n.navWellness,
+                                style: GoogleFonts.instrumentSerif(
+                                  fontSize: 34,
+                                  color: p.ink1,
+                                  height: 1.0,
+                                  letterSpacing: -0.6,
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
                       const SizedBox(height: 20),
 
                       // 1. Longevity Score Hero with 5 categories
@@ -145,7 +153,8 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
                         index: 0,
                         child: result.isBuilding
                             ? _BuildingScoreCard(
-                                daysWithData: result.daysWithData)
+                                daysWithData: result.daysWithData,
+                              )
                             : _LongevityHeroCard(
                                 result: result,
                                 age: profile.age,
@@ -157,7 +166,8 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
                       _staggeredEntry(
                         index: 1,
                         child: _LongevityInfoCard(
-                            healthkitConnected: result.healthkitConnected),
+                          healthkitConnected: result.healthkitConnected,
+                        ),
                       ),
                       const SizedBox(height: 16),
 
@@ -213,8 +223,7 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
                       const SizedBox(height: 12),
                       ...exercises.asMap().entries.map((entry) {
                         final exercise = entry.value;
-                        final isCompleted =
-                            completedIds.contains(exercise.id);
+                        final isCompleted = completedIds.contains(exercise.id);
                         return _staggeredEntry(
                           index: 5 + entry.key,
                           child: _ExerciseTile(
@@ -222,10 +231,9 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
                             isCompleted: isCompleted,
                             onToggle: (value) =>
                                 _toggleExercise(exercise.id, value),
-                            pointsPerExercise:
-                                totalExercises > 0
-                                    ? (25 / totalExercises).round()
-                                    : 5,
+                            pointsPerExercise: totalExercises > 0
+                                ? (25 / totalExercises).round()
+                                : 5,
                           ),
                         );
                       }),
@@ -278,9 +286,11 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
                       ),
                       const SizedBox(height: 12),
                       ...LongevityTip.all.asMap().entries.map(
-                            (entry) => _LongevityTipCard(
-                                tip: entry.value, index: entry.key),
-                          ),
+                        (entry) => _LongevityTipCard(
+                          tip: entry.value,
+                          index: entry.key,
+                        ),
+                      ),
 
                       // 5. Body Goal Section
                       if (profile.goal == Goal.remodelare) ...[
@@ -329,7 +339,9 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
           String quality;
           Color qualityColor;
           if (sleepHours >= 7 && sleepHours <= 9) {
-            quality = sleepHours >= 8 ? l10n.sleepQualityGreat : l10n.sleepQualityGood;
+            quality = sleepHours >= 8
+                ? l10n.sleepQualityGreat
+                : l10n.sleepQualityGood;
             qualityColor = const Color(0xFF4ECDC4);
           } else if (sleepHours >= 6) {
             quality = l10n.sleepQualityFair;
@@ -350,165 +362,199 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
               ),
               decoration: BoxDecoration(
                 color: Theme.of(ctx).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(28),
+                ),
               ),
               child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Handle bar
-                Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                // Moon icon with glow
-                Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF7B68EE), Color(0xFF9B8FFF)],
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Handle bar
+                  Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.withValues(alpha: 0.3),
+                      borderRadius: BorderRadius.circular(2),
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF7B68EE).withValues(alpha: 0.4),
-                        blurRadius: 20,
-                        spreadRadius: 2,
+                  ),
+                  const SizedBox(height: 24),
+                  // Moon icon with glow
+                  Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFF7B68EE), Color(0xFF9B8FFF)],
                       ),
-                    ],
-                  ),
-                  child: const Icon(Icons.nightlight_round, size: 32, color: Colors.white),
-                ),
-                const SizedBox(height: 16),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    l10n.sleepDialogTitle,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.5,
-                      color: Theme.of(ctx).colorScheme.onSurface,
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF7B68EE).withValues(alpha: 0.4),
+                          blurRadius: 20,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.nightlight_round,
+                      size: 32,
+                      color: Colors.white,
                     ),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    l10n.sleepDialogSubtitle,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Theme.of(ctx).textTheme.bodySmall?.color,
+                  const SizedBox(height: 16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Text(
+                      l10n.sleepDialogTitle,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.5,
+                        color: Theme.of(ctx).colorScheme.onSurface,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 24),
-                // Hours display
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    l10n.sleepDialogHours(sleepHours.toStringAsFixed(1)),
+                  const SizedBox(height: 6),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Text(
+                      l10n.sleepDialogSubtitle,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: Theme.of(ctx).textTheme.bodySmall?.color,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  // Hours display
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      l10n.sleepDialogHours(sleepHours.toStringAsFixed(1)),
+                      style: TextStyle(
+                        fontSize: 42,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -2,
+                        color: qualityColor,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    quality,
                     style: TextStyle(
-                      fontSize: 42,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -2,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
                       color: qualityColor,
                     ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  quality,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: qualityColor,
+                  const SizedBox(height: 20),
+                  // Slider
+                  CupertinoSlider(
+                    min: 0,
+                    max: 14,
+                    divisions: 28,
+                    value: sleepHours,
+                    activeColor: const Color(0xFF7B68EE),
+                    onChanged: (v) => setDialogState(() => sleepHours = v),
                   ),
-                ),
-                const SizedBox(height: 20),
-                // Slider
-                CupertinoSlider(
-                  min: 0,
-                  max: 14,
-                  divisions: 28,
-                  value: sleepHours,
-                  activeColor: const Color(0xFF7B68EE),
-                  onChanged: (v) => setDialogState(() => sleepHours = v),
-                ),
-                const SizedBox(height: 8),
-                // Range label
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('0h', style: TextStyle(fontSize: 12, color: Theme.of(ctx).textTheme.bodySmall?.color)),
-                    Flexible(
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 8),
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF4ECDC4).withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          l10n.sleepOptimalRange,
-                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFF4ECDC4)),
-                          overflow: TextOverflow.ellipsis,
+                  const SizedBox(height: 8),
+                  // Range label
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        '0h',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Theme.of(ctx).textTheme.bodySmall?.color,
                         ),
                       ),
-                    ),
-                    Text('14h', style: TextStyle(fontSize: 12, color: Theme.of(ctx).textTheme.bodySmall?.color)),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                // Save button
-                SizedBox(
-                  width: double.infinity,
-                  child: CupertinoButton(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    borderRadius: BorderRadius.circular(16),
-                    color: const Color(0xFF7B68EE),
-                    onPressed: () {
-                      ref.read(manualSleepProvider.notifier).logSleep(sleepHours);
-                      Haptics.medium();
-                      Navigator.pop(ctx);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            l10n.sleepSaved,
-                            style: const TextStyle(color: Colors.white, fontSize: 14),
+                      Flexible(
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
                           ),
-                          backgroundColor: const Color(0xFF7B68EE),
-                          behavior: SnackBarBehavior.floating,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                          duration: const Duration(seconds: 2),
+                          decoration: BoxDecoration(
+                            color: const Color(
+                              0xFF4ECDC4,
+                            ).withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            l10n.sleepOptimalRange,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF4ECDC4),
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                      );
-                    },
-                    child: Text(
-                      l10n.sleepDialogSave,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                      ),
+                      Text(
+                        '14h',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Theme.of(ctx).textTheme.bodySmall?.color,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  // Save button
+                  SizedBox(
+                    width: double.infinity,
+                    child: CupertinoButton(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      borderRadius: BorderRadius.circular(16),
+                      color: const Color(0xFF7B68EE),
+                      onPressed: () {
+                        ref
+                            .read(manualSleepProvider.notifier)
+                            .logSleep(sleepHours);
+                        Haptics.medium();
+                        Navigator.pop(ctx);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              l10n.sleepSaved,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 14,
+                              ),
+                            ),
+                            backgroundColor: const Color(0xFF7B68EE),
+                            behavior: SnackBarBehavior.floating,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            duration: const Duration(seconds: 2),
+                          ),
+                        );
+                      },
+                      child: Text(
+                        l10n.sleepDialogSave,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 12),
-              ],
-            ),
+                  const SizedBox(height: 12),
+                ],
+              ),
             ),
           );
         },
@@ -546,10 +592,7 @@ class _LongevityGaugePainter extends CustomPainter {
   final double progress; // 0.0 - 1.0
   final Color trackColor;
 
-  _LongevityGaugePainter({
-    required this.progress,
-    required this.trackColor,
-  });
+  _LongevityGaugePainter({required this.progress, required this.trackColor});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -618,10 +661,7 @@ class _LongevityHeroCard extends StatelessWidget {
   final LongevityResult result;
   final int age;
 
-  const _LongevityHeroCard({
-    required this.result,
-    required this.age,
-  });
+  const _LongevityHeroCard({required this.result, required this.age});
 
   @override
   Widget build(BuildContext context) {
@@ -726,10 +766,14 @@ class _LongevityHeroCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   score >= 75
-                      ? (isRo ? 'Top 15% pentru vârsta ta' : 'Top 15% for your age')
+                      ? (isRo
+                            ? 'Top 15% pentru vârsta ta'
+                            : 'Top 15% for your age')
                       : score >= 50
-                          ? (isRo ? 'Scorul tău e pe drumul cel bun!' : 'Your score is on the right track!')
-                          : (isRo ? 'Fiecare zi contează!' : 'Every day counts!'),
+                      ? (isRo
+                            ? 'Scorul tău e pe drumul cel bun!'
+                            : 'Your score is on the right track!')
+                      : (isRo ? 'Fiecare zi contează!' : 'Every day counts!'),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -853,8 +897,12 @@ class _LongevityHeroCard extends StatelessWidget {
               name: isRo ? 'Forță' : 'Strength',
               points: result.scoreStrength.round(),
               maxPoints: result.maxStrength.round(),
-              explanation: isRo ? 'Antrenamente la sală și volum' : 'Gym workouts and volume',
-              tip: isRo ? 'Antrenează-te de 3-4 ori pe săptămână' : 'Train 3-4 times per week',
+              explanation: isRo
+                  ? 'Antrenamente la sală și volum'
+                  : 'Gym workouts and volume',
+              tip: isRo
+                  ? 'Antrenează-te de 3-4 ori pe săptămână'
+                  : 'Train 3-4 times per week',
             ),
           ],
         ],
@@ -975,10 +1023,7 @@ class _CategoryCard extends StatelessWidget {
                       height: 6,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [
-                            iconColor.withValues(alpha: 0.7),
-                            iconColor,
-                          ],
+                          colors: [iconColor.withValues(alpha: 0.7), iconColor],
                         ),
                         borderRadius: BorderRadius.circular(3),
                         boxShadow: [
@@ -1110,8 +1155,9 @@ class _WeeklyMiniChart extends StatelessWidget {
                                   boxShadow: isToday
                                       ? [
                                           BoxShadow(
-                                            color:
-                                                barColor.withValues(alpha: 0.5),
+                                            color: barColor.withValues(
+                                              alpha: 0.5,
+                                            ),
                                             blurRadius: 6,
                                             offset: const Offset(0, 2),
                                           ),
@@ -1134,8 +1180,9 @@ class _WeeklyMiniChart extends StatelessWidget {
                           label,
                           style: TextStyle(
                             fontSize: 10,
-                            fontWeight:
-                                isToday ? FontWeight.w700 : FontWeight.w400,
+                            fontWeight: isToday
+                                ? FontWeight.w700
+                                : FontWeight.w400,
                             color: isToday
                                 ? Colors.white
                                 : Colors.white.withValues(alpha: 0.4),
@@ -1365,7 +1412,9 @@ class _BuildingScoreCard extends StatelessWidget {
                 letterSpacing: -0.3,
               ),
               children: [
-                TextSpan(text: isRo ? 'Se construiește\nscorul ' : 'Building\nyour '),
+                TextSpan(
+                  text: isRo ? 'Se construiește\nscorul ' : 'Building\nyour ',
+                ),
                 TextSpan(
                   text: isRo ? 'tău' : 'score',
                   style: const TextStyle(fontStyle: FontStyle.italic),
@@ -1384,16 +1433,18 @@ class _BuildingScoreCard extends StatelessWidget {
               children: [
                 TextSpan(text: isRo ? 'Încă ' : 'Log '),
                 TextSpan(
-                  text: '${daysNeeded - daysWithData} ${isRo ? 'zile' : 'days'}',
+                  text:
+                      '${daysNeeded - daysWithData} ${isRo ? 'zile' : 'days'}',
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 TextSpan(
-                    text: isRo
-                        ? ' de logat pentru a debloca.'
-                        : ' more to unlock.'),
+                  text: isRo
+                      ? ' de logat pentru a debloca.'
+                      : ' more to unlock.',
+                ),
               ],
             ),
           ),
@@ -1601,15 +1652,15 @@ class _ClaudeWellnessHero extends StatelessWidget {
                                     color: Color(0xFF1F3D29),
                                   )
                                 : (isToday
-                                    ? Container(
-                                        width: 5,
-                                        height: 5,
-                                        decoration: const BoxDecoration(
-                                          color: Colors.white,
-                                          shape: BoxShape.circle,
-                                        ),
-                                      )
-                                    : const SizedBox.shrink()),
+                                      ? Container(
+                                          width: 5,
+                                          height: 5,
+                                          decoration: const BoxDecoration(
+                                            color: Colors.white,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        )
+                                      : const SizedBox.shrink()),
                           ),
                           const SizedBox(height: 5),
                           Text(
@@ -1671,11 +1722,7 @@ class _ConnectHealthCard extends StatelessWidget {
                 color: p.blush.base.withValues(alpha: 0.9),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
-                Icons.favorite,
-                size: 20,
-                color: p.blush.deep,
-              ),
+              child: Icon(Icons.favorite, size: 20, color: p.blush.deep),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -1703,11 +1750,7 @@ class _ConnectHealthCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(
-              CupertinoIcons.chevron_right,
-              size: 16,
-              color: p.ink3,
-            ),
+            Icon(CupertinoIcons.chevron_right, size: 16, color: p.ink3),
           ],
         ),
       ),
@@ -1762,8 +1805,13 @@ class _StreakBannerState extends State<_StreakBanner>
     final now = DateTime.now();
     final todayWeekday = now.weekday; // 1=Mon .. 7=Sun
     final dayLabels = [
-      l10n.dayMon, l10n.dayTue, l10n.dayWed, l10n.dayThu,
-      l10n.dayFri, l10n.daySat, l10n.daySun,
+      l10n.dayMon,
+      l10n.dayTue,
+      l10n.dayWed,
+      l10n.dayThu,
+      l10n.dayFri,
+      l10n.daySat,
+      l10n.daySun,
     ];
 
     return Container(
@@ -1848,8 +1896,9 @@ class _StreakBannerState extends State<_StreakBanner>
                           dayLabels[index],
                           style: TextStyle(
                             fontSize: 11,
-                            fontWeight:
-                                isToday ? FontWeight.w700 : FontWeight.w500,
+                            fontWeight: isToday
+                                ? FontWeight.w700
+                                : FontWeight.w500,
                             color: isToday
                                 ? AppColors.accent
                                 : theme.textTheme.bodySmall?.color,
@@ -1858,8 +1907,7 @@ class _StreakBannerState extends State<_StreakBanner>
                         ),
                         const SizedBox(height: 6),
                         AnimatedContainer(
-                          duration:
-                              Duration(milliseconds: 300 + (index * 60)),
+                          duration: Duration(milliseconds: 300 + (index * 60)),
                           curve: Curves.easeOutCubic,
                           width: 26,
                           height: 26,
@@ -1964,14 +2012,14 @@ class _ExerciseTileState extends State<_ExerciseTile>
       vsync: this,
       duration: const Duration(milliseconds: 400),
     );
-    _bounceAnimation = TweenSequence<double>([
-      TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.95), weight: 30),
-      TweenSequenceItem(tween: Tween(begin: 0.95, end: 1.03), weight: 40),
-      TweenSequenceItem(tween: Tween(begin: 1.03, end: 1.0), weight: 30),
-    ]).animate(CurvedAnimation(
-      parent: _bounceController,
-      curve: Curves.easeInOut,
-    ));
+    _bounceAnimation =
+        TweenSequence<double>([
+          TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.95), weight: 30),
+          TweenSequenceItem(tween: Tween(begin: 0.95, end: 1.03), weight: 40),
+          TweenSequenceItem(tween: Tween(begin: 1.03, end: 1.0), weight: 30),
+        ]).animate(
+          CurvedAnimation(parent: _bounceController, curve: Curves.easeInOut),
+        );
   }
 
   @override
@@ -1999,10 +2047,7 @@ class _ExerciseTileState extends State<_ExerciseTile>
       child: AnimatedBuilder(
         animation: _bounceAnimation,
         builder: (context, child) {
-          return Transform.scale(
-            scale: _bounceAnimation.value,
-            child: child,
-          );
+          return Transform.scale(scale: _bounceAnimation.value, child: child);
         },
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 300),
@@ -2023,8 +2068,10 @@ class _ExerciseTileState extends State<_ExerciseTile>
                   ],
           ),
           child: ListTile(
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 6,
+            ),
             leading: Stack(
               alignment: Alignment.center,
               children: [
@@ -2110,8 +2157,11 @@ class _ExerciseTileState extends State<_ExerciseTile>
                   ),
                 ),
                 child: widget.isCompleted
-                    ? const Icon(Icons.check_rounded,
-                        size: 20, color: Colors.white)
+                    ? const Icon(
+                        Icons.check_rounded,
+                        size: 20,
+                        color: Colors.white,
+                      )
                     : null,
               ),
             ),
@@ -2146,8 +2196,8 @@ class _LongevityTipCardState extends State<_LongevityTipCard> {
     final isDark = theme.brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
     final tip = widget.tip;
-    final gradientColors = AppColors.categoryGradients[
-        widget.index % AppColors.categoryGradients.length];
+    final gradientColors = AppColors
+        .categoryGradients[widget.index % AppColors.categoryGradients.length];
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -2173,8 +2223,9 @@ class _LongevityTipCardState extends State<_LongevityTipCard> {
                 ? null
                 : [
                     BoxShadow(
-                      color: Colors.black
-                          .withValues(alpha: _expanded ? 0.08 : 0.04),
+                      color: Colors.black.withValues(
+                        alpha: _expanded ? 0.08 : 0.04,
+                      ),
                       blurRadius: _expanded ? 20 : 16,
                       offset: const Offset(0, 2),
                     ),
@@ -2288,7 +2339,10 @@ class _LongevityTipCardState extends State<_LongevityTipCard> {
   }
 
   Widget _buildStudySection(
-      BuildContext context, LongevityTip tip, AppLocalizations l10n) {
+    BuildContext context,
+    LongevityTip tip,
+    AppLocalizations l10n,
+  ) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -2345,8 +2399,10 @@ class _LongevityTipCardState extends State<_LongevityTipCard> {
                 }
               },
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.accent,
                   borderRadius: BorderRadius.circular(10),
@@ -2354,8 +2410,11 @@ class _LongevityTipCardState extends State<_LongevityTipCard> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(CupertinoIcons.doc_text,
-                        size: 14, color: Colors.white),
+                    const Icon(
+                      CupertinoIcons.doc_text,
+                      size: 14,
+                      color: Colors.white,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       l10n.wellnessTapToReadStudy,
@@ -2453,8 +2512,7 @@ class _AiCoachCard extends StatelessWidget {
                         : 'Ask anything about nutrition',
                     style: TextStyle(
                       fontSize: 13,
-                      color: theme.colorScheme.onSurface
-                          .withValues(alpha: 0.6),
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -2492,17 +2550,29 @@ class _WorkoutPlansCard extends StatelessWidget {
   String _subtitleForGoal(Goal goal, bool isRo) {
     switch (goal) {
       case Goal.slabesc:
-        return isRo ? '4 zile/săptămână • Cardio + Circuit' : '4 days/week • Cardio + Circuit';
+        return isRo
+            ? '4 zile/săptămână • Cardio + Circuit'
+            : '4 days/week • Cardio + Circuit';
       case Goal.mentin:
-        return isRo ? '3 zile/săptămână • Full Body' : '3 days/week • Full Body';
+        return isRo
+            ? '3 zile/săptămână • Full Body'
+            : '3 days/week • Full Body';
       case Goal.masa:
-        return isRo ? '5 zile/săptămână • Push/Pull/Legs' : '5 days/week • Push/Pull/Legs';
+        return isRo
+            ? '5 zile/săptămână • Push/Pull/Legs'
+            : '5 days/week • Push/Pull/Legs';
       case Goal.remodelare:
-        return isRo ? '4 zile/săptămână • Upper/Lower Split' : '4 days/week • Upper/Lower Split';
+        return isRo
+            ? '4 zile/săptămână • Upper/Lower Split'
+            : '4 days/week • Upper/Lower Split';
       case Goal.longevitate:
-        return isRo ? '3 zile/săptămână • Mobilitate + Forță' : '3 days/week • Mobility + Strength';
+        return isRo
+            ? '3 zile/săptămână • Mobilitate + Forță'
+            : '3 days/week • Mobility + Strength';
       case Goal.performanta:
-        return isRo ? '5 zile/săptămână • Sport Specific' : '5 days/week • Sport Specific';
+        return isRo
+            ? '5 zile/săptămână • Sport Specific'
+            : '5 days/week • Sport Specific';
     }
   }
 
@@ -2570,11 +2640,13 @@ class _WorkoutPlansCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    _subtitleForGoal(goal, Localizations.localeOf(context).languageCode == 'ro'),
+                    _subtitleForGoal(
+                      goal,
+                      Localizations.localeOf(context).languageCode == 'ro',
+                    ),
                     style: TextStyle(
                       fontSize: 13,
-                      color: theme.colorScheme.onSurface
-                          .withValues(alpha: 0.6),
+                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -2622,33 +2694,51 @@ class _AiGuidanceSection extends StatelessWidget {
     // Calorie guidance
     final ratio = calorieTarget > 0 ? totalCalories / calorieTarget : 0.0;
     if (totalCalories == 0) {
-      tips.add(_GuidanceTip(
-          icon: Icons.restaurant, text: l10n.aiGuidanceLowCalories));
+      tips.add(
+        _GuidanceTip(icon: Icons.restaurant, text: l10n.aiGuidanceLowCalories),
+      );
     } else if (ratio < 0.5) {
-      tips.add(_GuidanceTip(
-          icon: Icons.restaurant, text: l10n.aiGuidanceLowCalories));
+      tips.add(
+        _GuidanceTip(icon: Icons.restaurant, text: l10n.aiGuidanceLowCalories),
+      );
     } else if (ratio > 1.2) {
-      tips.add(_GuidanceTip(
-          icon: Icons.bar_chart, text: l10n.aiGuidanceHighCalories));
+      tips.add(
+        _GuidanceTip(icon: Icons.bar_chart, text: l10n.aiGuidanceHighCalories),
+      );
     } else {
-      tips.add(_GuidanceTip(
-          icon: Icons.check_circle, text: l10n.aiGuidanceGoodCalories));
+      tips.add(
+        _GuidanceTip(
+          icon: Icons.check_circle,
+          text: l10n.aiGuidanceGoodCalories,
+        ),
+      );
     }
 
     // Streak guidance
     if (streak >= 7) {
-      tips.add(_GuidanceTip(
+      tips.add(
+        _GuidanceTip(
           icon: Icons.local_fire_department,
-          text: l10n.aiGuidanceStreak(streak)));
+          text: l10n.aiGuidanceStreak(streak),
+        ),
+      );
     }
 
     // Exercise guidance
     if (completedExercises >= totalExercises && totalExercises > 0) {
-      tips.add(_GuidanceTip(
-          icon: Icons.emoji_events, text: l10n.aiGuidanceExerciseDone));
+      tips.add(
+        _GuidanceTip(
+          icon: Icons.emoji_events,
+          text: l10n.aiGuidanceExerciseDone,
+        ),
+      );
     } else if (totalExercises > 0) {
-      tips.add(_GuidanceTip(
-          icon: Icons.fitness_center, text: l10n.aiGuidanceExerciseReminder));
+      tips.add(
+        _GuidanceTip(
+          icon: Icons.fitness_center,
+          text: l10n.aiGuidanceExerciseReminder,
+        ),
+      );
     }
 
     // Rotating daily tips
@@ -2870,10 +2960,7 @@ class _SleepTrackerCard extends ConsumerStatefulWidget {
   final LongevityResult result;
   final VoidCallback onLogSleep;
 
-  const _SleepTrackerCard({
-    required this.result,
-    required this.onLogSleep,
-  });
+  const _SleepTrackerCard({required this.result, required this.onLogSleep});
 
   @override
   ConsumerState<_SleepTrackerCard> createState() => _SleepTrackerCardState();
@@ -2911,7 +2998,9 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
     // Read manual sleep directly for immediate feedback
     final manualSleep = ref.watch(manualSleepProvider).valueOrNull;
     final avgFromResult = widget.result.avgSleepHours;
-    final displayHours = (avgFromResult > 0) ? avgFromResult : (manualSleep ?? 0.0);
+    final displayHours = (avgFromResult > 0)
+        ? avgFromResult
+        : (manualSleep ?? 0.0);
     final hasSleepData = displayHours > 0;
     final sleepDebt = widget.result.sleepDebtHours;
 
@@ -2931,7 +3020,9 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
                   offset: const Offset(0, 2),
                 ),
               BoxShadow(
-                color: const Color(0xFF7B68EE).withValues(alpha: _glowAnimation.value * 0.15),
+                color: const Color(
+                  0xFF7B68EE,
+                ).withValues(alpha: _glowAnimation.value * 0.15),
                 blurRadius: 24,
                 spreadRadius: 1,
               ),
@@ -2964,7 +3055,11 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
                     ),
                   ],
                 ),
-                child: const Icon(Icons.nightlight_round, size: 22, color: Colors.white),
+                child: const Icon(
+                  Icons.nightlight_round,
+                  size: 22,
+                  color: Colors.white,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -2998,7 +3093,10 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
                   widget.onLogSleep();
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF7B68EE).withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
@@ -3038,19 +3136,23 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
               decoration: BoxDecoration(
                 color: isDark
                     ? (sleepDebt > 0
-                        ? const Color(0xFFCC8844).withValues(alpha: 0.08)
-                        : const Color(0xFF4ECDC4).withValues(alpha: 0.08))
+                          ? const Color(0xFFCC8844).withValues(alpha: 0.08)
+                          : const Color(0xFF4ECDC4).withValues(alpha: 0.08))
                     : (sleepDebt > 0
-                        ? const Color(0xFFCC8844).withValues(alpha: 0.06)
-                        : const Color(0xFF4ECDC4).withValues(alpha: 0.06)),
+                          ? const Color(0xFFCC8844).withValues(alpha: 0.06)
+                          : const Color(0xFF4ECDC4).withValues(alpha: 0.06)),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Row(
                 children: [
                   Icon(
-                    sleepDebt > 0 ? Icons.warning_amber_rounded : Icons.check_circle_outline,
+                    sleepDebt > 0
+                        ? Icons.warning_amber_rounded
+                        : Icons.check_circle_outline,
                     size: 20,
-                    color: sleepDebt > 0 ? const Color(0xFFCC8844) : const Color(0xFF4ECDC4),
+                    color: sleepDebt > 0
+                        ? const Color(0xFFCC8844)
+                        : const Color(0xFF4ECDC4),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -3059,7 +3161,9 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
                       children: [
                         Text(
                           sleepDebt > 0
-                              ? l10n.sleepDebtHours(sleepDebt.toStringAsFixed(1))
+                              ? l10n.sleepDebtHours(
+                                  sleepDebt.toStringAsFixed(1),
+                                )
                               : l10n.sleepNoDebt,
                           style: TextStyle(
                             fontSize: 14,
@@ -3087,7 +3191,6 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
             ),
             const SizedBox(height: 14),
             _SleepTipRow(isDark: isDark),
-
           ] else ...[
             const SizedBox(height: 20),
             Container(
@@ -3135,7 +3238,10 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
                       widget.onLogSleep();
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 12,
+                      ),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
                           colors: [Color(0xFF7B68EE), Color(0xFF9B8FFF)],
@@ -3143,7 +3249,9 @@ class _SleepTrackerCardState extends ConsumerState<_SleepTrackerCard>
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF7B68EE).withValues(alpha: 0.3),
+                            color: const Color(
+                              0xFF7B68EE,
+                            ).withValues(alpha: 0.3),
                             blurRadius: 12,
                             offset: const Offset(0, 4),
                           ),
@@ -3228,10 +3336,36 @@ class _SleepVisualizationBar extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('0h', style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color)),
-            Text('7h', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF4ECDC4))),
-            Text('9h', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF4ECDC4))),
-            Text('14h', style: TextStyle(fontSize: 11, color: theme.textTheme.bodySmall?.color)),
+            Text(
+              '0h',
+              style: TextStyle(
+                fontSize: 11,
+                color: theme.textTheme.bodySmall?.color,
+              ),
+            ),
+            Text(
+              '7h',
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF4ECDC4),
+              ),
+            ),
+            Text(
+              '9h',
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF4ECDC4),
+              ),
+            ),
+            Text(
+              '14h',
+              style: TextStyle(
+                fontSize: 11,
+                color: theme.textTheme.bodySmall?.color,
+              ),
+            ),
           ],
         ),
       ],
@@ -3259,10 +3393,15 @@ class _SleepBarPainter extends CustomPainter {
     final radius = h / 2;
 
     final trackPaint = Paint()
-      ..color = isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.05)
+      ..color = isDark
+          ? Colors.white.withValues(alpha: 0.06)
+          : Colors.black.withValues(alpha: 0.05)
       ..style = PaintingStyle.fill;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, w, h), Radius.circular(radius)),
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(0, 0, w, h),
+        Radius.circular(radius),
+      ),
       trackPaint,
     );
 
@@ -3289,7 +3428,10 @@ class _SleepBarPainter extends CustomPainter {
         ..shader = gradient.createShader(Rect.fromLTWH(0, 0, fillWidth, h))
         ..style = PaintingStyle.fill;
       canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, fillWidth, h), Radius.circular(radius)),
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(0, 0, fillWidth, h),
+          Radius.circular(radius),
+        ),
         fillPaint,
       );
 

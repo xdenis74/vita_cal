@@ -15,19 +15,24 @@ final monthlySnapshotServiceProvider = Provider<MonthlySnapshotService>(
   (ref) => MonthlySnapshotService(ref.watch(supabaseProvider)),
 );
 
-final monthlySnapshotProvider =
-    FutureProvider.family<MonthlySnapshot?, String>((ref, userId) async {
-  final service = ref.read(monthlySnapshotServiceProvider);
-  final now = DateTime.now();
-  final prevMonth = DateTime(now.year, now.month - 1, 1);
+final monthlySnapshotProvider = FutureProvider.family<MonthlySnapshot?, String>(
+  (ref, userId) async {
+    final service = ref.read(monthlySnapshotServiceProvider);
+    final now = DateTime.now();
+    final prevMonth = DateTime(now.year, now.month - 1, 1);
 
-  // Try cached first
-  final cached = await service.getSnapshot(userId, prevMonth.year, prevMonth.month);
-  if (cached != null) return cached;
+    // Try cached first
+    final cached = await service.getSnapshot(
+      userId,
+      prevMonth.year,
+      prevMonth.month,
+    );
+    if (cached != null) return cached;
 
-  // Generate new
-  return service.generateSnapshot(userId);
-});
+    // Generate new
+    return service.generateSnapshot(userId);
+  },
+);
 
 // ── Screen ──
 
@@ -64,9 +69,12 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
         .toList();
     _slideAnimations = _controllers
         .map((c) => CurvedAnimation(parent: c, curve: Curves.easeOutCubic))
-        .map((a) =>
-            Tween<Offset>(begin: const Offset(0, 0.08), end: Offset.zero)
-                .animate(a))
+        .map(
+          (a) => Tween<Offset>(
+            begin: const Offset(0, 0.08),
+            end: Offset.zero,
+          ).animate(a),
+        )
         .toList();
 
     _startAnimations();
@@ -90,10 +98,7 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
   Widget _animated(int index, Widget child) {
     return SlideTransition(
       position: _slideAnimations[index],
-      child: FadeTransition(
-        opacity: _fadeAnimations[index],
-        child: child,
-      ),
+      child: FadeTransition(opacity: _fadeAnimations[index], child: child),
     );
   }
 
@@ -152,8 +157,11 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(CupertinoIcons.exclamationmark_circle,
-                    size: 48, color: AppColors.accent),
+                const Icon(
+                  CupertinoIcons.exclamationmark_circle,
+                  size: 48,
+                  color: AppColors.accent,
+                ),
                 const SizedBox(height: 12),
                 const Text(
                   'Nu am putut genera raportul.',
@@ -196,9 +204,7 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
               ),
               // Premium gate overlay
               if (!isPremium)
-                Positioned.fill(
-                  child: _PremiumGate(isDark: isDark),
-                ),
+                Positioned.fill(child: _PremiumGate(isDark: isDark)),
             ],
           );
         },
@@ -367,10 +373,7 @@ class _SnapshotContent extends StatelessWidget {
         const SizedBox(height: 24),
 
         // 8 - Share Button
-        animatedBuilder(
-          8,
-          _ShareButton(repaintKey: GlobalKey()),
-        ),
+        animatedBuilder(8, _ShareButton(repaintKey: GlobalKey())),
       ],
     );
   }
@@ -390,10 +393,7 @@ class _LongevityScoreCard extends StatelessWidget {
   final MonthlySnapshot snapshot;
   final bool isDark;
 
-  const _LongevityScoreCard({
-    required this.snapshot,
-    required this.isDark,
-  });
+  const _LongevityScoreCard({required this.snapshot, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
@@ -446,8 +446,8 @@ class _LongevityScoreCard extends StatelessWidget {
                 snapshot.longevityScore >= 75
                     ? 'Excelent! Continua asa!'
                     : snapshot.longevityScore >= 50
-                        ? 'Pe drumul cel bun!'
-                        : 'Fiecare zi conteaza!',
+                    ? 'Pe drumul cel bun!'
+                    : 'Fiecare zi conteaza!',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
@@ -478,7 +478,11 @@ class _TopFoodsSection extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    const medalColors = [Color(0xFFFFD700), Color(0xFFC0C0C0), Color(0xFFCD7F32)];
+    const medalColors = [
+      Color(0xFFFFD700),
+      Color(0xFFC0C0C0),
+      Color(0xFFCD7F32),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -495,7 +499,9 @@ class _TopFoodsSection extends StatelessWidget {
         ...snapshot.topFoods.asMap().entries.map((entry) {
           final i = entry.key;
           final food = entry.value;
-          final medalColor = i < medalColors.length ? medalColors[i] : AppColors.accent;
+          final medalColor = i < medalColors.length
+              ? medalColors[i]
+              : AppColors.accent;
 
           return Padding(
             padding: const EdgeInsets.only(bottom: 10),
@@ -516,11 +522,7 @@ class _TopFoodsSection extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.workspace_premium,
-                    size: 24,
-                    color: medalColor,
-                  ),
+                  Icon(Icons.workspace_premium, size: 24, color: medalColor),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -548,7 +550,9 @@ class _TopFoodsSection extends StatelessWidget {
                   ),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.accent.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
@@ -679,11 +683,31 @@ class _MonthlyStatsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      _StatItem(icon: CupertinoIcons.flame, label: 'Mese logate', value: '${stats.totalMeals}'),
-      _StatItem(icon: CupertinoIcons.bolt_fill, label: 'Streak', value: '${stats.streakDays} zile'),
-      _StatItem(icon: CupertinoIcons.chart_bar, label: 'Medie kcal', value: '${stats.avgCalories}'),
-      _StatItem(icon: CupertinoIcons.flag_fill, label: 'Misiuni', value: '${stats.missionsCompleted}'),
-      _StatItem(icon: CupertinoIcons.star_fill, label: 'Badge-uri', value: '${stats.badgesEarned}'),
+      _StatItem(
+        icon: CupertinoIcons.flame,
+        label: 'Mese logate',
+        value: '${stats.totalMeals}',
+      ),
+      _StatItem(
+        icon: CupertinoIcons.bolt_fill,
+        label: 'Streak',
+        value: '${stats.streakDays} zile',
+      ),
+      _StatItem(
+        icon: CupertinoIcons.chart_bar,
+        label: 'Medie kcal',
+        value: '${stats.avgCalories}',
+      ),
+      _StatItem(
+        icon: CupertinoIcons.flag_fill,
+        label: 'Misiuni',
+        value: '${stats.missionsCompleted}',
+      ),
+      _StatItem(
+        icon: CupertinoIcons.star_fill,
+        label: 'Badge-uri',
+        value: '${stats.badgesEarned}',
+      ),
     ];
 
     return Column(
@@ -705,7 +729,10 @@ class _MonthlyStatsGrid extends StatelessWidget {
             return SizedBox(
               width: (MediaQuery.of(context).size.width - 50) / 2,
               child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 14,
+                ),
                 decoration: BoxDecoration(
                   color: isDark ? AppColors.darkCard : AppColors.lightCard,
                   borderRadius: BorderRadius.circular(16),
@@ -728,11 +755,7 @@ class _MonthlyStatsGrid extends StatelessWidget {
                         color: AppColors.accent.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Icon(
-                        item.icon,
-                        color: AppColors.accent,
-                        size: 18,
-                      ),
+                      child: Icon(item.icon, color: AppColors.accent, size: 18),
                     ),
                     const SizedBox(width: 10),
                     Expanded(

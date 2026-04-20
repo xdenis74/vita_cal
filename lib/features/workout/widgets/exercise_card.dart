@@ -62,11 +62,19 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
     final isCardio = template.isCardio;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cardColor = isDark ? const Color(0xFF111318) : AppColors.lightCard;
-    final fieldColor = isDark ? const Color(0xFF1A1D24) : AppColors.lightSurface;
+    final fieldColor = isDark
+        ? const Color(0xFF1A1D24)
+        : AppColors.lightSurface;
     final primaryText = isDark ? Colors.white : AppColors.lightText;
-    final secondaryText = isDark ? const Color(0xFF888888) : AppColors.lightTextSecondary;
-    final tertiaryText = isDark ? const Color(0xFF666666) : AppColors.lightTextTertiary;
-    final dividerColor = isDark ? const Color(0xFF1A1D24) : AppColors.lightDivider;
+    final secondaryText = isDark
+        ? const Color(0xFF888888)
+        : AppColors.lightTextSecondary;
+    final tertiaryText = isDark
+        ? const Color(0xFF666666)
+        : AppColors.lightTextTertiary;
+    final dividerColor = isDark
+        ? const Color(0xFF1A1D24)
+        : AppColors.lightDivider;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -133,9 +141,7 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
                   _localizedMuscleGroup(l10n),
                   style: TextStyle(
                     fontSize: 10,
-                    color: isDark
-                        ? const Color(0xFF6B7AAA)
-                        : AppColors.accent,
+                    color: isDark ? const Color(0xFF6B7AAA) : AppColors.accent,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -273,19 +279,13 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
           // Divider
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Divider(
-              height: 1,
-              thickness: 1,
-              color: dividerColor,
-            ),
+            child: Divider(height: 1, thickness: 1, color: dividerColor),
           ),
           // Add set button
           Center(
             child: TextButton(
               onPressed: () {
-                ref
-                    .read(workoutProvider.notifier)
-                    .addSet(widget.exerciseIndex);
+                ref.read(workoutProvider.notifier).addSet(widget.exerciseIndex);
                 // Scroll down after adding set
                 final sc = widget.scrollController;
                 if (sc != null && sc.hasClients) {
@@ -354,9 +354,7 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: const Color(0xFF1E2128),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           widget.exerciseData.template.name,
           style: const TextStyle(
@@ -367,18 +365,12 @@ class _ExerciseCardState extends ConsumerState<ExerciseCard> {
         ),
         content: Text(
           notes ?? (isRo ? 'Nicio notă disponibilă.' : 'No notes available.'),
-          style: const TextStyle(
-            color: Color(0xFF888888),
-            fontSize: 14,
-          ),
+          style: const TextStyle(color: Color(0xFF888888), fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              'OK',
-              style: TextStyle(color: Color(0xFF464B65)),
-            ),
+            child: const Text('OK', style: TextStyle(color: Color(0xFF464B65))),
           ),
         ],
       ),

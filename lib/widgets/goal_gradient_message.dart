@@ -91,7 +91,9 @@ class _GoalGradientMessageState extends State<GoalGradientMessage> {
     if (widget.currentStreak > 0 && !widget.hasLoggedToday) {
       final hour = DateTime.now().hour;
       if (hour >= 18) {
-        messages.add(l10n.goalGradientStreakWarningEvening(widget.currentStreak));
+        messages.add(
+          l10n.goalGradientStreakWarningEvening(widget.currentStreak),
+        );
       } else {
         messages.add(l10n.goalGradientStreakWarning(widget.currentStreak));
       }
@@ -151,8 +153,12 @@ class _GoalGradientMessageState extends State<GoalGradientMessage> {
       messages.add(l10n.goalGradientAllMissions);
     } else if (widget.completedMissions == widget.totalMissions - 1 &&
         widget.totalMissions > 0) {
-      messages.add(l10n.goalGradientAlmostPerfect(
-          widget.completedMissions, widget.totalMissions));
+      messages.add(
+        l10n.goalGradientAlmostPerfect(
+          widget.completedMissions,
+          widget.totalMissions,
+        ),
+      );
     }
 
     if (messages.isEmpty) {

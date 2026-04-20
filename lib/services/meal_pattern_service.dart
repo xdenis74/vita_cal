@@ -36,7 +36,8 @@ class MealPatternService {
       final response = await _supabase
           .from('meal_items')
           .select(
-              'name, calories, protein, carbs, fat, meals!inner(meal_type, logged_at, user_id)')
+            'name, calories, protein, carbs, fat, meals!inner(meal_type, logged_at, user_id)',
+          )
           .eq('meals.user_id', userId)
           .order('logged_at', referencedTable: 'meals', ascending: false)
           .limit(200);
@@ -66,33 +67,44 @@ class MealPatternService {
           final loggedAt = DateTime.parse(first['logged_at'] as String);
 
           // Average the nutritional values
-          final avgCalories = items
-                  .fold<int>(0, (s, i) => s + ((i['calories'] as num?)?.toInt() ?? 0)) ~/
+          final avgCalories =
+              items.fold<int>(
+                0,
+                (s, i) => s + ((i['calories'] as num?)?.toInt() ?? 0),
+              ) ~/
               items.length;
           final avgProtein =
               items.fold<double>(
-                      0, (s, i) => s + ((i['protein'] as num?)?.toDouble() ?? 0)) /
-                  items.length;
+                0,
+                (s, i) => s + ((i['protein'] as num?)?.toDouble() ?? 0),
+              ) /
+              items.length;
           final avgCarbs =
               items.fold<double>(
-                      0, (s, i) => s + ((i['carbs'] as num?)?.toDouble() ?? 0)) /
-                  items.length;
+                0,
+                (s, i) => s + ((i['carbs'] as num?)?.toDouble() ?? 0),
+              ) /
+              items.length;
           final avgFat =
               items.fold<double>(
-                      0, (s, i) => s + ((i['fat'] as num?)?.toDouble() ?? 0)) /
-                  items.length;
+                0,
+                (s, i) => s + ((i['fat'] as num?)?.toDouble() ?? 0),
+              ) /
+              items.length;
 
-          patterns.add(MealPattern(
-            foodName: first['name'] as String,
-            mealType: first['meal_type'] as String,
-            typicalHour: loggedAt.hour,
-            frequencyCount: items.length,
-            calories: avgCalories,
-            protein: avgProtein,
-            carbs: avgCarbs,
-            fat: avgFat,
-            lastLogged: loggedAt,
-          ));
+          patterns.add(
+            MealPattern(
+              foodName: first['name'] as String,
+              mealType: first['meal_type'] as String,
+              typicalHour: loggedAt.hour,
+              frequencyCount: items.length,
+              calories: avgCalories,
+              protein: avgProtein,
+              carbs: avgCarbs,
+              fat: avgFat,
+              lastLogged: loggedAt,
+            ),
+          );
         }
       }
 

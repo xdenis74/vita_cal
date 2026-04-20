@@ -44,15 +44,14 @@ class GamificationState {
     DateTime? missionsDate,
     int? perfectDayCount,
     bool? perfectDayBonusAwarded,
-  }) =>
-      GamificationState(
-        totalXP: totalXP ?? this.totalXP,
-        dailyMissions: dailyMissions ?? this.dailyMissions,
-        missionsDate: missionsDate ?? this.missionsDate,
-        perfectDayCount: perfectDayCount ?? this.perfectDayCount,
-        perfectDayBonusAwarded:
-            perfectDayBonusAwarded ?? this.perfectDayBonusAwarded,
-      );
+  }) => GamificationState(
+    totalXP: totalXP ?? this.totalXP,
+    dailyMissions: dailyMissions ?? this.dailyMissions,
+    missionsDate: missionsDate ?? this.missionsDate,
+    perfectDayCount: perfectDayCount ?? this.perfectDayCount,
+    perfectDayBonusAwarded:
+        perfectDayBonusAwarded ?? this.perfectDayBonusAwarded,
+  );
 }
 
 // ── Notifier ──
@@ -76,7 +75,8 @@ class GamificationNotifier extends AsyncNotifier<GamificationState> {
             .maybeSingle();
         if (profile != null) {
           xp = (profile['total_xp'] as num?)?.toInt() ?? 0;
-          final serverPerfect = (profile['perfect_day_count'] as num?)?.toInt() ?? 0;
+          final serverPerfect =
+              (profile['perfect_day_count'] as num?)?.toInt() ?? 0;
           await prefs.setInt(_keyCachedXP, xp);
           await prefs.setInt(_keyPerfectDayCount, serverPerfect);
         }
@@ -91,7 +91,8 @@ class GamificationNotifier extends AsyncNotifier<GamificationState> {
     // Load or generate daily missions
     final storedDateStr = prefs.getString(_keyMissionsDate);
     final todayStr = _dateToString(DateTime.now());
-    bool perfectBonusAwarded = prefs.getBool(_keyPerfectDayBonusAwarded) ?? false;
+    bool perfectBonusAwarded =
+        prefs.getBool(_keyPerfectDayBonusAwarded) ?? false;
 
     List<DailyMission> missions;
 
@@ -156,7 +157,8 @@ class GamificationNotifier extends AsyncNotifier<GamificationState> {
       try {
         await supabase
             .from('profiles')
-            .update({'total_xp': newXP}).eq('id', userId);
+            .update({'total_xp': newXP})
+            .eq('id', userId);
       } catch (e) {
         if (kDebugMode) debugPrint('Gamification: failed to save XP: $e');
       }
@@ -215,10 +217,12 @@ class GamificationNotifier extends AsyncNotifier<GamificationState> {
     // All missions done and bonus not yet awarded — award it!
     final newPerfectCount = current.perfectDayCount + 1;
 
-    state = AsyncData(current.copyWith(
-      perfectDayBonusAwarded: true,
-      perfectDayCount: newPerfectCount,
-    ));
+    state = AsyncData(
+      current.copyWith(
+        perfectDayBonusAwarded: true,
+        perfectDayCount: newPerfectCount,
+      ),
+    );
 
     // Persist perfect day bonus flag
     final prefs = await SharedPreferences.getInstance();
@@ -233,8 +237,10 @@ class GamificationNotifier extends AsyncNotifier<GamificationState> {
     final userId = supabase.auth.currentUser?.id;
     if (userId != null) {
       try {
-        await supabase.from('profiles').update(
-            {'perfect_day_count': newPerfectCount}).eq('id', userId);
+        await supabase
+            .from('profiles')
+            .update({'perfect_day_count': newPerfectCount})
+            .eq('id', userId);
 
         // Also save to daily_missions table
         final todayStr = _dateToString(DateTime.now());
@@ -306,5 +312,5 @@ class GamificationNotifier extends AsyncNotifier<GamificationState> {
 
 final gamificationProvider =
     AsyncNotifierProvider<GamificationNotifier, GamificationState>(
-  GamificationNotifier.new,
-);
+      GamificationNotifier.new,
+    );

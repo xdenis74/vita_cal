@@ -19,8 +19,7 @@ class ChallengeDetailScreen extends ConsumerStatefulWidget {
       _ChallengeDetailScreenState();
 }
 
-class _ChallengeDetailScreenState
-    extends ConsumerState<ChallengeDetailScreen>
+class _ChallengeDetailScreenState extends ConsumerState<ChallengeDetailScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _progressController;
 
@@ -87,8 +86,18 @@ class _ChallengeDetailScreenState
 
   String _formatDate(DateTime date) {
     final months = [
-      'ian', 'feb', 'mar', 'apr', 'mai', 'iun',
-      'iul', 'aug', 'sep', 'oct', 'nov', 'dec',
+      'ian',
+      'feb',
+      'mar',
+      'apr',
+      'mai',
+      'iun',
+      'iul',
+      'aug',
+      'sep',
+      'oct',
+      'nov',
+      'dec',
     ];
     return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
@@ -98,12 +107,14 @@ class _ChallengeDetailScreenState
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
     final challengesAsync = ref.watch(activeChallengesProvider);
-    final participantsAsync =
-        ref.watch(challengeLeaderboardProvider(widget.challengeId));
+    final participantsAsync = ref.watch(
+      challengeLeaderboardProvider(widget.challengeId),
+    );
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       body: SafeArea(
         child: challengesAsync.when(
           loading: () => const Center(child: CupertinoActivityIndicator()),
@@ -166,11 +177,14 @@ class _ChallengeDetailScreenState
                 .inDays
                 .clamp(0, 9999);
 
-            final userProgress = (challenge.targetValue != null &&
+            final userProgress =
+                (challenge.targetValue != null &&
                     challenge.targetValue! > 0 &&
                     challenge.currentUserValue != null)
-                ? (challenge.currentUserValue! / challenge.targetValue!)
-                    .clamp(0.0, 1.0)
+                ? (challenge.currentUserValue! / challenge.targetValue!).clamp(
+                    0.0,
+                    1.0,
+                  )
                 : 0.0;
 
             return CustomScrollView(
@@ -221,7 +235,9 @@ class _ChallengeDetailScreenState
                         ),
                         const Spacer(),
                         Text(
-                          l10n.challengeParticipants(challenge.participantCount),
+                          l10n.challengeParticipants(
+                            challenge.participantCount,
+                          ),
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
@@ -283,20 +299,17 @@ class _ChallengeDetailScreenState
                     return SliverPadding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
                       sliver: SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                            final p = participants[index];
-                            return _ParticipantRow(
-                              participant: p,
-                              challengeColor: color,
-                              targetValue: challenge.targetValue,
-                              isDark: isDark,
-                              animationController: _progressController,
-                              delay: min(index * 0.08, 0.7),
-                            );
-                          },
-                          childCount: participants.length,
-                        ),
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          final p = participants[index];
+                          return _ParticipantRow(
+                            participant: p,
+                            challengeColor: color,
+                            targetValue: challenge.targetValue,
+                            isDark: isDark,
+                            animationController: _progressController,
+                            delay: min(index * 0.08, 0.7),
+                          );
+                        }, childCount: participants.length),
                       ),
                     );
                   },
@@ -332,9 +345,7 @@ class _ChallengeDetailScreenState
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.darkCard
-                        : AppColors.lightSurface,
+                    color: isDark ? AppColors.darkCard : AppColors.lightSurface,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
@@ -349,8 +360,12 @@ class _ChallengeDetailScreenState
               GestureDetector(
                 onTap: () {
                   HapticFeedback.lightImpact();
-                  final isRo = Localizations.localeOf(context).languageCode == 'ro';
-                  final typeLabel = _typeLabel(challenge.challengeType, AppLocalizations.of(context));
+                  final isRo =
+                      Localizations.localeOf(context).languageCode == 'ro';
+                  final typeLabel = _typeLabel(
+                    challenge.challengeType,
+                    AppLocalizations.of(context),
+                  );
                   final target = challenge.targetValue != null
                       ? ' - ${challenge.targetValue} $typeLabel'
                       : '';
@@ -363,9 +378,7 @@ class _ChallengeDetailScreenState
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.darkCard
-                        : AppColors.lightSurface,
+                    color: isDark ? AppColors.darkCard : AppColors.lightSurface,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
@@ -390,10 +403,7 @@ class _ChallengeDetailScreenState
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [
-                  color,
-                  color.withValues(alpha: 0.7),
-                ],
+                colors: [color, color.withValues(alpha: 0.7)],
               ),
               borderRadius: BorderRadius.circular(20),
               boxShadow: [
@@ -412,7 +422,9 @@ class _ChallengeDetailScreenState
                     // Type badge
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 6),
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(8),
@@ -427,7 +439,10 @@ class _ChallengeDetailScreenState
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            _typeLabel(challenge.challengeType, AppLocalizations.of(context)),
+                            _typeLabel(
+                              challenge.challengeType,
+                              AppLocalizations.of(context),
+                            ),
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -441,7 +456,9 @@ class _ChallengeDetailScreenState
                     if (challenge.isGlobal)
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(6),
@@ -522,8 +539,7 @@ class _ChallengeDetailScreenState
                       return LinearProgressIndicator(
                         value: timeProgress * _progressController.value,
                         minHeight: 5,
-                        backgroundColor:
-                            Colors.white.withValues(alpha: 0.2),
+                        backgroundColor: Colors.white.withValues(alpha: 0.2),
                         valueColor: const AlwaysStoppedAnimation<Color>(
                           Colors.white,
                         ),
@@ -540,7 +556,9 @@ class _ChallengeDetailScreenState
                     Text(
                       daysLeft == 0
                           ? AppLocalizations.of(context).challengeLastDay
-                          : AppLocalizations.of(context).challengeDaysLeft(daysLeft),
+                          : AppLocalizations.of(
+                              context,
+                            ).challengeDaysLeft(daysLeft),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -596,10 +614,7 @@ class _ChallengeDetailScreenState
                   color: AppColors.success.withValues(alpha: 0.3),
                   width: 1.5,
                 )
-              : Border.all(
-                  color: color.withValues(alpha: 0.15),
-                  width: 1,
-                ),
+              : Border.all(color: color.withValues(alpha: 0.15), width: 1),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: isDark ? 0.15 : 0.03),
@@ -618,8 +633,7 @@ class _ChallengeDetailScreenState
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color:
-                        isDark ? AppColors.darkText : AppColors.lightText,
+                    color: isDark ? AppColors.darkText : AppColors.lightText,
                     letterSpacing: -0.2,
                   ),
                 ),
@@ -627,7 +641,9 @@ class _ChallengeDetailScreenState
                 if (completed)
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.success.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(8),
@@ -720,7 +736,9 @@ class _ChallengeDetailScreenState
               ),
               const SizedBox(height: 6),
               Text(
-                AppLocalizations.of(context).challengePercentComplete((progress * 100).toInt()),
+                AppLocalizations.of(
+                  context,
+                ).challengePercentComplete((progress * 100).toInt()),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -809,11 +827,8 @@ class _ParticipantRow extends StatelessWidget {
                   width: 1,
                 )
               : isTop3
-                  ? Border.all(
-                      color: _rankColor.withValues(alpha: 0.2),
-                      width: 1,
-                    )
-                  : null,
+              ? Border.all(color: _rankColor.withValues(alpha: 0.2), width: 1)
+              : null,
         ),
         child: Column(
           children: [
@@ -888,8 +903,7 @@ class _ParticipantRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color:
-                          isDark ? AppColors.darkText : AppColors.lightText,
+                      color: isDark ? AppColors.darkText : AppColors.lightText,
                       letterSpacing: -0.2,
                     ),
                     maxLines: 1,
@@ -901,9 +915,9 @@ class _ParticipantRow extends StatelessWidget {
                 AnimatedBuilder(
                   animation: animationController,
                   builder: (context, _) {
-                    final val = (participant.currentValue *
-                            animationController.value)
-                        .round();
+                    final val =
+                        (participant.currentValue * animationController.value)
+                            .round();
                     return Text(
                       '$val',
                       style: TextStyle(
@@ -912,8 +926,8 @@ class _ParticipantRow extends StatelessWidget {
                         color: isTop3
                             ? _rankColor
                             : (isDark
-                                ? AppColors.darkText
-                                : AppColors.lightText),
+                                  ? AppColors.darkText
+                                  : AppColors.lightText),
                       ),
                     );
                   },

@@ -125,8 +125,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
     _textCycleTimer = Timer.periodic(const Duration(seconds: 2), (_) {
       if (mounted) {
         setState(() {
-          _loadingTextIndex =
-              (_loadingTextIndex + 1) % 3;
+          _loadingTextIndex = (_loadingTextIndex + 1) % 3;
         });
       }
     });
@@ -159,13 +158,11 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
       builder: (ctx) => Container(
         decoration: BoxDecoration(
           color: isDark ? AppColors.darkCard : Colors.white,
-          borderRadius:
-              const BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: SafeArea(
           child: Padding(
-            padding:
-                const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -491,9 +488,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
           // Blur + dark overlay
           BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
-            child: Container(
-              color: Colors.black.withValues(alpha: 0.6),
-            ),
+            child: Container(color: Colors.black.withValues(alpha: 0.6)),
           ),
 
           // Scan line animation
@@ -501,7 +496,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
             animation: _scanLineAnimation,
             builder: (context, child) {
               return Positioned(
-                top: _scanLineAnimation.value *
+                top:
+                    _scanLineAnimation.value *
                     MediaQuery.of(context).size.height,
                 left: 0,
                 right: 0,
@@ -549,8 +545,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color:
-                                AppColors.accent.withValues(alpha: 0.4),
+                            color: AppColors.accent.withValues(alpha: 0.4),
                             blurRadius: 24,
                             offset: const Offset(0, 8),
                           ),
@@ -608,7 +603,9 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                   // Random proverb at bottom
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 18),
+                      horizontal: 24,
+                      vertical: 18,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(16),
@@ -631,7 +628,9 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          AppLocalizations.of(context).proverbTranslation(_randomProverb.key),
+                          AppLocalizations.of(
+                            context,
+                          ).proverbTranslation(_randomProverb.key),
                           style: TextStyle(
                             fontSize: 13,
                             color: Colors.white.withValues(alpha: 0.6),

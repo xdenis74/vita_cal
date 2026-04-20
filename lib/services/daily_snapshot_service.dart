@@ -26,13 +26,13 @@ class DailySnapshotService {
     required ProfileRepository profileRepo,
     required HealthService healthService,
     required GymRepository gymRepo,
-  })  : _healthRepo = healthRepo,
-        _waterRepo = waterRepo,
-        _mealRepo = mealRepo,
-        _wellnessRepo = wellnessRepo,
-        _profileRepo = profileRepo,
-        _healthService = healthService,
-        _gymRepo = gymRepo;
+  }) : _healthRepo = healthRepo,
+       _waterRepo = waterRepo,
+       _mealRepo = mealRepo,
+       _wellnessRepo = wellnessRepo,
+       _profileRepo = profileRepo,
+       _healthService = healthService,
+       _gymRepo = gymRepo;
 
   /// Get manually logged sleep hours for today.
   Future<double?> getManualSleepHours() async {
@@ -83,7 +83,10 @@ class DailySnapshotService {
     final sleepHours = hkData.sleepHours ?? manualSleep;
 
     // Calculate meal metrics
-    final totalCalories = meals.fold(0, (sum, m) => sum + (m.totalCalories as num).toInt());
+    final totalCalories = meals.fold(
+      0,
+      (sum, m) => sum + (m.totalCalories as num).toInt(),
+    );
     final healthScores = meals
         .where((m) => m.healthScore != null && m.healthScore > 0)
         .map((m) => (m.healthScore as num).toInt())
@@ -94,8 +97,9 @@ class DailySnapshotService {
 
     // Calculate exercise metrics
     final exercises = WellnessExercise.forGoal(profile.goal);
-    final completedCount =
-        exercises.where((e) => completedIds.contains(e.id)).length;
+    final completedCount = exercises
+        .where((e) => completedIds.contains(e.id))
+        .length;
 
     // Target gym sessions per week based on goal
     int targetGymSessions;
@@ -158,7 +162,11 @@ class DailySnapshotService {
   Future<_GymData> _getGymData(String userId, DateTime today) async {
     try {
       // Get recent sessions (last 30 to calculate averages)
-      final sessions = await _gymRepo.getSessionHistory(userId, limit: 30, offset: 0);
+      final sessions = await _gymRepo.getSessionHistory(
+        userId,
+        limit: 30,
+        offset: 0,
+      );
 
       final todaysSessions = sessions.where((s) {
         if (s.finishedAt == null) return false;
@@ -181,11 +189,15 @@ class DailySnapshotService {
       );
 
       // Average volume per session (from completed sessions)
-      final completedSessions =
-          sessions.where((s) => s.finishedAt != null && (s.totalVolume ?? 0) > 0).toList();
+      final completedSessions = sessions
+          .where((s) => s.finishedAt != null && (s.totalVolume ?? 0) > 0)
+          .toList();
       final avgVolume = completedSessions.isNotEmpty
-          ? completedSessions.fold<double>(0, (sum, s) => sum + (s.totalVolume ?? 0)) /
-              completedSessions.length
+          ? completedSessions.fold<double>(
+                  0,
+                  (sum, s) => sum + (s.totalVolume ?? 0),
+                ) /
+                completedSessions.length
           : 0.0;
 
       return _GymData(

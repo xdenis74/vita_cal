@@ -139,10 +139,7 @@ class _MacroBar extends StatelessWidget {
             const SizedBox(width: 2),
             Text(
               '/ ${target}g',
-              style: GoogleFonts.jetBrainsMono(
-                fontSize: 10,
-                color: p.ink3,
-              ),
+              style: GoogleFonts.jetBrainsMono(fontSize: 10, color: p.ink3),
             ),
           ],
         ),

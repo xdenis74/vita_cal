@@ -35,9 +35,10 @@ class _WaterTrackerState extends State<WaterTracker>
       vsync: this,
       duration: const Duration(milliseconds: 800),
     );
-    _glowAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _glowController, curve: Curves.easeOut),
-    );
+    _glowAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _glowController, curve: Curves.easeOut));
     _prevGoalReached = _goalReached;
   }
 
@@ -88,7 +89,9 @@ class _WaterTrackerState extends State<WaterTracker>
               ],
               if (_glowAnimation.value > 0)
                 BoxShadow(
-                  color: waterColor.withValues(alpha: 0.22 * _glowAnimation.value),
+                  color: waterColor.withValues(
+                    alpha: 0.22 * _glowAnimation.value,
+                  ),
                   blurRadius: 20 * _glowAnimation.value,
                   spreadRadius: 2 * _glowAnimation.value,
                 ),
@@ -110,7 +113,11 @@ class _WaterTrackerState extends State<WaterTracker>
                   borderRadius: BorderRadius.circular(10),
                 ),
                 alignment: Alignment.center,
-                child: Icon(Icons.water_drop_rounded, size: 16, color: waterColor),
+                child: Icon(
+                  Icons.water_drop_rounded,
+                  size: 16,
+                  color: waterColor,
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -140,11 +147,7 @@ class _WaterTrackerState extends State<WaterTracker>
                 ),
               ),
               if (_goalReached)
-                Icon(
-                  Icons.check_circle_rounded,
-                  size: 20,
-                  color: p.mint.deep,
-                ),
+                Icon(Icons.check_circle_rounded, size: 20, color: p.mint.deep),
             ],
           ),
           const SizedBox(height: 14),
@@ -167,13 +170,8 @@ class _WaterTrackerState extends State<WaterTracker>
                       right: index < widget.target - 1 ? 5 : 0,
                     ),
                     child: TweenAnimationBuilder<double>(
-                      tween: Tween(
-                        begin: 0,
-                        end: isFilled ? 1.0 : 0.0,
-                      ),
-                      duration: Duration(
-                        milliseconds: 400 + (index * 50),
-                      ),
+                      tween: Tween(begin: 0, end: isFilled ? 1.0 : 0.0),
+                      duration: Duration(milliseconds: 400 + (index * 50)),
                       curve: Curves.easeOutCubic,
                       builder: (context, value, _) {
                         return Container(
@@ -191,8 +189,9 @@ class _WaterTrackerState extends State<WaterTracker>
                                   child: Icon(
                                     Icons.water_drop_rounded,
                                     size: 12,
-                                    color:
-                                        Colors.white.withValues(alpha: value),
+                                    color: Colors.white.withValues(
+                                      alpha: value,
+                                    ),
                                   ),
                                 )
                               : null,

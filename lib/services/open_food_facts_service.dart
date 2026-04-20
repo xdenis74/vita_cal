@@ -44,10 +44,9 @@ class OpenFoodFactsService {
     try {
       final url = Uri.parse('$baseUrl/product/$barcode.json');
 
-      final response = await http.get(
-        url,
-        headers: {'User-Agent': _userAgent},
-      ).timeout(const Duration(seconds: 8));
+      final response = await http
+          .get(url, headers: {'User-Agent': _userAgent})
+          .timeout(const Duration(seconds: 8));
 
       if (response.statusCode != 200) return null;
 

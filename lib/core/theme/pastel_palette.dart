@@ -24,7 +24,8 @@ class PastelPalette {
 
   // ── Ink (text) ──
   Color get ink1 => isDark ? AppColors.inkInverse : AppColors.inkPrimary;
-  Color get ink2 => isDark ? AppColors.inkDarkSecondary : AppColors.inkSecondary;
+  Color get ink2 =>
+      isDark ? AppColors.inkDarkSecondary : AppColors.inkSecondary;
   Color get ink3 => isDark ? AppColors.inkDarkTertiary : AppColors.inkTertiary;
 
   // ── Lines ──
@@ -37,37 +38,37 @@ class PastelPalette {
 
   // ── Pastel tones ──
   PastelTone get mint => PastelTone(
-        base: isDark ? AppColors.aMintDark : AppColors.aMint,
-        deep: isDark ? AppColors.aMintDeepDark : AppColors.aMintDeep,
-      );
+    base: isDark ? AppColors.aMintDark : AppColors.aMint,
+    deep: isDark ? AppColors.aMintDeepDark : AppColors.aMintDeep,
+  );
   PastelTone get peach => PastelTone(
-        base: isDark ? AppColors.aPeachDark : AppColors.aPeach,
-        deep: isDark ? AppColors.aPeachDeepDark : AppColors.aPeachDeep,
-      );
+    base: isDark ? AppColors.aPeachDark : AppColors.aPeach,
+    deep: isDark ? AppColors.aPeachDeepDark : AppColors.aPeachDeep,
+  );
   PastelTone get lilac => PastelTone(
-        base: isDark ? AppColors.aLilacDark : AppColors.aLilac,
-        deep: isDark ? AppColors.aLilacDeepDark : AppColors.aLilacDeep,
-      );
+    base: isDark ? AppColors.aLilacDark : AppColors.aLilac,
+    deep: isDark ? AppColors.aLilacDeepDark : AppColors.aLilacDeep,
+  );
   PastelTone get sand => PastelTone(
-        base: isDark ? AppColors.aSandDark : AppColors.aSand,
-        deep: isDark ? AppColors.aSandDeepDark : AppColors.aSandDeep,
-      );
+    base: isDark ? AppColors.aSandDark : AppColors.aSand,
+    deep: isDark ? AppColors.aSandDeepDark : AppColors.aSandDeep,
+  );
   PastelTone get sky => PastelTone(
-        base: isDark ? AppColors.aSkyDark : AppColors.aSky,
-        deep: isDark ? AppColors.aSkyDeepDark : AppColors.aSkyDeep,
-      );
+    base: isDark ? AppColors.aSkyDark : AppColors.aSky,
+    deep: isDark ? AppColors.aSkyDeepDark : AppColors.aSkyDeep,
+  );
   PastelTone get blush => PastelTone(
-        base: isDark ? AppColors.aBlushDark : AppColors.aBlush,
-        deep: isDark ? AppColors.aBlushDeepDark : AppColors.aBlushDeep,
-      );
+    base: isDark ? AppColors.aBlushDark : AppColors.aBlush,
+    deep: isDark ? AppColors.aBlushDeepDark : AppColors.aBlushDeep,
+  );
   PastelTone get moss => PastelTone(
-        base: isDark ? AppColors.aMossDark : AppColors.aMoss,
-        deep: isDark ? AppColors.aMossDeepDark : AppColors.aMossDeep,
-      );
+    base: isDark ? AppColors.aMossDark : AppColors.aMoss,
+    deep: isDark ? AppColors.aMossDeepDark : AppColors.aMossDeep,
+  );
   PastelTone get crown => PastelTone(
-        base: isDark ? AppColors.aCrownDark : AppColors.aCrown,
-        deep: isDark ? AppColors.aCrownDeepDark : AppColors.aCrownDeep,
-      );
+    base: isDark ? AppColors.aCrownDark : AppColors.aCrown,
+    deep: isDark ? AppColors.aCrownDeepDark : AppColors.aCrownDeep,
+  );
 
   // Alias: primary = crown
   Color get primary => crown.deep;

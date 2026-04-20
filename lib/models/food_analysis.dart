@@ -70,13 +70,13 @@ class AnalyzedItem {
   }
 
   MealItem toMealItem(String mealId) => MealItem(
-        id: '',
-        mealId: mealId,
-        name: name,
-        quantity: quantity,
-        calories: calories,
-        protein: protein,
-        carbs: carbs,
-        fat: fat,
-      );
+    id: '',
+    mealId: mealId,
+    name: name,
+    quantity: quantity,
+    calories: calories,
+    protein: protein,
+    carbs: carbs,
+    fat: fat,
+  );
 }

@@ -8,8 +8,9 @@ const _key = 'app_locale';
 // Supported locales in the app
 const _supportedCodes = {'ro', 'en'};
 
-final localeProvider =
-    AsyncNotifierProvider<LocaleNotifier, Locale>(LocaleNotifier.new);
+final localeProvider = AsyncNotifierProvider<LocaleNotifier, Locale>(
+  LocaleNotifier.new,
+);
 
 class LocaleNotifier extends AsyncNotifier<Locale> {
   @override

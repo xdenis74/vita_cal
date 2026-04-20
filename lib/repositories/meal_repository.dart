@@ -25,8 +25,9 @@ class MealRepository {
 
     return (data as List).map((json) {
       final itemsJson = json['meal_items'] as List? ?? [];
-      final items =
-          itemsJson.map((i) => MealItem.fromJson(i as Map<String, dynamic>)).toList();
+      final items = itemsJson
+          .map((i) => MealItem.fromJson(i as Map<String, dynamic>))
+          .toList();
       return Meal.fromJson(json as Map<String, dynamic>, items: items);
     }).toList();
   }
@@ -100,10 +101,13 @@ class MealRepository {
 
   Future<String?> uploadMealPhoto(String userId, String filePath) async {
     final fileName = '$userId/${DateTime.now().millisecondsSinceEpoch}.jpg';
-    await _client.storage.from('meal-photos').upload(fileName,
-      await _readFile(filePath),
-      fileOptions: const FileOptions(contentType: 'image/jpeg'),
-    );
+    await _client.storage
+        .from('meal-photos')
+        .upload(
+          fileName,
+          await _readFile(filePath),
+          fileOptions: const FileOptions(contentType: 'image/jpeg'),
+        );
     return _client.storage.from('meal-photos').getPublicUrl(fileName);
   }
 
@@ -141,7 +145,10 @@ class MealRepository {
     return FoodAnalysis.fromJson(jsonDecode(data.toString()));
   }
 
-  Future<FoodAnalysis> analyzeFoodLabel(String imageBase64, String mimeType) async {
+  Future<FoodAnalysis> analyzeFoodLabel(
+    String imageBase64,
+    String mimeType,
+  ) async {
     final response = await _client.functions.invoke(
       'analyze-food',
       body: {'imageBase64': imageBase64, 'mimeType': mimeType, 'mode': 'label'},
@@ -158,7 +165,10 @@ class MealRepository {
     return FoodAnalysis.fromJson(jsonDecode(data.toString()));
   }
 
-  Future<FridgeAnalysis> analyzeFridge(String imageBase64, String mimeType) async {
+  Future<FridgeAnalysis> analyzeFridge(
+    String imageBase64,
+    String mimeType,
+  ) async {
     final response = await _client.functions.invoke(
       'analyze-fridge',
       body: {'imageBase64': imageBase64, 'mimeType': mimeType},
@@ -176,10 +186,7 @@ class MealRepository {
   }
 
   Future<int> totalMealsLogged(String userId) async {
-    final data = await _client
-        .from('meals')
-        .select('id')
-        .eq('user_id', userId);
+    final data = await _client.from('meals').select('id').eq('user_id', userId);
     return (data as List).length;
   }
 
@@ -194,7 +201,9 @@ class MealRepository {
     final meals = data as List;
     if (meals.isEmpty) return 0;
     final total = meals.fold<int>(
-        0, (sum, m) => sum + ((m['total_calories'] as num?)?.toInt() ?? 0));
+      0,
+      (sum, m) => sum + ((m['total_calories'] as num?)?.toInt() ?? 0),
+    );
     return days > 0 ? total / days : 0;
   }
 

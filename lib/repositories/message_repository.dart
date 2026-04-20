@@ -9,7 +9,9 @@ class MessageRepository {
   Future<List<Map<String, dynamic>>> getConversations(String userId) async {
     final data = await _client
         .from('conversations')
-        .select('*, profiles_p1:profiles!conversations_participant_1_fkey(id, name, avatar_url), profiles_p2:profiles!conversations_participant_2_fkey(id, name, avatar_url)')
+        .select(
+          '*, profiles_p1:profiles!conversations_participant_1_fkey(id, name, avatar_url), profiles_p2:profiles!conversations_participant_2_fkey(id, name, avatar_url)',
+        )
         .or('participant_1.eq.$userId,participant_2.eq.$userId')
         .order('last_message_at', ascending: false);
 
@@ -41,7 +43,9 @@ class MessageRepository {
 
   /// Find an existing conversation between two users, or create a new one.
   Future<Map<String, dynamic>> getOrCreateConversation(
-      String userId, String otherUserId) async {
+    String userId,
+    String otherUserId,
+  ) async {
     // Normalise: smaller UUID is always participant_1
     final p1 = userId.compareTo(otherUserId) < 0 ? userId : otherUserId;
     final p2 = userId.compareTo(otherUserId) < 0 ? otherUserId : userId;
@@ -59,10 +63,7 @@ class MessageRepository {
     // Create new conversation
     final created = await _client
         .from('conversations')
-        .insert({
-          'participant_1': p1,
-          'participant_2': p2,
-        })
+        .insert({'participant_1': p1, 'participant_2': p2})
         .select()
         .maybeSingle();
 
@@ -85,9 +86,7 @@ class MessageRepository {
       query = query.lt('created_at', before.toIso8601String());
     }
 
-    final data = await query
-        .order('created_at', ascending: false)
-        .limit(limit);
+    final data = await query.order('created_at', ascending: false).limit(limit);
 
     return List<Map<String, dynamic>>.from(data);
   }
@@ -111,10 +110,13 @@ class MessageRepository {
     if (message == null) throw Exception('Failed to send message');
 
     // Update conversation preview
-    await _client.from('conversations').update({
-      'last_message_text': content,
-      'last_message_at': DateTime.now().toUtc().toIso8601String(),
-    }).eq('id', conversationId);
+    await _client
+        .from('conversations')
+        .update({
+          'last_message_text': content,
+          'last_message_at': DateTime.now().toUtc().toIso8601String(),
+        })
+        .eq('id', conversationId);
 
     return Map<String, dynamic>.from(message);
   }

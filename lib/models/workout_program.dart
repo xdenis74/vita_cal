@@ -47,18 +47,19 @@ class WorkoutProgram {
       difficulty: json['difficulty'] as String? ?? 'intermediate',
       durationWeeks: (json['duration_weeks'] as num).toInt(),
       sessionsPerWeek: (json['sessions_per_week'] as num).toInt(),
-      equipmentNeeded: (json['equipment_needed'] as List<dynamic>?)
+      equipmentNeeded:
+          (json['equipment_needed'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
           [],
       imageUrl: json['image_url'] as String?,
-      tags: (json['tags'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
+      tags:
+          (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
           [],
       isActive: json['is_active'] as bool? ?? true,
       sortOrder: (json['sort_order'] as num?)?.toInt() ?? 0,
-      phases: (json['phases'] as List<dynamic>?)
+      phases:
+          (json['phases'] as List<dynamic>?)
               ?.map((e) => ProgramPhase.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
@@ -66,22 +67,22 @@ class WorkoutProgram {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'name_en': nameEn,
-        'description': description,
-        'description_en': descriptionEn,
-        'goal': goal,
-        'gender_target': genderTarget,
-        'difficulty': difficulty,
-        'duration_weeks': durationWeeks,
-        'sessions_per_week': sessionsPerWeek,
-        'equipment_needed': equipmentNeeded,
-        'image_url': imageUrl,
-        'tags': tags,
-        'is_active': isActive,
-        'sort_order': sortOrder,
-      };
+    'id': id,
+    'name': name,
+    'name_en': nameEn,
+    'description': description,
+    'description_en': descriptionEn,
+    'goal': goal,
+    'gender_target': genderTarget,
+    'difficulty': difficulty,
+    'duration_weeks': durationWeeks,
+    'sessions_per_week': sessionsPerWeek,
+    'equipment_needed': equipmentNeeded,
+    'image_url': imageUrl,
+    'tags': tags,
+    'is_active': isActive,
+    'sort_order': sortOrder,
+  };
 
   WorkoutProgram copyWith({List<ProgramPhase>? phases}) {
     return WorkoutProgram(
@@ -178,7 +179,8 @@ class ProgramPhase {
       phaseNumber: (json['phase_number'] as num).toInt(),
       durationWeeks: (json['duration_weeks'] as num).toInt(),
       description: json['description'] as String?,
-      days: (json['days'] as List<dynamic>?)
+      days:
+          (json['days'] as List<dynamic>?)
               ?.map((e) => ProgramDay.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
@@ -186,14 +188,14 @@ class ProgramPhase {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'program_id': programId,
-        'name': name,
-        'name_en': nameEn,
-        'phase_number': phaseNumber,
-        'duration_weeks': durationWeeks,
-        'description': description,
-      };
+    'id': id,
+    'program_id': programId,
+    'name': name,
+    'name_en': nameEn,
+    'phase_number': phaseNumber,
+    'duration_weeks': durationWeeks,
+    'description': description,
+  };
 
   ProgramPhase copyWith({List<ProgramDay>? days}) {
     return ProgramPhase(
@@ -245,24 +247,24 @@ class ProgramDay {
       dayType: json['day_type'] as String? ?? 'training',
       notes: json['notes'] as String?,
       estimatedDurationMin: (json['estimated_duration_min'] as num?)?.toInt(),
-      exercises: (json['exercises'] as List<dynamic>?)
-              ?.map(
-                  (e) => ProgramExercise.fromJson(e as Map<String, dynamic>))
+      exercises:
+          (json['exercises'] as List<dynamic>?)
+              ?.map((e) => ProgramExercise.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'phase_id': phaseId,
-        'day_number': dayNumber,
-        'name': name,
-        'name_en': nameEn,
-        'day_type': dayType,
-        'notes': notes,
-        'estimated_duration_min': estimatedDurationMin,
-      };
+    'id': id,
+    'phase_id': phaseId,
+    'day_number': dayNumber,
+    'name': name,
+    'name_en': nameEn,
+    'day_type': dayType,
+    'notes': notes,
+    'estimated_duration_min': estimatedDurationMin,
+  };
 
   ProgramDay copyWith({List<ProgramExercise>? exercises}) {
     return ProgramDay(
@@ -326,17 +328,17 @@ class ProgramExercise {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'program_day_id': programDayId,
-        'exercise_id': exerciseId,
-        'exercise_order': exerciseOrder,
-        'target_sets': targetSets,
-        'target_reps': targetReps,
-        'target_rpe': targetRpe,
-        'rest_seconds': restSeconds,
-        'superset_group': supersetGroup,
-        'notes': notes,
-        'notes_en': notesEn,
-        'progression_rule': progressionRule,
-      };
+    'id': id,
+    'program_day_id': programDayId,
+    'exercise_id': exerciseId,
+    'exercise_order': exerciseOrder,
+    'target_sets': targetSets,
+    'target_reps': targetReps,
+    'target_rpe': targetRpe,
+    'rest_seconds': restSeconds,
+    'superset_group': supersetGroup,
+    'notes': notes,
+    'notes_en': notesEn,
+    'progression_rule': progressionRule,
+  };
 }

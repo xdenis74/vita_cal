@@ -47,23 +47,24 @@ class UserEnrollment {
       notes: json['notes'] as String?,
       program: json['workout_programs'] != null
           ? WorkoutProgram.fromJson(
-              json['workout_programs'] as Map<String, dynamic>)
+              json['workout_programs'] as Map<String, dynamic>,
+            )
           : null,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'user_id': userId,
-        'program_id': programId,
-        'started_at': startedAt.toIso8601String(),
-        'current_phase': currentPhase,
-        'current_week': currentWeek,
-        'current_day': currentDay,
-        'status': status,
-        'completed_at': completedAt?.toIso8601String(),
-        'notes': notes,
-      };
+    'id': id,
+    'user_id': userId,
+    'program_id': programId,
+    'started_at': startedAt.toIso8601String(),
+    'current_phase': currentPhase,
+    'current_week': currentWeek,
+    'current_day': currentDay,
+    'status': status,
+    'completed_at': completedAt?.toIso8601String(),
+    'notes': notes,
+  };
 
   UserEnrollment copyWith({
     String? id,
@@ -129,13 +130,13 @@ class ProgramWorkoutLog {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'enrollment_id': enrollmentId,
-        'session_id': sessionId,
-        'program_day_id': programDayId,
-        'phase_number': phaseNumber,
-        'week_number': weekNumber,
-        'day_number': dayNumber,
-        'completed_at': completedAt.toIso8601String(),
-      };
+    'id': id,
+    'enrollment_id': enrollmentId,
+    'session_id': sessionId,
+    'program_day_id': programDayId,
+    'phase_number': phaseNumber,
+    'week_number': weekNumber,
+    'day_number': dayNumber,
+    'completed_at': completedAt.toIso8601String(),
+  };
 }

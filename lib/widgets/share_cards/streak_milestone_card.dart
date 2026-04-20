@@ -75,7 +75,11 @@ class StreakMilestoneCard extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.star, size: 16, color: Colors.white.withValues(alpha: 0.8)),
+                  Icon(
+                    Icons.star,
+                    size: 16,
+                    color: Colors.white.withValues(alpha: 0.8),
+                  ),
                   const SizedBox(width: 4),
                   Text(
                     '$totalXP XP acumulat',
@@ -105,8 +109,11 @@ class StreakMilestoneCard extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.asset('assets/images/logo.png',
-                      width: 24, height: 24),
+                  child: Image.asset(
+                    'assets/images/logo.png',
+                    width: 24,
+                    height: 24,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Text(

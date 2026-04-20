@@ -28,7 +28,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       body: SafeArea(
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
@@ -45,7 +47,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? AppColors.darkText : AppColors.lightText,
+                        color: isDark
+                            ? AppColors.darkText
+                            : AppColors.lightText,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -55,7 +59,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                           : 'Pick a program or create your own workout',
                       style: TextStyle(
                         fontSize: 13,
-                        color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
+                        color: isDark
+                            ? AppColors.darkTextTertiary
+                            : AppColors.lightTextTertiary,
                       ),
                     ),
                   ],
@@ -72,7 +78,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
+                    color: isDark
+                        ? AppColors.darkTextTertiary
+                        : AppColors.lightTextTertiary,
                     letterSpacing: 0.5,
                   ),
                 ),
@@ -89,84 +97,87 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                   mainAxisSpacing: 10,
                   childAspectRatio: 1.05,
                 ),
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final category = allCategories[index];
-                    return TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0.0, end: 1.0),
-                      duration: Duration(milliseconds: 300 + index * 50),
-                      curve: Curves.easeOutCubic,
-                      builder: (context, value, child) {
-                        return Opacity(
-                          opacity: value,
-                          child: Transform.translate(
-                            offset: Offset(0, 16 * (1 - value)),
-                            child: child,
-                          ),
-                        );
-                      },
-                      child: WorkoutCategoryCard(
-                        category: category,
-                        isCustom: category.id == 'custom',
-                        onTap: () {
-                          HapticFeedback.lightImpact();
-                          if (category.id == 'custom') {
-                            Navigator.of(context).push(
-                              PageRouteBuilder(
-                                pageBuilder: (_, _, _) =>
-                                    const CustomWorkoutScreen(),
-                                transitionsBuilder:
-                                    (_, animation, _, child) {
-                                  return FadeTransition(
-                                    opacity: animation,
-                                    child: SlideTransition(
-                                      position: Tween<Offset>(
-                                        begin: const Offset(0, 0.05),
-                                        end: Offset.zero,
-                                      ).animate(CurvedAnimation(
-                                        parent: animation,
-                                        curve: Curves.easeOutCubic,
-                                      )),
-                                      child: child,
-                                    ),
-                                  );
-                                },
-                                transitionDuration:
-                                    const Duration(milliseconds: 300),
-                              ),
-                            );
-                            return;
-                          }
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  final category = allCategories[index];
+                  return TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0.0, end: 1.0),
+                    duration: Duration(milliseconds: 300 + index * 50),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, value, child) {
+                      return Opacity(
+                        opacity: value,
+                        child: Transform.translate(
+                          offset: Offset(0, 16 * (1 - value)),
+                          child: child,
+                        ),
+                      );
+                    },
+                    child: WorkoutCategoryCard(
+                      category: category,
+                      isCustom: category.id == 'custom',
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        if (category.id == 'custom') {
                           Navigator.of(context).push(
                             PageRouteBuilder(
                               pageBuilder: (_, _, _) =>
-                                  WorkoutPreviewScreen(category: category),
-                              transitionsBuilder:
-                                  (_, animation, _, child) {
+                                  const CustomWorkoutScreen(),
+                              transitionsBuilder: (_, animation, _, child) {
                                 return FadeTransition(
                                   opacity: animation,
                                   child: SlideTransition(
-                                    position: Tween<Offset>(
-                                      begin: const Offset(0.04, 0),
-                                      end: Offset.zero,
-                                    ).animate(CurvedAnimation(
-                                      parent: animation,
-                                      curve: Curves.easeOutCubic,
-                                    )),
+                                    position:
+                                        Tween<Offset>(
+                                          begin: const Offset(0, 0.05),
+                                          end: Offset.zero,
+                                        ).animate(
+                                          CurvedAnimation(
+                                            parent: animation,
+                                            curve: Curves.easeOutCubic,
+                                          ),
+                                        ),
                                     child: child,
                                   ),
                                 );
                               },
-                              transitionDuration:
-                                  const Duration(milliseconds: 300),
+                              transitionDuration: const Duration(
+                                milliseconds: 300,
+                              ),
                             ),
                           );
-                        },
-                      ),
-                    );
-                  },
-                  childCount: allCategories.length,
-                ),
+                          return;
+                        }
+                        Navigator.of(context).push(
+                          PageRouteBuilder(
+                            pageBuilder: (_, _, _) =>
+                                WorkoutPreviewScreen(category: category),
+                            transitionsBuilder: (_, animation, _, child) {
+                              return FadeTransition(
+                                opacity: animation,
+                                child: SlideTransition(
+                                  position:
+                                      Tween<Offset>(
+                                        begin: const Offset(0.04, 0),
+                                        end: Offset.zero,
+                                      ).animate(
+                                        CurvedAnimation(
+                                          parent: animation,
+                                          curve: Curves.easeOutCubic,
+                                        ),
+                                      ),
+                                  child: child,
+                                ),
+                              );
+                            },
+                            transitionDuration: const Duration(
+                              milliseconds: 300,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                }, childCount: allCategories.length),
               ),
             ),
 
@@ -187,14 +198,11 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                   ),
                 ),
               ),
-              error: (_, _) => const SliverToBoxAdapter(
-                child: SizedBox.shrink(),
-              ),
+              error: (_, _) =>
+                  const SliverToBoxAdapter(child: SizedBox.shrink()),
               data: (sessions) {
                 if (sessions.isEmpty) {
-                  return const SliverToBoxAdapter(
-                    child: SizedBox.shrink(),
-                  );
+                  return const SliverToBoxAdapter(child: SizedBox.shrink());
                 }
 
                 return SliverToBoxAdapter(
@@ -208,7 +216,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
+                            color: isDark
+                                ? AppColors.darkTextTertiary
+                                : AppColors.lightTextTertiary,
                             letterSpacing: 0.5,
                           ),
                         ),
@@ -218,34 +228,37 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
                           physics: const BouncingScrollPhysics(),
-                          padding:
-                              const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
                           itemCount: sessions.length,
                           itemBuilder: (context, index) {
                             final session = sessions[index];
-                            final dateStr = DateFormat('d MMM')
-                                .format(session.startedAt);
-                            final durationStr =
-                                session.durationSeconds != null
-                                    ? '${(session.durationSeconds! / 60).round()} min'
-                                    : '—';
+                            final dateStr = DateFormat(
+                              'd MMM',
+                            ).format(session.startedAt);
+                            final durationStr = session.durationSeconds != null
+                                ? '${(session.durationSeconds! / 60).round()} min'
+                                : '—';
 
                             return Container(
                               margin: const EdgeInsets.only(right: 10),
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 14, vertical: 10),
+                                horizontal: 14,
+                                vertical: 10,
+                              ),
                               decoration: BoxDecoration(
-                                color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                                color: isDark
+                                    ? AppColors.darkCard
+                                    : AppColors.lightCard,
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                  color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                                  color: isDark
+                                      ? AppColors.darkDivider
+                                      : AppColors.lightDivider,
                                 ),
                               ),
                               child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
-                                mainAxisAlignment:
-                                    MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
@@ -261,7 +274,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                                         style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500,
-                                          color: isDark ? AppColors.darkText : AppColors.lightText,
+                                          color: isDark
+                                              ? AppColors.darkText
+                                              : AppColors.lightText,
                                         ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -273,7 +288,9 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
                                     '$dateStr · $durationStr',
                                     style: TextStyle(
                                       fontSize: 11,
-                                      color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
+                                      color: isDark
+                                          ? AppColors.darkTextTertiary
+                                          : AppColors.lightTextTertiary,
                                     ),
                                   ),
                                 ],
@@ -289,9 +306,7 @@ class _WorkoutPickerScreenState extends ConsumerState<WorkoutPickerScreen> {
             ),
 
             // Bottom padding
-            const SliverToBoxAdapter(
-              child: SizedBox(height: 100),
-            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 100)),
           ],
         ),
       ),

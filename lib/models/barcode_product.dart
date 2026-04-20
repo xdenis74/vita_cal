@@ -35,16 +35,12 @@ class BarcodeProduct {
       brand: product['brands'] as String?,
       imageUrl: product['image_front_url'] as String?,
       quantity: product['quantity'] as String?,
-      caloriesPer100g:
-          (nutriments['energy-kcal_100g'] as num?)?.toInt() ?? 0,
-      proteinPer100g:
-          (nutriments['proteins_100g'] as num?)?.toDouble() ?? 0,
-      carbsPer100g:
-          (nutriments['carbohydrates_100g'] as num?)?.toDouble() ?? 0,
+      caloriesPer100g: (nutriments['energy-kcal_100g'] as num?)?.toInt() ?? 0,
+      proteinPer100g: (nutriments['proteins_100g'] as num?)?.toDouble() ?? 0,
+      carbsPer100g: (nutriments['carbohydrates_100g'] as num?)?.toDouble() ?? 0,
       fatPer100g: (nutriments['fat_100g'] as num?)?.toDouble() ?? 0,
       servingSize: product['serving_size'] as String?,
-      caloriesPerServing:
-          (nutriments['energy-kcal_serving'] as num?)?.toInt(),
+      caloriesPerServing: (nutriments['energy-kcal_serving'] as num?)?.toInt(),
     );
   }
 

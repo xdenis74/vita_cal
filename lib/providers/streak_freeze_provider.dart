@@ -94,13 +94,17 @@ class StreakFreezeNotifier extends AsyncNotifier<StreakFreezeState> {
 
     // Check if it's been a week since last grant (simplified: just ensure they have at least 1)
     // In production, track last_grant_date
-    final newFreezes = (current.availableFreezes + 1).clamp(0, current.maxFreezes);
+    final newFreezes = (current.availableFreezes + 1).clamp(
+      0,
+      current.maxFreezes,
+    );
 
     final supabase = ref.read(supabaseProvider);
     final userId = supabase.auth.currentUser?.id;
     if (userId == null) return;
 
-    await supabase.from('streak_freezes')
+    await supabase
+        .from('streak_freezes')
         .update({'available_freezes': newFreezes})
         .eq('user_id', userId);
 
@@ -117,19 +121,24 @@ class StreakFreezeNotifier extends AsyncNotifier<StreakFreezeState> {
     if (userId == null) return false;
 
     final now = DateTime.now().toUtc();
-    await supabase.from('streak_freezes').update({
-      'available_freezes': current.availableFreezes - 1,
-      'total_used': current.totalFreezesUsed + 1,
-      'freeze_active_today': true,
-      'last_used_at': now.toIso8601String(),
-    }).eq('user_id', userId);
+    await supabase
+        .from('streak_freezes')
+        .update({
+          'available_freezes': current.availableFreezes - 1,
+          'total_used': current.totalFreezesUsed + 1,
+          'freeze_active_today': true,
+          'last_used_at': now.toIso8601String(),
+        })
+        .eq('user_id', userId);
 
-    state = AsyncData(current.copyWith(
-      availableFreezes: current.availableFreezes - 1,
-      totalFreezesUsed: current.totalFreezesUsed + 1,
-      freezeActiveToday: true,
-      lastFreezeUsed: now,
-    ));
+    state = AsyncData(
+      current.copyWith(
+        availableFreezes: current.availableFreezes - 1,
+        totalFreezesUsed: current.totalFreezesUsed + 1,
+        freezeActiveToday: true,
+        lastFreezeUsed: now,
+      ),
+    );
     return true;
   }
 
@@ -145,13 +154,14 @@ class StreakFreezeNotifier extends AsyncNotifier<StreakFreezeState> {
     final userId = supabase.auth.currentUser?.id;
     if (userId == null) return false;
 
-    await supabase.from('streak_freezes').update({
-      'available_freezes': current.availableFreezes + 1,
-    }).eq('user_id', userId);
+    await supabase
+        .from('streak_freezes')
+        .update({'available_freezes': current.availableFreezes + 1})
+        .eq('user_id', userId);
 
-    state = AsyncData(current.copyWith(
-      availableFreezes: current.availableFreezes + 1,
-    ));
+    state = AsyncData(
+      current.copyWith(availableFreezes: current.availableFreezes + 1),
+    );
     return true;
   }
 
@@ -164,7 +174,8 @@ class StreakFreezeNotifier extends AsyncNotifier<StreakFreezeState> {
     final userId = supabase.auth.currentUser?.id;
     if (userId == null) return;
 
-    await supabase.from('streak_freezes')
+    await supabase
+        .from('streak_freezes')
         .update({'longest_streak': currentStreak})
         .eq('user_id', userId);
 
@@ -174,10 +185,9 @@ class StreakFreezeNotifier extends AsyncNotifier<StreakFreezeState> {
   /// Mark streak as lost
   void markStreakLost(int lostLength) {
     final current = state.valueOrNull ?? const StreakFreezeState();
-    state = AsyncData(current.copyWith(
-      streakLostToday: true,
-      lostStreakLength: lostLength,
-    ));
+    state = AsyncData(
+      current.copyWith(streakLostToday: true, lostStreakLength: lostLength),
+    );
   }
 
   /// Dismiss streak lost overlay
@@ -189,5 +199,5 @@ class StreakFreezeNotifier extends AsyncNotifier<StreakFreezeState> {
 
 final streakFreezeProvider =
     AsyncNotifierProvider<StreakFreezeNotifier, StreakFreezeState>(
-  StreakFreezeNotifier.new,
-);
+      StreakFreezeNotifier.new,
+    );

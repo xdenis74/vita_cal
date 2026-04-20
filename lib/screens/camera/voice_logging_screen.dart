@@ -92,8 +92,9 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
             setState(() {
               _speechAvailable = false;
               _state = _VoiceState.error;
-              _errorMessage =
-                  AppLocalizations.of(context).voiceSpeechUnavailable;
+              _errorMessage = AppLocalizations.of(
+                context,
+              ).voiceSpeechUnavailable;
             });
           }
         },
@@ -131,8 +132,7 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
       if (!_speechAvailable) {
         setState(() {
           _state = _VoiceState.error;
-          _errorMessage =
-              AppLocalizations.of(context).voiceSpeechUnavailable;
+          _errorMessage = AppLocalizations.of(context).voiceSpeechUnavailable;
         });
         return;
       }
@@ -184,8 +184,7 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
       _waveController.reset();
       setState(() {
         _state = _VoiceState.error;
-        _errorMessage =
-            AppLocalizations.of(context).voiceSpeechUnavailable;
+        _errorMessage = AppLocalizations.of(context).voiceSpeechUnavailable;
       });
     }
   }
@@ -248,8 +247,7 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
     if (userId == null) return;
 
     try {
-      final mealType =
-          AppConstants.mealTypeFromHour(DateTime.now().hour);
+      final mealType = AppConstants.mealTypeFromHour(DateTime.now().hour);
       final repo = ref.read(mealRepositoryProvider);
       final meal = await repo.addMeal(
         userId: userId,
@@ -266,7 +264,9 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              AppLocalizations.of(context).voiceMealAdded(analysis.mealName, analysis.totalCalories),
+              AppLocalizations.of(
+                context,
+              ).voiceMealAdded(analysis.mealName, analysis.totalCalories),
               style: const TextStyle(fontSize: 14),
             ),
             behavior: SnackBarBehavior.floating,
@@ -317,9 +317,7 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
               width: 36,
               height: 5,
               decoration: BoxDecoration(
-                color: isDark
-                    ? AppColors.darkDivider
-                    : const Color(0xFFD1D1D6),
+                color: isDark ? AppColors.darkDivider : const Color(0xFFD1D1D6),
                 borderRadius: BorderRadius.circular(2.5),
               ),
             ),
@@ -512,9 +510,7 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
           },
           icon: const Icon(CupertinoIcons.stop_fill, size: 16),
           label: Text(AppLocalizations.of(context).voiceStop),
-          style: TextButton.styleFrom(
-            foregroundColor: AppColors.destructive,
-          ),
+          style: TextButton.styleFrom(foregroundColor: AppColors.destructive),
         ),
         const SizedBox(height: 24),
       ],
@@ -638,14 +634,23 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             _buildMacroChip(
-                'P', '${analysis.totalProtein.toStringAsFixed(0)}g',
-                AppColors.protein, isDark),
+              'P',
+              '${analysis.totalProtein.toStringAsFixed(0)}g',
+              AppColors.protein,
+              isDark,
+            ),
             _buildMacroChip(
-                'C', '${analysis.totalCarbs.toStringAsFixed(0)}g',
-                AppColors.carbs, isDark),
+              'C',
+              '${analysis.totalCarbs.toStringAsFixed(0)}g',
+              AppColors.carbs,
+              isDark,
+            ),
             _buildMacroChip(
-                'G', '${analysis.totalFat.toStringAsFixed(0)}g',
-                AppColors.fat, isDark),
+              'G',
+              '${analysis.totalFat.toStringAsFixed(0)}g',
+              AppColors.fat,
+              isDark,
+            ),
           ],
         ),
 
@@ -662,7 +667,9 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
             ),
             const SizedBox(width: 4),
             Text(
-              AppLocalizations.of(context).voiceHealthScore(analysis.healthScore),
+              AppLocalizations.of(
+                context,
+              ).voiceHealthScore(analysis.healthScore),
               style: TextStyle(
                 fontSize: 13,
                 color: isDark
@@ -701,7 +708,9 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
                 ),
               ),
               child: Text(
-                AppLocalizations.of(context).voiceAddCalories(analysis.totalCalories),
+                AppLocalizations.of(
+                  context,
+                ).voiceAddCalories(analysis.totalCalories),
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -725,10 +734,7 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
           },
           child: Text(
             AppLocalizations.of(context).voiceRetry,
-            style: TextStyle(
-              fontSize: 14,
-              color: AppColors.accent,
-            ),
+            style: TextStyle(fontSize: 14, color: AppColors.accent),
           ),
         ),
 
@@ -804,8 +810,7 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
     );
   }
 
-  Widget _buildMacroChip(
-      String label, String value, Color color, bool isDark) {
+  Widget _buildMacroChip(String label, String value, Color color, bool isDark) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(

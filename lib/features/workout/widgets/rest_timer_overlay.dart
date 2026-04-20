@@ -27,10 +27,7 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
       duration: const Duration(milliseconds: 300),
       vsync: this,
     );
-    _bgFade = CurvedAnimation(
-      parent: _entryController,
-      curve: Curves.easeOut,
-    );
+    _bgFade = CurvedAnimation(parent: _entryController, curve: Curves.easeOut);
     _dialogScale = Tween<double>(begin: 0.9, end: 1.0).animate(
       CurvedAnimation(parent: _entryController, curve: Curves.easeOutCubic),
     );
@@ -81,9 +78,7 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
               onTap: () {
                 ref.read(workoutProvider.notifier).skipRest();
               },
-              child: Container(
-                color: Colors.black.withValues(alpha: 0.7),
-              ),
+              child: Container(color: Colors.black.withValues(alpha: 0.7)),
             ),
           ),
         ),
@@ -102,10 +97,7 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
                 decoration: BoxDecoration(
                   color: c.card,
                   borderRadius: BorderRadius.circular(28),
-                  border: Border.all(
-                    color: c.border,
-                    width: 1,
-                  ),
+                  border: Border.all(color: c.border, width: 1),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.3),
@@ -170,7 +162,7 @@ class _RestTimerOverlayState extends ConsumerState<RestTimerOverlay>
                                       ? const Color(0xFF8E7A2E)
                                       : c.primaryText,
                                   fontFeatures: const [
-                                    FontFeature.tabularFigures()
+                                    FontFeature.tabularFigures(),
                                   ],
                                   letterSpacing: 2,
                                 ),

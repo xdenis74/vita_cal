@@ -12,30 +12,42 @@ void main() {
   group('Calorie Calculator', () {
     test('BMR masculin (Mifflin-St Jeor)', () {
       final bmr = CalorieCalculator.bmr(
-        weight: 70, height: 170, age: 25, sex: Sex.masculin,
+        weight: 70,
+        height: 170,
+        age: 25,
+        sex: Sex.masculin,
       );
       expect(bmr, 1642.5);
     });
 
     test('BMR feminin (Mifflin-St Jeor)', () {
       final bmr = CalorieCalculator.bmr(
-        weight: 60, height: 165, age: 30, sex: Sex.feminin,
+        weight: 60,
+        height: 165,
+        age: 30,
+        sex: Sex.feminin,
       );
       expect(bmr, 1320.25);
     });
 
     test('TDEE calculation', () {
       final result = CalorieCalculator.tdee(
-        weight: 70, height: 170, age: 25,
-        sex: Sex.masculin, activityLevel: ActivityLevel.moderatActiv,
+        weight: 70,
+        height: 170,
+        age: 25,
+        sex: Sex.masculin,
+        activityLevel: ActivityLevel.moderatActiv,
       );
       expect(result, 2546);
     });
 
     test('Daily calories with goal slabesc (-500)', () {
       final cals = CalorieCalculator.dailyCalories(
-        weight: 70, height: 170, age: 25,
-        sex: Sex.masculin, activityLevel: ActivityLevel.moderatActiv,
+        weight: 70,
+        height: 170,
+        age: 25,
+        sex: Sex.masculin,
+        activityLevel: ActivityLevel.moderatActiv,
         goal: Goal.slabesc,
       );
       expect(cals, 2046);
@@ -43,8 +55,11 @@ void main() {
 
     test('Daily calories with goal mentin (0)', () {
       final cals = CalorieCalculator.dailyCalories(
-        weight: 70, height: 170, age: 25,
-        sex: Sex.masculin, activityLevel: ActivityLevel.moderatActiv,
+        weight: 70,
+        height: 170,
+        age: 25,
+        sex: Sex.masculin,
+        activityLevel: ActivityLevel.moderatActiv,
         goal: Goal.mentin,
       );
       expect(cals, 2546);
@@ -52,8 +67,11 @@ void main() {
 
     test('Daily calories with goal masa (+300)', () {
       final cals = CalorieCalculator.dailyCalories(
-        weight: 70, height: 170, age: 25,
-        sex: Sex.masculin, activityLevel: ActivityLevel.moderatActiv,
+        weight: 70,
+        height: 170,
+        age: 25,
+        sex: Sex.masculin,
+        activityLevel: ActivityLevel.moderatActiv,
         goal: Goal.masa,
       );
       expect(cals, 2846);
@@ -61,8 +79,11 @@ void main() {
 
     test('Daily calories with goal longevitate (-200)', () {
       final cals = CalorieCalculator.dailyCalories(
-        weight: 70, height: 170, age: 25,
-        sex: Sex.masculin, activityLevel: ActivityLevel.moderatActiv,
+        weight: 70,
+        height: 170,
+        age: 25,
+        sex: Sex.masculin,
+        activityLevel: ActivityLevel.moderatActiv,
         goal: Goal.longevitate,
       );
       expect(cals, 2346);
@@ -70,8 +91,11 @@ void main() {
 
     test('Daily calories with goal performanta (+400)', () {
       final cals = CalorieCalculator.dailyCalories(
-        weight: 70, height: 170, age: 25,
-        sex: Sex.masculin, activityLevel: ActivityLevel.moderatActiv,
+        weight: 70,
+        height: 170,
+        age: 25,
+        sex: Sex.masculin,
+        activityLevel: ActivityLevel.moderatActiv,
         goal: Goal.performanta,
       );
       expect(cals, 2946);
@@ -79,9 +103,18 @@ void main() {
 
     test('Activity multipliers are correct', () {
       expect(CalorieCalculator.activityMultiplier(ActivityLevel.sedentar), 1.2);
-      expect(CalorieCalculator.activityMultiplier(ActivityLevel.usorActiv), 1.375);
-      expect(CalorieCalculator.activityMultiplier(ActivityLevel.moderatActiv), 1.55);
-      expect(CalorieCalculator.activityMultiplier(ActivityLevel.foarteActiv), 1.725);
+      expect(
+        CalorieCalculator.activityMultiplier(ActivityLevel.usorActiv),
+        1.375,
+      );
+      expect(
+        CalorieCalculator.activityMultiplier(ActivityLevel.moderatActiv),
+        1.55,
+      );
+      expect(
+        CalorieCalculator.activityMultiplier(ActivityLevel.foarteActiv),
+        1.725,
+      );
       expect(CalorieCalculator.activityMultiplier(ActivityLevel.atlet), 1.9);
     });
 
@@ -170,10 +203,7 @@ void main() {
     });
 
     test('Finished state is not active', () {
-      const state = WorkoutState(
-        sessionId: 'test-session',
-        isFinished: true,
-      );
+      const state = WorkoutState(sessionId: 'test-session', isFinished: true);
       expect(state.isActive, false);
     });
 
@@ -191,10 +221,7 @@ void main() {
           ),
           ExerciseData(
             template: _makeTemplate('Rows'),
-            sets: [
-              const SetData(setNumber: 1),
-              const SetData(setNumber: 2),
-            ],
+            sets: [const SetData(setNumber: 1), const SetData(setNumber: 2)],
           ),
         ],
       );
@@ -210,8 +237,18 @@ void main() {
           ExerciseData(
             template: _makeTemplate('Bench'),
             sets: [
-              const SetData(setNumber: 1, isCompleted: true, weightKg: 60, reps: 10),
-              const SetData(setNumber: 2, isCompleted: true, weightKg: 60, reps: 8),
+              const SetData(
+                setNumber: 1,
+                isCompleted: true,
+                weightKg: 60,
+                reps: 10,
+              ),
+              const SetData(
+                setNumber: 2,
+                isCompleted: true,
+                weightKg: 60,
+                reps: 8,
+              ),
               const SetData(setNumber: 3, isCompleted: false),
             ],
           ),
@@ -229,8 +266,18 @@ void main() {
           ExerciseData(
             template: _makeTemplate('Bench'),
             sets: [
-              const SetData(setNumber: 1, isCompleted: true, weightKg: 100, reps: 5),
-              const SetData(setNumber: 2, isCompleted: true, weightKg: 100, reps: 5),
+              const SetData(
+                setNumber: 1,
+                isCompleted: true,
+                weightKg: 100,
+                reps: 5,
+              ),
+              const SetData(
+                setNumber: 2,
+                isCompleted: true,
+                weightKg: 100,
+                reps: 5,
+              ),
               const SetData(setNumber: 3, isCompleted: false), // not counted
             ],
           ),
@@ -307,13 +354,25 @@ void main() {
       expect(AppConstants.mealTypeFromHour(13), 'Prânz');
       expect(AppConstants.mealTypeFromHour(19), 'Cină');
       expect(AppConstants.mealTypeFromHour(16), 'Cină'); // 16-21 = dinner
-      expect(AppConstants.mealTypeFromHour(23), 'Gustare'); // outside 5-21 = snack
+      expect(
+        AppConstants.mealTypeFromHour(23),
+        'Gustare',
+      ); // outside 5-21 = snack
     });
 
     test('Meal type from hour (EN)', () {
-      expect(AppConstants.mealTypeFromHour(8, isRo: false).toLowerCase(), contains('breakfast'));
-      expect(AppConstants.mealTypeFromHour(13, isRo: false).toLowerCase(), contains('lunch'));
-      expect(AppConstants.mealTypeFromHour(19, isRo: false).toLowerCase(), contains('dinner'));
+      expect(
+        AppConstants.mealTypeFromHour(8, isRo: false).toLowerCase(),
+        contains('breakfast'),
+      );
+      expect(
+        AppConstants.mealTypeFromHour(13, isRo: false).toLowerCase(),
+        contains('lunch'),
+      );
+      expect(
+        AppConstants.mealTypeFromHour(19, isRo: false).toLowerCase(),
+        contains('dinner'),
+      );
     });
 
     test('Health score labels', () {

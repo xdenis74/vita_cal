@@ -16,9 +16,7 @@ class WellnessRepository {
         .eq('user_id', userId)
         .eq('completed_date', dateStr);
 
-    return (data as List)
-        .map((e) => e['exercise_id'] as String)
-        .toSet();
+    return (data as List).map((e) => e['exercise_id'] as String).toSet();
   }
 
   Future<void> completeExercise(String userId, String exerciseId) async {
@@ -26,14 +24,11 @@ class WellnessRepository {
     final dateStr =
         '${today.year}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}';
 
-    await _client.from('wellness_completions').upsert(
-      {
-        'user_id': userId,
-        'exercise_id': exerciseId,
-        'completed_date': dateStr,
-      },
-      onConflict: 'user_id,exercise_id,completed_date',
-    );
+    await _client.from('wellness_completions').upsert({
+      'user_id': userId,
+      'exercise_id': exerciseId,
+      'completed_date': dateStr,
+    }, onConflict: 'user_id,exercise_id,completed_date');
   }
 
   Future<void> uncompleteExercise(String userId, String exerciseId) async {

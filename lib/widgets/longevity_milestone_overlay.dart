@@ -48,10 +48,7 @@ class _LongevityMilestoneOverlayState extends State<LongevityMilestoneOverlay>
       vsync: this,
       duration: const Duration(milliseconds: 400),
     );
-    _fadeIn = CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeOut,
-    );
+    _fadeIn = CurvedAnimation(parent: _fadeController, curve: Curves.easeOut);
 
     // Score counting animation with spring
     _scoreController = AnimationController(
@@ -62,17 +59,9 @@ class _LongevityMilestoneOverlayState extends State<LongevityMilestoneOverlay>
     _scoreCount = IntTween(
       begin: startScore.clamp(0, 100),
       end: widget.score,
-    ).animate(
-      CurvedAnimation(
-        parent: _scoreController,
-        curve: Curves.easeOut,
-      ),
-    );
+    ).animate(CurvedAnimation(parent: _scoreController, curve: Curves.easeOut));
     _scoreScale = Tween<double>(begin: 0.5, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _scoreController,
-        curve: Curves.elasticOut,
-      ),
+      CurvedAnimation(parent: _scoreController, curve: Curves.elasticOut),
     );
 
     // Content slide up
@@ -81,10 +70,7 @@ class _LongevityMilestoneOverlayState extends State<LongevityMilestoneOverlay>
       duration: const Duration(milliseconds: 700),
     );
     _contentSlide = Tween<double>(begin: 40.0, end: 0.0).animate(
-      CurvedAnimation(
-        parent: _contentController,
-        curve: Curves.easeOut,
-      ),
+      CurvedAnimation(parent: _contentController, curve: Curves.easeOut),
     );
     _contentFade = CurvedAnimation(
       parent: _contentController,
@@ -252,8 +238,9 @@ class _LongevityMilestoneOverlayState extends State<LongevityMilestoneOverlay>
                                         : AppColors.lightText,
                                     shadows: [
                                       Shadow(
-                                        color: AppColors.accent
-                                            .withValues(alpha: 0.6),
+                                        color: AppColors.accent.withValues(
+                                          alpha: 0.6,
+                                        ),
                                         blurRadius: 20,
                                       ),
                                     ],
@@ -310,8 +297,9 @@ class _LongevityMilestoneOverlayState extends State<LongevityMilestoneOverlay>
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
-                                color:
-                                    isDark ? Colors.grey[300] : Colors.grey[700],
+                                color: isDark
+                                    ? Colors.grey[300]
+                                    : Colors.grey[700],
                                 height: 1.3,
                               ),
                             ),
@@ -353,8 +341,9 @@ class _LongevityMilestoneOverlayState extends State<LongevityMilestoneOverlay>
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFD93D)
-                                    .withValues(alpha: 0.2),
+                                color: const Color(
+                                  0xFFFFD93D,
+                                ).withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
@@ -457,8 +446,9 @@ class _RisingParticlePainter extends CustomPainter {
       if (t <= 0) continue;
 
       // Fade out in the last 30%
-      final particleOpacity =
-          t < 0.7 ? opacity : opacity * ((1.0 - t) / 0.3).clamp(0.0, 1.0);
+      final particleOpacity = t < 0.7
+          ? opacity
+          : opacity * ((1.0 - t) / 0.3).clamp(0.0, 1.0);
       if (particleOpacity <= 0) continue;
 
       final currentX = (p.startX + p.driftX * t) * size.width;

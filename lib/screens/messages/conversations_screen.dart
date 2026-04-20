@@ -34,8 +34,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
     super.dispose();
   }
 
-  bool get _isRo =>
-      Localizations.localeOf(context).languageCode == 'ro';
+  bool get _isRo => Localizations.localeOf(context).languageCode == 'ro';
 
   Future<void> _refresh() async {
     ref.invalidate(conversationsProvider);
@@ -48,9 +47,11 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
       context: context,
       builder: (ctx) => CupertinoAlertDialog(
         title: Text(_isRo ? 'Sterge conversatia' : 'Delete conversation'),
-        content: Text(_isRo
-            ? 'Esti sigur ca vrei sa stergi aceasta conversatie?'
-            : 'Are you sure you want to delete this conversation?'),
+        content: Text(
+          _isRo
+              ? 'Esti sigur ca vrei sa stergi aceasta conversatie?'
+              : 'Are you sure you want to delete this conversation?',
+        ),
         actions: [
           CupertinoDialogAction(
             onPressed: () => Navigator.pop(ctx, false),
@@ -84,11 +85,13 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
     final convosAsync = ref.watch(conversationsProvider);
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       appBar: AppBar(
-        backgroundColor:
-            isDark ? AppColors.darkBackground : AppColors.lightBackground,
+        backgroundColor: isDark
+            ? AppColors.darkBackground
+            : AppColors.lightBackground,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
@@ -109,7 +112,9 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
             },
             icon: Icon(
               CupertinoIcons.pencil_ellipsis_rectangle,
-              color: isDark ? AppColors.darkIconPrimary : AppColors.lightIconPrimary,
+              color: isDark
+                  ? AppColors.darkIconPrimary
+                  : AppColors.lightIconPrimary,
             ),
           ),
         ],
@@ -120,8 +125,9 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
           child: Text(
             _isRo ? 'Eroare la incarcare' : 'Error loading conversations',
             style: TextStyle(
-              color:
-                  isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+              color: isDark
+                  ? AppColors.darkTextSecondary
+                  : AppColors.lightTextSecondary,
             ),
           ),
         ),
@@ -148,8 +154,11 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
                   builder: (context, child) {
                     final progress = CurvedAnimation(
                       parent: _staggerController,
-                      curve: Interval(delay, (delay + 0.3).clamp(0.0, 1.0),
-                          curve: Curves.easeOutCubic),
+                      curve: Interval(
+                        delay,
+                        (delay + 0.3).clamp(0.0, 1.0),
+                        curve: Curves.easeOutCubic,
+                      ),
                     );
                     return FadeTransition(
                       opacity: progress,
@@ -238,8 +247,10 @@ class _EmptyState extends StatelessWidget {
                 context.push('/search-users');
               },
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   gradient: AppColors.accentGradient,
                   borderRadius: BorderRadius.circular(12),
@@ -293,7 +304,8 @@ class _ConversationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final otherUser = conversation['other_user'] as Map<String, dynamic>?;
-    final name = otherUser?['name'] as String? ?? (isRo ? 'Utilizator' : 'User');
+    final name =
+        otherUser?['name'] as String? ?? (isRo ? 'Utilizator' : 'User');
     final avatarUrl = otherUser?['avatar_url'] as String?;
     final lastMessage = conversation['last_message_text'] as String? ?? '';
     final lastMessageAt = conversation['last_message_at'] as String?;
@@ -322,10 +334,12 @@ class _ConversationTile extends StatelessWidget {
               // Avatar
               CircleAvatar(
                 radius: 26,
-                backgroundColor:
-                    isDark ? AppColors.darkSurface : AppColors.lightSurface,
-                backgroundImage:
-                    avatarUrl != null ? NetworkImage(avatarUrl) : null,
+                backgroundColor: isDark
+                    ? AppColors.darkSurface
+                    : AppColors.lightSurface,
+                backgroundImage: avatarUrl != null
+                    ? NetworkImage(avatarUrl)
+                    : null,
                 child: avatarUrl == null
                     ? Text(
                         name.isNotEmpty ? name[0].toUpperCase() : '?',
@@ -350,9 +364,12 @@ class _ConversationTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight:
-                            unreadCount > 0 ? FontWeight.w700 : FontWeight.w600,
-                        color: isDark ? AppColors.darkText : AppColors.lightText,
+                        fontWeight: unreadCount > 0
+                            ? FontWeight.w700
+                            : FontWeight.w600,
+                        color: isDark
+                            ? AppColors.darkText
+                            : AppColors.lightText,
                         letterSpacing: -0.3,
                       ),
                     ),
@@ -363,13 +380,16 @@ class _ConversationTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight:
-                            unreadCount > 0 ? FontWeight.w500 : FontWeight.w400,
+                        fontWeight: unreadCount > 0
+                            ? FontWeight.w500
+                            : FontWeight.w400,
                         color: unreadCount > 0
-                            ? (isDark ? AppColors.darkText : AppColors.lightText)
+                            ? (isDark
+                                  ? AppColors.darkText
+                                  : AppColors.lightText)
                             : (isDark
-                                ? AppColors.darkTextSecondary
-                                : AppColors.lightTextSecondary),
+                                  ? AppColors.darkTextSecondary
+                                  : AppColors.lightTextSecondary),
                       ),
                     ),
                   ],
@@ -389,15 +409,17 @@ class _ConversationTile extends StatelessWidget {
                       color: unreadCount > 0
                           ? AppColors.accent
                           : (isDark
-                              ? AppColors.darkTextTertiary
-                              : AppColors.lightTextTertiary),
+                                ? AppColors.darkTextTertiary
+                                : AppColors.lightTextTertiary),
                     ),
                   ),
                   if (unreadCount > 0) ...[
                     const SizedBox(height: 4),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 7, vertical: 3),
+                        horizontal: 7,
+                        vertical: 3,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.accent,
                         borderRadius: BorderRadius.circular(10),

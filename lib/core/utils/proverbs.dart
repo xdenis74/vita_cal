@@ -118,7 +118,8 @@ class Proverbs {
     Proverb(
       key: 'gutta_cavat',
       latin: '„Gutta cavat lapidem"',
-      translation: 'Picătura de apă sparge piatra — nu prin forță, ci prin perseverență',
+      translation:
+          'Picătura de apă sparge piatra — nu prin forță, ci prin perseverență',
       author: 'Ovidiu',
     ),
     Proverb(
@@ -184,15 +185,13 @@ class Proverbs {
   static Proverb get random => all[_random.nextInt(all.length)];
 
   static Proverb getByKey(String key) {
-    return all.firstWhere(
-      (p) => p.key == key,
-      orElse: () => random,
-    );
+    return all.firstWhere((p) => p.key == key, orElse: () => random);
   }
 
   static Proverb get dailyProverb {
-    final dayOfYear =
-        DateTime.now().difference(DateTime(DateTime.now().year)).inDays;
+    final dayOfYear = DateTime.now()
+        .difference(DateTime(DateTime.now().year))
+        .inDays;
     return all[dayOfYear % all.length];
   }
 }

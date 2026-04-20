@@ -59,10 +59,9 @@ class _CalorieRingState extends State<CalorieRing>
         duration: _initialDuration,
       );
       _controllers.add(controller);
-      _animations.add(CurvedAnimation(
-        parent: controller,
-        curve: Curves.easeOutCubic,
-      ));
+      _animations.add(
+        CurvedAnimation(parent: controller, curve: Curves.easeOutCubic),
+      );
     }
     _startStaggeredAnimation();
   }
@@ -79,7 +78,8 @@ class _CalorieRingState extends State<CalorieRing>
   void didUpdateWidget(CalorieRing oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    final bool changed = oldWidget.consumed != widget.consumed ||
+    final bool changed =
+        oldWidget.consumed != widget.consumed ||
         oldWidget.target != widget.target ||
         oldWidget.proteinConsumed != widget.proteinConsumed ||
         oldWidget.proteinTarget != widget.proteinTarget ||
@@ -91,11 +91,17 @@ class _CalorieRingState extends State<CalorieRing>
     if (changed) {
       _previousRatios[0] = _currentCalorieRatio(oldWidget);
       _previousRatios[1] = _macroRatio(
-          oldWidget.proteinConsumed, oldWidget.proteinTarget);
-      _previousRatios[2] =
-          _macroRatio(oldWidget.carbsConsumed, oldWidget.carbsTarget);
-      _previousRatios[3] =
-          _macroRatio(oldWidget.fatConsumed, oldWidget.fatTarget);
+        oldWidget.proteinConsumed,
+        oldWidget.proteinTarget,
+      );
+      _previousRatios[2] = _macroRatio(
+        oldWidget.carbsConsumed,
+        oldWidget.carbsTarget,
+      );
+      _previousRatios[3] = _macroRatio(
+        oldWidget.fatConsumed,
+        oldWidget.fatTarget,
+      );
 
       _isInitialLoad = false;
       for (int i = 0; i < _ringCount; i++) {
@@ -143,8 +149,10 @@ class _CalorieRingState extends State<CalorieRing>
 
     // Target ratios
     final calorieRatio = _currentCalorieRatio(widget);
-    final proteinRatio =
-        _macroRatio(widget.proteinConsumed, widget.proteinTarget);
+    final proteinRatio = _macroRatio(
+      widget.proteinConsumed,
+      widget.proteinTarget,
+    );
     final carbsRatio = _macroRatio(widget.carbsConsumed, widget.carbsTarget);
     final fatRatio = _macroRatio(widget.fatConsumed, widget.fatTarget);
 
@@ -203,8 +211,9 @@ class _CalorieRingState extends State<CalorieRing>
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    AppLocalizations.of(context)
-                        .calorieOf(formatter.format(widget.target)),
+                    AppLocalizations.of(
+                      context,
+                    ).calorieOf(formatter.format(widget.target)),
                     style: GoogleFonts.jetBrainsMono(
                       fontSize: 10,
                       fontWeight: FontWeight.w400,

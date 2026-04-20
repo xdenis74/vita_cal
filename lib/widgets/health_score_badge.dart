@@ -5,11 +5,7 @@ class HealthScoreBadge extends StatelessWidget {
   final int score;
   final double size;
 
-  const HealthScoreBadge({
-    super.key,
-    required this.score,
-    this.size = 40,
-  });
+  const HealthScoreBadge({super.key, required this.score, this.size = 40});
 
   Color get _color {
     if (score >= 7) return AppColors.healthGreen;
@@ -38,17 +34,10 @@ class HealthScoreBadge extends StatelessWidget {
           ],
         ),
         borderRadius: BorderRadius.circular(size / 3),
-        border: Border.all(
-          color: _color.withValues(alpha: 0.2),
-          width: 1,
-        ),
+        border: Border.all(color: _color.withValues(alpha: 0.2), width: 1),
       ),
       child: Center(
-        child: Icon(
-          _icon,
-          size: size * 0.45,
-          color: _color,
-        ),
+        child: Icon(_icon, size: size * 0.45, color: _color),
       ),
     );
   }

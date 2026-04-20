@@ -93,10 +93,7 @@ class GymRepository {
 
   /// Delete a template
   Future<void> deleteTemplate(String templateId) async {
-    await _client
-        .from('workout_templates')
-        .delete()
-        .eq('id', templateId);
+    await _client.from('workout_templates').delete().eq('id', templateId);
   }
 
   // ── Workout Sessions ──
@@ -185,10 +182,7 @@ class GymRepository {
 
   /// Delete/cancel a session
   Future<void> deleteSession(String sessionId) async {
-    await _client
-        .from('workout_sessions')
-        .delete()
-        .eq('id', sessionId);
+    await _client.from('workout_sessions').delete().eq('id', sessionId);
   }
 
   /// Get session history for user (paginated, most recent first)
@@ -248,25 +242,17 @@ class GymRepository {
 
   /// Update a set (weight, reps, completion)
   Future<void> updateSet(WorkoutSet set) async {
-    await _client
-        .from('workout_sets')
-        .update(set.toJson())
-        .eq('id', set.id);
+    await _client.from('workout_sets').update(set.toJson()).eq('id', set.id);
   }
 
   /// Delete a set
   Future<void> deleteSet(String setId) async {
-    await _client
-        .from('workout_sets')
-        .delete()
-        .eq('id', setId);
+    await _client.from('workout_sets').delete().eq('id', setId);
   }
 
   /// Complete a set (mark as completed, check for PR)
   Future<bool> completeSet(String setId, double? weight, int? reps) async {
-    final updateData = <String, dynamic>{
-      'is_completed': true,
-    };
+    final updateData = <String, dynamic>{'is_completed': true};
     if (weight != null) updateData['weight'] = weight;
     if (reps != null) updateData['reps'] = reps;
 
@@ -351,17 +337,14 @@ class GymRepository {
     }
 
     // Upsert the new PR
-    await _client.from('personal_records').upsert(
-      {
-        'user_id': userId,
-        'exercise_id': exerciseId,
-        'rep_count': reps,
-        'weight': weight,
-        'session_id': sessionId,
-        'updated_at': DateTime.now().toUtc().toIso8601String(),
-      },
-      onConflict: 'user_id,exercise_id,rep_count',
-    );
+    await _client.from('personal_records').upsert({
+      'user_id': userId,
+      'exercise_id': exerciseId,
+      'rep_count': reps,
+      'weight': weight,
+      'session_id': sessionId,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    }, onConflict: 'user_id,exercise_id,rep_count');
 
     return true;
   }
@@ -379,7 +362,10 @@ class GymRepository {
         .eq('exercise_id', exerciseId)
         .eq('workout_sessions.user_id', userId)
         .eq('is_completed', true)
-        .order('workout_sessions.started_at', referencedTable: 'workout_sessions')
+        .order(
+          'workout_sessions.started_at',
+          referencedTable: 'workout_sessions',
+        )
         .order('set_number');
     return (data as List).cast<Map<String, dynamic>>();
   }

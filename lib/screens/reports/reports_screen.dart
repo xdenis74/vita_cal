@@ -50,13 +50,16 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                 width: double.infinity,
                 child: CupertinoSlidingSegmentedControl<int>(
                   groupValue: _tabIndex,
-                  backgroundColor:
-                      isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  backgroundColor: isDark
+                      ? AppColors.darkSurface
+                      : AppColors.lightSurface,
                   thumbColor: AppColors.accent,
                   children: {
                     0: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       child: Text(
                         l10n.reportsWeekly,
                         style: TextStyle(
@@ -68,7 +71,9 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                     ),
                     1: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       child: Text(
                         l10n.reportsMonthly,
                         style: TextStyle(
@@ -105,10 +110,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           ),
                         ),
                       )
-                    : _ReportContent(
-                        report: report,
-                        isWeekly: _tabIndex == 0,
-                      ),
+                    : _ReportContent(report: report, isWeekly: _tabIndex == 0),
               ),
             ),
           ],
@@ -155,9 +157,13 @@ class _ReportContent extends ConsumerWidget {
             height: 200,
             child: isWeekly
                 ? _WeeklyBarChart(
-                    days: report.days, calorieTarget: calorieTarget)
+                    days: report.days,
+                    calorieTarget: calorieTarget,
+                  )
                 : _MonthlyLineChart(
-                    days: report.days, calorieTarget: calorieTarget),
+                    days: report.days,
+                    calorieTarget: calorieTarget,
+                  ),
           ),
         ),
 
@@ -190,10 +196,12 @@ class _ReportContent extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 10),
-          ...report.insights.map((insight) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: _InsightCard(insight: insight, isDark: isDark),
-              )),
+          ...report.insights.map(
+            (insight) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _InsightCard(insight: insight, isDark: isDark),
+            ),
+          ),
         ],
       ],
     );
@@ -453,7 +461,8 @@ class _WeeklyBarChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final dayFormat = DateFormat('E');
     final maxCal =
-        days.fold<int>(calorieTarget, (m, d) => d.calories > m ? d.calories : m)
+        days
+            .fold<int>(calorieTarget, (m, d) => d.calories > m ? d.calories : m)
             .toDouble() *
         1.15;
 
@@ -468,17 +477,20 @@ class _WeeklyBarChart extends StatelessWidget {
                 toY: entry.value.calories.toDouble(),
                 color: AppColors.accent,
                 width: 24,
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(8)),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(8),
+                ),
               ),
             ],
           );
         }).toList(),
         titlesData: FlTitlesData(
-          topTitles:
-              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          rightTitles:
-              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
@@ -561,7 +573,8 @@ class _MonthlyLineChart extends StatelessWidget {
     if (days.isEmpty) return const SizedBox.shrink();
 
     final maxCal =
-        days.fold<int>(calorieTarget, (m, d) => d.calories > m ? d.calories : m)
+        days
+            .fold<int>(calorieTarget, (m, d) => d.calories > m ? d.calories : m)
             .toDouble() *
         1.15;
 
@@ -584,8 +597,7 @@ class _MonthlyLineChart extends StatelessWidget {
             barWidth: 2.5,
             dotData: FlDotData(
               show: true,
-              getDotPainter: (spot, percent, bar, index) =>
-                  FlDotCirclePainter(
+              getDotPainter: (spot, percent, bar, index) => FlDotCirclePainter(
                 radius: 3,
                 color: AppColors.accent,
                 strokeWidth: 1.5,
@@ -599,10 +611,12 @@ class _MonthlyLineChart extends StatelessWidget {
           ),
         ],
         titlesData: FlTitlesData(
-          topTitles:
-              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          rightTitles:
-              const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
@@ -747,19 +761,22 @@ class _MacroPieChart extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _LegendItem(
-                color: AppColors.accent,
-                label: l10n.macroProtein,
-                value: '${protein.round()}g'),
+              color: AppColors.accent,
+              label: l10n.macroProtein,
+              value: '${protein.round()}g',
+            ),
             const SizedBox(height: 8),
             _LegendItem(
-                color: const Color(0xFFD4A843),
-                label: l10n.macroCarbs,
-                value: '${carbs.round()}g'),
+              color: const Color(0xFFD4A843),
+              label: l10n.macroCarbs,
+              value: '${carbs.round()}g',
+            ),
             const SizedBox(height: 8),
             _LegendItem(
-                color: const Color(0xFFCC6655),
-                label: l10n.macroFat,
-                value: '${fat.round()}g'),
+              color: const Color(0xFFCC6655),
+              label: l10n.macroFat,
+              value: '${fat.round()}g',
+            ),
           ],
         ),
       ],

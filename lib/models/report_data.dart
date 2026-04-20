@@ -26,11 +26,7 @@ class Insight {
   final IconData icon;
   final InsightType type;
 
-  const Insight({
-    required this.key,
-    required this.icon,
-    required this.type,
-  });
+  const Insight({required this.key, required this.icon, required this.type});
 }
 
 class ReportData {
@@ -63,17 +59,17 @@ class ReportData {
   });
 
   factory ReportData.empty(int periodDays) => ReportData(
-        days: [],
-        averageCalories: 0,
-        averageProtein: 0,
-        averageCarbs: 0,
-        averageFat: 0,
-        totalMealsLogged: 0,
-        daysWithMeals: 0,
-        periodDays: periodDays,
-        previousPeriodAverage: 0,
-        trendUp: false,
-      );
+    days: [],
+    averageCalories: 0,
+    averageProtein: 0,
+    averageCarbs: 0,
+    averageFat: 0,
+    totalMealsLogged: 0,
+    daysWithMeals: 0,
+    periodDays: periodDays,
+    previousPeriodAverage: 0,
+    trendUp: false,
+  );
 
   factory ReportData.compute({
     required List<Meal> meals,
@@ -104,8 +100,7 @@ class ReportData {
         fat: dayMeals.fold(0.0, (s, m) => s + m.totalFat),
         mealCount: dayMeals.length,
       );
-    }).toList()
-      ..sort((a, b) => a.date.compareTo(b.date));
+    }).toList()..sort((a, b) => a.date.compareTo(b.date));
 
     final totalCals = days.fold(0, (s, d) => s + d.calories);
     final totalProtein = days.fold(0.0, (s, d) => s + d.protein);
@@ -133,7 +128,7 @@ class ReportData {
     final prevAvg = previousMeals.isEmpty
         ? 0.0
         : previousMeals.fold(0, (s, m) => s + m.totalCalories) /
-            previousMeals.length;
+              previousMeals.length;
 
     // Generate insights
     final insights = _generateInsights(
@@ -183,17 +178,21 @@ class ReportData {
     if (periodDays <= 0) return insights;
     final ratio = days.length / periodDays;
     if (ratio >= 0.85) {
-      insights.add(const Insight(
-        key: 'great_consistency',
-        icon: Icons.check_circle,
-        type: InsightType.positive,
-      ));
+      insights.add(
+        const Insight(
+          key: 'great_consistency',
+          icon: Icons.check_circle,
+          type: InsightType.positive,
+        ),
+      );
     } else if (ratio < 0.5 && days.isNotEmpty) {
-      insights.add(const Insight(
-        key: 'low_logging',
-        icon: Icons.edit_note,
-        type: InsightType.warning,
-      ));
+      insights.add(
+        const Insight(
+          key: 'low_logging',
+          icon: Icons.edit_note,
+          type: InsightType.warning,
+        ),
+      );
     }
 
     // Weekend vs weekday
@@ -213,11 +212,13 @@ class ReportData {
         final avgWeekday = weekdayCal / weekdayCount;
         final avgWeekend = weekendCal / weekendCount;
         if (avgWeekend > avgWeekday * 1.15) {
-          insights.add(const Insight(
-            key: 'weekend_more',
-            icon: Icons.weekend,
-            type: InsightType.neutral,
-          ));
+          insights.add(
+            const Insight(
+              key: 'weekend_more',
+              icon: Icons.weekend,
+              type: InsightType.neutral,
+            ),
+          );
         }
       }
     }
@@ -226,36 +227,44 @@ class ReportData {
     if (days.isNotEmpty && calorieTarget > 0) {
       final calRatio = avgCal / calorieTarget;
       if (calRatio >= 0.9 && calRatio <= 1.1) {
-        insights.add(const Insight(
-          key: 'calories_on_target',
-          icon: Icons.stars,
-          type: InsightType.positive,
-        ));
+        insights.add(
+          const Insight(
+            key: 'calories_on_target',
+            icon: Icons.stars,
+            type: InsightType.positive,
+          ),
+        );
       } else if (calRatio > 1.2) {
-        insights.add(const Insight(
-          key: 'calories_over',
-          icon: Icons.trending_up,
-          type: InsightType.warning,
-        ));
+        insights.add(
+          const Insight(
+            key: 'calories_over',
+            icon: Icons.trending_up,
+            type: InsightType.warning,
+          ),
+        );
       }
     }
 
     // Protein low
     if (days.isNotEmpty && avgProtein < proteinTarget * 0.8) {
-      insights.add(const Insight(
-        key: 'protein_low',
-        icon: Icons.fitness_center,
-        type: InsightType.warning,
-      ));
+      insights.add(
+        const Insight(
+          key: 'protein_low',
+          icon: Icons.fitness_center,
+          type: InsightType.warning,
+        ),
+      );
     }
 
     // Fat high
     if (days.isNotEmpty && avgFat > fatTarget * 1.2) {
-      insights.add(const Insight(
-        key: 'fat_high',
-        icon: Icons.local_pizza,
-        type: InsightType.warning,
-      ));
+      insights.add(
+        const Insight(
+          key: 'fat_high',
+          icon: Icons.local_pizza,
+          type: InsightType.warning,
+        ),
+      );
     }
 
     // Improving trend
@@ -263,11 +272,13 @@ class ReportData {
       final currentDiff = (avgCal - calorieTarget).abs();
       final prevDiff = (prevAvg - calorieTarget).abs();
       if (currentDiff < prevDiff) {
-        insights.add(const Insight(
-          key: 'improving_trend',
-          icon: Icons.trending_down,
-          type: InsightType.positive,
-        ));
+        insights.add(
+          const Insight(
+            key: 'improving_trend',
+            icon: Icons.trending_down,
+            type: InsightType.positive,
+          ),
+        );
       }
     }
 

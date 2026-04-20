@@ -24,16 +24,19 @@ class MonthlySnapshot {
   factory MonthlySnapshot.fromJson(Map<String, dynamic> json) {
     return MonthlySnapshot(
       headline: json['headline'] as String? ?? '',
-      topFoods: (json['top_foods'] as List?)
+      topFoods:
+          (json['top_foods'] as List?)
               ?.map((f) => TopFood.fromJson(f as Map<String, dynamic>))
               .toList() ??
           [],
-      improvements: (json['improvements'] as List?)
+      improvements:
+          (json['improvements'] as List?)
               ?.map((i) => Improvement.fromJson(i as Map<String, dynamic>))
               .toList() ??
           [],
-      stats:
-          MonthlyStats.fromJson(json['stats'] as Map<String, dynamic>? ?? {}),
+      stats: MonthlyStats.fromJson(
+        json['stats'] as Map<String, dynamic>? ?? {},
+      ),
       motivationalMessage: json['motivational_message'] as String? ?? '',
       nextMonthGoal: json['next_month_goal'] as String? ?? '',
       longevityScore: (json['longevity_score'] as num?)?.toInt() ?? 0,
@@ -44,15 +47,15 @@ class MonthlySnapshot {
   }
 
   Map<String, dynamic> toJson() => {
-        'headline': headline,
-        'top_foods': topFoods.map((f) => f.toJson()).toList(),
-        'improvements': improvements.map((i) => i.toJson()).toList(),
-        'stats': stats.toJson(),
-        'motivational_message': motivationalMessage,
-        'next_month_goal': nextMonthGoal,
-        'longevity_score': longevityScore,
-        'generated_at': generatedAt.toIso8601String(),
-      };
+    'headline': headline,
+    'top_foods': topFoods.map((f) => f.toJson()).toList(),
+    'improvements': improvements.map((i) => i.toJson()).toList(),
+    'stats': stats.toJson(),
+    'motivational_message': motivationalMessage,
+    'next_month_goal': nextMonthGoal,
+    'longevity_score': longevityScore,
+    'generated_at': generatedAt.toIso8601String(),
+  };
 }
 
 class TopFood {
@@ -69,18 +72,18 @@ class TopFood {
   });
 
   factory TopFood.fromJson(Map<String, dynamic> json) => TopFood(
-        emoji: json['emoji'] as String? ?? '',
-        name: json['name'] as String? ?? '',
-        count: (json['count'] as num?)?.toInt() ?? 0,
-        benefit: json['benefit'] as String? ?? '',
-      );
+    emoji: json['emoji'] as String? ?? '',
+    name: json['name'] as String? ?? '',
+    count: (json['count'] as num?)?.toInt() ?? 0,
+    benefit: json['benefit'] as String? ?? '',
+  );
 
   Map<String, dynamic> toJson() => {
-        'emoji': emoji,
-        'name': name,
-        'count': count,
-        'benefit': benefit,
-      };
+    'emoji': emoji,
+    'name': name,
+    'count': count,
+    'benefit': benefit,
+  };
 }
 
 class Improvement {
@@ -90,14 +93,11 @@ class Improvement {
   Improvement({required this.area, required this.detail});
 
   factory Improvement.fromJson(Map<String, dynamic> json) => Improvement(
-        area: json['area'] as String? ?? '',
-        detail: json['detail'] as String? ?? '',
-      );
+    area: json['area'] as String? ?? '',
+    detail: json['detail'] as String? ?? '',
+  );
 
-  Map<String, dynamic> toJson() => {
-        'area': area,
-        'detail': detail,
-      };
+  Map<String, dynamic> toJson() => {'area': area, 'detail': detail};
 }
 
 class MonthlyStats {
@@ -116,20 +116,20 @@ class MonthlyStats {
   });
 
   factory MonthlyStats.fromJson(Map<String, dynamic> json) => MonthlyStats(
-        totalMeals: (json['total_meals'] as num?)?.toInt() ?? 0,
-        streakDays: (json['streak_days'] as num?)?.toInt() ?? 0,
-        avgCalories: (json['avg_calories'] as num?)?.toInt() ?? 0,
-        missionsCompleted: (json['missions_completed'] as num?)?.toInt() ?? 0,
-        badgesEarned: (json['badges_earned'] as num?)?.toInt() ?? 0,
-      );
+    totalMeals: (json['total_meals'] as num?)?.toInt() ?? 0,
+    streakDays: (json['streak_days'] as num?)?.toInt() ?? 0,
+    avgCalories: (json['avg_calories'] as num?)?.toInt() ?? 0,
+    missionsCompleted: (json['missions_completed'] as num?)?.toInt() ?? 0,
+    badgesEarned: (json['badges_earned'] as num?)?.toInt() ?? 0,
+  );
 
   Map<String, dynamic> toJson() => {
-        'total_meals': totalMeals,
-        'streak_days': streakDays,
-        'avg_calories': avgCalories,
-        'missions_completed': missionsCompleted,
-        'badges_earned': badgesEarned,
-      };
+    'total_meals': totalMeals,
+    'streak_days': streakDays,
+    'avg_calories': avgCalories,
+    'missions_completed': missionsCompleted,
+    'badges_earned': badgesEarned,
+  };
 }
 
 class MonthlySnapshotService {
@@ -139,7 +139,10 @@ class MonthlySnapshotService {
 
   /// Get snapshot for a specific month, or return null if not exists
   Future<MonthlySnapshot?> getSnapshot(
-      String userId, int year, int month) async {
+    String userId,
+    int year,
+    int month,
+  ) async {
     try {
       final monthStr = '$year-${month.toString().padLeft(2, '0')}';
       final response = await _supabase
@@ -151,7 +154,8 @@ class MonthlySnapshotService {
 
       if (response != null && response['snapshot_data'] != null) {
         return MonthlySnapshot.fromJson(
-            response['snapshot_data'] as Map<String, dynamic>);
+          response['snapshot_data'] as Map<String, dynamic>,
+        );
       }
       return null;
     } catch (_) {
@@ -169,7 +173,8 @@ class MonthlySnapshotService {
     final meals = await _supabase
         .from('meals')
         .select(
-            'total_calories, total_protein, total_carbs, total_fat, meal_items!inner(name), logged_at')
+          'total_calories, total_protein, total_carbs, total_fat, meal_items!inner(name), logged_at',
+        )
         .eq('user_id', userId)
         .gte('logged_at', prevMonth.toIso8601String())
         .lte('logged_at', prevMonthEnd.toIso8601String())
@@ -209,12 +214,14 @@ class MonthlySnapshotService {
 
     final topFoods = sortedFoods
         .take(3)
-        .map((e) => TopFood(
-              emoji: _getFoodEmoji(e.key),
-              name: e.key,
-              count: e.value,
-              benefit: _getFoodBenefit(e.key),
-            ))
+        .map(
+          (e) => TopFood(
+            emoji: _getFoodEmoji(e.key),
+            name: e.key,
+            count: e.value,
+            benefit: _getFoodBenefit(e.key),
+          ),
+        )
         .toList();
 
     // Fetch water data
@@ -228,25 +235,31 @@ class MonthlySnapshotService {
     final waterDays = (waterLogs as List).length;
     final avgWater = waterDays > 0
         ? (waterLogs.fold<int>(
-                    0, (sum, w) => sum + ((w['glasses'] as num?)?.toInt() ?? 0)) /
-                waterDays)
-            .round()
+                    0,
+                    (sum, w) => sum + ((w['glasses'] as num?)?.toInt() ?? 0),
+                  ) /
+                  waterDays)
+              .round()
         : 0;
 
     // Generate improvements
     final improvements = <Improvement>[];
     if (avgWater < 8) {
-      improvements.add(Improvement(
-        area: 'Hidratare',
-        detail:
-            'Media $avgWater pahare/zi vs. target 8 (${(avgWater / 8 * 100).round()}%)',
-      ));
+      improvements.add(
+        Improvement(
+          area: 'Hidratare',
+          detail:
+              'Media $avgWater pahare/zi vs. target 8 (${(avgWater / 8 * 100).round()}%)',
+        ),
+      );
     }
     if (totalMeals < 20) {
-      improvements.add(Improvement(
-        area: 'Consistenta logging',
-        detail: '$totalMeals mese logate -- incearca mai mult luna viitoare',
-      ));
+      improvements.add(
+        Improvement(
+          area: 'Consistenta logging',
+          detail: '$totalMeals mese logate -- incearca mai mult luna viitoare',
+        ),
+      );
     }
 
     const months = [

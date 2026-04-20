@@ -30,8 +30,7 @@ class ShellScreen extends ConsumerWidget {
     final index = _currentIndex(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final popupKey = ref.watch(achievementPopupProvider);
-    final unreadCount =
-        ref.watch(unreadActivityCountProvider).valueOrNull ?? 0;
+    final unreadCount = ref.watch(unreadActivityCountProvider).valueOrNull ?? 0;
 
     return Scaffold(
       body: Stack(
@@ -92,9 +91,10 @@ class _CameraFABState extends ConsumerState<_CameraFAB>
       vsync: this,
       duration: const Duration(milliseconds: 2400),
     )..repeat(reverse: true);
-    _glowAnimation = Tween<double>(begin: 0.20, end: 0.45).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _glowAnimation = Tween<double>(
+      begin: 0.20,
+      end: 0.45,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -126,12 +126,17 @@ class _CameraFABState extends ConsumerState<_CameraFAB>
                 gradient: const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF5A6080), Color(0xFF4C516C), Color(0xFF3D4158)],
+                  colors: [
+                    Color(0xFF5A6080),
+                    Color(0xFF4C516C),
+                    Color(0xFF3D4158),
+                  ],
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF4C516C)
-                        .withValues(alpha: _glowAnimation.value),
+                    color: const Color(
+                      0xFF4C516C,
+                    ).withValues(alpha: _glowAnimation.value),
                     blurRadius: 20,
                     spreadRadius: 2,
                     offset: const Offset(0, 4),
@@ -297,10 +302,7 @@ class _NavItem extends StatelessWidget {
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeOutCubic,
           builder: (context, scale, child) {
-            return Transform.scale(
-              scale: scale,
-              child: child,
-            );
+            return Transform.scale(scale: scale, child: child);
           },
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -315,8 +317,7 @@ class _NavItem extends StatelessWidget {
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color:
-                                    AppColors.accent.withValues(alpha: 0.35),
+                                color: AppColors.accent.withValues(alpha: 0.35),
                                 blurRadius: 12,
                                 spreadRadius: 1,
                               ),

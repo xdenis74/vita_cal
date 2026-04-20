@@ -80,102 +80,103 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
                       ],
                     ),
                   )
-                : ref.watch(userSearchProvider(_query)).when(
-                      loading: () =>
-                          const Center(child: CupertinoActivityIndicator()),
-                      error: (_, _) =>
-                          Center(child: Text(l10n.commonError)),
-                      data: (users) {
-                        final filtered = users
-                            .where((u) => u.id != currentUserId)
-                            .toList();
-                        if (filtered.isEmpty) {
-                          return Center(
-                            child: Text(
-                              l10n.socialNoUsers,
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: isDark
-                                    ? AppColors.darkTextSecondary
-                                    : AppColors.lightTextSecondary,
-                              ),
-                            ),
-                          );
-                        }
-                        return ListView.separated(
-                          physics: const BouncingScrollPhysics(),
-                          padding: const EdgeInsets.symmetric(vertical: 4),
-                          itemCount: filtered.length,
-                          separatorBuilder: (_, _) => Divider(
-                            height: 1,
-                            indent: 72,
-                            color: isDark
-                                ? Colors.white.withValues(alpha: 0.06)
-                                : Colors.black.withValues(alpha: 0.06),
-                          ),
-                          itemBuilder: (context, index) {
-                            final user = filtered[index];
-                            return ListTile(
-                              onTap: () {
-                                Haptics.light();
-                                context.push('/user/${user.id}');
-                              },
-                              leading: CircleAvatar(
-                                radius: 22,
-                                backgroundColor: isDark
-                                    ? AppColors.darkSurface
-                                    : AppColors.lightSurface,
-                                backgroundImage: user.avatarUrl != null
-                                    ? NetworkImage(user.avatarUrl!)
-                                    : null,
-                                child: user.avatarUrl == null
-                                    ? Text(
-                                        user.name.isNotEmpty
-                                            ? user.name[0].toUpperCase()
-                                            : '?',
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w700,
-                                          color: AppColors.accent,
-                                        ),
-                                      )
-                                    : null,
-                              ),
-                              title: Text(
-                                user.name,
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  letterSpacing: -0.3,
-                                ),
-                              ),
-                              subtitle: user.bio.isNotEmpty
-                                  ? Text(
-                                      user.bio,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        color: isDark
-                                            ? AppColors.darkTextSecondary
-                                            : AppColors.lightTextSecondary,
-                                      ),
-                                    )
-                                  : null,
-                              trailing: Text(
-                                '${user.followersCount}',
+                : ref
+                      .watch(userSearchProvider(_query))
+                      .when(
+                        loading: () =>
+                            const Center(child: CupertinoActivityIndicator()),
+                        error: (_, _) => Center(child: Text(l10n.commonError)),
+                        data: (users) {
+                          final filtered = users
+                              .where((u) => u.id != currentUserId)
+                              .toList();
+                          if (filtered.isEmpty) {
+                            return Center(
+                              child: Text(
+                                l10n.socialNoUsers,
                                 style: TextStyle(
-                                  fontSize: 13,
+                                  fontSize: 15,
                                   color: isDark
                                       ? AppColors.darkTextSecondary
                                       : AppColors.lightTextSecondary,
                                 ),
                               ),
                             );
-                          },
-                        );
-                      },
-                    ),
+                          }
+                          return ListView.separated(
+                            physics: const BouncingScrollPhysics(),
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            itemCount: filtered.length,
+                            separatorBuilder: (_, _) => Divider(
+                              height: 1,
+                              indent: 72,
+                              color: isDark
+                                  ? Colors.white.withValues(alpha: 0.06)
+                                  : Colors.black.withValues(alpha: 0.06),
+                            ),
+                            itemBuilder: (context, index) {
+                              final user = filtered[index];
+                              return ListTile(
+                                onTap: () {
+                                  Haptics.light();
+                                  context.push('/user/${user.id}');
+                                },
+                                leading: CircleAvatar(
+                                  radius: 22,
+                                  backgroundColor: isDark
+                                      ? AppColors.darkSurface
+                                      : AppColors.lightSurface,
+                                  backgroundImage: user.avatarUrl != null
+                                      ? NetworkImage(user.avatarUrl!)
+                                      : null,
+                                  child: user.avatarUrl == null
+                                      ? Text(
+                                          user.name.isNotEmpty
+                                              ? user.name[0].toUpperCase()
+                                              : '?',
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.accent,
+                                          ),
+                                        )
+                                      : null,
+                                ),
+                                title: Text(
+                                  user.name,
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: -0.3,
+                                  ),
+                                ),
+                                subtitle: user.bio.isNotEmpty
+                                    ? Text(
+                                        user.bio,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                          color: isDark
+                                              ? AppColors.darkTextSecondary
+                                              : AppColors.lightTextSecondary,
+                                        ),
+                                      )
+                                    : null,
+                                trailing: Text(
+                                  '${user.followersCount}',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: isDark
+                                        ? AppColors.darkTextSecondary
+                                        : AppColors.lightTextSecondary,
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      ),
           ),
         ],
       ),

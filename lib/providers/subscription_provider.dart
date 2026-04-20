@@ -22,20 +22,21 @@ class SubscriptionState {
   int get maxFreeScans {
     if (isPremium) return -1;
     if (accountCreatedAt == null) return 3;
-    final daysSinceCreation = DateTime.now().toUtc().difference(accountCreatedAt!).inDays;
+    final daysSinceCreation = DateTime.now()
+        .toUtc()
+        .difference(accountCreatedAt!)
+        .inDays;
     return daysSinceCreation <= 7 ? 3 : 1;
   }
 
   bool get canScan => isPremium || scansToday < maxFreeScans;
   int get scansRemaining => isPremium ? -1 : maxFreeScans - scansToday;
 
-  Package? get annualPackage => packages
-      .where((p) => p.packageType == PackageType.annual)
-      .firstOrNull;
+  Package? get annualPackage =>
+      packages.where((p) => p.packageType == PackageType.annual).firstOrNull;
 
-  Package? get monthlyPackage => packages
-      .where((p) => p.packageType == PackageType.monthly)
-      .firstOrNull;
+  Package? get monthlyPackage =>
+      packages.where((p) => p.packageType == PackageType.monthly).firstOrNull;
 
   SubscriptionState copyWith({
     bool? isPremium,
@@ -155,7 +156,10 @@ class SubscriptionNotifier extends AsyncNotifier<SubscriptionState> {
     try {
       await supabase
           .from('user_subscriptions')
-          .update({'scan_count': newCount, 'scan_date': today.toIso8601String()})
+          .update({
+            'scan_count': newCount,
+            'scan_date': today.toIso8601String(),
+          })
           .eq('user_id', userId);
     } catch (_) {
       // Continue even if Supabase fails
@@ -209,5 +213,5 @@ class SubscriptionNotifier extends AsyncNotifier<SubscriptionState> {
 
 final subscriptionProvider =
     AsyncNotifierProvider<SubscriptionNotifier, SubscriptionState>(
-  SubscriptionNotifier.new,
-);
+      SubscriptionNotifier.new,
+    );

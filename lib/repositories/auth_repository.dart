@@ -65,8 +65,10 @@ class AuthRepository {
   /// 3. Set iOS client reversed ID in Info.plist CFBundleURLSchemes
   /// 4. Enable Google provider in Supabase Auth settings
   Future<AuthResponse> signInWithGoogle() async {
-    const webClientId = '450307375261-5cupc7qnhg2cp3tnpss1iu03gb4co2mm.apps.googleusercontent.com';
-    const iosClientId = '450307375261-5q1uaskijaoigj9a2ba89svmipr1eh3j.apps.googleusercontent.com';
+    const webClientId =
+        '450307375261-5cupc7qnhg2cp3tnpss1iu03gb4co2mm.apps.googleusercontent.com';
+    const iosClientId =
+        '450307375261-5q1uaskijaoigj9a2ba89svmipr1eh3j.apps.googleusercontent.com';
 
     final googleSignIn = GoogleSignIn(
       clientId: iosClientId,
@@ -128,7 +130,9 @@ class AuthRepository {
     const chars =
         '0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._';
     final random = Random.secure();
-    return List.generate(length, (_) => chars[random.nextInt(chars.length)])
-        .join();
+    return List.generate(
+      length,
+      (_) => chars[random.nextInt(chars.length)],
+    ).join();
   }
 }

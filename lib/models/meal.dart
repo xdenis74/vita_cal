@@ -50,16 +50,16 @@ class Meal {
   }
 
   Map<String, dynamic> toJson() => {
-        'user_id': userId,
-        'photo_url': photoUrl,
-        'meal_type': mealType,
-        'total_calories': totalCalories,
-        'total_protein': totalProtein,
-        'total_carbs': totalCarbs,
-        'total_fat': totalFat,
-        'health_score': healthScore,
-        'ai_tip': aiTip,
-        'proverb_key': proverbKey,
-        'logged_at': loggedAt.toIso8601String(),
-      };
+    'user_id': userId,
+    'photo_url': photoUrl,
+    'meal_type': mealType,
+    'total_calories': totalCalories,
+    'total_protein': totalProtein,
+    'total_carbs': totalCarbs,
+    'total_fat': totalFat,
+    'health_score': healthScore,
+    'ai_tip': aiTip,
+    'proverb_key': proverbKey,
+    'logged_at': loggedAt.toIso8601String(),
+  };
 }

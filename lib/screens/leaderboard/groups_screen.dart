@@ -344,8 +344,9 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen>
     final groupsAsync = ref.watch(userGroupsProvider);
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       body: SafeArea(
         child: Column(
           children: [
@@ -461,15 +462,19 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen>
                           builder: (context, child) {
                             final delay = index * 0.15;
                             final progress = Curves.easeOut.transform(
-                              (_staggerController.value - delay)
-                                  .clamp(0.0, 1.0 - delay) /
+                              (_staggerController.value - delay).clamp(
+                                    0.0,
+                                    1.0 - delay,
+                                  ) /
                                   (1.0 - delay).clamp(0.01, 1.0),
                             );
                             return Opacity(
                               opacity: progress.clamp(0.0, 1.0),
                               child: Transform.translate(
                                 offset: Offset(
-                                    0, 16 * (1 - progress.clamp(0.0, 1.0))),
+                                  0,
+                                  16 * (1 - progress.clamp(0.0, 1.0)),
+                                ),
                                 child: child,
                               ),
                             );
@@ -497,16 +502,11 @@ class _GroupsScreenState extends ConsumerState<GroupsScreen>
         backgroundColor: AppColors.coral,
         foregroundColor: Colors.white,
         elevation: 4,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         icon: const Icon(CupertinoIcons.plus, size: 20),
         label: Text(
           l10n.groupsNewGroup,
-          style: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-          ),
+          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
         ),
       ),
     );
@@ -655,10 +655,7 @@ class _GroupCard extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.primary,
-                    AppColors.primary500,
-                  ],
+                  colors: [AppColors.primary, AppColors.primary500],
                 ),
                 borderRadius: BorderRadius.circular(14),
               ),
@@ -695,8 +692,7 @@ class _GroupCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color:
-                          isDark ? AppColors.darkText : AppColors.lightText,
+                      color: isDark ? AppColors.darkText : AppColors.lightText,
                       letterSpacing: -0.3,
                     ),
                     maxLines: 1,
@@ -729,7 +725,9 @@ class _GroupCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Text(
-                        AppLocalizations.of(context).groupsMemberCount(group.memberCount),
+                        AppLocalizations.of(
+                          context,
+                        ).groupsMemberCount(group.memberCount),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
@@ -835,8 +833,10 @@ class _InputField extends StatelessWidget {
                 width: 1.5,
               ),
             ),
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
             counterText: '',
           ),
         ),

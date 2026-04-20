@@ -154,7 +154,8 @@ class DailyMission {
   String get title => _fallbackTitles[titleKey] ?? titleKey;
 
   /// Fallback description for display.
-  String get description => _fallbackDescriptions[descriptionKey] ?? descriptionKey;
+  String get description =>
+      _fallbackDescriptions[descriptionKey] ?? descriptionKey;
 
   static const _fallbackTitles = <String, String>{
     'missionScan2Meals': 'Scaneaz\u0103 2 mese',
@@ -176,48 +177,56 @@ class DailyMission {
   };
 
   static const _fallbackDescriptions = <String, String>{
-    'missionScan2MealsDesc': 'Folose\u0219te camera AI pentru a-\u021bi loga mesele',
+    'missionScan2MealsDesc':
+        'Folose\u0219te camera AI pentru a-\u021bi loga mesele',
     'missionHitProteinDesc': 'Atinge 80% din targetul de proteine azi',
     'missionStayUnderCalDesc': 'Nu dep\u0103\u0219i targetul zilnic de calorii',
-    'missionBreakfastEarlyDesc': 'Logheaz\u0103 micul dejun \u00eenainte de ora 9',
+    'missionBreakfastEarlyDesc':
+        'Logheaz\u0103 micul dejun \u00eenainte de ora 9',
     'missionDinnerEarlyDesc': 'Logheaz\u0103 cina \u00eenainte de ora 20',
-    'missionLogAll3Desc': 'Logheaz\u0103 mic dejun, pr\u00e2nz \u0219i cin\u0103',
+    'missionLogAll3Desc':
+        'Logheaz\u0103 mic dejun, pr\u00e2nz \u0219i cin\u0103',
     'missionDrink8WaterDesc': 'R\u0103m\u00e2i hidratat pe tot parcursul zilei',
-    'missionWaterEarlyDesc': 'Bea primul pahar de ap\u0103 \u00eenainte de 9:00',
+    'missionWaterEarlyDesc':
+        'Bea primul pahar de ap\u0103 \u00eenainte de 9:00',
     'missionPerfectHydrationDesc': 'Bea 10 pahare de ap\u0103 azi',
-    'missionCompleteWorkoutDesc': 'Completeaz\u0103 un exerci\u021biu din sec\u021biunea wellness',
+    'missionCompleteWorkoutDesc':
+        'Completeaz\u0103 un exerci\u021biu din sec\u021biunea wellness',
     'missionMaintainStreakDesc': 'Logheaz\u0103 cel pu\u021bin o mas\u0103 azi',
     'missionOpenApp3Desc': 'Deschide aplica\u021bia de 3 ori azi',
-    'missionScanNewFoodDesc': 'Scaneaz\u0103 un aliment pe care nu l-ai mai \u00eencercat',
-    'missionViewReportDesc': 'Verific\u0103 raportul t\u0103u s\u0103pt\u0103m\u00e2nal',
-    'missionTryRecipeDesc': 'G\u0103te\u0219te o re\u021bet\u0103 din colec\u021bie',
+    'missionScanNewFoodDesc':
+        'Scaneaz\u0103 un aliment pe care nu l-ai mai \u00eencercat',
+    'missionViewReportDesc':
+        'Verific\u0103 raportul t\u0103u s\u0103pt\u0103m\u00e2nal',
+    'missionTryRecipeDesc':
+        'G\u0103te\u0219te o re\u021bet\u0103 din colec\u021bie',
     'missionCheckLongevityDesc': 'Verific\u0103 scorul t\u0103u de longevitate',
   };
 
   DailyMission copyWith({int? currentCount, bool? completed}) => DailyMission(
-        id: id,
-        type: type,
-        category: category,
-        iconData: iconData,
-        titleKey: titleKey,
-        descriptionKey: descriptionKey,
-        xpReward: xpReward,
-        targetCount: targetCount,
-        currentCount: currentCount ?? this.currentCount,
-        completed: completed ?? this.completed,
-      );
+    id: id,
+    type: type,
+    category: category,
+    iconData: iconData,
+    titleKey: titleKey,
+    descriptionKey: descriptionKey,
+    xpReward: xpReward,
+    targetCount: targetCount,
+    currentCount: currentCount ?? this.currentCount,
+    completed: completed ?? this.completed,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'type': type.name,
-        'category': category.name,
-        'titleKey': titleKey,
-        'descriptionKey': descriptionKey,
-        'xpReward': xpReward,
-        'targetCount': targetCount,
-        'currentCount': currentCount,
-        'completed': completed,
-      };
+    'id': id,
+    'type': type.name,
+    'category': category.name,
+    'titleKey': titleKey,
+    'descriptionKey': descriptionKey,
+    'xpReward': xpReward,
+    'targetCount': targetCount,
+    'currentCount': currentCount,
+    'completed': completed,
+  };
 
   /// Resolve IconData from MissionType
   static IconData _iconForType(MissionType type) {
@@ -248,20 +257,20 @@ class DailyMission {
       orElse: () => MissionType.scanMeals,
     );
     return DailyMission(
-        id: json['id'] as String,
-        type: type,
-        category: MissionCategory.values.firstWhere(
-          (e) => e.name == json['category'],
-          orElse: () => MissionCategory.nutrition,
-        ),
-        iconData: _iconForType(type),
-        titleKey: json['titleKey'] as String,
-        descriptionKey: json['descriptionKey'] as String,
-        xpReward: (json['xpReward'] as num).toInt(),
-        targetCount: (json['targetCount'] as num).toInt(),
-        currentCount: (json['currentCount'] as num?)?.toInt() ?? 0,
-        completed: json['completed'] as bool? ?? false,
-      );
+      id: json['id'] as String,
+      type: type,
+      category: MissionCategory.values.firstWhere(
+        (e) => e.name == json['category'],
+        orElse: () => MissionCategory.nutrition,
+      ),
+      iconData: _iconForType(type),
+      titleKey: json['titleKey'] as String,
+      descriptionKey: json['descriptionKey'] as String,
+      xpReward: (json['xpReward'] as num).toInt(),
+      targetCount: (json['targetCount'] as num).toInt(),
+      currentCount: (json['currentCount'] as num?)?.toInt() ?? 0,
+      completed: json['completed'] as bool? ?? false,
+    );
   }
 }
 
@@ -464,8 +473,7 @@ class MissionPool {
       if (m.weekendOnly && !isWeekend) return false;
       if (m.weekdayOnly && isWeekend) return false;
       // Don't repeat yesterday's missions
-      if (yesterdayMissionIds != null &&
-          yesterdayMissionIds.contains(m.id)) {
+      if (yesterdayMissionIds != null && yesterdayMissionIds.contains(m.id)) {
         return false;
       }
       return true;

@@ -39,7 +39,9 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
 
     try {
       final userId = ref.read(currentUserIdProvider);
-      if (userId == null) throw Exception(AppLocalizations.of(context).analysisUserNotAuth);
+      if (userId == null) {
+        throw Exception(AppLocalizations.of(context).analysisUserNotAuth);
+      }
 
       final p = widget.product;
       final baseCal = p.caloriesPerServing ?? p.caloriesPer100g;
@@ -70,7 +72,9 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
         proverbKey: 'mens_sana',
       );
 
-      await ref.read(mealRepositoryProvider).addMeal(
+      await ref
+          .read(mealRepositoryProvider)
+          .addMeal(
             userId: userId,
             photoUrl: p.imageUrl,
             mealType: _selectedMealType,
@@ -179,9 +183,8 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
                             memCacheHeight: 150,
                             memCacheWidth: 150,
                             fadeInDuration: const Duration(milliseconds: 150),
-                            placeholder: (_, _) => Container(
-                              color: AppColors.accentSurface,
-                            ),
+                            placeholder: (_, _) =>
+                                Container(color: AppColors.accentSurface),
                             errorWidget: (_, _, _) => _buildPlaceholder(),
                           )
                         : _buildPlaceholder(),
@@ -252,8 +255,7 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
             ),
             child: Row(
               children: [
-                Icon(CupertinoIcons.number,
-                    size: 18, color: AppColors.accent),
+                Icon(CupertinoIcons.number, size: 18, color: AppColors.accent),
                 const SizedBox(width: 10),
                 Text(
                   l10n.barcodeServings,
@@ -279,8 +281,8 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
                       color: _servingCount > 1
                           ? AppColors.accent.withValues(alpha: 0.1)
                           : (isDark
-                              ? AppColors.darkSurface
-                              : AppColors.lightSurface),
+                                ? AppColors.darkSurface
+                                : AppColors.lightSurface),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
@@ -289,8 +291,8 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
                       color: _servingCount > 1
                           ? AppColors.accent
                           : (isDark
-                              ? AppColors.darkTextSecondary
-                              : AppColors.lightTextSecondary),
+                                ? AppColors.darkTextSecondary
+                                : AppColors.lightTextSecondary),
                     ),
                   ),
                 ),
@@ -320,8 +322,8 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
                       color: _servingCount < 20
                           ? AppColors.accent.withValues(alpha: 0.1)
                           : (isDark
-                              ? AppColors.darkSurface
-                              : AppColors.lightSurface),
+                                ? AppColors.darkSurface
+                                : AppColors.lightSurface),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
@@ -330,8 +332,8 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
                       color: _servingCount < 20
                           ? AppColors.accent
                           : (isDark
-                              ? AppColors.darkTextSecondary
-                              : AppColors.lightTextSecondary),
+                                ? AppColors.darkTextSecondary
+                                : AppColors.lightTextSecondary),
                     ),
                   ),
                 ),
@@ -384,17 +386,20 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
                   children: [
                     _NutrientChip(
                       label: l10n.analysisProtein,
-                      value: '${(p.proteinPer100g * _servingCount).toStringAsFixed(1)}g',
+                      value:
+                          '${(p.proteinPer100g * _servingCount).toStringAsFixed(1)}g',
                     ),
                     const SizedBox(width: 10),
                     _NutrientChip(
                       label: l10n.analysisCarbs,
-                      value: '${(p.carbsPer100g * _servingCount).toStringAsFixed(1)}g',
+                      value:
+                          '${(p.carbsPer100g * _servingCount).toStringAsFixed(1)}g',
                     ),
                     const SizedBox(width: 10),
                     _NutrientChip(
                       label: l10n.analysisFat,
-                      value: '${(p.fatPer100g * _servingCount).toStringAsFixed(1)}g',
+                      value:
+                          '${(p.fatPer100g * _servingCount).toStringAsFixed(1)}g',
                     ),
                   ],
                 ),
@@ -414,8 +419,11 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(CupertinoIcons.cube_box,
-                      size: 20, color: AppColors.accent),
+                  const Icon(
+                    CupertinoIcons.cube_box,
+                    size: 20,
+                    color: AppColors.accent,
+                  ),
                   const SizedBox(width: 12),
                   Text(
                     '${l10n.barcodeServingSize}: ${p.servingSize}',
@@ -458,43 +466,49 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
-            children: [
-              AppConstants.micDejun,
-              AppConstants.pranz,
-              AppConstants.cina,
-              AppConstants.gustare,
-            ].map((type) {
-              final isSelected = _selectedMealType == type;
-              return ChoiceChip(
-                label: Text(
-                  type,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                    color: isSelected ? Colors.white : null,
-                    letterSpacing: -0.2,
-                  ),
-                ),
-                selected: isSelected,
-                selectedColor: AppColors.accent,
-                backgroundColor:
-                    isDark ? AppColors.darkSurface : AppColors.lightSurface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                side: BorderSide(
-                  color: isSelected
-                      ? AppColors.accent
-                      : (isDark ? AppColors.darkDivider : AppColors.lightDivider),
-                ),
-                onSelected: (selected) {
-                  if (selected) {
-                    Haptics.selection();
-                    setState(() => _selectedMealType = type);
-                  }
-                },
-              );
-            }).toList(),
+            children:
+                [
+                  AppConstants.micDejun,
+                  AppConstants.pranz,
+                  AppConstants.cina,
+                  AppConstants.gustare,
+                ].map((type) {
+                  final isSelected = _selectedMealType == type;
+                  return ChoiceChip(
+                    label: Text(
+                      type,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: isSelected
+                            ? FontWeight.w600
+                            : FontWeight.w400,
+                        color: isSelected ? Colors.white : null,
+                        letterSpacing: -0.2,
+                      ),
+                    ),
+                    selected: isSelected,
+                    selectedColor: AppColors.accent,
+                    backgroundColor: isDark
+                        ? AppColors.darkSurface
+                        : AppColors.lightSurface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    side: BorderSide(
+                      color: isSelected
+                          ? AppColors.accent
+                          : (isDark
+                                ? AppColors.darkDivider
+                                : AppColors.lightDivider),
+                    ),
+                    onSelected: (selected) {
+                      if (selected) {
+                        Haptics.selection();
+                        setState(() => _selectedMealType = type);
+                      }
+                    },
+                  );
+                }).toList(),
           ),
         ],
       ),

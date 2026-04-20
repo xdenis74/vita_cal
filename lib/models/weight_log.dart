@@ -21,8 +21,8 @@ class WeightLog {
   }
 
   Map<String, dynamic> toJson() => {
-        'user_id': userId,
-        'weight': weight,
-        'logged_at': loggedAt.toIso8601String(),
-      };
+    'user_id': userId,
+    'weight': weight,
+    'logged_at': loggedAt.toIso8601String(),
+  };
 }

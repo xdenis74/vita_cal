@@ -54,26 +54,23 @@ class _SetRowState extends ConsumerState<SetRow>
       duration: const Duration(milliseconds: 400),
       vsync: this,
     );
-    _completeScale = TweenSequence<double>([
-      TweenSequenceItem(
-        tween: Tween(begin: 1.0, end: 1.03),
-        weight: 40,
-      ),
-      TweenSequenceItem(
-        tween: Tween(begin: 1.03, end: 1.0),
-        weight: 60,
-      ),
-    ]).animate(CurvedAnimation(
-      parent: _completeController,
-      curve: Curves.easeOutCubic,
-    ));
-    _flashColor = ColorTween(
-      begin: Colors.transparent,
-      end: const Color(0xFF464B65).withValues(alpha: 0.15),
-    ).animate(CurvedAnimation(
-      parent: _completeController,
-      curve: Curves.easeOut,
-    ));
+    _completeScale =
+        TweenSequence<double>([
+          TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.03), weight: 40),
+          TweenSequenceItem(tween: Tween(begin: 1.03, end: 1.0), weight: 60),
+        ]).animate(
+          CurvedAnimation(
+            parent: _completeController,
+            curve: Curves.easeOutCubic,
+          ),
+        );
+    _flashColor =
+        ColorTween(
+          begin: Colors.transparent,
+          end: const Color(0xFF464B65).withValues(alpha: 0.15),
+        ).animate(
+          CurvedAnimation(parent: _completeController, curve: Curves.easeOut),
+        );
 
     _wasCompleted = widget.setData.isCompleted;
   }
@@ -146,12 +143,22 @@ class _SetRowState extends ConsumerState<SetRow>
     final isCompleted = setData.isCompleted;
     final isActive = _isActive;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final fieldColor = isDark ? const Color(0xFF1A1D24) : AppColors.lightSurface;
+    final fieldColor = isDark
+        ? const Color(0xFF1A1D24)
+        : AppColors.lightSurface;
     final primaryText = isDark ? Colors.white : AppColors.lightText;
-    final secondaryText = isDark ? const Color(0xFF888888) : AppColors.lightTextSecondary;
-    final tertiaryText = isDark ? const Color(0xFF666666) : AppColors.lightTextTertiary;
-    final disabledText = isDark ? const Color(0xFF888888) : AppColors.lightTextTertiary;
-    final borderInactive = isDark ? const Color(0xFF333333) : AppColors.lightDivider;
+    final secondaryText = isDark
+        ? const Color(0xFF888888)
+        : AppColors.lightTextSecondary;
+    final tertiaryText = isDark
+        ? const Color(0xFF666666)
+        : AppColors.lightTextTertiary;
+    final disabledText = isDark
+        ? const Color(0xFF888888)
+        : AppColors.lightTextTertiary;
+    final borderInactive = isDark
+        ? const Color(0xFF333333)
+        : AppColors.lightDivider;
 
     return AnimatedBuilder(
       animation: _completeController,
@@ -165,15 +172,12 @@ class _SetRowState extends ConsumerState<SetRow>
               color: _completeController.isAnimating
                   ? _flashColor.value
                   : isCompleted
-                      ? const Color(0xFF464B65).withValues(alpha: 0.06)
-                      : Colors.transparent,
+                  ? const Color(0xFF464B65).withValues(alpha: 0.06)
+                  : Colors.transparent,
               borderRadius: BorderRadius.circular(8),
               border: isActive && !isCompleted
                   ? const Border(
-                      left: BorderSide(
-                        color: Color(0xFF464B65),
-                        width: 2,
-                      ),
+                      left: BorderSide(color: Color(0xFF464B65), width: 2),
                     )
                   : null,
             ),
@@ -187,13 +191,21 @@ class _SetRowState extends ConsumerState<SetRow>
           const SizedBox(width: 12),
           if (!widget.isCardio) ...[
             _buildWeightInput(
-                isCompleted, fieldColor, primaryText, disabledText),
+              isCompleted,
+              fieldColor,
+              primaryText,
+              disabledText,
+            ),
             const SizedBox(width: 12),
-            _buildRepsInput(
-                isCompleted, fieldColor, primaryText, disabledText),
+            _buildRepsInput(isCompleted, fieldColor, primaryText, disabledText),
           ] else ...[
             _buildDurationInput(
-                isCompleted, fieldColor, primaryText, disabledText, tertiaryText),
+              isCompleted,
+              fieldColor,
+              primaryText,
+              disabledText,
+              tertiaryText,
+            ),
           ],
           const Spacer(),
           _buildCheckButton(isCompleted, isActive, borderInactive),
@@ -212,8 +224,8 @@ class _SetRowState extends ConsumerState<SetRow>
         color: isCompleted
             ? const Color(0xFF464B65).withValues(alpha: 0.2)
             : isActive
-                ? const Color(0xFF464B65).withValues(alpha: 0.12)
-                : Colors.transparent,
+            ? const Color(0xFF464B65).withValues(alpha: 0.12)
+            : Colors.transparent,
       ),
       alignment: Alignment.center,
       child: Text(
@@ -230,7 +242,11 @@ class _SetRowState extends ConsumerState<SetRow>
   }
 
   Widget _buildWeightInput(
-      bool isCompleted, Color fieldColor, Color primaryText, Color disabledText) {
+    bool isCompleted,
+    Color fieldColor,
+    Color primaryText,
+    Color disabledText,
+  ) {
     return Container(
       width: 64,
       height: 34,
@@ -243,9 +259,7 @@ class _SetRowState extends ConsumerState<SetRow>
         enabled: !isCompleted,
         textAlign: TextAlign.center,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
-        inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[\d.]')),
-        ],
+        inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d.]'))],
         style: TextStyle(
           fontSize: 14,
           color: isCompleted ? disabledText : primaryText,
@@ -253,24 +267,25 @@ class _SetRowState extends ConsumerState<SetRow>
         ),
         decoration: const InputDecoration(
           border: InputBorder.none,
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           isDense: true,
         ),
         onChanged: (value) {
           final kg = double.tryParse(value);
-          ref.read(workoutProvider.notifier).updateSet(
-                widget.exerciseIndex,
-                widget.setIndex,
-                kg: kg,
-              );
+          ref
+              .read(workoutProvider.notifier)
+              .updateSet(widget.exerciseIndex, widget.setIndex, kg: kg);
         },
       ),
     );
   }
 
   Widget _buildRepsInput(
-      bool isCompleted, Color fieldColor, Color primaryText, Color disabledText) {
+    bool isCompleted,
+    Color fieldColor,
+    Color primaryText,
+    Color disabledText,
+  ) {
     return Container(
       width: 52,
       height: 34,
@@ -283,9 +298,7 @@ class _SetRowState extends ConsumerState<SetRow>
         enabled: !isCompleted,
         textAlign: TextAlign.center,
         keyboardType: TextInputType.number,
-        inputFormatters: [
-          FilteringTextInputFormatter.digitsOnly,
-        ],
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         style: TextStyle(
           fontSize: 14,
           color: isCompleted ? disabledText : primaryText,
@@ -293,24 +306,26 @@ class _SetRowState extends ConsumerState<SetRow>
         ),
         decoration: const InputDecoration(
           border: InputBorder.none,
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          contentPadding: EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           isDense: true,
         ),
         onChanged: (value) {
           final reps = int.tryParse(value);
-          ref.read(workoutProvider.notifier).updateSet(
-                widget.exerciseIndex,
-                widget.setIndex,
-                reps: reps,
-              );
+          ref
+              .read(workoutProvider.notifier)
+              .updateSet(widget.exerciseIndex, widget.setIndex, reps: reps);
         },
       ),
     );
   }
 
-  Widget _buildDurationInput(bool isCompleted, Color fieldColor,
-      Color primaryText, Color disabledText, Color tertiaryText) {
+  Widget _buildDurationInput(
+    bool isCompleted,
+    Color fieldColor,
+    Color primaryText,
+    Color disabledText,
+    Color tertiaryText,
+  ) {
     return Container(
       width: 100,
       height: 34,
@@ -344,7 +359,10 @@ class _SetRowState extends ConsumerState<SetRow>
   }
 
   Widget _buildCheckButton(
-      bool isCompleted, bool isActive, Color borderInactive) {
+    bool isCompleted,
+    bool isActive,
+    Color borderInactive,
+  ) {
     return GestureDetector(
       onTap: isCompleted
           ? null
@@ -355,13 +373,17 @@ class _SetRowState extends ConsumerState<SetRow>
               final reps = int.tryParse(_repsController.text);
 
               if (widget.isCardio) {
-                ref.read(workoutProvider.notifier).completeSet(
+                ref
+                    .read(workoutProvider.notifier)
+                    .completeSet(
                       widget.exerciseIndex,
                       widget.setIndex,
                       durationSeconds: widget.setData.durationSeconds,
                     );
               } else {
-                ref.read(workoutProvider.notifier).completeSet(
+                ref
+                    .read(workoutProvider.notifier)
+                    .completeSet(
                       widget.exerciseIndex,
                       widget.setIndex,
                       kg: kg,
@@ -380,15 +402,13 @@ class _SetRowState extends ConsumerState<SetRow>
           height: 28,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: isCompleted
-                ? const Color(0xFF464B65)
-                : Colors.transparent,
+            color: isCompleted ? const Color(0xFF464B65) : Colors.transparent,
             border: Border.all(
               color: isCompleted
                   ? const Color(0xFF464B65)
                   : isActive
-                      ? const Color(0xFF464B65)
-                      : borderInactive,
+                  ? const Color(0xFF464B65)
+                  : borderInactive,
               width: isCompleted ? 0 : 2,
             ),
             boxShadow: isCompleted
@@ -402,11 +422,7 @@ class _SetRowState extends ConsumerState<SetRow>
                 : null,
           ),
           child: isCompleted
-              ? const Icon(
-                  Icons.check_rounded,
-                  color: Colors.white,
-                  size: 18,
-                )
+              ? const Icon(Icons.check_rounded, color: Colors.white, size: 18)
               : null,
         ),
       ),

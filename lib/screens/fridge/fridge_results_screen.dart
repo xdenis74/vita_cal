@@ -48,8 +48,11 @@ class FridgeResultsScreen extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(CupertinoIcons.checkmark_seal_fill,
-                        size: 20, color: AppColors.accent),
+                    const Icon(
+                      CupertinoIcons.checkmark_seal_fill,
+                      size: 20,
+                      color: AppColors.accent,
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       l10n.fridgeIngredientsFound,
@@ -69,11 +72,11 @@ class FridgeResultsScreen extends ConsumerWidget {
                   children: analysis.ingredients.map((ingredient) {
                     return Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 6),
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
-                        color: isDark
-                            ? AppColors.darkSurface
-                            : Colors.white,
+                        color: isDark ? AppColors.darkSurface : Colors.white,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
@@ -122,10 +125,7 @@ class FridgeResultsScreen extends ConsumerWidget {
             )
           else
             ...analysis.recipes.map((recipe) {
-              return _FridgeRecipeCard(
-                recipe: recipe,
-                isDark: isDark,
-              );
+              return _FridgeRecipeCard(recipe: recipe, isDark: isDark);
             }),
         ],
       ),
@@ -137,10 +137,7 @@ class _FridgeRecipeCard extends ConsumerStatefulWidget {
   final FridgeRecipeSuggestion recipe;
   final bool isDark;
 
-  const _FridgeRecipeCard({
-    required this.recipe,
-    required this.isDark,
-  });
+  const _FridgeRecipeCard({required this.recipe, required this.isDark});
 
   @override
   ConsumerState<_FridgeRecipeCard> createState() => _FridgeRecipeCardState();
@@ -182,7 +179,9 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
         proverbKey: 'faber_est',
       );
 
-      await ref.read(mealRepositoryProvider).addMeal(
+      await ref
+          .read(mealRepositoryProvider)
+          .addMeal(
             userId: userId,
             photoUrl: null,
             mealType: mealType,
@@ -279,8 +278,11 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
                 // Meta row
                 Row(
                   children: [
-                    const Icon(CupertinoIcons.timer,
-                        size: 14, color: AppColors.accent),
+                    const Icon(
+                      CupertinoIcons.timer,
+                      size: 14,
+                      color: AppColors.accent,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       l10n.fridgeMinutes(r.prepTimeMinutes),
@@ -292,8 +294,11 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
                       ),
                     ),
                     const SizedBox(width: 16),
-                    const Icon(CupertinoIcons.flame,
-                        size: 14, color: AppColors.accent),
+                    const Icon(
+                      CupertinoIcons.flame,
+                      size: 14,
+                      color: AppColors.accent,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       '${r.estimatedCalories} kcal',
@@ -305,8 +310,11 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
                       ),
                     ),
                     const SizedBox(width: 16),
-                    const Icon(CupertinoIcons.person_2,
-                        size: 14, color: AppColors.accent),
+                    const Icon(
+                      CupertinoIcons.person_2,
+                      size: 14,
+                      color: AppColors.accent,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       l10n.fridgeServings(r.servings),
@@ -342,32 +350,34 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  ...r.ingredients.map((ing) => Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 5,
-                              height: 5,
-                              decoration: const BoxDecoration(
-                                color: AppColors.accent,
-                                shape: BoxShape.circle,
+                  ...r.ingredients.map(
+                    (ing) => Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 5,
+                            height: 5,
+                            decoration: const BoxDecoration(
+                              color: AppColors.accent,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              ing,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: theme.colorScheme.onSurface,
+                                letterSpacing: -0.1,
                               ),
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                ing,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: theme.colorScheme.onSurface,
-                                  letterSpacing: -0.1,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      )),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
 
                   const SizedBox(height: 16),
 
@@ -382,44 +392,46 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  ...r.steps.asMap().entries.map((entry) => Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 22,
-                              height: 22,
-                              decoration: BoxDecoration(
-                                color: AppColors.accent.withValues(alpha: 0.1),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Center(
-                                child: Text(
-                                  '${entry.key + 1}',
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.accent,
-                                  ),
-                                ),
-                              ),
+                  ...r.steps.asMap().entries.map(
+                    (entry) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: 22,
+                            height: 22,
+                            decoration: BoxDecoration(
+                              color: AppColors.accent.withValues(alpha: 0.1),
+                              shape: BoxShape.circle,
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
+                            child: Center(
                               child: Text(
-                                entry.value,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: theme.colorScheme.onSurface,
-                                  letterSpacing: -0.1,
-                                  height: 1.4,
+                                '${entry.key + 1}',
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.accent,
                                 ),
                               ),
                             ),
-                          ],
-                        ),
-                      )),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              entry.value,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: theme.colorScheme.onSurface,
+                                letterSpacing: -0.1,
+                                height: 1.4,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -442,9 +454,9 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
                           : CupertinoIcons.chevron_down,
                       size: 14,
                     ),
-                    label: Text(_expanded
-                        ? l10n.commonCancel
-                        : l10n.fridgeCookThis),
+                    label: Text(
+                      _expanded ? l10n.commonCancel : l10n.fridgeCookThis,
+                    ),
                     style: OutlinedButton.styleFrom(
                       side: const BorderSide(color: AppColors.accent),
                       foregroundColor: AppColors.accent,
@@ -461,7 +473,8 @@ class _FridgeRecipeCardState extends ConsumerState<_FridgeRecipeCard> {
                       onPressed: _isSaving ? null : _addToJournal,
                       child: _isSaving
                           ? const CupertinoActivityIndicator(
-                              color: Colors.white)
+                              color: Colors.white,
+                            )
                           : Text(l10n.barcodeAddToJournal),
                     ),
                   ),

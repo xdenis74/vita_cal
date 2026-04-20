@@ -12,18 +12,14 @@ class WorkoutColors {
 
   Color get background =>
       isDark ? const Color(0xFF0D0F13) : AppColors.lightBackground;
-  Color get card =>
-      isDark ? const Color(0xFF111318) : AppColors.lightCard;
+  Color get card => isDark ? const Color(0xFF111318) : AppColors.lightCard;
   Color get surface =>
       isDark ? const Color(0xFF1E2128) : AppColors.lightSurface;
-  Color get field =>
-      isDark ? const Color(0xFF1A1D24) : AppColors.lightSurface;
+  Color get field => isDark ? const Color(0xFF1A1D24) : AppColors.lightSurface;
   Color get divider =>
       isDark ? const Color(0xFF1A1D24) : AppColors.lightDivider;
-  Color get border =>
-      isDark ? const Color(0xFF1E2128) : AppColors.lightDivider;
-  Color get primaryText =>
-      isDark ? Colors.white : AppColors.lightText;
+  Color get border => isDark ? const Color(0xFF1E2128) : AppColors.lightDivider;
+  Color get primaryText => isDark ? Colors.white : AppColors.lightText;
   Color get secondaryText =>
       isDark ? const Color(0xFFCCCCCC) : AppColors.lightTextSecondary;
   Color get tertiaryText =>

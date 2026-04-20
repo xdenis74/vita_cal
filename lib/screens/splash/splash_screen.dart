@@ -72,10 +72,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       duration: const Duration(milliseconds: 400),
     );
     _fadeOut = Tween<double>(begin: 1.0, end: 0.0).animate(
-      CurvedAnimation(
-        parent: _fadeOutController,
-        curve: Curves.easeOutCubic,
-      ),
+      CurvedAnimation(parent: _fadeOutController, curve: Curves.easeOutCubic),
     );
 
     _controller.forward();

@@ -46,15 +46,12 @@ class WaterRepository {
     required DateTime date,
   }) async {
     final dateStr = date.toIso8601String().substring(0, 10);
-    await _client.from('water_logs').upsert(
-      {
-        'user_id': userId,
-        'glasses': glasses,
-        'target': target,
-        'log_date': dateStr,
-      },
-      onConflict: 'user_id,log_date',
-    );
+    await _client.from('water_logs').upsert({
+      'user_id': userId,
+      'glasses': glasses,
+      'target': target,
+      'log_date': dateStr,
+    }, onConflict: 'user_id,log_date');
   }
 
   Future<List<WaterLog>> getWaterLogsForRange(

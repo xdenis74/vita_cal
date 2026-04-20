@@ -161,8 +161,15 @@ extension GoalL10n on AppLocalizations {
 
   String tipTitle(int index) {
     const keys = [
-      'hydration', 'harvardPlate', 'postMealWalk', 'sleep',
-      'omega3', 'stress', 'eatRainbow', 'muscle', 'social',
+      'hydration',
+      'harvardPlate',
+      'postMealWalk',
+      'sleep',
+      'omega3',
+      'stress',
+      'eatRainbow',
+      'muscle',
+      'social',
     ];
     if (index < 0 || index >= keys.length) return '';
     switch (keys[index]) {
@@ -191,8 +198,15 @@ extension GoalL10n on AppLocalizations {
 
   String tipDesc(int index) {
     const keys = [
-      'hydration', 'harvardPlate', 'postMealWalk', 'sleep',
-      'omega3', 'stress', 'eatRainbow', 'muscle', 'social',
+      'hydration',
+      'harvardPlate',
+      'postMealWalk',
+      'sleep',
+      'omega3',
+      'stress',
+      'eatRainbow',
+      'muscle',
+      'social',
     ];
     if (index < 0 || index >= keys.length) return '';
     switch (keys[index]) {
@@ -221,8 +235,15 @@ extension GoalL10n on AppLocalizations {
 
   String tipStudySummary(int index) {
     const keys = [
-      'hydration', 'harvardPlate', 'postMealWalk', 'sleep',
-      'omega3', 'stress', 'eatRainbow', 'muscle', 'social',
+      'hydration',
+      'harvardPlate',
+      'postMealWalk',
+      'sleep',
+      'omega3',
+      'stress',
+      'eatRainbow',
+      'muscle',
+      'social',
     ];
     if (index < 0 || index >= keys.length) return '';
     switch (keys[index]) {
@@ -316,85 +337,142 @@ extension GoalL10n on AppLocalizations {
 
   String levelName(String name) {
     switch (name) {
-      case 'Beginner': return levelBeginner;
-      case 'Warrior': return levelWarrior;
-      case 'Champion': return levelChampion;
-      case 'Legend': return levelLegend;
-      default: return name;
+      case 'Beginner':
+        return levelBeginner;
+      case 'Warrior':
+        return levelWarrior;
+      case 'Champion':
+        return levelChampion;
+      case 'Legend':
+        return levelLegend;
+      default:
+        return name;
     }
   }
 
   String quoteText(String key) {
     switch (key) {
-      case 'mens_sana': return quoteText_mens_sana;
-      case 'carpe_diem': return quoteText_carpe_diem;
-      case 'per_aspera': return quoteText_per_aspera;
-      case 'veni_vidi_vici': return quoteText_veni_vidi_vici;
-      case 'cibus_est_medicina': return quoteText_cibus_est_medicina;
-      case 'obstacles': return quoteText_obstacles;
-      case 'suffer_discipline': return quoteText_suffer_discipline;
-      case 'socrates_shame': return quoteText_socrates_shame;
-      case 'seneca_body': return quoteText_seneca_body;
-      case 'aristotle_habit': return quoteText_aristotle_habit;
-      case 'ali_impossible': return quoteText_ali_impossible;
-      case 'schwarzenegger': return quoteText_schwarzenegger;
-      case 'jordan_fail': return quoteText_jordan_fail;
-      case 'nike': return quoteText_nike;
-      case 'bruce_lee': return quoteText_bruce_lee;
-      case 'gutta_cavat': return quoteText_gutta_cavat;
-      case 'labor_omnia_vincit': return quoteText_labor_omnia_vincit;
-      case 'consistency': return quoteText_consistency;
-      case 'mandela': return quoteText_mandela;
-      case 'churchill': return quoteText_churchill;
-      case 'da_vinci': return quoteText_da_vinci;
-      case 'gandhi_health': return quoteText_gandhi_health;
-      case 'water_life': return quoteText_water_life;
-      case 'sleep_power': return quoteText_sleep_power;
-      case 'beginning': return quoteText_beginning;
-      default: return key;
+      case 'mens_sana':
+        return quoteText_mens_sana;
+      case 'carpe_diem':
+        return quoteText_carpe_diem;
+      case 'per_aspera':
+        return quoteText_per_aspera;
+      case 'veni_vidi_vici':
+        return quoteText_veni_vidi_vici;
+      case 'cibus_est_medicina':
+        return quoteText_cibus_est_medicina;
+      case 'obstacles':
+        return quoteText_obstacles;
+      case 'suffer_discipline':
+        return quoteText_suffer_discipline;
+      case 'socrates_shame':
+        return quoteText_socrates_shame;
+      case 'seneca_body':
+        return quoteText_seneca_body;
+      case 'aristotle_habit':
+        return quoteText_aristotle_habit;
+      case 'ali_impossible':
+        return quoteText_ali_impossible;
+      case 'schwarzenegger':
+        return quoteText_schwarzenegger;
+      case 'jordan_fail':
+        return quoteText_jordan_fail;
+      case 'nike':
+        return quoteText_nike;
+      case 'bruce_lee':
+        return quoteText_bruce_lee;
+      case 'gutta_cavat':
+        return quoteText_gutta_cavat;
+      case 'labor_omnia_vincit':
+        return quoteText_labor_omnia_vincit;
+      case 'consistency':
+        return quoteText_consistency;
+      case 'mandela':
+        return quoteText_mandela;
+      case 'churchill':
+        return quoteText_churchill;
+      case 'da_vinci':
+        return quoteText_da_vinci;
+      case 'gandhi_health':
+        return quoteText_gandhi_health;
+      case 'water_life':
+        return quoteText_water_life;
+      case 'sleep_power':
+        return quoteText_sleep_power;
+      case 'beginning':
+        return quoteText_beginning;
+      default:
+        return key;
     }
   }
 
   String quoteSub(String key) {
     switch (key) {
-      case 'mens_sana': return quoteSub_mens_sana;
-      case 'carpe_diem': return quoteSub_carpe_diem;
-      case 'per_aspera': return quoteSub_per_aspera;
-      case 'veni_vidi_vici': return quoteSub_veni_vidi_vici;
-      case 'cibus_est_medicina': return quoteSub_cibus_est_medicina;
-      case 'obstacles': return quoteSub_obstacles;
-      case 'suffer_discipline': return quoteSub_suffer_discipline;
-      case 'socrates_shame': return quoteSub_socrates_shame;
-      case 'seneca_body': return quoteSub_seneca_body;
-      case 'aristotle_habit': return quoteSub_aristotle_habit;
-      case 'ali_impossible': return quoteSub_ali_impossible;
-      case 'schwarzenegger': return quoteSub_schwarzenegger;
-      case 'jordan_fail': return quoteSub_jordan_fail;
-      case 'nike': return quoteSub_nike;
-      case 'bruce_lee': return quoteSub_bruce_lee;
-      case 'gutta_cavat': return quoteSub_gutta_cavat;
-      case 'labor_omnia_vincit': return quoteSub_labor_omnia_vincit;
-      case 'consistency': return quoteSub_consistency;
-      case 'mandela': return quoteSub_mandela;
-      case 'churchill': return quoteSub_churchill;
-      case 'da_vinci': return quoteSub_da_vinci;
-      case 'gandhi_health': return quoteSub_gandhi_health;
-      case 'water_life': return quoteSub_water_life;
-      case 'sleep_power': return quoteSub_sleep_power;
-      case 'beginning': return quoteSub_beginning;
-      default: return key;
+      case 'mens_sana':
+        return quoteSub_mens_sana;
+      case 'carpe_diem':
+        return quoteSub_carpe_diem;
+      case 'per_aspera':
+        return quoteSub_per_aspera;
+      case 'veni_vidi_vici':
+        return quoteSub_veni_vidi_vici;
+      case 'cibus_est_medicina':
+        return quoteSub_cibus_est_medicina;
+      case 'obstacles':
+        return quoteSub_obstacles;
+      case 'suffer_discipline':
+        return quoteSub_suffer_discipline;
+      case 'socrates_shame':
+        return quoteSub_socrates_shame;
+      case 'seneca_body':
+        return quoteSub_seneca_body;
+      case 'aristotle_habit':
+        return quoteSub_aristotle_habit;
+      case 'ali_impossible':
+        return quoteSub_ali_impossible;
+      case 'schwarzenegger':
+        return quoteSub_schwarzenegger;
+      case 'jordan_fail':
+        return quoteSub_jordan_fail;
+      case 'nike':
+        return quoteSub_nike;
+      case 'bruce_lee':
+        return quoteSub_bruce_lee;
+      case 'gutta_cavat':
+        return quoteSub_gutta_cavat;
+      case 'labor_omnia_vincit':
+        return quoteSub_labor_omnia_vincit;
+      case 'consistency':
+        return quoteSub_consistency;
+      case 'mandela':
+        return quoteSub_mandela;
+      case 'churchill':
+        return quoteSub_churchill;
+      case 'da_vinci':
+        return quoteSub_da_vinci;
+      case 'gandhi_health':
+        return quoteSub_gandhi_health;
+      case 'water_life':
+        return quoteSub_water_life;
+      case 'sleep_power':
+        return quoteSub_sleep_power;
+      case 'beginning':
+        return quoteSub_beginning;
+      default:
+        return key;
     }
   }
 
   List<String> recipeCategories() => [
-        recipesCategoryAll,
-        recipesCategoryBreakfast,
-        recipesCategoryLunch,
-        recipesCategoryDinner,
-        recipesCategorySnack,
-        recipesCategoryQuick,
-        recipesCategoryVegetarian,
-      ];
+    recipesCategoryAll,
+    recipesCategoryBreakfast,
+    recipesCategoryLunch,
+    recipesCategoryDinner,
+    recipesCategorySnack,
+    recipesCategoryQuick,
+    recipesCategoryVegetarian,
+  ];
 
   String missionTitle(String titleKey) {
     switch (titleKey) {

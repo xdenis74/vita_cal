@@ -96,16 +96,21 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
     final isDark = theme.brightness == Brightness.dark;
 
     return profileAsync.when(
-      loading: () => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (e, _) => Scaffold(
-        body: Center(child: Text(AppLocalizations.of(context).workoutError(e.toString()))),
+        body: Center(
+          child: Text(AppLocalizations.of(context).workoutError(e.toString())),
+        ),
       ),
       data: (profile) {
         if (profile == null) {
           return Scaffold(
-            body: Center(child: Text(AppLocalizations.of(context).workoutProfileUnavailable)),
+            body: Center(
+              child: Text(
+                AppLocalizations.of(context).workoutProfileUnavailable,
+              ),
+            ),
           );
         }
 
@@ -113,8 +118,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
         _initTabController(plan.days.length);
 
         return Scaffold(
-          backgroundColor:
-              isDark ? AppColors.darkBackground : AppColors.lightBackground,
+          backgroundColor: isDark
+              ? AppColors.darkBackground
+              : AppColors.lightBackground,
           body: Stack(
             children: [
               CustomScrollView(
@@ -140,10 +146,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
                       onPressed: () => context.pop(),
                     ),
                     flexibleSpace: FlexibleSpaceBar(
-                      titlePadding: const EdgeInsets.only(
-                        left: 52,
-                        bottom: 16,
-                      ),
+                      titlePadding: const EdgeInsets.only(left: 52, bottom: 16),
                       title: Text(
                         plan.name,
                         style: GoogleFonts.dmSerifDisplay(
@@ -192,7 +195,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            AppLocalizations.of(context).workoutDaysPerWeek(plan.daysPerWeek),
+                            AppLocalizations.of(
+                              context,
+                            ).workoutDaysPerWeek(plan.daysPerWeek),
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -226,7 +231,11 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
                           fontWeight: FontWeight.w400,
                         ),
                         tabs: plan.days.map((day) {
-                          return Tab(text: AppLocalizations.of(context).workoutDayTab(day.dayNumber));
+                          return Tab(
+                            text: AppLocalizations.of(
+                              context,
+                            ).workoutDayTab(day.dayNumber),
+                          );
                         }).toList(),
                         onTap: (_) => Haptics.selection(),
                       ),
@@ -272,8 +281,8 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
     required bool isPremium,
   }) {
     final completedSet = _completedExercises[dayIndex] ?? {};
-    final allDone = completedSet.length == day.exercises.length &&
-        day.exercises.isNotEmpty;
+    final allDone =
+        completedSet.length == day.exercises.length && day.exercises.isNotEmpty;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
@@ -299,17 +308,15 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
               isCompleted: isCompleted,
               isDark: isDark,
               onTap: isPremium
-                  ? () => _toggleExercise(
-                      dayIndex, exIndex, day.exercises.length)
+                  ? () =>
+                        _toggleExercise(dayIndex, exIndex, day.exercises.length)
                   : null,
             ),
           );
         }),
 
         // Celebration
-        if (allDone &&
-            _showCelebration &&
-            _celebrationDayIndex == dayIndex)
+        if (allDone && _showCelebration && _celebrationDayIndex == dayIndex)
           _buildCelebration(isDark),
       ],
     );
@@ -358,7 +365,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
         const SizedBox(width: 10),
         _badge(
           icon: Icons.fitness_center,
-          label: AppLocalizations.of(context).workoutExercisesCount(day.exercises.length),
+          label: AppLocalizations.of(
+            context,
+          ).workoutExercisesCount(day.exercises.length),
           isDark: isDark,
         ),
       ],
@@ -373,19 +382,13 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: isDark
-            ? AppColors.darkSurface
-            : AppColors.lightSurface,
+        color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            icon,
-            size: 14,
-            color: AppColors.accent,
-          ),
+          Icon(icon, size: 14, color: AppColors.accent),
           const SizedBox(width: 4),
           Text(
             label,
@@ -418,15 +421,15 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
           color: isCompleted
               ? AppColors.accent.withValues(alpha: isDark ? 0.15 : 0.08)
               : isDark
-                  ? AppColors.darkCard
-                  : AppColors.lightCard,
+              ? AppColors.darkCard
+              : AppColors.lightCard,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isCompleted
                 ? AppColors.accent.withValues(alpha: 0.4)
                 : isDark
-                    ? AppColors.darkDivider
-                    : AppColors.lightDivider,
+                ? AppColors.darkDivider
+                : AppColors.lightDivider,
             width: 1,
           ),
         ),
@@ -439,24 +442,18 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
               height: 28,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isCompleted
-                    ? AppColors.accent
-                    : Colors.transparent,
+                color: isCompleted ? AppColors.accent : Colors.transparent,
                 border: Border.all(
                   color: isCompleted
                       ? AppColors.accent
                       : isDark
-                          ? AppColors.darkTextSecondary
-                          : AppColors.lightTextSecondary,
+                      ? AppColors.darkTextSecondary
+                      : AppColors.lightTextSecondary,
                   width: 2,
                 ),
               ),
               child: isCompleted
-                  ? const Icon(
-                      Icons.check,
-                      color: Colors.white,
-                      size: 16,
-                    )
+                  ? const Icon(Icons.check, color: Colors.white, size: 16)
                   : null,
             ),
 
@@ -472,9 +469,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: isDark
-                          ? AppColors.darkText
-                          : AppColors.lightText,
+                      color: isDark ? AppColors.darkText : AppColors.lightText,
                       decoration: isCompleted
                           ? TextDecoration.lineThrough
                           : null,
@@ -491,7 +486,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
                       const SizedBox(width: 8),
                       if (exercise.restSeconds > 0)
                         _detailChip(
-                          AppLocalizations.of(context).workoutRestSeconds(exercise.restSeconds),
+                          AppLocalizations.of(
+                            context,
+                          ).workoutRestSeconds(exercise.restSeconds),
                           isDark,
                         ),
                     ],
@@ -504,10 +501,10 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
                         fontSize: 12,
                         fontStyle: FontStyle.italic,
                         color: isDark
-                            ? AppColors.darkTextSecondary
-                                .withValues(alpha: 0.7)
-                            : AppColors.lightTextSecondary
-                                .withValues(alpha: 0.7),
+                            ? AppColors.darkTextSecondary.withValues(alpha: 0.7)
+                            : AppColors.lightTextSecondary.withValues(
+                                alpha: 0.7,
+                              ),
                       ),
                     ),
                   ],
@@ -548,10 +545,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
       duration: const Duration(milliseconds: 600),
       curve: Curves.elasticOut,
       builder: (context, value, child) {
-        return Transform.scale(
-          scale: value,
-          child: child,
-        );
+        return Transform.scale(scale: value, child: child);
       },
       child: Container(
         margin: const EdgeInsets.only(top: 16),
@@ -709,10 +703,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
         },
         child: Center(
           child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 24,
-              vertical: 12,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             decoration: BoxDecoration(
               color: AppColors.accent,
               borderRadius: BorderRadius.circular(30),
@@ -745,10 +736,7 @@ class _TabBarDelegate extends SliverPersistentHeaderDelegate {
   final TabBar tabBar;
   final bool isDark;
 
-  const _TabBarDelegate({
-    required this.tabBar,
-    required this.isDark,
-  });
+  const _TabBarDelegate({required this.tabBar, required this.isDark});
 
   @override
   Widget build(

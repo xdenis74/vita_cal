@@ -41,10 +41,7 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
       vsync: this,
       duration: const Duration(milliseconds: 500),
     );
-    _fadeIn = CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeOut,
-    );
+    _fadeIn = CurvedAnimation(parent: _fadeController, curve: Curves.easeOut);
 
     // Bounce for emoji
     _bounceController = AnimationController(
@@ -53,18 +50,24 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
     );
     _bounce = TweenSequence<double>([
       TweenSequenceItem(
-        tween: Tween(begin: 0.0, end: 1.15)
-            .chain(CurveTween(curve: Curves.easeOut)),
+        tween: Tween(
+          begin: 0.0,
+          end: 1.15,
+        ).chain(CurveTween(curve: Curves.easeOut)),
         weight: 40,
       ),
       TweenSequenceItem(
-        tween: Tween(begin: 1.15, end: 0.9)
-            .chain(CurveTween(curve: Curves.easeIn)),
+        tween: Tween(
+          begin: 1.15,
+          end: 0.9,
+        ).chain(CurveTween(curve: Curves.easeIn)),
         weight: 20,
       ),
       TweenSequenceItem(
-        tween: Tween(begin: 0.9, end: 1.0)
-            .chain(CurveTween(curve: Curves.easeOut)),
+        tween: Tween(
+          begin: 0.9,
+          end: 1.0,
+        ).chain(CurveTween(curve: Curves.easeOut)),
         weight: 40,
       ),
     ]).animate(_bounceController);
@@ -86,10 +89,7 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
         ? (widget.lostStreakLength / widget.longestStreak).clamp(0.0, 1.0)
         : 0.0;
     _progressAnim = Tween<double>(begin: 0.0, end: progressValue).animate(
-      CurvedAnimation(
-        parent: _progressController,
-        curve: Curves.easeOutCubic,
-      ),
+      CurvedAnimation(parent: _progressController, curve: Curves.easeOutCubic),
     );
 
     // Start animations in sequence
@@ -141,8 +141,7 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
                 child: GestureDetector(
                   onTap: () {}, // Block taps on background
                   child: ColoredBox(
-                    color:
-                        Colors.black.withValues(alpha: 0.85 * _fadeIn.value),
+                    color: Colors.black.withValues(alpha: 0.85 * _fadeIn.value),
                   ),
                 ),
               ),
@@ -189,7 +188,9 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
 
                           // Subtitle - days held
                           Text(
-                            AppLocalizations.of(context).streakLostSubtitle(widget.lostStreakLength),
+                            AppLocalizations.of(
+                              context,
+                            ).streakLostSubtitle(widget.lostStreakLength),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 17,
@@ -209,16 +210,20 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
                             children: [
                               Flexible(
                                 child: Text(
-                                  AppLocalizations.of(context).streakLostRecord(widget.longestStreak),
+                                  AppLocalizations.of(
+                                    context,
+                                  ).streakLostRecord(widget.longestStreak),
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w500,
                                     color: isDark
-                                        ? AppColors.darkText
-                                            .withValues(alpha: 0.7)
-                                        : AppColors.lightText
-                                            .withValues(alpha: 0.7),
+                                        ? AppColors.darkText.withValues(
+                                            alpha: 0.7,
+                                          )
+                                        : AppColors.lightText.withValues(
+                                            alpha: 0.7,
+                                          ),
                                     height: 1.4,
                                   ),
                                 ),
@@ -260,7 +265,9 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    AppLocalizations.of(context).streakLostRestart,
+                                    AppLocalizations.of(
+                                      context,
+                                    ).streakLostRestart,
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w700,
@@ -268,7 +275,11 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
                                     ),
                                   ),
                                   const SizedBox(width: 8),
-                                  const Icon(Icons.fitness_center, size: 20, color: Colors.white),
+                                  const Icon(
+                                    Icons.fitness_center,
+                                    size: 20,
+                                    color: Colors.white,
+                                  ),
                                 ],
                               ),
                             ),
@@ -284,16 +295,17 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
                                 onPressed: () async {
                                   Haptics.light();
                                   final notifier = ref.read(
-                                      streakFreezeProvider.notifier);
-                                  final gamNotifier = ref.read(
-                                      gamificationProvider.notifier);
-                                  final success =
-                                      await notifier.buyFreezeWithXP(
-                                    currentXP,
-                                    (amount) async {
-                                      await gamNotifier.addXP(-amount);
-                                    },
+                                    streakFreezeProvider.notifier,
                                   );
+                                  final gamNotifier = ref.read(
+                                    gamificationProvider.notifier,
+                                  );
+                                  final success = await notifier
+                                      .buyFreezeWithXP(currentXP, (
+                                        amount,
+                                      ) async {
+                                        await gamNotifier.addXP(-amount);
+                                      });
                                   if (success && mounted) {
                                     Haptics.success();
                                     _dismiss();
@@ -306,12 +318,15 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
                                   ),
                                 ),
                                 child: Text(
-                                  AppLocalizations.of(context).streakLostBuyFreeze(200),
+                                  AppLocalizations.of(
+                                    context,
+                                  ).streakLostBuyFreeze(200),
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
-                                    color: AppColors.accent
-                                        .withValues(alpha: 0.9),
+                                    color: AppColors.accent.withValues(
+                                      alpha: 0.9,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -329,10 +344,12 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
                               fontWeight: FontWeight.w400,
                               fontStyle: FontStyle.italic,
                               color: isDark
-                                  ? AppColors.darkTextSecondary
-                                      .withValues(alpha: 0.7)
-                                  : AppColors.lightTextSecondary
-                                      .withValues(alpha: 0.7),
+                                  ? AppColors.darkTextSecondary.withValues(
+                                      alpha: 0.7,
+                                    )
+                                  : AppColors.lightTextSecondary.withValues(
+                                      alpha: 0.7,
+                                    ),
                               height: 1.4,
                             ),
                           ),
@@ -351,8 +368,10 @@ class _StreakLostOverlayState extends ConsumerState<StreakLostOverlay>
 
   Widget _buildProgressBar(bool isDark) {
     final l10n = AppLocalizations.of(context);
-    final label =
-        l10n.streakDaysLabel(widget.lostStreakLength, widget.longestStreak);
+    final label = l10n.streakDaysLabel(
+      widget.lostStreakLength,
+      widget.longestStreak,
+    );
 
     return Column(
       children: [

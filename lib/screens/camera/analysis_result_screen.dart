@@ -67,8 +67,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
   void initState() {
     super.initState();
     _analysis = widget.analysis;
-    _selectedMealType =
-        AppConstants.mealTypeFromHour(DateTime.now().hour);
+    _selectedMealType = AppConstants.mealTypeFromHour(DateTime.now().hour);
 
     // Stagger animations for food items
     final totalItems = widget.analysis.items.length;
@@ -84,8 +83,11 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
       _itemAnimations.add(
         CurvedAnimation(
           parent: _staggerController,
-          curve: Interval(startFraction, endFraction,
-              curve: Curves.easeOutCubic),
+          curve: Interval(
+            startFraction,
+            endFraction,
+            curve: Curves.easeOutCubic,
+          ),
         ),
       );
     }
@@ -95,13 +97,13 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
       vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    _slideUpAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.1),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _slideUpController,
-      curve: Curves.easeOutCubic,
-    ));
+    _slideUpAnimation =
+        Tween<Offset>(begin: const Offset(0, 0.1), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: _slideUpController,
+            curve: Curves.easeOutCubic,
+          ),
+        );
 
     _staggerController.forward();
     _slideUpController.forward();
@@ -120,9 +122,13 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
 
     try {
       final userId = ref.read(currentUserIdProvider);
-      if (userId == null) throw Exception(AppLocalizations.of(context).analysisUserNotAuth);
+      if (userId == null) {
+        throw Exception(AppLocalizations.of(context).analysisUserNotAuth);
+      }
 
-      await ref.read(mealRepositoryProvider).addMeal(
+      await ref
+          .read(mealRepositoryProvider)
+          .addMeal(
             userId: userId,
             photoUrl: null,
             mealType: _selectedMealType,
@@ -147,7 +153,9 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
             .where((m) => m.type == MissionType.scanMeals)
             .firstOrNull;
         if (scanMission != null) {
-          ref.read(gamificationProvider.notifier).updateMissionProgress(
+          ref
+              .read(gamificationProvider.notifier)
+              .updateMissionProgress(
                 MissionType.scanMeals,
                 scanMission.currentCount + 1,
               );
@@ -155,7 +163,8 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
       }
 
       // Show motivational message with +30 XP
-      final message = _motivationalMessages[Random().nextInt(_motivationalMessages.length)];
+      final message =
+          _motivationalMessages[Random().nextInt(_motivationalMessages.length)];
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Row(
@@ -209,7 +218,9 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
       );
 
       if (reward != null && mounted) {
-        await Future.delayed(const Duration(milliseconds: 1500)); // wait for confetti to finish
+        await Future.delayed(
+          const Duration(milliseconds: 1500),
+        ); // wait for confetti to finish
         if (!mounted) return;
         if (reward.type == RewardType.surpriseInsight) {
           SurpriseInsightSheet.show(context, reward);
@@ -263,90 +274,80 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                   physics: const BouncingScrollPhysics(),
                   slivers: [
                     // Photo header
-                SliverToBoxAdapter(
-                  child: _buildPhotoHeader(analysis),
-                ),
+                    SliverToBoxAdapter(child: _buildPhotoHeader(analysis)),
 
-                // Slide-up content
-                SliverToBoxAdapter(
-                  child: SlideTransition(
-                    position: _slideUpAnimation,
-                    child: FadeTransition(
-                      opacity: _slideUpController,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
-                        child: Text(
-                          analysis.mealName,
-                          style: GoogleFonts.instrumentSerif(
-                            fontSize: 32,
-                            color: theme.colorScheme.onSurface,
-                            height: 1.1,
-                            letterSpacing: -0.5,
+                    // Slide-up content
+                    SliverToBoxAdapter(
+                      child: SlideTransition(
+                        position: _slideUpAnimation,
+                        child: FadeTransition(
+                          opacity: _slideUpController,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
+                            child: Text(
+                              analysis.mealName,
+                              style: GoogleFonts.instrumentSerif(
+                                fontSize: 32,
+                                color: theme.colorScheme.onSurface,
+                                height: 1.1,
+                                letterSpacing: -0.5,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ),
 
-                // Items list
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-                        final item = analysis.items[index];
-                        return AnimatedBuilder(
-                          animation: _itemAnimations[index],
-                          builder: (context, child) {
-                            return Transform.translate(
-                              offset: Offset(
+                    // Items list
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      sliver: SliverList(
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          final item = analysis.items[index];
+                          return AnimatedBuilder(
+                            animation: _itemAnimations[index],
+                            builder: (context, child) {
+                              return Transform.translate(
+                                offset: Offset(
                                   0,
-                                  20 *
-                                      (1 -
-                                          _itemAnimations[index].value)),
-                              child: Opacity(
-                                opacity: _itemAnimations[index].value,
-                                child: child,
-                              ),
-                            );
-                          },
-                          child: _buildItemTile(item, isDark),
-                        );
-                      },
-                      childCount: analysis.items.length,
+                                  20 * (1 - _itemAnimations[index].value),
+                                ),
+                                child: Opacity(
+                                  opacity: _itemAnimations[index].value,
+                                  child: child,
+                                ),
+                              );
+                            },
+                            child: _buildItemTile(item, isDark),
+                          );
+                        }, childCount: analysis.items.length),
+                      ),
                     ),
-                  ),
+
+                    // Totals
+                    SliverToBoxAdapter(
+                      child: _buildTotalSection(analysis, isDark),
+                    ),
+
+                    // AI tip
+                    SliverToBoxAdapter(
+                      child: _buildTipCard(analysis.tip, isDark),
+                    ),
+
+                    // Proverb
+                    SliverToBoxAdapter(child: _buildProverb(proverb)),
+
+                    // Meal type selector
+                    SliverToBoxAdapter(child: _buildMealTypeSelector(isDark)),
+
+                    const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                  ],
                 ),
+              ),
 
-                // Totals
-                SliverToBoxAdapter(
-                  child: _buildTotalSection(analysis, isDark),
-                ),
-
-                // AI tip
-                SliverToBoxAdapter(
-                  child: _buildTipCard(analysis.tip, isDark),
-                ),
-
-                // Proverb
-                SliverToBoxAdapter(
-                  child: _buildProverb(proverb),
-                ),
-
-                // Meal type selector
-                SliverToBoxAdapter(
-                  child: _buildMealTypeSelector(isDark),
-                ),
-
-                const SliverToBoxAdapter(child: SizedBox(height: 16)),
-              ],
-            ),
-          ),
-
-            // Bottom actions
-            _buildBottomActions(isDark),
-          ],
+              // Bottom actions
+              _buildBottomActions(isDark),
+            ],
           ),
           // Confetti celebration overlay
           if (_showCelebration)
@@ -377,14 +378,16 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
 
     // Create mutable copies of items for editing
     final editableItems = _analysis.items
-        .map((item) => _EditableItem(
-              name: item.name,
-              quantity: item.quantity,
-              calories: item.calories,
-              protein: item.protein,
-              carbs: item.carbs,
-              fat: item.fat,
-            ))
+        .map(
+          (item) => _EditableItem(
+            name: item.name,
+            quantity: item.quantity,
+            calories: item.calories,
+            protein: item.protein,
+            carbs: item.carbs,
+            fat: item.fat,
+          ),
+        )
         .toList();
 
     showModalBottomSheet(
@@ -399,8 +402,12 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                 maxHeight: MediaQuery.of(context).size.height * 0.85,
               ),
               decoration: BoxDecoration(
-                color: isDark ? AppColors.darkBackground : AppColors.lightBackground,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                color: isDark
+                    ? AppColors.darkBackground
+                    : AppColors.lightBackground,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(24),
+                ),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -411,7 +418,9 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                     width: 36,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                      color: isDark
+                          ? AppColors.darkDivider
+                          : AppColors.lightDivider,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -425,7 +434,9 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                             AppLocalizations.of(context).analysisModify,
                             style: GoogleFonts.instrumentSerif(
                               fontSize: 24,
-                              color: isDark ? AppColors.darkText : AppColors.lightText,
+                              color: isDark
+                                  ? AppColors.darkText
+                                  : AppColors.lightText,
                               height: 1.15,
                               letterSpacing: -0.3,
                             ),
@@ -437,18 +448,23 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                           onPressed: () {
                             Haptics.light();
                             setSheetState(() {
-                              editableItems.add(_EditableItem(
-                                name: '',
-                                quantity: '1 portie',
-                                calories: 0,
-                                protein: 0,
-                                carbs: 0,
-                                fat: 0,
-                              ));
+                              editableItems.add(
+                                _EditableItem(
+                                  name: '',
+                                  quantity: '1 portie',
+                                  calories: 0,
+                                  protein: 0,
+                                  carbs: 0,
+                                  fat: 0,
+                                ),
+                              );
                             });
                           },
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 6,
+                            ),
                             decoration: BoxDecoration(
                               color: AppColors.accent.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(20),
@@ -456,7 +472,11 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(CupertinoIcons.plus, size: 14, color: AppColors.accent),
+                                Icon(
+                                  CupertinoIcons.plus,
+                                  size: 14,
+                                  color: AppColors.accent,
+                                ),
                                 const SizedBox(width: 4),
                                 Text(
                                   AppLocalizations.of(context).manualEntryAdd,
@@ -474,7 +494,9 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                     ),
                   ),
                   Divider(
-                    color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                    color: isDark
+                        ? AppColors.darkDivider
+                        : AppColors.lightDivider,
                     height: 1,
                   ),
                   // Editable items list
@@ -505,13 +527,17 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                   // Save button
                   Container(
                     padding: EdgeInsets.fromLTRB(
-                      20, 12, 20,
+                      20,
+                      12,
+                      20,
                       MediaQuery.of(context).padding.bottom + 12,
                     ),
                     decoration: BoxDecoration(
                       border: Border(
                         top: BorderSide(
-                          color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                          color: isDark
+                              ? AppColors.darkDivider
+                              : AppColors.lightDivider,
                           width: 0.5,
                         ),
                       ),
@@ -533,26 +559,36 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                           Haptics.success();
 
                           final newItems = validItems
-                              .map((e) => AnalyzedItem(
-                                    name: e.name.trim(),
-                                    quantity: e.quantity.trim().isEmpty
-                                        ? '1 portie'
-                                        : e.quantity.trim(),
-                                    calories: e.calories.clamp(0, 5000),
-                                    protein: e.protein.clamp(0, 500),
-                                    carbs: e.carbs.clamp(0, 500),
-                                    fat: e.fat.clamp(0, 300),
-                                  ))
+                              .map(
+                                (e) => AnalyzedItem(
+                                  name: e.name.trim(),
+                                  quantity: e.quantity.trim().isEmpty
+                                      ? '1 portie'
+                                      : e.quantity.trim(),
+                                  calories: e.calories.clamp(0, 5000),
+                                  protein: e.protein.clamp(0, 500),
+                                  carbs: e.carbs.clamp(0, 500),
+                                  fat: e.fat.clamp(0, 300),
+                                ),
+                              )
                               .toList();
 
                           final totalCal = newItems.fold<int>(
-                              0, (sum, item) => sum + item.calories);
+                            0,
+                            (sum, item) => sum + item.calories,
+                          );
                           final totalProt = newItems.fold<double>(
-                              0, (sum, item) => sum + item.protein);
+                            0,
+                            (sum, item) => sum + item.protein,
+                          );
                           final totalCarbs = newItems.fold<double>(
-                              0, (sum, item) => sum + item.carbs);
+                            0,
+                            (sum, item) => sum + item.carbs,
+                          );
                           final totalFat = newItems.fold<double>(
-                              0, (sum, item) => sum + item.fat);
+                            0,
+                            (sum, item) => sum + item.fat,
+                          );
 
                           setState(() {
                             _analysis = FoodAnalysis(
@@ -578,13 +614,18 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                             );
                             for (int i = 0; i < totalItems; i++) {
                               final startFraction = (i * 100) / totalDuration;
-                              final endFraction =
-                                  min(1.0, ((i * 100) + 300) / totalDuration);
+                              final endFraction = min(
+                                1.0,
+                                ((i * 100) + 300) / totalDuration,
+                              );
                               _itemAnimations.add(
                                 CurvedAnimation(
                                   parent: _staggerController,
-                                  curve: Interval(startFraction, endFraction,
-                                      curve: Curves.easeOutCubic),
+                                  curve: Interval(
+                                    startFraction,
+                                    endFraction,
+                                    curve: Curves.easeOutCubic,
+                                  ),
                                 ),
                               );
                             }
@@ -593,7 +634,9 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
 
                           Navigator.of(sheetContext).pop();
                         },
-                        child: Text(AppLocalizations.of(context).analysisAddToJournal),
+                        child: Text(
+                          AppLocalizations.of(context).analysisAddToJournal,
+                        ),
                       ),
                     ),
                   ),
@@ -630,17 +673,19 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                 child: TextFormField(
                   initialValue: item.name,
                   decoration: InputDecoration(
-                    hintText: AppLocalizations.of(context).manualEntryFoodNameHint,
+                    hintText: AppLocalizations.of(
+                      context,
+                    ).manualEntryFoodNameHint,
                     filled: true,
-                    fillColor: isDark
-                        ? AppColors.darkSurface
-                        : Colors.white,
+                    fillColor: isDark ? AppColors.darkSurface : Colors.white,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide.none,
                     ),
                     contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 12),
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
                     isDense: true,
                   ),
                   style: TextStyle(
@@ -747,7 +792,9 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w600,
-            color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+            color: isDark
+                ? AppColors.darkTextSecondary
+                : AppColors.lightTextSecondary,
             letterSpacing: -0.1,
           ),
         ),
@@ -762,7 +809,9 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
               borderSide: BorderSide.none,
             ),
             contentPadding: const EdgeInsets.symmetric(
-                horizontal: 12, vertical: 10),
+              horizontal: 12,
+              vertical: 10,
+            ),
             isDense: true,
           ),
           style: TextStyle(
@@ -854,10 +903,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
               ],
             ),
             padding: const EdgeInsets.all(4),
-            child: HealthScoreBadge(
-              score: analysis.healthScore,
-              size: 44,
-            ),
+            child: HealthScoreBadge(score: analysis.healthScore, size: 44),
           ),
         ),
       ],
@@ -1035,9 +1081,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                     style: TextStyle(
                       fontSize: 14,
                       height: 1.4,
-                      color: isDark
-                          ? AppColors.darkText
-                          : AppColors.lightText,
+                      color: isDark ? AppColors.darkText : AppColors.lightText,
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -1073,8 +1117,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
             style: TextStyle(
               fontSize: 12,
               fontStyle: FontStyle.italic,
-              color: theme.textTheme.bodySmall?.color
-                  ?.withValues(alpha: 0.5),
+              color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5),
             ),
             textAlign: TextAlign.center,
           ),
@@ -1117,8 +1160,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                   type,
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight:
-                        isSelected ? FontWeight.w600 : FontWeight.w400,
+                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                     color: isSelected ? Colors.white : null,
                     letterSpacing: -0.2,
                   ),
@@ -1135,8 +1177,8 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
                   color: isSelected
                       ? AppColors.accent
                       : (isDark
-                          ? AppColors.darkDivider
-                          : AppColors.lightDivider),
+                            ? AppColors.darkDivider
+                            : AppColors.lightDivider),
                 ),
                 onSelected: (selected) {
                   if (selected) {
@@ -1189,36 +1231,33 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CupertinoButton(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 onPressed: _showModifySheet,
                 child: Text(
                   AppLocalizations.of(context).analysisModify,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColors.accent,
-                  ),
+                  style: const TextStyle(fontSize: 14, color: AppColors.accent),
                 ),
               ),
               Container(
                 width: 1,
                 height: 16,
-                color:
-                    isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
               ),
               CupertinoButton(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 onPressed: () {
                   Haptics.light();
                   context.pop();
                 },
                 child: Text(
                   AppLocalizations.of(context).analysisRetakePhoto,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: AppColors.accent,
-                  ),
+                  style: const TextStyle(fontSize: 14, color: AppColors.accent),
                 ),
               ),
             ],
@@ -1251,10 +1290,7 @@ class _MacroChip extends StatelessWidget {
   final String label;
   final String value;
 
-  const _MacroChip({
-    required this.label,
-    required this.value,
-  });
+  const _MacroChip({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {

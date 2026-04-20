@@ -71,75 +71,72 @@ class FollowersScreen extends ConsumerWidget {
               SliverPadding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                      if (index.isOdd) {
-                        return Divider(
-                          height: 1,
-                          indent: 72,
-                          color: isDark
-                              ? Colors.white.withValues(alpha: 0.06)
-                              : Colors.black.withValues(alpha: 0.06),
-                        );
-                      }
-                      final userIndex = index ~/ 2;
-                      final user = users[userIndex];
-                      return ListTile(
-                        onTap: () {
-                          Haptics.light();
-                          context.push('/user/${user.id}');
-                        },
-                        leading: CircleAvatar(
-                          radius: 22,
-                          backgroundColor: isDark
-                              ? AppColors.darkSurface
-                              : AppColors.lightSurface,
-                          backgroundImage: user.avatarUrl != null
-                              ? NetworkImage(user.avatarUrl!)
-                              : null,
-                          child: user.avatarUrl == null
-                              ? Text(
-                                  user.name.isNotEmpty
-                                      ? user.name[0].toUpperCase()
-                                      : '?',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.accent,
-                                  ),
-                                )
-                              : null,
-                        ),
-                        title: Text(
-                          user.name,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.3,
-                          ),
-                        ),
-                        subtitle: user.bio.isNotEmpty
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    if (index.isOdd) {
+                      return Divider(
+                        height: 1,
+                        indent: 72,
+                        color: isDark
+                            ? Colors.white.withValues(alpha: 0.06)
+                            : Colors.black.withValues(alpha: 0.06),
+                      );
+                    }
+                    final userIndex = index ~/ 2;
+                    final user = users[userIndex];
+                    return ListTile(
+                      onTap: () {
+                        Haptics.light();
+                        context.push('/user/${user.id}');
+                      },
+                      leading: CircleAvatar(
+                        radius: 22,
+                        backgroundColor: isDark
+                            ? AppColors.darkSurface
+                            : AppColors.lightSurface,
+                        backgroundImage: user.avatarUrl != null
+                            ? NetworkImage(user.avatarUrl!)
+                            : null,
+                        child: user.avatarUrl == null
                             ? Text(
-                                user.bio,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: isDark
-                                      ? AppColors.darkTextSecondary
-                                      : AppColors.lightTextSecondary,
+                                user.name.isNotEmpty
+                                    ? user.name[0].toUpperCase()
+                                    : '?',
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.accent,
                                 ),
                               )
                             : null,
-                        trailing: const Icon(
-                          CupertinoIcons.chevron_right,
-                          size: 16,
-                          color: AppColors.accent,
+                      ),
+                      title: Text(
+                        user.name,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -0.3,
                         ),
-                      );
-                    },
-                    childCount: users.length * 2 - 1,
-                  ),
+                      ),
+                      subtitle: user.bio.isNotEmpty
+                          ? Text(
+                              user.bio,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: isDark
+                                    ? AppColors.darkTextSecondary
+                                    : AppColors.lightTextSecondary,
+                              ),
+                            )
+                          : null,
+                      trailing: const Icon(
+                        CupertinoIcons.chevron_right,
+                        size: 16,
+                        color: AppColors.accent,
+                      ),
+                    );
+                  }, childCount: users.length * 2 - 1),
                 ),
               ),
             ],

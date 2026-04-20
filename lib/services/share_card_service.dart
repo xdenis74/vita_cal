@@ -6,6 +6,7 @@ import 'package:share_plus/share_plus.dart';
 import 'dart:io';
 
 enum ShareCardTheme { darkCrownBlue, light, minimal }
+
 enum ShareCardFormat { story, square } // 1080x1920 or 1080x1080
 
 class ShareCardService {
@@ -15,8 +16,9 @@ class ShareCardService {
     ShareCardFormat format = ShareCardFormat.square,
   }) async {
     try {
-      final boundary = repaintKey.currentContext?.findRenderObject()
-          as RenderRepaintBoundary?;
+      final boundary =
+          repaintKey.currentContext?.findRenderObject()
+              as RenderRepaintBoundary?;
       if (boundary == null) return;
 
       final image = await boundary.toImage(pixelRatio: 3.0);
@@ -26,13 +28,11 @@ class ShareCardService {
       final bytes = byteData.buffer.asUint8List();
       final tempDir = await getTemporaryDirectory();
       final file = File(
-          '${tempDir.path}/calora_share_${DateTime.now().millisecondsSinceEpoch}.png');
+        '${tempDir.path}/calora_share_${DateTime.now().millisecondsSinceEpoch}.png',
+      );
       await file.writeAsBytes(bytes);
 
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        text: 'Powered by Calora AI',
-      );
+      await Share.shareXFiles([XFile(file.path)], text: 'Powered by Calora AI');
 
       // Clean up temp file after sharing
       Future.delayed(const Duration(seconds: 30), () {

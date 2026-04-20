@@ -6,10 +6,9 @@ class DailyHealthRepository {
   DailyHealthRepository(this._client);
 
   Future<void> upsertDailyLog(DailyHealthLog log) async {
-    await _client.from('daily_health_logs').upsert(
-      log.toJson(),
-      onConflict: 'user_id,log_date',
-    );
+    await _client
+        .from('daily_health_logs')
+        .upsert(log.toJson(), onConflict: 'user_id,log_date');
   }
 
   Future<List<DailyHealthLog>> getLogsForRange(

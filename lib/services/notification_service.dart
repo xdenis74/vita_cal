@@ -16,8 +16,9 @@ class NotificationService {
       _tzInitialized = true;
     }
 
-    const androidSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
@@ -33,7 +34,8 @@ class NotificationService {
   static Future<void> requestPermissions() async {
     await _plugin
         .resolvePlatformSpecificImplementation<
-            IOSFlutterLocalNotificationsPlugin>()
+          IOSFlutterLocalNotificationsPlugin
+        >()
         ?.requestPermissions(alert: true, badge: true, sound: true);
   }
 
@@ -132,8 +134,7 @@ class NotificationService {
     ];
 
     if (mealsPerDay >= 4) {
-      meals.add(
-          MapEntry(113, TimeOfDay(hour: snackHour, minute: snackMinute)));
+      meals.add(MapEntry(113, TimeOfDay(hour: snackHour, minute: snackMinute)));
     }
 
     for (final entry in meals) {
@@ -210,7 +211,14 @@ class NotificationService {
     required String body,
   }) async {
     final now = tz.TZDateTime.now(tz.local);
-    var scheduled = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
+    var scheduled = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      hour,
+      minute,
+    );
 
     // If the time already passed today, schedule for tomorrow
     if (scheduled.isBefore(now)) {

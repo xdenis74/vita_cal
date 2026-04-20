@@ -38,12 +38,10 @@ class _MealSuggestionBannerState extends State<MealSuggestionBanner>
       duration: const Duration(milliseconds: 500),
     );
 
-    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.elasticOut,
-      ),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.8,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.elasticOut));
 
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
@@ -82,10 +80,7 @@ class _MealSuggestionBannerState extends State<MealSuggestionBanner>
       builder: (context, child) {
         return FadeTransition(
           opacity: _fadeAnimation,
-          child: ScaleTransition(
-            scale: _scaleAnimation,
-            child: child,
-          ),
+          child: ScaleTransition(scale: _scaleAnimation, child: child),
         );
       },
       child: Dismissible(
@@ -98,9 +93,7 @@ class _MealSuggestionBannerState extends State<MealSuggestionBanner>
           decoration: BoxDecoration(
             color: isDark ? AppColors.darkSurface : Colors.white,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppColors.accent.withValues(alpha: 0.2),
-            ),
+            border: Border.all(color: AppColors.accent.withValues(alpha: 0.2)),
             boxShadow: [
               BoxShadow(
                 color: AppColors.accent.withValues(alpha: 0.08),

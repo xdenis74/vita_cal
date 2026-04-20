@@ -52,13 +52,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
       vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.15),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _slideController,
-      curve: Curves.easeOutCubic,
-    ));
+    _slideAnimation =
+        Tween<Offset>(begin: const Offset(0, 0.15), end: Offset.zero).animate(
+          CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
+        );
 
     // Stagger animation for 6 feature items
     _staggerController = AnimationController(
@@ -133,15 +130,17 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
             content: Text(AppLocalizations.of(context).paywallStoreSoon),
             behavior: SnackBarBehavior.floating,
             backgroundColor: AppColors.accent,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
         );
         return;
       }
 
-      final success =
-          await ref.read(subscriptionProvider.notifier).purchasePackage(package);
+      final success = await ref
+          .read(subscriptionProvider.notifier)
+          .purchasePackage(package);
 
       if (!mounted) return;
       setState(() => _isLoading = false);
@@ -161,8 +160,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     setState(() => _isLoading = true);
 
     try {
-      final success =
-          await ref.read(subscriptionProvider.notifier).restorePurchases();
+      final success = await ref
+          .read(subscriptionProvider.notifier)
+          .restorePurchases();
       if (!mounted) return;
 
       if (success) {
@@ -177,8 +177,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
             ),
             behavior: SnackBarBehavior.floating,
             backgroundColor: AppColors.destructive,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
         );
       }
@@ -192,8 +193,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
           ),
           behavior: SnackBarBehavior.floating,
           backgroundColor: AppColors.destructive,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     } finally {
@@ -324,10 +326,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [
-                AppColors.primary,
-                AppColors.primary500,
-              ],
+              colors: [AppColors.primary, AppColors.primary500],
             ),
             boxShadow: [
               BoxShadow(
@@ -463,7 +462,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   // Pricing Cards (horizontal row)
   // ═══════════════════════════════════════════════════════════════
   Widget _buildPricingCards(
-      AppLocalizations l10n, String annualPrice, String monthlyPrice) {
+    AppLocalizations l10n,
+    String annualPrice,
+    String monthlyPrice,
+  ) {
     return Row(
       children: [
         // Annual card — recommended
@@ -517,9 +519,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isRecommended
-                ? AppColors.primary
-                : AppColors.darkDivider,
+            color: isRecommended ? AppColors.primary : AppColors.darkDivider,
             width: isRecommended ? 2 : 1,
           ),
           color: isSelected
@@ -686,7 +686,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         GestureDetector(
           onTap: () => launchUrl(
             Uri.parse(
-                'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'),
+              'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
+            ),
             mode: LaunchMode.externalApplication,
           ),
           child: Text(l10n.paywallTerms, style: linkStyle),

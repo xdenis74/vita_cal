@@ -100,13 +100,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       double.tryParse(_heightController.text.trim()) ?? 170;
 
   int get _calculatedCalories => CalorieCalculator.dailyCalories(
-        weight: _parsedWeight,
-        height: _parsedHeight,
-        age: _parsedAge,
-        sex: _sex,
-        activityLevel: _activityLevel ?? ActivityLevel.moderatActiv,
-        goal: _goal ?? Goal.mentin,
-      );
+    weight: _parsedWeight,
+    height: _parsedHeight,
+    age: _parsedAge,
+    sex: _sex,
+    activityLevel: _activityLevel ?? ActivityLevel.moderatActiv,
+    goal: _goal ?? Goal.mentin,
+  );
 
   MacroTargets get _macroTargets =>
       CalorieCalculator.macroTargets(_goal ?? Goal.mentin);
@@ -183,8 +183,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
           children: [
             // ── Top bar: back arrow + progress dots ──
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
                   // Back arrow (hidden on step 1)
@@ -197,17 +196,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurface
-                                    .withValues(alpha: 0.05),
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.05),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Icon(
                                 CupertinoIcons.back,
                                 size: 20,
-                                color:
-                                    Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                             ),
                           )
@@ -364,8 +361,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                           boxShadow: isSelected
                               ? [
                                   BoxShadow(
-                                    color: AppColors.accent
-                                        .withValues(alpha: 0.15),
+                                    color: AppColors.accent.withValues(
+                                      alpha: 0.15,
+                                    ),
                                     blurRadius: 20,
                                     spreadRadius: 0,
                                     offset: const Offset(0, 4),
@@ -380,7 +378,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                               size: 36,
                               color: isSelected
                                   ? AppColors.accent
-                                  : theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                                  : theme.colorScheme.onSurface.withValues(
+                                      alpha: 0.5,
+                                    ),
                             ),
                             const SizedBox(width: 16),
                             Expanded(
@@ -561,7 +561,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                     children: {
                       Sex.masculin: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 10),
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
                         child: Text(
                           l10n.onboardingSexMale,
                           style: TextStyle(
@@ -575,7 +577,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                       ),
                       Sex.feminin: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 10),
+                          horizontal: 20,
+                          vertical: 10,
+                        ),
                         child: Text(
                           l10n.onboardingSexFemale,
                           style: TextStyle(
@@ -720,8 +724,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                           size: 24,
                           color: isSelected
                               ? AppColors.accent
-                              : theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.5),
+                              : theme.colorScheme.onSurface.withValues(
+                                  alpha: 0.5,
+                                ),
                         ),
                         const SizedBox(width: 14),
                         Expanded(
@@ -764,9 +769,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
             );
           }),
           const SizedBox(height: 24),
-          _ContinueButton(
-            onPressed: _isStep2Valid ? _nextPage : null,
-          ),
+          _ContinueButton(onPressed: _isStep2Valid ? _nextPage : null),
           const SizedBox(height: 40),
         ],
       ),
@@ -1321,10 +1324,7 @@ class _StaggeredPage extends StatelessWidget {
   final AnimationController controller;
   final Widget child;
 
-  const _StaggeredPage({
-    required this.controller,
-    required this.child,
-  });
+  const _StaggeredPage({required this.controller, required this.child});
 
   @override
   Widget build(BuildContext context) => child;

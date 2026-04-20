@@ -14,8 +14,10 @@ import 'package:vita_cal/widgets/comments_section.dart';
 import 'data/local_recipes.dart';
 
 /// Provider that fetches a single recipe by ID.
-final _recipeDetailProvider =
-    FutureProvider.family<Recipe, String>((ref, id) async {
+final _recipeDetailProvider = FutureProvider.family<Recipe, String>((
+  ref,
+  id,
+) async {
   return ref.read(recipeRepositoryProvider).getRecipeById(id);
 });
 
@@ -37,15 +39,17 @@ class RecipeDetailScreen extends ConsumerWidget {
     final recipeAsync = ref.watch(_recipeDetailProvider(recipeId));
 
     return recipeAsync.when(
-      loading: () => const Scaffold(
-        body: Center(child: CupertinoActivityIndicator()),
-      ),
+      loading: () =>
+          const Scaffold(body: Center(child: CupertinoActivityIndicator())),
       error: (error, _) => Scaffold(
         appBar: AppBar(),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(32),
-            child: Text('${l10n.recipeDetailError}: $error', textAlign: TextAlign.center),
+            child: Text(
+              '${l10n.recipeDetailError}: $error',
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       ),
@@ -91,8 +95,9 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
 
   Future<void> _loadBookmarkState() async {
     try {
-      final saved =
-          await ref.read(socialRepositoryProvider).isRecipeSaved(r.id);
+      final saved = await ref
+          .read(socialRepositoryProvider)
+          .isRecipeSaved(r.id);
       if (mounted) setState(() => _bookmarked = saved);
     } catch (_) {}
   }
@@ -112,7 +117,8 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
             content: Text(l10n.recipeUnsaved),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
         );
       } else {
@@ -125,7 +131,8 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
             backgroundColor: AppColors.accent,
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
         );
       }
@@ -169,7 +176,9 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
 
     try {
       final userId = ref.read(currentUserIdProvider);
-      if (userId == null) throw Exception(AppLocalizations.of(context).recipeMustBeAuth);
+      if (userId == null) {
+        throw Exception(AppLocalizations.of(context).recipeMustBeAuth);
+      }
 
       final analysis = FoodAnalysis(
         mealName: r.title,
@@ -205,7 +214,9 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
         mealType = 'Gustare';
       }
 
-      final meal = await ref.read(mealRepositoryProvider).addMeal(
+      final meal = await ref
+          .read(mealRepositoryProvider)
+          .addMeal(
             userId: userId,
             photoUrl: r.photoUrl,
             mealType: mealType,
@@ -220,8 +231,9 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
           content: Text(AppLocalizations.of(context).recipeAddedToJournal),
           backgroundColor: AppColors.accent,
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     } catch (e) {
@@ -229,10 +241,13 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
       Haptics.error();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${AppLocalizations.of(context).recipeDetailError}: $e'),
+          content: Text(
+            '${AppLocalizations.of(context).recipeDetailError}: $e',
+          ),
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     } finally {
@@ -326,10 +341,10 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                             memCacheHeight: 800,
                             memCacheWidth: 800,
                             fadeInDuration: const Duration(milliseconds: 200),
-                            placeholder: (_, _) => Container(color: AppColors.accentSurface),
-                            errorWidget: (_, _, _) => Container(
-                              color: AppColors.accentSurface,
-                            ),
+                            placeholder: (_, _) =>
+                                Container(color: AppColors.accentSurface),
+                            errorWidget: (_, _, _) =>
+                                Container(color: AppColors.accentSurface),
                           )
                   else
                     Container(color: AppColors.accentSurface),
@@ -372,7 +387,9 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                       // Author badge
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.accent.withValues(alpha: 0.10),
                           borderRadius: BorderRadius.circular(10),
@@ -405,14 +422,17 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                           onTap: _isCommunityRecipe ? _toggleLike : null,
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 5),
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
                             decoration: BoxDecoration(
                               color: _liked
-                                  ? const Color(0xFFFF6B6B)
-                                      .withValues(alpha: 0.10)
+                                  ? const Color(
+                                      0xFFFF6B6B,
+                                    ).withValues(alpha: 0.10)
                                   : (isDark
-                                      ? AppColors.darkSurface
-                                      : AppColors.lightSurface),
+                                        ? AppColors.darkSurface
+                                        : AppColors.lightSurface),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Row(
@@ -426,8 +446,8 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                                   color: _liked
                                       ? const Color(0xFFFF6B6B)
                                       : (isDark
-                                          ? AppColors.darkTextSecondary
-                                          : AppColors.lightTextSecondary),
+                                            ? AppColors.darkTextSecondary
+                                            : AppColors.lightTextSecondary),
                                 ),
                                 const SizedBox(width: 5),
                                 Text(
@@ -438,8 +458,8 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                                     color: _liked
                                         ? const Color(0xFFFF6B6B)
                                         : (isDark
-                                            ? AppColors.darkTextSecondary
-                                            : AppColors.lightTextSecondary),
+                                              ? AppColors.darkTextSecondary
+                                              : AppColors.lightTextSecondary),
                                   ),
                                 ),
                               ],
@@ -488,7 +508,8 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
 
                   // ── Ingredients ──
                   _SectionTitle(
-                      '${l10n.recipeIngredients} (${r.ingredients.length})'),
+                    '${l10n.recipeIngredients} (${r.ingredients.length})',
+                  ),
                   const SizedBox(height: 12),
                   _IngredientsList(
                     ingredients: r.ingredients,
@@ -578,7 +599,9 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(
-                          strokeWidth: 2, color: Colors.white),
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
                     )
                   : const Icon(CupertinoIcons.add_circled, size: 20),
               label: Text(
@@ -655,8 +678,7 @@ class _InfoBar extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final items = <_InfoItem>[
       _InfoItem(CupertinoIcons.timer, '${recipe.prepTimeMinutes}', 'min'),
-      _InfoItem(
-          CupertinoIcons.flame, '${recipe.caloriesPerServing}', 'kcal'),
+      _InfoItem(CupertinoIcons.flame, '${recipe.caloriesPerServing}', 'kcal'),
       _InfoItem(
         CupertinoIcons.person_2,
         '${recipe.servings}',
@@ -675,31 +697,33 @@ class _InfoBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: items
-            .map((item) => Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(item.icon, size: 18, color: AppColors.accent),
-                    const SizedBox(height: 6),
-                    Text(
-                      item.value,
-                      style: GoogleFonts.instrumentSerif(
-                        fontSize: 20,
-                        height: 1.1,
-                        letterSpacing: -0.2,
-                      ),
+            .map(
+              (item) => Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(item.icon, size: 18, color: AppColors.accent),
+                  const SizedBox(height: 6),
+                  Text(
+                    item.value,
+                    style: GoogleFonts.instrumentSerif(
+                      fontSize: 20,
+                      height: 1.1,
+                      letterSpacing: -0.2,
                     ),
-                    Text(
-                      item.label,
-                      style: GoogleFonts.jetBrainsMono(
-                        fontSize: 10,
-                        color: isDark
-                            ? AppColors.darkTextSecondary
-                            : AppColors.lightTextSecondary,
-                        letterSpacing: 0.8,
-                      ),
+                  ),
+                  Text(
+                    item.label,
+                    style: GoogleFonts.jetBrainsMono(
+                      fontSize: 10,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary,
+                      letterSpacing: 0.8,
                     ),
-                  ],
-                ))
+                  ),
+                ],
+              ),
+            )
             .toList(),
       ),
     );
@@ -801,8 +825,7 @@ class _IngredientsList extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(
-            color:
-                Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
+            color: Colors.black.withValues(alpha: isDark ? 0.25 : 0.05),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -818,7 +841,9 @@ class _IngredientsList extends StatelessWidget {
                 onTap: () => onToggle(i),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 13),
+                    horizontal: 16,
+                    vertical: 13,
+                  ),
                   child: Row(
                     children: [
                       Icon(
@@ -829,8 +854,8 @@ class _IngredientsList extends StatelessWidget {
                         color: done
                             ? AppColors.accent
                             : (isDark
-                                ? AppColors.darkDivider
-                                : AppColors.lightTextSecondary),
+                                  ? AppColors.darkDivider
+                                  : AppColors.lightTextSecondary),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -844,8 +869,8 @@ class _IngredientsList extends StatelessWidget {
                                 : null,
                             color: done
                                 ? (isDark
-                                    ? AppColors.darkTextSecondary
-                                    : AppColors.lightTextSecondary)
+                                      ? AppColors.darkTextSecondary
+                                      : AppColors.lightTextSecondary)
                                 : null,
                           ),
                         ),
@@ -867,8 +892,9 @@ class _IngredientsList extends StatelessWidget {
                 Divider(
                   height: 1,
                   indent: 50,
-                  color:
-                      isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                  color: isDark
+                      ? AppColors.darkDivider
+                      : AppColors.lightDivider,
                 ),
             ],
           );
@@ -1024,7 +1050,8 @@ class _ReviewsSectionState extends ConsumerState<_ReviewsSection> {
                                           ? AppColors.darkDivider
                                           : AppColors.lightDivider,
                                       valueColor: const AlwaysStoppedAnimation(
-                                          Color(0xFFF0A83C)),
+                                        Color(0xFFF0A83C),
+                                      ),
                                       minHeight: 6,
                                     ),
                                   ),
@@ -1084,7 +1111,9 @@ class _ReviewsSectionState extends ConsumerState<_ReviewsSection> {
                 label: Text(
                   hasRated
                       ? (isRo ? 'Editează recenzia' : 'Edit review')
-                      : (isRo ? 'Evaluează această rețetă' : 'Rate this recipe'),
+                      : (isRo
+                            ? 'Evaluează această rețetă'
+                            : 'Rate this recipe'),
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.accent,
@@ -1137,7 +1166,8 @@ class _ReviewsSectionState extends ConsumerState<_ReviewsSection> {
                     rating: ratings[i],
                     isDark: isDark,
                     timeAgo: _timeAgo(
-                        DateTime.parse(ratings[i]['created_at'] as String)),
+                      DateTime.parse(ratings[i]['created_at'] as String),
+                    ),
                   ),
                 );
               }),
@@ -1163,14 +1193,23 @@ class _StarRow extends StatelessWidget {
       children: List.generate(5, (i) {
         final starValue = i + 1;
         if (rating >= starValue) {
-          return Icon(Icons.star_rounded,
-              size: size, color: const Color(0xFFF0A83C));
+          return Icon(
+            Icons.star_rounded,
+            size: size,
+            color: const Color(0xFFF0A83C),
+          );
         } else if (rating >= starValue - 0.5) {
-          return Icon(Icons.star_half_rounded,
-              size: size, color: const Color(0xFFF0A83C));
+          return Icon(
+            Icons.star_half_rounded,
+            size: size,
+            color: const Color(0xFFF0A83C),
+          );
         } else {
-          return Icon(Icons.star_outline_rounded,
-              size: size, color: const Color(0xFFF0A83C).withValues(alpha: 0.3));
+          return Icon(
+            Icons.star_outline_rounded,
+            size: size,
+            color: const Color(0xFFF0A83C).withValues(alpha: 0.3),
+          );
         }
       }),
     );
@@ -1201,17 +1240,11 @@ class _AnimatedReviewTileState extends State<_AnimatedReviewTile>
       vsync: this,
       duration: const Duration(milliseconds: 400),
     );
-    _opacity = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    );
+    _opacity = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
     _slide = Tween<Offset>(
       begin: const Offset(0, 0.06),
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
     Future.delayed(Duration(milliseconds: 60 * widget.index), () {
       if (mounted) _controller.forward();
     });
@@ -1227,10 +1260,7 @@ class _AnimatedReviewTileState extends State<_AnimatedReviewTile>
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _opacity,
-      child: SlideTransition(
-        position: _slide,
-        child: widget.child,
-      ),
+      child: SlideTransition(position: _slide, child: widget.child),
     );
   }
 }
@@ -1276,10 +1306,12 @@ class _ReviewTile extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 18,
-              backgroundColor:
-                  isDark ? AppColors.darkSurface : AppColors.lightSurface,
-              backgroundImage:
-                  avatarUrl != null ? NetworkImage(avatarUrl) : null,
+              backgroundColor: isDark
+                  ? AppColors.darkSurface
+                  : AppColors.lightSurface,
+              backgroundImage: avatarUrl != null
+                  ? NetworkImage(avatarUrl)
+                  : null,
               child: avatarUrl == null
                   ? Text(
                       name.isNotEmpty ? name[0].toUpperCase() : '?',
@@ -1363,8 +1395,7 @@ class _RatingBottomSheet extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<_RatingBottomSheet> createState() =>
-      _RatingBottomSheetState();
+  ConsumerState<_RatingBottomSheet> createState() => _RatingBottomSheetState();
 }
 
 class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
@@ -1412,7 +1443,9 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
       final userId = ref.read(currentUserIdProvider);
       if (userId == null) return;
       final review = _reviewController.text.trim();
-      await ref.read(recipeRepositoryProvider).rateRecipe(
+      await ref
+          .read(recipeRepositoryProvider)
+          .rateRecipe(
             widget.recipeId,
             userId,
             _selectedRating,
@@ -1427,8 +1460,9 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
           SnackBar(
             content: Text('Error: $e'),
             behavior: SnackBarBehavior.floating,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
           ),
         );
       }
@@ -1460,7 +1494,9 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                  color: isDark
+                      ? AppColors.darkDivider
+                      : AppColors.lightDivider,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1487,8 +1523,9 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
                       final star = i + 1;
                       final selected = star <= _selectedRating;
                       final isCurrentStar = star == _selectedRating;
-                      final glowOpacity =
-                          isCurrentStar ? _glowAnimation.value * 0.4 : 0.0;
+                      final glowOpacity = isCurrentStar
+                          ? _glowAnimation.value * 0.4
+                          : 0.0;
 
                       return GestureDetector(
                         onTap: () => _selectStar(star),
@@ -1500,9 +1537,9 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
                               boxShadow: selected
                                   ? [
                                       BoxShadow(
-                                        color: const Color(0xFFF0A83C)
-                                            .withValues(
-                                                alpha: 0.3 + glowOpacity),
+                                        color: const Color(
+                                          0xFFF0A83C,
+                                        ).withValues(alpha: 0.3 + glowOpacity),
                                         blurRadius: 12 + (glowOpacity * 10),
                                         spreadRadius: glowOpacity * 4,
                                       ),
@@ -1517,8 +1554,8 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
                               color: selected
                                   ? const Color(0xFFF0A83C)
                                   : (isDark
-                                      ? AppColors.darkDivider
-                                      : AppColors.lightTextSecondary),
+                                        ? AppColors.darkDivider
+                                        : AppColors.lightTextSecondary),
                             ),
                           ),
                         ),
@@ -1543,8 +1580,8 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
                     color: _selectedRating > 0
                         ? const Color(0xFFF0A83C)
                         : (isDark
-                            ? AppColors.darkTextSecondary
-                            : AppColors.lightTextSecondary),
+                              ? AppColors.darkTextSecondary
+                              : AppColors.lightTextSecondary),
                   ),
                 ),
               ),
@@ -1553,7 +1590,9 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
               // Review text field
               Container(
                 decoration: BoxDecoration(
-                  color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  color: isDark
+                      ? AppColors.darkSurface
+                      : AppColors.lightSurface,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: TextField(
@@ -1584,14 +1623,15 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed:
-                      _selectedRating == 0 || _submitting ? null : _submit,
+                  onPressed: _selectedRating == 0 || _submitting
+                      ? null
+                      : _submit,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _selectedRating > 0
                         ? AppColors.accent
                         : (isDark
-                            ? AppColors.darkSurface
-                            : AppColors.lightSurface),
+                              ? AppColors.darkSurface
+                              : AppColors.lightSurface),
                     foregroundColor: Colors.white,
                     disabledBackgroundColor: isDark
                         ? AppColors.darkSurface
@@ -1609,7 +1649,9 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
-                              strokeWidth: 2, color: Colors.white),
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
                         )
                       : Text(
                           isRo ? 'Trimite recenzia' : 'Submit review',

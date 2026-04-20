@@ -37,7 +37,10 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
     _timerStream = Stream.periodic(const Duration(seconds: 1), (_) => 0);
     _timerSub = _timerStream.listen((_) {
       if (mounted) {
-        setState(() => _elapsedSeconds = DateTime.now().difference(_startTime).inSeconds);
+        setState(
+          () =>
+              _elapsedSeconds = DateTime.now().difference(_startTime).inSeconds,
+        );
       }
     });
 
@@ -72,9 +75,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
     final result = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           l10n.workoutDiscardTitle,
           style: TextStyle(
@@ -217,9 +218,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
       return Scaffold(
         backgroundColor: c.background,
         body: const Center(
-          child: CircularProgressIndicator(
-            color: Color(0xFF464B65),
-          ),
+          child: CircularProgressIndicator(color: Color(0xFF464B65)),
         ),
       );
     }
@@ -249,7 +248,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                     ),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       child: Row(
                         children: [
                           // Close button
@@ -289,7 +290,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                           // Timer with pulse effect
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 4),
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
                             decoration: BoxDecoration(
                               color: c.surface,
                               borderRadius: BorderRadius.circular(20),
@@ -309,7 +312,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: c.primaryText,
-                                    fontFeatures: const [FontFeature.tabularFigures()],
+                                    fontFeatures: const [
+                                      FontFeature.tabularFigures(),
+                                    ],
                                   ),
                                 ),
                               ],
@@ -322,7 +327,9 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                             onTap: _handleFinish,
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 8),
+                                horizontal: 16,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
                                   colors: [
@@ -363,8 +370,7 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
                           child: LinearProgressIndicator(
                             value: value,
                             backgroundColor: c.surface,
-                            valueColor:
-                                const AlwaysStoppedAnimation<Color>(
+                            valueColor: const AlwaysStoppedAnimation<Color>(
                               Color(0xFF464B65),
                             ),
                           ),
@@ -376,24 +382,20 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen>
 
                 // Progress text
                 Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   child: Row(
                     children: [
                       Text(
                         '${workout.completedExercises}/${workout.totalExercises} ${AppLocalizations.of(context).workoutExercises.toLowerCase()}',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: c.quaternaryText,
-                        ),
+                        style: TextStyle(fontSize: 12, color: c.quaternaryText),
                       ),
                       const Spacer(),
                       Text(
                         '${workout.completedSets}/${workout.totalSets} sets',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: c.quaternaryText,
-                        ),
+                        style: TextStyle(fontSize: 12, color: c.quaternaryText),
                       ),
                     ],
                   ),

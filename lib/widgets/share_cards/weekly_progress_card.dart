@@ -22,8 +22,8 @@ class WeeklyProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
-    final weekNumber =
-        ((now.difference(DateTime(now.year, 1, 1)).inDays) / 7).ceil();
+    final weekNumber = ((now.difference(DateTime(now.year, 1, 1)).inDays) / 7)
+        .ceil();
 
     return RepaintBoundary(
       key: repaintKey,
@@ -84,18 +84,26 @@ class WeeklyProgressCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _StatChip(iconData: Icons.local_fire_department, value: '$streakDays zile'),
+                _StatChip(
+                  iconData: Icons.local_fire_department,
+                  value: '$streakDays zile',
+                ),
                 const SizedBox(width: 16),
                 _StatChip(iconData: Icons.star, value: '$totalXP XP'),
                 const SizedBox(width: 16),
-                _StatChip(iconData: Icons.camera_alt, value: '$totalScans scan\u0103ri'),
+                _StatChip(
+                  iconData: Icons.camera_alt,
+                  value: '$totalScans scan\u0103ri',
+                ),
               ],
             ),
             if (recentBadge != null) ...[
               const SizedBox(height: 16),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20),
@@ -112,8 +120,11 @@ class WeeklyProgressCard extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
-                  child: Image.asset('assets/images/logo.png',
-                      width: 24, height: 24),
+                  child: Image.asset(
+                    'assets/images/logo.png',
+                    width: 24,
+                    height: 24,
+                  ),
                 ),
                 const SizedBox(width: 8),
                 Text(

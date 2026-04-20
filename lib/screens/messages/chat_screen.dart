@@ -117,8 +117,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
         // Find truly new messages
         final existingIds = _messages.map((m) => m['id']).toSet();
-        final newMessages =
-            latest.where((m) => !existingIds.contains(m['id'])).toList();
+        final newMessages = latest
+            .where((m) => !existingIds.contains(m['id']))
+            .toList();
 
         if (newMessages.isNotEmpty) {
           setState(() {
@@ -136,8 +137,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     setState(() => _isLoadingMore = true);
 
     final repo = ref.read(messageRepositoryProvider);
-    final oldestDate =
-        DateTime.tryParse(_messages.last['created_at'] as String? ?? '');
+    final oldestDate = DateTime.tryParse(
+      _messages.last['created_at'] as String? ?? '',
+    );
 
     try {
       final older = await repo.getMessages(
@@ -186,8 +188,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
     try {
       final repo = ref.read(messageRepositoryProvider);
-      final message =
-          await repo.sendMessage(widget.conversationId, userId, content);
+      final message = await repo.sendMessage(
+        widget.conversationId,
+        userId,
+        content,
+      );
 
       if (mounted) {
         setState(() {
@@ -216,11 +221,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     final otherUserId = _otherUser?['id'] as String?;
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       appBar: AppBar(
-        backgroundColor:
-            isDark ? AppColors.darkBackground : AppColors.lightBackground,
+        backgroundColor: isDark
+            ? AppColors.darkBackground
+            : AppColors.lightBackground,
         elevation: 0,
         scrolledUnderElevation: 0,
         titleSpacing: 0,
@@ -236,10 +243,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
             children: [
               CircleAvatar(
                 radius: 18,
-                backgroundColor:
-                    isDark ? AppColors.darkSurface : AppColors.lightSurface,
-                backgroundImage:
-                    otherAvatar != null ? NetworkImage(otherAvatar) : null,
+                backgroundColor: isDark
+                    ? AppColors.darkSurface
+                    : AppColors.lightSurface,
+                backgroundImage: otherAvatar != null
+                    ? NetworkImage(otherAvatar)
+                    : null,
                 child: otherAvatar == null
                     ? Text(
                         otherName.isNotEmpty ? otherName[0].toUpperCase() : '?',
@@ -282,7 +291,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                       parent: AlwaysScrollableScrollPhysics(),
                     ),
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 12),
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     itemCount: _messages.length + (_isLoadingMore ? 1 : 0),
                     itemBuilder: (context, index) {
                       if (_isLoadingMore && index == _messages.length) {
@@ -299,10 +310,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                       // Show date separator
                       Widget? dateSeparator;
                       if (index < _messages.length - 1) {
-                        final currentDate =
-                            DateTime.tryParse(message['created_at'] ?? '');
+                        final currentDate = DateTime.tryParse(
+                          message['created_at'] ?? '',
+                        );
                         final nextDate = DateTime.tryParse(
-                            _messages[index + 1]['created_at'] ?? '');
+                          _messages[index + 1]['created_at'] ?? '',
+                        );
                         if (currentDate != null &&
                             nextDate != null &&
                             (currentDate.day != nextDate.day ||
@@ -315,8 +328,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                           );
                         }
                       } else if (index == _messages.length - 1) {
-                        final date =
-                            DateTime.tryParse(message['created_at'] ?? '');
+                        final date = DateTime.tryParse(
+                          message['created_at'] ?? '',
+                        );
                         if (date != null) {
                           dateSeparator = _DateSeparator(
                             date: date,
@@ -327,8 +341,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                       }
 
                       // Animate new messages (not pre-existing)
-                      final shouldAnimate =
-                          !_animatedMessageIds.contains(msgId);
+                      final shouldAnimate = !_animatedMessageIds.contains(
+                        msgId,
+                      );
                       if (shouldAnimate) {
                         _animatedMessageIds.add(msgId);
                       }
@@ -342,9 +357,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                       );
 
                       if (dateSeparator != null) {
-                        return Column(
-                          children: [bubble, dateSeparator],
-                        );
+                        return Column(children: [bubble, dateSeparator]);
                       }
                       return bubble;
                     },
@@ -354,7 +367,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                 // Input bar
                 Container(
                   padding: EdgeInsets.fromLTRB(
-                      16, 10, 8, bottomPadding > 0 ? bottomPadding : 10),
+                    16,
+                    10,
+                    8,
+                    bottomPadding > 0 ? bottomPadding : 10,
+                  ),
                   decoration: BoxDecoration(
                     color: isDark
                         ? AppColors.darkBackground
@@ -391,8 +408,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                   : AppColors.lightText,
                             ),
                             decoration: InputDecoration(
-                              hintText:
-                                  _isRo ? 'Scrie un mesaj...' : 'Message...',
+                              hintText: _isRo
+                                  ? 'Scrie un mesaj...'
+                                  : 'Message...',
                               hintStyle: TextStyle(
                                 color: isDark
                                     ? AppColors.darkTextTertiary
@@ -400,7 +418,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                               ),
                               border: InputBorder.none,
                               contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 10),
+                                horizontal: 16,
+                                vertical: 10,
+                              ),
                             ),
                             onSubmitted: (_) => _sendMessage(),
                           ),
@@ -468,7 +488,7 @@ class _DateSeparator extends StatelessWidget {
             'Sep',
             'Oct',
             'Nov',
-            'Dec'
+            'Dec',
           ]
         : [
             '',
@@ -483,7 +503,7 @@ class _DateSeparator extends StatelessWidget {
             'Sep',
             'Oct',
             'Nov',
-            'Dec'
+            'Dec',
           ];
     return '${date.day} ${months[date.month]}';
   }
@@ -549,17 +569,11 @@ class _MessageBubbleState extends State<_MessageBubble>
       vsync: this,
       duration: const Duration(milliseconds: 350),
     );
-    _fadeAnim = CurvedAnimation(
-      parent: _animController,
-      curve: Curves.easeOut,
-    );
-    _slideAnim = Tween<Offset>(
-      begin: const Offset(0, 0.3),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _animController,
-      curve: Curves.easeOutCubic,
-    ));
+    _fadeAnim = CurvedAnimation(parent: _animController, curve: Curves.easeOut);
+    _slideAnim = Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero)
+        .animate(
+          CurvedAnimation(parent: _animController, curve: Curves.easeOutCubic),
+        );
 
     if (widget.shouldAnimate) {
       _animController.forward();
@@ -603,13 +617,15 @@ class _MessageBubbleState extends State<_MessageBubble>
                 flex: 5,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 10),
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
                   decoration: BoxDecoration(
                     color: widget.isMine
                         ? AppColors.accent
                         : (widget.isDark
-                            ? AppColors.darkSurface
-                            : AppColors.lightSurface),
+                              ? AppColors.darkSurface
+                              : AppColors.lightSurface),
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(18),
                       topRight: const Radius.circular(18),
@@ -629,8 +645,8 @@ class _MessageBubbleState extends State<_MessageBubble>
                           color: widget.isMine
                               ? Colors.white
                               : (widget.isDark
-                                  ? AppColors.darkText
-                                  : AppColors.lightText),
+                                    ? AppColors.darkText
+                                    : AppColors.lightText),
                           height: 1.3,
                         ),
                       ),
@@ -645,8 +661,8 @@ class _MessageBubbleState extends State<_MessageBubble>
                               color: widget.isMine
                                   ? Colors.white.withValues(alpha: 0.6)
                                   : (widget.isDark
-                                      ? AppColors.darkTextTertiary
-                                      : AppColors.lightTextTertiary),
+                                        ? AppColors.darkTextTertiary
+                                        : AppColors.lightTextTertiary),
                             ),
                           ),
                           if (widget.isMine) ...[

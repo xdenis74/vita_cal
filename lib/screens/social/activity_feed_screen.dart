@@ -108,8 +108,9 @@ class _ActivityFeedScreenState extends ConsumerState<ActivityFeedScreen> {
             letterSpacing: -0.5,
           ),
         ),
-        backgroundColor:
-            isDark ? AppColors.darkBackground : AppColors.lightBackground,
+        backgroundColor: isDark
+            ? AppColors.darkBackground
+            : AppColors.lightBackground,
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
@@ -159,14 +160,12 @@ class _ActivityFeedScreenState extends ConsumerState<ActivityFeedScreen> {
               itemBuilder: (context, index) {
                 final item = items[index];
                 final isRead = item['read'] as bool? ?? true;
-                final profile =
-                    item['profiles'] as Map<String, dynamic>?;
+                final profile = item['profiles'] as Map<String, dynamic>?;
                 final name = profile?['name'] as String? ?? '';
                 final avatarUrl = profile?['avatar_url'] as String?;
                 final actionType = item['action_type'] as String? ?? '';
                 final targetName = item['target_name'] as String? ?? '';
-                final createdAt =
-                    DateTime.parse(item['created_at'] as String);
+                final createdAt = DateTime.parse(item['created_at'] as String);
 
                 final actionText = _actionText(actionType, l10n);
                 final displayText = targetName.isNotEmpty
@@ -176,22 +175,21 @@ class _ActivityFeedScreenState extends ConsumerState<ActivityFeedScreen> {
                 return GestureDetector(
                   onTap: () => _onTapActivity(item),
                   child: Container(
-                    margin:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 4,
+                    ),
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
                       color: isRead
-                          ? (isDark
-                              ? AppColors.darkCard
-                              : AppColors.lightCard)
+                          ? (isDark ? AppColors.darkCard : AppColors.lightCard)
                           : (isDark
-                              ? AppColors.accent.withValues(alpha: 0.12)
-                              : AppColors.accentSurface),
+                                ? AppColors.accent.withValues(alpha: 0.12)
+                                : AppColors.accentSurface),
                       borderRadius: BorderRadius.circular(14),
                       border: !isRead
                           ? Border.all(
-                              color:
-                                  AppColors.accent.withValues(alpha: 0.25),
+                              color: AppColors.accent.withValues(alpha: 0.25),
                               width: 0.5,
                             )
                           : null,
@@ -209,9 +207,7 @@ class _ActivityFeedScreenState extends ConsumerState<ActivityFeedScreen> {
                               : null,
                           child: avatarUrl == null
                               ? Text(
-                                  name.isNotEmpty
-                                      ? name[0].toUpperCase()
-                                      : '?',
+                                  name.isNotEmpty ? name[0].toUpperCase() : '?',
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
@@ -268,8 +264,9 @@ class _ActivityFeedScreenState extends ConsumerState<ActivityFeedScreen> {
                           width: 32,
                           height: 32,
                           decoration: BoxDecoration(
-                            color: _actionColor(actionType)
-                                .withValues(alpha: 0.15),
+                            color: _actionColor(
+                              actionType,
+                            ).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Icon(

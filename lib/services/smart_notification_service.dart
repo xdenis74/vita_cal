@@ -24,26 +24,26 @@ class OptimalTimes {
   });
 
   Map<String, dynamic> toJson() => {
-        'bh': breakfastHour,
-        'bm': breakfastMinute,
-        'lh': lunchHour,
-        'lm': lunchMinute,
-        'dh': dinnerHour,
-        'dm': dinnerMinute,
-        'sh': streakWarningHour,
-        'sm': streakWarningMinute,
-      };
+    'bh': breakfastHour,
+    'bm': breakfastMinute,
+    'lh': lunchHour,
+    'lm': lunchMinute,
+    'dh': dinnerHour,
+    'dm': dinnerMinute,
+    'sh': streakWarningHour,
+    'sm': streakWarningMinute,
+  };
 
   factory OptimalTimes.fromJson(Map<String, dynamic> json) => OptimalTimes(
-        breakfastHour: (json['bh'] as num?)?.toInt() ?? 8,
-        breakfastMinute: (json['bm'] as num?)?.toInt() ?? 0,
-        lunchHour: (json['lh'] as num?)?.toInt() ?? 12,
-        lunchMinute: (json['lm'] as num?)?.toInt() ?? 30,
-        dinnerHour: (json['dh'] as num?)?.toInt() ?? 19,
-        dinnerMinute: (json['dm'] as num?)?.toInt() ?? 30,
-        streakWarningHour: (json['sh'] as num?)?.toInt() ?? 20,
-        streakWarningMinute: (json['sm'] as num?)?.toInt() ?? 30,
-      );
+    breakfastHour: (json['bh'] as num?)?.toInt() ?? 8,
+    breakfastMinute: (json['bm'] as num?)?.toInt() ?? 0,
+    lunchHour: (json['lh'] as num?)?.toInt() ?? 12,
+    lunchMinute: (json['lm'] as num?)?.toInt() ?? 30,
+    dinnerHour: (json['dh'] as num?)?.toInt() ?? 19,
+    dinnerMinute: (json['dm'] as num?)?.toInt() ?? 30,
+    streakWarningHour: (json['sh'] as num?)?.toInt() ?? 20,
+    streakWarningMinute: (json['sm'] as num?)?.toInt() ?? 30,
+  );
 }
 
 class SmartNotificationService {
@@ -81,34 +81,38 @@ class SmartNotificationService {
     final logStrings = prefs.getStringList(_mealLogTimesKey) ?? [];
 
     // Need at least 7 days of data
-    if (openStrings.length < 7) return const OptimalTimes(); // fallback defaults
+    if (openStrings.length < 7) {
+      return const OptimalTimes(); // fallback defaults
+    }
 
     final logs = logStrings.map((s) => DateTime.parse(s)).toList();
 
     // Calculate typical meal times from log history
     int breakfastHour = 8, lunchHour = 12, dinnerHour = 19;
 
-    final morningLogs =
-        logs.where((d) => d.hour >= 5 && d.hour <= 11).toList();
-    final noonLogs =
-        logs.where((d) => d.hour >= 11 && d.hour <= 15).toList();
-    final eveningLogs =
-        logs.where((d) => d.hour >= 17 && d.hour <= 22).toList();
+    final morningLogs = logs.where((d) => d.hour >= 5 && d.hour <= 11).toList();
+    final noonLogs = logs.where((d) => d.hour >= 11 && d.hour <= 15).toList();
+    final eveningLogs = logs
+        .where((d) => d.hour >= 17 && d.hour <= 22)
+        .toList();
 
     if (morningLogs.length >= 3) {
-      breakfastHour = (morningLogs.map((d) => d.hour).reduce((a, b) => a + b) /
-              morningLogs.length)
-          .round();
+      breakfastHour =
+          (morningLogs.map((d) => d.hour).reduce((a, b) => a + b) /
+                  morningLogs.length)
+              .round();
     }
     if (noonLogs.length >= 3) {
-      lunchHour = (noonLogs.map((d) => d.hour).reduce((a, b) => a + b) /
-              noonLogs.length)
-          .round();
+      lunchHour =
+          (noonLogs.map((d) => d.hour).reduce((a, b) => a + b) /
+                  noonLogs.length)
+              .round();
     }
     if (eveningLogs.length >= 3) {
-      dinnerHour = (eveningLogs.map((d) => d.hour).reduce((a, b) => a + b) /
-              eveningLogs.length)
-          .round();
+      dinnerHour =
+          (eveningLogs.map((d) => d.hour).reduce((a, b) => a + b) /
+                  eveningLogs.length)
+              .round();
     }
 
     // Send reminder 30 min before typical meal time
@@ -131,8 +135,7 @@ class SmartNotificationService {
     final prefs = await SharedPreferences.getInstance();
     final cached = prefs.getString(_optimalTimesKey);
     if (cached != null) {
-      return OptimalTimes.fromJson(
-          jsonDecode(cached) as Map<String, dynamic>);
+      return OptimalTimes.fromJson(jsonDecode(cached) as Map<String, dynamic>);
     }
     return calculateOptimalTimes();
   }
@@ -157,12 +160,10 @@ class SmartNotificationService {
       final resetDate = DateTime.parse(lastReset);
       if (now.difference(resetDate).inDays >= 7) {
         await prefs.setInt(_weeklyNotifCountKey, 0);
-        await prefs.setString(
-            _weeklyNotifResetKey, now.toIso8601String());
+        await prefs.setString(_weeklyNotifResetKey, now.toIso8601String());
       }
     } else {
-      await prefs.setString(
-          _weeklyNotifResetKey, now.toIso8601String());
+      await prefs.setString(_weeklyNotifResetKey, now.toIso8601String());
     }
 
     final weeklyCount = prefs.getInt(_weeklyNotifCountKey) ?? 0;

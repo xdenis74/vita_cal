@@ -177,10 +177,7 @@ class ExercisePreviewTile extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(left: 68),
-            child: Container(
-              height: 1,
-              color: c.divider,
-            ),
+            child: Container(height: 1, color: c.divider),
           ),
         ],
       ),
@@ -196,8 +193,7 @@ class ExercisePreviewTile extends StatelessWidget {
         ? '${exercise.defaultRepsMin}'
         : '${exercise.defaultRepsMin}-${exercise.defaultRepsMax}';
 
-    var details =
-        '${exercise.defaultSets} sets × $repsRange rep';
+    var details = '${exercise.defaultSets} sets × $repsRange rep';
 
     if (exercise.suggestedWeightKg != null) {
       details += ' · ${exercise.suggestedWeightKg}kg';

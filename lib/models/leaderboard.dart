@@ -95,7 +95,8 @@ class GroupMember {
     return GroupMember(
       userId: json['user_id'] as String,
       name: profile?['name'] as String? ?? json['name'] as String? ?? '',
-      avatarUrl: profile?['avatar_url'] as String? ?? json['avatar_url'] as String?,
+      avatarUrl:
+          profile?['avatar_url'] as String? ?? json['avatar_url'] as String?,
       role: json['role'] as String? ?? 'member',
       joinedAt: DateTime.parse(json['joined_at'] as String),
     );
@@ -131,7 +132,10 @@ class Challenge {
     this.currentUserCompleted,
   });
 
-  factory Challenge.fromJson(Map<String, dynamic> json, {String? currentUserId}) {
+  factory Challenge.fromJson(
+    Map<String, dynamic> json, {
+    String? currentUserId,
+  }) {
     // Participant count from nested array or direct field
     int participantCount = 0;
     int? currentUserValue;
@@ -214,7 +218,8 @@ class ChallengeParticipant {
       rank: rank,
       userId: json['user_id'] as String,
       name: profile?['name'] as String? ?? json['name'] as String? ?? '',
-      avatarUrl: profile?['avatar_url'] as String? ?? json['avatar_url'] as String?,
+      avatarUrl:
+          profile?['avatar_url'] as String? ?? json['avatar_url'] as String?,
       currentValue: (json['current_value'] as num?)?.toInt() ?? 0,
       completed: json['completed'] as bool? ?? false,
     );

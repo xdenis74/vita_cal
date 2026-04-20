@@ -19,54 +19,57 @@ class WellnessExercise {
   });
 
   static List<WellnessExercise> allExercises() => [
-        WellnessExercise(
-          id: 'stretching',
-          name: 'Stretching dimineață',
-          icon: Icons.wb_twilight,
-          description: '10 minute de stretching pentru flexibilitate și energie.',
-          targetGoals: [Goal.longevitate, Goal.mentin, Goal.remodelare],
-        ),
-        WellnessExercise(
-          id: 'genuflexiuni',
-          name: 'Genuflexiuni',
-          icon: Icons.fitness_center,
-          description: '3 seturi × 15 repetări. Baza unui corp puternic.',
-          targetGoals: [Goal.remodelare, Goal.masa, Goal.performanta, Goal.slabesc],
-        ),
-        WellnessExercise(
-          id: 'glute_bridge',
-          name: 'Glute Bridge',
-          icon: Icons.accessibility_new,
-          description: '3 seturi × 20 repetări. Excelent pentru remodelare.',
-          targetGoals: [Goal.remodelare],
-        ),
-        WellnessExercise(
-          id: 'plank',
-          name: 'Plank',
-          icon: Icons.fitness_center,
-          description: '3 × 45 secunde. Core puternic = postură elegantă.',
-          targetGoals: [Goal.longevitate, Goal.masa, Goal.performanta, Goal.remodelare],
-        ),
-        WellnessExercise(
-          id: 'mers_dupa_masa',
-          name: 'Mers după masă',
-          icon: Icons.directions_walk,
-          description: '15 minute mers ușor. Reduce glicemia cu 30%.',
-          targetGoals: Goal.values.toList(),
-        ),
-        WellnessExercise(
-          id: 'respiratie',
-          name: 'Respirație 4-7-8',
-          icon: Icons.self_improvement,
-          description: 'Inspiră 4s, ține 7s, expiră 8s. Reduce stresul.',
-          targetGoals: [Goal.longevitate, Goal.mentin],
-        ),
-      ];
+    WellnessExercise(
+      id: 'stretching',
+      name: 'Stretching dimineață',
+      icon: Icons.wb_twilight,
+      description: '10 minute de stretching pentru flexibilitate și energie.',
+      targetGoals: [Goal.longevitate, Goal.mentin, Goal.remodelare],
+    ),
+    WellnessExercise(
+      id: 'genuflexiuni',
+      name: 'Genuflexiuni',
+      icon: Icons.fitness_center,
+      description: '3 seturi × 15 repetări. Baza unui corp puternic.',
+      targetGoals: [Goal.remodelare, Goal.masa, Goal.performanta, Goal.slabesc],
+    ),
+    WellnessExercise(
+      id: 'glute_bridge',
+      name: 'Glute Bridge',
+      icon: Icons.accessibility_new,
+      description: '3 seturi × 20 repetări. Excelent pentru remodelare.',
+      targetGoals: [Goal.remodelare],
+    ),
+    WellnessExercise(
+      id: 'plank',
+      name: 'Plank',
+      icon: Icons.fitness_center,
+      description: '3 × 45 secunde. Core puternic = postură elegantă.',
+      targetGoals: [
+        Goal.longevitate,
+        Goal.masa,
+        Goal.performanta,
+        Goal.remodelare,
+      ],
+    ),
+    WellnessExercise(
+      id: 'mers_dupa_masa',
+      name: 'Mers după masă',
+      icon: Icons.directions_walk,
+      description: '15 minute mers ușor. Reduce glicemia cu 30%.',
+      targetGoals: Goal.values.toList(),
+    ),
+    WellnessExercise(
+      id: 'respiratie',
+      name: 'Respirație 4-7-8',
+      icon: Icons.self_improvement,
+      description: 'Inspiră 4s, ține 7s, expiră 8s. Reduce stresul.',
+      targetGoals: [Goal.longevitate, Goal.mentin],
+    ),
+  ];
 
   static List<WellnessExercise> forGoal(Goal goal) {
-    return allExercises()
-        .where((e) => e.targetGoals.contains(goal))
-        .toList();
+    return allExercises().where((e) => e.targetGoals.contains(goal)).toList();
   }
 }
 
@@ -103,7 +106,8 @@ class LongevityTip {
       studyJournal: 'Nutrition Reviews',
       studyYear: 2010,
       studyDoi: 'https://doi.org/10.1111/j.1753-4887.2010.00304.x',
-      studySummary: 'Adequate hydration is essential for metabolism, body temperature regulation, and organ function. Even mild dehydration can impair cognitive and physical performance.',
+      studySummary:
+          'Adequate hydration is essential for metabolism, body temperature regulation, and organ function. Even mild dehydration can impair cognitive and physical performance.',
     ),
     LongevityTip(
       icon: Icons.restaurant,
@@ -114,7 +118,8 @@ class LongevityTip {
       studyJournal: 'The Lancet',
       studyYear: 2019,
       studyDoi: 'https://doi.org/10.1016/S0140-6736(18)31809-9',
-      studySummary: 'A diet rich in vegetables (half the plate), whole grains, and lean protein reduces risk of chronic disease by up to 25% compared to typical Western diets.',
+      studySummary:
+          'A diet rich in vegetables (half the plate), whole grains, and lean protein reduces risk of chronic disease by up to 25% compared to typical Western diets.',
     ),
     LongevityTip(
       icon: Icons.directions_walk,
@@ -125,7 +130,8 @@ class LongevityTip {
       studyJournal: 'Sports Medicine',
       studyYear: 2022,
       studyDoi: 'https://doi.org/10.1007/s40279-022-01649-4',
-      studySummary: 'Just 2-5 minutes of light walking after meals significantly reduces blood glucose spikes. The effect is most pronounced after dinner and in people with insulin resistance.',
+      studySummary:
+          'Just 2-5 minutes of light walking after meals significantly reduces blood glucose spikes. The effect is most pronounced after dinner and in people with insulin resistance.',
     ),
     LongevityTip(
       icon: Icons.bedtime,
@@ -136,7 +142,8 @@ class LongevityTip {
       studyJournal: 'Sleep',
       studyYear: 2010,
       studyDoi: 'https://doi.org/10.1093/sleep/33.5.585',
-      studySummary: 'Meta-analysis of 1.3 million participants: sleeping 7-8 hours per night is associated with lowest mortality risk. Both short (<6h) and long (>9h) sleep linked to higher risk.',
+      studySummary:
+          'Meta-analysis of 1.3 million participants: sleeping 7-8 hours per night is associated with lowest mortality risk. Both short (<6h) and long (>9h) sleep linked to higher risk.',
     ),
     LongevityTip(
       icon: Icons.set_meal,
@@ -147,7 +154,8 @@ class LongevityTip {
       studyJournal: 'BMJ',
       studyYear: 2019,
       studyDoi: 'https://doi.org/10.1136/bmj.l6583',
-      studySummary: 'Regular consumption of omega-3 fatty acids from fish (2-3 servings/week) reduces cardiovascular mortality by 8% and coronary heart disease events by 15%.',
+      studySummary:
+          'Regular consumption of omega-3 fatty acids from fish (2-3 servings/week) reduces cardiovascular mortality by 8% and coronary heart disease events by 15%.',
     ),
     LongevityTip(
       icon: Icons.self_improvement,
@@ -158,7 +166,8 @@ class LongevityTip {
       studyJournal: 'Psychoneuroendocrinology',
       studyYear: 2017,
       studyDoi: 'https://doi.org/10.1016/j.psyneuen.2016.11.010',
-      studySummary: 'Systematic review showing mindfulness meditation significantly reduces cortisol levels, with effects comparable to some pharmacological interventions for stress.',
+      studySummary:
+          'Systematic review showing mindfulness meditation significantly reduces cortisol levels, with effects comparable to some pharmacological interventions for stress.',
     ),
     LongevityTip(
       icon: Icons.palette,
@@ -169,7 +178,8 @@ class LongevityTip {
       studyJournal: 'Circulation',
       studyYear: 2021,
       studyDoi: 'https://doi.org/10.1161/CIRCULATIONAHA.120.048996',
-      studySummary: 'Consuming 5 servings of diverse fruits and vegetables daily was associated with 13% lower all-cause mortality. Greater variety of colors correlates with broader phytonutrient intake.',
+      studySummary:
+          'Consuming 5 servings of diverse fruits and vegetables daily was associated with 13% lower all-cause mortality. Greater variety of colors correlates with broader phytonutrient intake.',
     ),
     LongevityTip(
       icon: Icons.fitness_center,
@@ -180,7 +190,8 @@ class LongevityTip {
       studyJournal: 'The Lancet',
       studyYear: 2015,
       studyDoi: 'https://doi.org/10.1016/S0140-6736(14)62000-6',
-      studySummary: 'Grip strength is a stronger predictor of all-cause mortality than systolic blood pressure. Maintaining muscle mass through resistance training is one of the strongest predictors of longevity.',
+      studySummary:
+          'Grip strength is a stronger predictor of all-cause mortality than systolic blood pressure. Maintaining muscle mass through resistance training is one of the strongest predictors of longevity.',
     ),
     LongevityTip(
       icon: Icons.favorite,
@@ -191,7 +202,8 @@ class LongevityTip {
       studyJournal: 'PLOS Medicine',
       studyYear: 2010,
       studyDoi: 'https://doi.org/10.1371/journal.pmed.1000316',
-      studySummary: 'Meta-analysis of 308,849 participants: strong social relationships increase survival odds by 50%, comparable in magnitude to quitting smoking.',
+      studySummary:
+          'Meta-analysis of 308,849 participants: strong social relationships increase survival odds by 50%, comparable in magnitude to quitting smoking.',
     ),
   ];
 }

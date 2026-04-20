@@ -111,10 +111,7 @@ class _CelebrationPainter extends CustomPainter {
   final double progress;
   final List<_Particle> particles;
 
-  _CelebrationPainter({
-    required this.progress,
-    required this.particles,
-  });
+  _CelebrationPainter({required this.progress, required this.particles});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -126,7 +123,8 @@ class _CelebrationPainter extends CustomPainter {
 
       final currentX = (particle.x + particle.velocityX * t) * size.width;
       // Add gravity acceleration for natural confetti fall
-      final currentY = (particle.y + particle.velocityY * t + 0.3 * t * t) * size.height;
+      final currentY =
+          (particle.y + particle.velocityY * t + 0.3 * t * t) * size.height;
       final currentSize = particle.size * (1.0 - t * 0.2);
 
       final paint = Paint()
@@ -143,7 +141,11 @@ class _CelebrationPainter extends CustomPainter {
         // Rectangle confetti piece
         canvas.drawRRect(
           RRect.fromRectAndRadius(
-            Rect.fromCenter(center: Offset.zero, width: currentSize, height: currentSize * 0.4),
+            Rect.fromCenter(
+              center: Offset.zero,
+              width: currentSize,
+              height: currentSize * 0.4,
+            ),
             const Radius.circular(1),
           ),
           paint,

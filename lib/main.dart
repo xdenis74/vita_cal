@@ -48,9 +48,7 @@ void main() {
 
       // Transparent status bar — theme-aware brightness set in VitaCalApp
       SystemChrome.setSystemUIOverlayStyle(
-        const SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-        ),
+        const SystemUiOverlayStyle(statusBarColor: Colors.transparent),
       );
 
       await NotificationService.initialize();
@@ -82,17 +80,21 @@ class VitaCalApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
     final localeAsync = ref.watch(localeProvider);
     final locale = localeAsync.valueOrNull ?? const Locale('ro');
-    final themeMode = ref.watch(themeModeProvider).valueOrNull ?? ThemeMode.system;
+    final themeMode =
+        ref.watch(themeModeProvider).valueOrNull ?? ThemeMode.system;
 
     // Ensure status bar adapts to current theme
-    final isDark = themeMode == ThemeMode.dark ||
+    final isDark =
+        themeMode == ThemeMode.dark ||
         (themeMode == ThemeMode.system &&
             MediaQuery.platformBrightnessOf(context) == Brightness.dark);
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
-      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      ),
+    );
 
     return MaterialApp.router(
       title: 'Calora Ai',

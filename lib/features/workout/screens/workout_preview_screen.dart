@@ -38,17 +38,11 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
       duration: const Duration(milliseconds: 600),
       vsync: this,
     );
-    _heroFade = CurvedAnimation(
-      parent: _heroController,
-      curve: Curves.easeOut,
-    );
-    _heroSlide = Tween<Offset>(
-      begin: const Offset(0, 0.08),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _heroController,
-      curve: Curves.easeOutCubic,
-    ));
+    _heroFade = CurvedAnimation(parent: _heroController, curve: Curves.easeOut);
+    _heroSlide = Tween<Offset>(begin: const Offset(0, 0.08), end: Offset.zero)
+        .animate(
+          CurvedAnimation(parent: _heroController, curve: Curves.easeOutCubic),
+        );
 
     _buttonController = AnimationController(
       duration: const Duration(milliseconds: 150),
@@ -90,9 +84,7 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
     HapticFeedback.mediumImpact();
 
     try {
-      await ref
-          .read(workoutProvider.notifier)
-          .startWorkout(widget.category);
+      await ref.read(workoutProvider.notifier).startWorkout(widget.category);
 
       if (mounted) {
         Navigator.of(context).pushReplacement(
@@ -102,13 +94,16 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
               return FadeTransition(
                 opacity: animation,
                 child: SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(0, 0.05),
-                    end: Offset.zero,
-                  ).animate(CurvedAnimation(
-                    parent: animation,
-                    curve: Curves.easeOutCubic,
-                  )),
+                  position:
+                      Tween<Offset>(
+                        begin: const Offset(0, 0.05),
+                        end: Offset.zero,
+                      ).animate(
+                        CurvedAnimation(
+                          parent: animation,
+                          curve: Curves.easeOutCubic,
+                        ),
+                      ),
                   child: child,
                 ),
               );
@@ -122,9 +117,11 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
         setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(Localizations.localeOf(context).languageCode == 'ro'
-                ? 'Eroare la pornire. Încearcă din nou.'
-                : 'Error starting workout. Try again.'),
+            content: Text(
+              Localizations.localeOf(context).languageCode == 'ro'
+                  ? 'Eroare la pornire. Încearcă din nou.'
+                  : 'Error starting workout. Try again.',
+            ),
             backgroundColor: WorkoutColors.of(context).surface,
             behavior: SnackBarBehavior.floating,
           ),
@@ -148,8 +145,7 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
           SafeArea(
             bottom: false,
             child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
                   GestureDetector(
@@ -240,8 +236,7 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                             ),
                             const SizedBox(height: 18),
                             Text(
-                              l10n.workoutWorkoutName(
-                                  _getLocalizedName(l10n)),
+                              l10n.workoutWorkoutName(_getLocalizedName(l10n)),
                               style: GoogleFonts.instrumentSerif(
                                 fontSize: 26,
                                 color: c.primaryText,
@@ -269,8 +264,7 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                                 _buttonController.reverse();
                                 _startWorkout();
                               },
-                              onTapCancel: () =>
-                                  _buttonController.reverse(),
+                              onTapCancel: () => _buttonController.reverse(),
                               child: AnimatedBuilder(
                                 animation: _buttonScale,
                                 builder: (context, child) {
@@ -289,14 +283,19 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                                       end: Alignment.bottomRight,
                                       colors: [
                                         accentColor,
-                                        Color.lerp(accentColor, Colors.black, 0.15)!,
+                                        Color.lerp(
+                                          accentColor,
+                                          Colors.black,
+                                          0.15,
+                                        )!,
                                       ],
                                     ),
                                     borderRadius: BorderRadius.circular(18),
                                     boxShadow: [
                                       BoxShadow(
-                                        color:
-                                            accentColor.withValues(alpha: 0.32),
+                                        color: accentColor.withValues(
+                                          alpha: 0.32,
+                                        ),
                                         blurRadius: 20,
                                         offset: const Offset(0, 8),
                                       ),
@@ -344,13 +343,12 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                   // Section title
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 8),
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     child: Text(
                       l10n.workoutExercisesIncluded,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: c.tertiaryText,
-                      ),
+                      style: TextStyle(fontSize: 13, color: c.tertiaryText),
                     ),
                   ),
 

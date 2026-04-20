@@ -41,14 +41,17 @@ class LeaderboardRepository {
         .from('follows')
         .select('following_id')
         .eq('follower_id', userId);
-    final followingIds =
-        (followData as List).map((e) => e['following_id'] as String).toList();
+    final followingIds = (followData as List)
+        .map((e) => e['following_id'] as String)
+        .toList();
 
     // Include self
     final allIds = [...followingIds, userId];
 
     // Validate each ID is a UUID before using in filter
-    final safeIds = allIds.where((id) => RegExp(r'^[a-f0-9\-]{36}$').hasMatch(id)).toList();
+    final safeIds = allIds
+        .where((id) => RegExp(r'^[a-f0-9\-]{36}$').hasMatch(id))
+        .toList();
     if (safeIds.isEmpty) return [];
 
     final data = await _client
@@ -189,13 +192,16 @@ class LeaderboardRepository {
         .select('user_id')
         .eq('group_id', groupId);
 
-    final memberIds =
-        (memberData as List).map((e) => e['user_id'] as String).toList();
+    final memberIds = (memberData as List)
+        .map((e) => e['user_id'] as String)
+        .toList();
 
     if (memberIds.isEmpty) return [];
 
     // Validate each ID is a UUID before using in filter
-    final safeMemberIds = memberIds.where((id) => RegExp(r'^[a-f0-9\-]{36}$').hasMatch(id)).toList();
+    final safeMemberIds = memberIds
+        .where((id) => RegExp(r'^[a-f0-9\-]{36}$').hasMatch(id))
+        .toList();
     if (safeMemberIds.isEmpty) return [];
 
     final data = await _client
@@ -241,10 +247,12 @@ class LeaderboardRepository {
         .order('end_date', ascending: true);
 
     return (data as List)
-        .map((e) => Challenge.fromJson(
-              e as Map<String, dynamic>,
-              currentUserId: userId,
-            ))
+        .map(
+          (e) => Challenge.fromJson(
+            e as Map<String, dynamic>,
+            currentUserId: userId,
+          ),
+        )
         .toList();
   }
 
@@ -317,10 +325,7 @@ class LeaderboardRepository {
 
     await _client
         .from('challenge_participants')
-        .update({
-          'current_value': value,
-          'completed': completed,
-        })
+        .update({'current_value': value, 'completed': completed})
         .eq('challenge_id', challengeId)
         .eq('user_id', userId);
   }

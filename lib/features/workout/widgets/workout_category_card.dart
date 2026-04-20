@@ -43,16 +43,74 @@ class _WorkoutCategoryCardState extends State<WorkoutCategoryCard>
   }
 
   // Visual config per category
-  static const _categoryVisuals = <String, ({String roHint, String enHint, IconData bgIcon, List<int> darkGradient, List<int> lightGradient})>{
-    'chest': (roHint: 'Piept · Triceps', enHint: 'Chest · Triceps', bgIcon: Icons.expand, darkGradient: [0xFF1A1D2E, 0xFF14161F], lightGradient: [0xFFF0F1F8, 0xFFE8E9F2]),
-    'back': (roHint: 'Dorsal · Biceps', enHint: 'Lats · Biceps', bgIcon: Icons.swap_vert, darkGradient: [0xFF151D28, 0xFF111820], lightGradient: [0xFFECF2F8, 0xFFE4ECF4]),
-    'legs': (roHint: 'Cvadriceps · Fesieri', enHint: 'Quads · Glutes', bgIcon: Icons.airline_seat_legroom_extra, darkGradient: [0xFF1A1528, 0xFF141120], lightGradient: [0xFFF2EEF8, 0xFFEBE6F4]),
-    'shoulders': (roHint: 'Deltoizi · Trapez', enHint: 'Delts · Traps', bgIcon: Icons.fitness_center, darkGradient: [0xFF1D1A14, 0xFF18160F], lightGradient: [0xFFF6F3EE, 0xFFF0ECE5]),
-    'arms': (roHint: 'Biceps · Triceps', enHint: 'Biceps · Triceps', bgIcon: Icons.sports_mma, darkGradient: [0xFF1D1418, 0xFF181014], lightGradient: [0xFFF6EEF0, 0xFFF0E6EA]),
-    'fullBody': (roHint: 'Complet · Forță', enHint: 'Complete · Strength', bgIcon: Icons.bolt, darkGradient: [0xFF141D1A, 0xFF111815], lightGradient: [0xFFEDF6F3, 0xFFE5F0EC]),
-    'cardio': (roHint: 'Rezistență · Ardere', enHint: 'Endurance · Burn', bgIcon: Icons.monitor_heart_outlined, darkGradient: [0xFF1D1C14, 0xFF181710], lightGradient: [0xFFF6F5EE, 0xFFF0EFE6]),
-    'home': (roHint: 'Bodyweight · Rapid', enHint: 'Bodyweight · Quick', bgIcon: Icons.home_rounded, darkGradient: [0xFF142220, 0xFF111D1B], lightGradient: [0xFFEDF6F3, 0xFFE5F0EC]),
-  };
+  static const _categoryVisuals =
+      <
+        String,
+        ({
+          String roHint,
+          String enHint,
+          IconData bgIcon,
+          List<int> darkGradient,
+          List<int> lightGradient,
+        })
+      >{
+        'chest': (
+          roHint: 'Piept · Triceps',
+          enHint: 'Chest · Triceps',
+          bgIcon: Icons.expand,
+          darkGradient: [0xFF1A1D2E, 0xFF14161F],
+          lightGradient: [0xFFF0F1F8, 0xFFE8E9F2],
+        ),
+        'back': (
+          roHint: 'Dorsal · Biceps',
+          enHint: 'Lats · Biceps',
+          bgIcon: Icons.swap_vert,
+          darkGradient: [0xFF151D28, 0xFF111820],
+          lightGradient: [0xFFECF2F8, 0xFFE4ECF4],
+        ),
+        'legs': (
+          roHint: 'Cvadriceps · Fesieri',
+          enHint: 'Quads · Glutes',
+          bgIcon: Icons.airline_seat_legroom_extra,
+          darkGradient: [0xFF1A1528, 0xFF141120],
+          lightGradient: [0xFFF2EEF8, 0xFFEBE6F4],
+        ),
+        'shoulders': (
+          roHint: 'Deltoizi · Trapez',
+          enHint: 'Delts · Traps',
+          bgIcon: Icons.fitness_center,
+          darkGradient: [0xFF1D1A14, 0xFF18160F],
+          lightGradient: [0xFFF6F3EE, 0xFFF0ECE5],
+        ),
+        'arms': (
+          roHint: 'Biceps · Triceps',
+          enHint: 'Biceps · Triceps',
+          bgIcon: Icons.sports_mma,
+          darkGradient: [0xFF1D1418, 0xFF181014],
+          lightGradient: [0xFFF6EEF0, 0xFFF0E6EA],
+        ),
+        'fullBody': (
+          roHint: 'Complet · Forță',
+          enHint: 'Complete · Strength',
+          bgIcon: Icons.bolt,
+          darkGradient: [0xFF141D1A, 0xFF111815],
+          lightGradient: [0xFFEDF6F3, 0xFFE5F0EC],
+        ),
+        'cardio': (
+          roHint: 'Rezistență · Ardere',
+          enHint: 'Endurance · Burn',
+          bgIcon: Icons.monitor_heart_outlined,
+          darkGradient: [0xFF1D1C14, 0xFF181710],
+          lightGradient: [0xFFF6F5EE, 0xFFF0EFE6],
+        ),
+        'home': (
+          roHint: 'Bodyweight · Rapid',
+          enHint: 'Bodyweight · Quick',
+          bgIcon: Icons.home_rounded,
+          darkGradient: [0xFF142220, 0xFF111D1B],
+          lightGradient: [0xFFEDF6F3, 0xFFE5F0EC],
+        ),
+      };
 
   String _getLocalizedName(AppLocalizations l10n) {
     return switch (widget.category.id) {
@@ -79,7 +137,9 @@ class _WorkoutCategoryCardState extends State<WorkoutCategoryCard>
     final localizedName = _getLocalizedName(l10n);
     final accentColor = Color(widget.category.accentColor);
     final visuals = _categoryVisuals[widget.category.id];
-    final hint = visuals != null ? (isRo ? visuals.roHint : visuals.enHint) : '';
+    final hint = visuals != null
+        ? (isRo ? visuals.roHint : visuals.enHint)
+        : '';
     final bgIcon = visuals?.bgIcon ?? widget.category.icon;
     final gradColors = isDark
         ? (visuals?.darkGradient ?? [0xFF131620, 0xFF111318])
@@ -153,7 +213,9 @@ class _WorkoutCategoryCardState extends State<WorkoutCategoryCard>
                       height: 38,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
-                        color: accentColor.withValues(alpha: isDark ? 0.15 : 0.12),
+                        color: accentColor.withValues(
+                          alpha: isDark ? 0.15 : 0.12,
+                        ),
                       ),
                       alignment: Alignment.center,
                       child: Icon(
@@ -169,7 +231,9 @@ class _WorkoutCategoryCardState extends State<WorkoutCategoryCard>
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: isDark ? AppColors.darkText : AppColors.lightText,
+                        color: isDark
+                            ? AppColors.darkText
+                            : AppColors.lightText,
                         height: 1.1,
                       ),
                       maxLines: 1,
@@ -265,7 +329,9 @@ class _WorkoutCategoryCardState extends State<WorkoutCategoryCard>
                 child: Icon(
                   Icons.add_rounded,
                   size: 80,
-                  color: AppColors.accent.withValues(alpha: isDark ? 0.06 : 0.08),
+                  color: AppColors.accent.withValues(
+                    alpha: isDark ? 0.06 : 0.08,
+                  ),
                 ),
               ),
               // Top accent
@@ -309,7 +375,9 @@ class _WorkoutCategoryCardState extends State<WorkoutCategoryCard>
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
-                        color: isDark ? AppColors.darkText : AppColors.lightText,
+                        color: isDark
+                            ? AppColors.darkText
+                            : AppColors.lightText,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -317,7 +385,9 @@ class _WorkoutCategoryCardState extends State<WorkoutCategoryCard>
                       l10n.workoutPickExercises,
                       style: TextStyle(
                         fontSize: 11,
-                        color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary,
+                        color: isDark
+                            ? AppColors.darkTextTertiary
+                            : AppColors.lightTextTertiary,
                       ),
                     ),
                   ],
@@ -351,13 +421,21 @@ class _InfoPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 10, color: isDark ? AppColors.darkTextTertiary : AppColors.lightTextTertiary),
+          Icon(
+            icon,
+            size: 10,
+            color: isDark
+                ? AppColors.darkTextTertiary
+                : AppColors.lightTextTertiary,
+          ),
           const SizedBox(width: 3),
           Text(
             text,
             style: TextStyle(
               fontSize: 10,
-              color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+              color: isDark
+                  ? AppColors.darkTextSecondary
+                  : AppColors.lightTextSecondary,
               fontWeight: FontWeight.w500,
             ),
           ),

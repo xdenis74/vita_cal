@@ -8,11 +8,7 @@ class MysteryBadgeOverlay extends StatefulWidget {
   final VariableReward reward;
   final VoidCallback? onDismiss;
 
-  const MysteryBadgeOverlay({
-    super.key,
-    required this.reward,
-    this.onDismiss,
-  });
+  const MysteryBadgeOverlay({super.key, required this.reward, this.onDismiss});
 
   @override
   State<MysteryBadgeOverlay> createState() => _MysteryBadgeOverlayState();
@@ -44,10 +40,7 @@ class _MysteryBadgeOverlayState extends State<MysteryBadgeOverlay>
       vsync: this,
       duration: const Duration(milliseconds: 350),
     );
-    _fadeIn = CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeOut,
-    );
+    _fadeIn = CurvedAnimation(parent: _fadeController, curve: Curves.easeOut);
 
     // Badge scale with elastic bounce
     _badgeController = AnimationController(
@@ -72,16 +65,11 @@ class _MysteryBadgeOverlayState extends State<MysteryBadgeOverlay>
       vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    _xpFade = CurvedAnimation(
-      parent: _xpController,
-      curve: Curves.easeIn,
-    );
-    _xpSlide = Tween<double>(begin: 20.0, end: 0.0).animate(
-      CurvedAnimation(
-        parent: _xpController,
-        curve: Curves.easeOut,
-      ),
-    );
+    _xpFade = CurvedAnimation(parent: _xpController, curve: Curves.easeIn);
+    _xpSlide = Tween<double>(
+      begin: 20.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(parent: _xpController, curve: Curves.easeOut));
 
     // Particles
     _particleController = AnimationController(
@@ -224,8 +212,9 @@ class _MysteryBadgeOverlayState extends State<MysteryBadgeOverlay>
                                   : AppColors.lightText,
                               shadows: [
                                 Shadow(
-                                  color:
-                                      AppColors.accent.withValues(alpha: 0.5),
+                                  color: AppColors.accent.withValues(
+                                    alpha: 0.5,
+                                  ),
                                   blurRadius: 16,
                                 ),
                               ],
@@ -240,8 +229,10 @@ class _MysteryBadgeOverlayState extends State<MysteryBadgeOverlay>
                       Transform.translate(
                         offset: Offset(0, _titleSlide.value * 1.2),
                         child: Opacity(
-                          opacity: (_badgeController.value * 1.5 - 0.3)
-                              .clamp(0.0, 1.0),
+                          opacity: (_badgeController.value * 1.5 - 0.3).clamp(
+                            0.0,
+                            1.0,
+                          ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 20,
@@ -270,8 +261,10 @@ class _MysteryBadgeOverlayState extends State<MysteryBadgeOverlay>
                       Transform.translate(
                         offset: Offset(0, _titleSlide.value * 1.4),
                         child: Opacity(
-                          opacity: (_badgeController.value * 1.5 - 0.5)
-                              .clamp(0.0, 1.0),
+                          opacity: (_badgeController.value * 1.5 - 0.5).clamp(
+                            0.0,
+                            1.0,
+                          ),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 48),
                             child: Text(
@@ -303,8 +296,9 @@ class _MysteryBadgeOverlayState extends State<MysteryBadgeOverlay>
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFD93D)
-                                    .withValues(alpha: 0.2),
+                                color: const Color(
+                                  0xFFFFD93D,
+                                ).withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Text(
@@ -371,8 +365,9 @@ class _BadgeParticlePainter extends CustomPainter {
     for (final p in particles) {
       final t = progress;
       // Fade out in the last 30%
-      final particleOpacity =
-          t < 0.7 ? opacity : opacity * ((1.0 - t) / 0.3).clamp(0.0, 1.0);
+      final particleOpacity = t < 0.7
+          ? opacity
+          : opacity * ((1.0 - t) / 0.3).clamp(0.0, 1.0);
       if (particleOpacity <= 0) continue;
 
       final currentX = (p.startX + p.driftX * t) * size.width;

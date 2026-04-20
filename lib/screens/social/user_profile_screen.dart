@@ -49,9 +49,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
     if (userId == null) return;
 
     try {
-      await ref
-          .read(socialRepositoryProvider)
-          .blockUser(userId, widget.userId);
+      await ref.read(socialRepositoryProvider).blockUser(userId, widget.userId);
       Haptics.medium();
       ref.invalidate(isFollowingProvider(widget.userId));
       ref.invalidate(userProfileProvider(widget.userId));
@@ -60,8 +58,9 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
         SnackBar(
           content: Text(l10n.blockUserDone),
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
       Navigator.of(context).pop();
@@ -86,8 +85,9 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
           content: Text(l10n.reportSent),
           backgroundColor: AppColors.accent,
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     } catch (_) {
@@ -107,8 +107,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
             child: Text(l10n.reportReasonSpam),
           ),
           CupertinoActionSheetAction(
-            onPressed: () =>
-                Navigator.pop(ctx, l10n.reportReasonInappropriate),
+            onPressed: () => Navigator.pop(ctx, l10n.reportReasonInappropriate),
             child: Text(l10n.reportReasonInappropriate),
           ),
           CupertinoActionSheetAction(
@@ -164,8 +163,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
 
     setState(() => _isFollowLoading = true);
     final social = ref.read(socialRepositoryProvider);
-    final following =
-        await ref.read(isFollowingProvider(widget.userId).future);
+    final following = await ref.read(isFollowingProvider(widget.userId).future);
 
     if (following) {
       await social.unfollow(userId, widget.userId);
@@ -206,13 +204,16 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
               SliverAppBar(
                 expandedHeight: 200,
                 pinned: true,
-                backgroundColor:
-                    isDark ? AppColors.darkBackground : AppColors.lightBackground,
+                backgroundColor: isDark
+                    ? AppColors.darkBackground
+                    : AppColors.lightBackground,
                 actions: [
                   if (!isOwnProfile)
                     IconButton(
-                      icon: const Icon(CupertinoIcons.ellipsis,
-                          color: Colors.white),
+                      icon: const Icon(
+                        CupertinoIcons.ellipsis,
+                        color: Colors.white,
+                      ),
                       onPressed: _showMoreMenu,
                     ),
                 ],
@@ -313,8 +314,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                           loading: () => const CupertinoActivityIndicator(),
                           error: (_, _) => const SizedBox.shrink(),
                           data: (isFollowing) => Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 40),
+                            padding: const EdgeInsets.symmetric(horizontal: 40),
                             child: Row(
                               children: [
                                 Expanded(
@@ -322,43 +322,45 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                                     height: 44,
                                     child: _isFollowLoading
                                         ? const Center(
-                                            child: CupertinoActivityIndicator())
+                                            child: CupertinoActivityIndicator(),
+                                          )
                                         : isFollowing
-                                            ? OutlinedButton(
-                                                onPressed: _toggleFollow,
-                                                style: OutlinedButton.styleFrom(
-                                                  side: const BorderSide(
-                                                      color: AppColors.accent),
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(12),
-                                                  ),
-                                                ),
-                                                child: Text(
-                                                  l10n.socialUnfollow,
-                                                  style: const TextStyle(
-                                                    color: AppColors.accent,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
-                                              )
-                                            : ElevatedButton(
-                                                onPressed: _toggleFollow,
-                                                style: ElevatedButton.styleFrom(
-                                                  backgroundColor: AppColors.accent,
-                                                  foregroundColor: Colors.white,
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(12),
-                                                  ),
-                                                ),
-                                                child: Text(
-                                                  l10n.socialFollow,
-                                                  style: const TextStyle(
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                                ),
+                                        ? OutlinedButton(
+                                            onPressed: _toggleFollow,
+                                            style: OutlinedButton.styleFrom(
+                                              side: const BorderSide(
+                                                color: AppColors.accent,
                                               ),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                              ),
+                                            ),
+                                            child: Text(
+                                              l10n.socialUnfollow,
+                                              style: const TextStyle(
+                                                color: AppColors.accent,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          )
+                                        : ElevatedButton(
+                                            onPressed: _toggleFollow,
+                                            style: ElevatedButton.styleFrom(
+                                              backgroundColor: AppColors.accent,
+                                              foregroundColor: Colors.white,
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                              ),
+                                            ),
+                                            child: Text(
+                                              l10n.socialFollow,
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
                                   ),
                                 ),
                                 const SizedBox(width: 10),
@@ -368,13 +370,17 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                                   child: OutlinedButton(
                                     onPressed: () async {
                                       Haptics.light();
-                                      final userId = ref.read(currentUserIdProvider);
+                                      final userId = ref.read(
+                                        currentUserIdProvider,
+                                      );
                                       if (userId == null) return;
                                       try {
                                         final conv = await ref
                                             .read(messageRepositoryProvider)
                                             .getOrCreateConversation(
-                                                userId, widget.userId);
+                                              userId,
+                                              widget.userId,
+                                            );
                                         if (!context.mounted) return;
                                         context.push('/chat/${conv['id']}');
                                       } catch (_) {
@@ -383,7 +389,9 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                                     },
                                     style: OutlinedButton.styleFrom(
                                       side: BorderSide(
-                                        color: AppColors.accent.withValues(alpha: 0.5),
+                                        color: AppColors.accent.withValues(
+                                          alpha: 0.5,
+                                        ),
                                       ),
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(12),
@@ -454,17 +462,17 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
                         sliver: SliverGrid(
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            childAspectRatio: 0.75,
-                            crossAxisSpacing: 12,
-                            mainAxisSpacing: 12,
-                          ),
+                                crossAxisCount: 2,
+                                childAspectRatio: 0.75,
+                                crossAxisSpacing: 12,
+                                mainAxisSpacing: 12,
+                              ),
                           delegate: SliverChildBuilderDelegate(
                             (context, index) => _RecipeCard(
                               recipe: recipes[index],
                               isDark: isDark,
-                              onTap: () => context
-                                  .push('/recipes/${recipes[index].id}'),
+                              onTap: () =>
+                                  context.push('/recipes/${recipes[index].id}'),
                             ),
                             childCount: recipes.length,
                           ),
@@ -563,16 +571,22 @@ class _RecipeCard extends StatelessWidget {
                       errorWidget: (_, _, _) => Container(
                         color: AppColors.accentSurface,
                         child: const Center(
-                          child: Icon(CupertinoIcons.photo,
-                              size: 32, color: AppColors.accent),
+                          child: Icon(
+                            CupertinoIcons.photo,
+                            size: 32,
+                            color: AppColors.accent,
+                          ),
                         ),
                       ),
                     )
                   : Container(
                       color: AppColors.accentSurface,
                       child: const Center(
-                        child: Icon(CupertinoIcons.photo,
-                            size: 32, color: AppColors.accent),
+                        child: Icon(
+                          CupertinoIcons.photo,
+                          size: 32,
+                          color: AppColors.accent,
+                        ),
                       ),
                     ),
             ),
@@ -594,8 +608,11 @@ class _RecipeCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      Icon(CupertinoIcons.heart_fill,
-                          size: 12, color: AppColors.accent),
+                      Icon(
+                        CupertinoIcons.heart_fill,
+                        size: 12,
+                        color: AppColors.accent,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         '${recipe.likesCount}',

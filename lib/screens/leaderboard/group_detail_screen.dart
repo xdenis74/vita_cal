@@ -22,7 +22,11 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
   late AnimationController _entryController;
   int _selectedSection = 0; // 0=Clasament, 1=Provocări, 2=Membri
 
-  List<String> _sectionLabels(AppLocalizations l10n) => [l10n.groupDetailLeaderboard, l10n.groupDetailChallenges, l10n.groupDetailMembers];
+  List<String> _sectionLabels(AppLocalizations l10n) => [
+    l10n.groupDetailLeaderboard,
+    l10n.groupDetailChallenges,
+    l10n.groupDetailMembers,
+  ];
 
   @override
   void initState() {
@@ -65,9 +69,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
       context: context,
       builder: (ctx) => CupertinoAlertDialog(
         title: Text(l10n.groupDetailLeaveTitle),
-        content: Text(
-          l10n.groupDetailLeaveMessage(groupName),
-        ),
+        content: Text(l10n.groupDetailLeaveMessage(groupName)),
         actions: [
           CupertinoDialogAction(
             child: Text(
@@ -144,8 +146,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
           ),
           decoration: BoxDecoration(
             color: isDark ? AppColors.darkCard : AppColors.lightCard,
-            borderRadius:
-                const BorderRadius.vertical(top: Radius.circular(24)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -205,7 +206,9 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                     borderSide: BorderSide.none,
                   ),
                   contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 14),
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
@@ -219,17 +222,18 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: GestureDetector(
-                        onTap: () =>
-                            setSheetState(() => selectedType = type),
+                        onTap: () => setSheetState(() => selectedType = type),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 14, vertical: 8),
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? AppColors.primary
                                 : (isDark
-                                    ? AppColors.darkBackground
-                                    : AppColors.lightSurface),
+                                      ? AppColors.darkBackground
+                                      : AppColors.lightSurface),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Center(
@@ -243,8 +247,8 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                                 color: isSelected
                                     ? Colors.white
                                     : (isDark
-                                        ? AppColors.darkTextSecondary
-                                        : AppColors.lightTextSecondary),
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.lightTextSecondary),
                               ),
                             ),
                           ),
@@ -275,7 +279,9 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                     borderSide: BorderSide.none,
                   ),
                   contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16, vertical: 14),
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
@@ -299,8 +305,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                         type: selectedType,
                         target: target,
                         startDate: DateTime.now(),
-                        endDate:
-                            DateTime.now().add(const Duration(days: 7)),
+                        endDate: DateTime.now().add(const Duration(days: 7)),
                       );
                       ref.invalidate(activeChallengesProvider);
                       if (mounted) {
@@ -309,7 +314,8 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                             content: Text(
                               '${l10n.groupDetailNewChallenge} ✓',
                               style: const TextStyle(
-                                  fontWeight: FontWeight.w600),
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                             backgroundColor: AppColors.teal,
                             behavior: SnackBarBehavior.floating,
@@ -327,7 +333,8 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                             content: Text(
                               l10n.groupDetailChallengesError,
                               style: const TextStyle(
-                                  fontWeight: FontWeight.w600),
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                             backgroundColor: AppColors.coral,
                             behavior: SnackBarBehavior.floating,
@@ -375,8 +382,9 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
     );
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       body: SafeArea(
         child: Column(
           children: [
@@ -417,10 +425,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
     );
   }
 
-  Widget _buildHeader(
-    bool isDark,
-    AsyncValue<List<GroupMember>> membersAsync,
-  ) {
+  Widget _buildHeader(bool isDark, AsyncValue<List<GroupMember>> membersAsync) {
     // We use a placeholder approach since we watch the members provider.
     // In real usage, you'd also have a groupDetailProvider. For now we show the ID.
     final memberCount = membersAsync.valueOrNull?.length ?? 0;
@@ -439,9 +444,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.darkCard
-                        : AppColors.lightSurface,
+                    color: isDark ? AppColors.darkCard : AppColors.lightSurface,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
@@ -465,7 +468,11 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(CupertinoIcons.link, size: 16, color: AppColors.teal),
+                      const Icon(
+                        CupertinoIcons.link,
+                        size: 16,
+                        color: AppColors.teal,
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         AppLocalizations.of(context).groupDetailInvite,
@@ -487,9 +494,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.darkCard
-                        : AppColors.lightSurface,
+                    color: isDark ? AppColors.darkCard : AppColors.lightSurface,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
@@ -514,10 +519,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [
-                  AppColors.primary,
-                  AppColors.primary500,
-                ],
+                colors: [AppColors.primary, AppColors.primary500],
               ),
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
@@ -564,7 +566,9 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            AppLocalizations.of(context).groupDetailMemberCount(memberCount),
+                            AppLocalizations.of(
+                              context,
+                            ).groupDetailMemberCount(memberCount),
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
@@ -584,7 +588,9 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                   onTap: () => _copyInviteCode('ABC12345'),
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 10),
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(10),
@@ -691,13 +697,12 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
 
             return Container(
               margin: const EdgeInsets.only(bottom: 6),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
                 color: entry.isCurrentUser
                     ? (isDark
-                        ? AppColors.primary.withValues(alpha: 0.12)
-                        : AppColors.primary50)
+                          ? AppColors.primary.withValues(alpha: 0.12)
+                          : AppColors.primary50)
                     : (isDark ? AppColors.darkCard : AppColors.lightCard),
                 borderRadius: BorderRadius.circular(14),
                 border: entry.isCurrentUser
@@ -797,9 +802,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                       fontWeight: FontWeight.w800,
                       color: isTop3
                           ? rankColor
-                          : (isDark
-                              ? AppColors.darkText
-                              : AppColors.lightText),
+                          : (isDark ? AppColors.darkText : AppColors.lightText),
                     ),
                   ),
                   const SizedBox(width: 4),
@@ -840,8 +843,9 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
       ),
       data: (challenges) {
         // Filter to this group only
-        final groupChallenges =
-            challenges.where((c) => c.groupId == widget.groupId).toList();
+        final groupChallenges = challenges
+            .where((c) => c.groupId == widget.groupId)
+            .toList();
 
         if (groupChallenges.isEmpty) {
           return Column(
@@ -865,8 +869,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                       HapticFeedback.mediumImpact();
                       _showCreateChallengeSheet();
                     },
-                    icon:
-                        const Icon(CupertinoIcons.plus_circle_fill, size: 20),
+                    icon: const Icon(CupertinoIcons.plus_circle_fill, size: 20),
                     label: Text(
                       AppLocalizations.of(context).groupDetailNewChallenge,
                       style: const TextStyle(
@@ -908,8 +911,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                       HapticFeedback.mediumImpact();
                       _showCreateChallengeSheet();
                     },
-                    icon: const Icon(CupertinoIcons.plus_circle_fill,
-                        size: 20),
+                    icon: const Icon(CupertinoIcons.plus_circle_fill, size: 20),
                     label: Text(
                       AppLocalizations.of(context).groupDetailNewChallenge,
                       style: const TextStyle(
@@ -984,8 +986,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
 
             return Container(
               margin: const EdgeInsets.only(bottom: 6),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
                 color: isDark ? AppColors.darkCard : AppColors.lightCard,
                 borderRadius: BorderRadius.circular(14),
@@ -1054,13 +1055,17 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                   if (isAdmin)
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.coral.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        member.role == 'owner' ? AppLocalizations.of(context).groupDetailCreator : AppLocalizations.of(context).groupDetailAdmin,
+                        member.role == 'owner'
+                            ? AppLocalizations.of(context).groupDetailCreator
+                            : AppLocalizations.of(context).groupDetailAdmin,
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -1080,10 +1085,22 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
 
   String _formatJoinDate(DateTime date) {
     final months = [
-      'ian', 'feb', 'mar', 'apr', 'mai', 'iun',
-      'iul', 'aug', 'sep', 'oct', 'nov', 'dec',
+      'ian',
+      'feb',
+      'mar',
+      'apr',
+      'mai',
+      'iun',
+      'iul',
+      'aug',
+      'sep',
+      'oct',
+      'nov',
+      'dec',
     ];
-    return AppLocalizations.of(context).groupDetailJoinedDate('${date.day} ${months[date.month - 1]} ${date.year}');
+    return AppLocalizations.of(context).groupDetailJoinedDate(
+      '${date.day} ${months[date.month - 1]} ${date.year}',
+    );
   }
 
   Widget _buildSectionEmpty(
@@ -1105,11 +1122,7 @@ class _GroupDetailScreenState extends ConsumerState<GroupDetailScreen>
                 color: AppColors.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                size: 28,
-                color: AppColors.primary300,
-              ),
+              child: Icon(icon, size: 28, color: AppColors.primary300),
             ),
             const SizedBox(height: 16),
             Text(
@@ -1179,8 +1192,7 @@ class _SectionTabs extends StatelessWidget {
                   boxShadow: isSelected
                       ? [
                           BoxShadow(
-                            color:
-                                AppColors.primary.withValues(alpha: 0.25),
+                            color: AppColors.primary.withValues(alpha: 0.25),
                             blurRadius: 6,
                             offset: const Offset(0, 2),
                           ),
@@ -1198,8 +1210,8 @@ class _SectionTabs extends StatelessWidget {
                       color: isSelected
                           ? Colors.white
                           : (isDark
-                              ? AppColors.darkTextSecondary
-                              : AppColors.lightTextSecondary),
+                                ? AppColors.darkTextSecondary
+                                : AppColors.lightTextSecondary),
                     ),
                   ),
                 ),
@@ -1263,8 +1275,10 @@ class _ChallengeCard extends StatelessWidget {
         challenge.currentUserValue == null) {
       return 0;
     }
-    return (challenge.currentUserValue! / challenge.targetValue!)
-        .clamp(0.0, 1.0);
+    return (challenge.currentUserValue! / challenge.targetValue!).clamp(
+      0.0,
+      1.0,
+    );
   }
 
   String _daysLeft(BuildContext context) {
@@ -1426,8 +1440,10 @@ class _ChallengeCard extends StatelessWidget {
             if (challenge.currentUserCompleted == true) ...[
               const SizedBox(height: 10),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.success.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(8),

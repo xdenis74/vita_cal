@@ -33,12 +33,12 @@ class MealItem {
   }
 
   Map<String, dynamic> toJson() => {
-        'meal_id': mealId,
-        'name': name,
-        'quantity': quantity,
-        'calories': calories,
-        'protein': protein,
-        'carbs': carbs,
-        'fat': fat,
-      };
+    'meal_id': mealId,
+    'name': name,
+    'quantity': quantity,
+    'calories': calories,
+    'protein': protein,
+    'carbs': carbs,
+    'fat': fat,
+  };
 }

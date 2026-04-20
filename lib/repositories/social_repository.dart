@@ -287,7 +287,10 @@ class SocialRepository {
 
   /// Report content (recipe, comment, or user).
   Future<void> reportContent(
-      String contentType, String contentId, String reason) async {
+    String contentType,
+    String contentId,
+    String reason,
+  ) async {
     final userId = _client.auth.currentUser?.id;
     if (userId == null) return;
     await _client.from('content_reports').insert({

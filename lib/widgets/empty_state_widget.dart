@@ -68,11 +68,7 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
         children: [
           ScaleTransition(
             scale: _breathAnimation,
-            child: Icon(
-              config.iconData,
-              size: 56,
-              color: AppColors.accent,
-            ),
+            child: Icon(config.iconData, size: 56, color: AppColors.accent),
           ),
           const SizedBox(height: 20),
           Text(
@@ -102,7 +98,8 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
             ClipRRect(
               borderRadius: BorderRadius.circular(4),
               child: LinearProgressIndicator(
-                value: (widget.progressCurrent ?? 0) / (widget.progressTotal ?? 1),
+                value:
+                    (widget.progressCurrent ?? 0) / (widget.progressTotal ?? 1),
                 backgroundColor: theme.dividerColor,
                 valueColor: const AlwaysStoppedAnimation(AppColors.accent),
                 minHeight: 6,
@@ -152,8 +149,7 @@ class _EmptyStateWidgetState extends State<EmptyStateWidget>
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13,
-                color:
-                    theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
+                color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
               ),
             ),
           ],

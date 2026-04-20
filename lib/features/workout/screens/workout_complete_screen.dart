@@ -52,15 +52,17 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
     );
     _checkScale = TweenSequence<double>([
       TweenSequenceItem(
-        tween: Tween(begin: 0.0, end: 1.2).chain(
-          CurveTween(curve: Curves.easeOutCubic),
-        ),
+        tween: Tween(
+          begin: 0.0,
+          end: 1.2,
+        ).chain(CurveTween(curve: Curves.easeOutCubic)),
         weight: 60,
       ),
       TweenSequenceItem(
-        tween: Tween(begin: 1.2, end: 1.0).chain(
-          CurveTween(curve: Curves.elasticOut),
-        ),
+        tween: Tween(
+          begin: 1.2,
+          end: 1.0,
+        ).chain(CurveTween(curve: Curves.elasticOut)),
         weight: 40,
       ),
     ]).animate(_checkController);
@@ -100,21 +102,23 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
 
     // Generate confetti particles
     for (int i = 0; i < 40; i++) {
-      _particles.add(_ConfettiParticle(
-        x: _random.nextDouble(),
-        speed: 0.3 + _random.nextDouble() * 0.7,
-        size: 4 + _random.nextDouble() * 6,
-        color: [
-          const Color(0xFF464B65),
-          const Color(0xFF6B7AAA),
-          const Color(0xFF2E8E5A),
-          const Color(0xFF8E7A2E),
-          const Color(0xFF5E3A8E),
-          const Color(0xFF2E5E8E),
-        ][_random.nextInt(6)],
-        angle: _random.nextDouble() * 2 * pi,
-        rotationSpeed: (_random.nextDouble() - 0.5) * 4,
-      ));
+      _particles.add(
+        _ConfettiParticle(
+          x: _random.nextDouble(),
+          speed: 0.3 + _random.nextDouble() * 0.7,
+          size: 4 + _random.nextDouble() * 6,
+          color: [
+            const Color(0xFF464B65),
+            const Color(0xFF6B7AAA),
+            const Color(0xFF2E8E5A),
+            const Color(0xFF8E7A2E),
+            const Color(0xFF5E3A8E),
+            const Color(0xFF2E5E8E),
+          ][_random.nextInt(6)],
+          angle: _random.nextDouble() * 2 * pi,
+          rotationSpeed: (_random.nextDouble() - 0.5) * 4,
+        ),
+      );
     }
 
     // Sequence animations
@@ -184,8 +188,8 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                                     backgroundColor: Colors.transparent,
                                     valueColor:
                                         const AlwaysStoppedAnimation<Color>(
-                                      Color(0xFF464B65),
-                                    ),
+                                          Color(0xFF464B65),
+                                        ),
                                     strokeCap: StrokeCap.round,
                                   ),
                                 ),
@@ -199,10 +203,12 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                       colors: [
-                                        const Color(0xFF464B65)
-                                            .withValues(alpha: 0.3),
-                                        const Color(0xFF464B65)
-                                            .withValues(alpha: 0.1),
+                                        const Color(
+                                          0xFF464B65,
+                                        ).withValues(alpha: 0.3),
+                                        const Color(
+                                          0xFF464B65,
+                                        ).withValues(alpha: 0.1),
                                       ],
                                     ),
                                   ),
@@ -240,10 +246,7 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                         const SizedBox(height: 8),
                         Text(
                           '${widget.workoutName} · ${l10n.workoutMinutes(int.parse(_formatDuration(widget.duration)))}',
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: c.tertiaryText,
-                          ),
+                          style: TextStyle(fontSize: 14, color: c.tertiaryText),
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -256,24 +259,21 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                   AnimatedBuilder(
                     animation: _statsController,
                     builder: (context, _) {
-                      final progress = Curves.easeOutCubic
-                          .transform(_statsController.value);
+                      final progress = Curves.easeOutCubic.transform(
+                        _statsController.value,
+                      );
                       return Opacity(
                         opacity: progress,
                         child: Transform.translate(
                           offset: Offset(0, 20 * (1 - progress)),
                           child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 32),
+                            padding: const EdgeInsets.symmetric(horizontal: 32),
                             child: Container(
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
                                 color: c.card,
                                 borderRadius: BorderRadius.circular(20),
-                                border: Border.all(
-                                  color: c.border,
-                                  width: 1,
-                                ),
+                                border: Border.all(color: c.border, width: 1),
                               ),
                               child: Column(
                                 children: [
@@ -299,8 +299,9 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                                       _AnimatedStatTile(
                                         label: l10n.workoutVolume,
                                         suffix: ' kg',
-                                        valueStr:
-                                            _formatVolume(widget.totalVolume),
+                                        valueStr: _formatVolume(
+                                          widget.totalVolume,
+                                        ),
                                         progress: progress,
                                         icon: Icons.monitor_weight_outlined,
                                       ),
@@ -309,7 +310,8 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                                         prefix: '~',
                                         value: widget.estimatedCalories,
                                         progress: progress,
-                                        icon: Icons.local_fire_department_rounded,
+                                        icon:
+                                            Icons.local_fire_department_rounded,
                                       ),
                                     ],
                                   ),
@@ -328,12 +330,10 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                   AnimatedBuilder(
                     animation: _statsController,
                     builder: (context, child) {
-                      final progress = Curves.easeOut
-                          .transform(_statsController.value);
-                      return Opacity(
-                        opacity: progress,
-                        child: child,
+                      final progress = Curves.easeOut.transform(
+                        _statsController.value,
                       );
+                      return Opacity(opacity: progress, child: child);
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -347,16 +347,14 @@ class _WorkoutCompleteScreenState extends State<WorkoutCompleteScreen>
                           height: 56,
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
-                              colors: [
-                                Color(0xFF464B65),
-                                Color(0xFF3A3F55),
-                              ],
+                              colors: [Color(0xFF464B65), Color(0xFF3A3F55)],
                             ),
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF464B65)
-                                    .withValues(alpha: 0.3),
+                                color: const Color(
+                                  0xFF464B65,
+                                ).withValues(alpha: 0.3),
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),
@@ -424,18 +422,13 @@ class _AnimatedStatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final displayValue = valueStr ??
-        '${(value! * progress).round()}';
+    final displayValue = valueStr ?? '${(value! * progress).round()}';
     final c = WorkoutColors.of(context);
 
     return Expanded(
       child: Column(
         children: [
-          Icon(
-            icon,
-            size: 18,
-            color: const Color(0xFF464B65),
-          ),
+          Icon(icon, size: 18, color: const Color(0xFF464B65)),
           const SizedBox(height: 6),
           Text(
             '$prefix$displayValue$suffix',
@@ -504,7 +497,8 @@ class _ConfettiPainter extends CustomPainter {
       final startX = size.width * 0.5;
       final startY = size.height * 0.2;
 
-      final dx = startX +
+      final dx =
+          startX +
           (p.x - 0.5) * size.width * 1.2 * progress +
           sin(p.angle + progress * p.rotationSpeed * 3) * 30;
       final dy = startY + progress * p.speed * size.height * 0.8;
@@ -516,7 +510,11 @@ class _ConfettiPainter extends CustomPainter {
       // Draw rectangle confetti
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-          Rect.fromCenter(center: Offset.zero, width: p.size, height: p.size * 0.6),
+          Rect.fromCenter(
+            center: Offset.zero,
+            width: p.size,
+            height: p.size * 0.6,
+          ),
           const Radius.circular(1),
         ),
         paint,

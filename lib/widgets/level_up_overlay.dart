@@ -7,11 +7,7 @@ class LevelUpOverlay extends StatefulWidget {
   final LevelTier newLevel;
   final VoidCallback? onDismiss;
 
-  const LevelUpOverlay({
-    super.key,
-    required this.newLevel,
-    this.onDismiss,
-  });
+  const LevelUpOverlay({super.key, required this.newLevel, this.onDismiss});
 
   @override
   State<LevelUpOverlay> createState() => _LevelUpOverlayState();
@@ -39,10 +35,7 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
       vsync: this,
       duration: const Duration(milliseconds: 400),
     );
-    _fadeIn = CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeOut,
-    );
+    _fadeIn = CurvedAnimation(parent: _fadeController, curve: Curves.easeOut);
 
     // Scale bounce for the icon
     _scaleController = AnimationController(
@@ -202,8 +195,9 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                                   : AppColors.lightText,
                               shadows: [
                                 Shadow(
-                                  color:
-                                      AppColors.accent.withValues(alpha: 0.6),
+                                  color: AppColors.accent.withValues(
+                                    alpha: 0.6,
+                                  ),
                                   blurRadius: 20,
                                 ),
                               ],
@@ -218,8 +212,10 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                       Transform.translate(
                         offset: Offset(0, _textSlide.value * 1.2),
                         child: Opacity(
-                          opacity:
-                              (_scaleController.value * 1.5 - 0.5).clamp(0.0, 1.0),
+                          opacity: (_scaleController.value * 1.5 - 0.5).clamp(
+                            0.0,
+                            1.0,
+                          ),
                           child: Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 24,
@@ -295,8 +291,9 @@ class _ConfettiPainter extends CustomPainter {
     for (final p in particles) {
       final t = progress;
       // Fade out in the last 30% of the animation
-      final particleOpacity =
-          t < 0.7 ? opacity : opacity * ((1.0 - t) / 0.3).clamp(0.0, 1.0);
+      final particleOpacity = t < 0.7
+          ? opacity
+          : opacity * ((1.0 - t) / 0.3).clamp(0.0, 1.0);
       if (particleOpacity <= 0) continue;
 
       final currentX = (p.startX + p.driftX * t) * size.width;

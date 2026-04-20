@@ -28,8 +28,10 @@ class HealthService {
     if (!Platform.isIOS) return false;
 
     try {
-      final hasPermissions = await _health.hasPermissions(_types,
-          permissions: _permissions);
+      final hasPermissions = await _health.hasPermissions(
+        _types,
+        permissions: _permissions,
+      );
       if (hasPermissions == true) {
         _isAuthorized = true;
         return true;

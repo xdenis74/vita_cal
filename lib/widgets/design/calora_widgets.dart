@@ -233,12 +233,13 @@ class CaloraChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = PastelPalette.of(context);
-    final background = bg ??
+    final background =
+        bg ??
         (active
             ? p.ink1
             : (p.isDark
-                ? Colors.white.withValues(alpha: 0.06)
-                : const Color(0xFF1B1A17).withValues(alpha: 0.05)));
+                  ? Colors.white.withValues(alpha: 0.06)
+                  : const Color(0xFF1B1A17).withValues(alpha: 0.05)));
     final foreground = fg ?? (active ? p.card : p.ink2);
     return GestureDetector(
       onTap: onTap,
@@ -390,7 +391,8 @@ class _RingStackPainter extends CustomPainter {
     final center = Offset(size.width / 2, size.height / 2);
     for (var i = 0; i < rings.length; i++) {
       final ring = rings[i];
-      final radius = (size.width / 2) - strokeWidth / 2 - i * (strokeWidth + gap);
+      final radius =
+          (size.width / 2) - strokeWidth / 2 - i * (strokeWidth + gap);
       if (radius <= 0) continue;
 
       // Track
@@ -484,7 +486,10 @@ class SoftAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg ?? p.sand.base,
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.white.withValues(alpha: 0.8), width: 1.5),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.8),
+          width: 1.5,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),

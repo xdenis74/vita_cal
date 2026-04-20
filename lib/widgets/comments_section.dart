@@ -43,8 +43,9 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
         SnackBar(
           content: Text('${AppLocalizations.of(context).commonError}: $e'),
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     } finally {
@@ -135,8 +136,9 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
           content: Text(l10n.reportSent),
           backgroundColor: AppColors.accent,
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
         ),
       );
     } catch (_) {
@@ -156,8 +158,7 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
             child: Text(l10n.reportReasonSpam),
           ),
           CupertinoActionSheetAction(
-            onPressed: () =>
-                Navigator.pop(ctx, l10n.reportReasonInappropriate),
+            onPressed: () => Navigator.pop(ctx, l10n.reportReasonInappropriate),
             child: Text(l10n.reportReasonInappropriate),
           ),
           CupertinoActionSheetAction(
@@ -190,8 +191,7 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final commentsAsync =
-        ref.watch(recipeCommentsProvider(widget.recipeId));
+    final commentsAsync = ref.watch(recipeCommentsProvider(widget.recipeId));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -237,12 +237,18 @@ class _CommentsSectionState extends ConsumerState<CommentsSection> {
               );
             }
             return Column(
-              children: comments.map((c) => _CommentTile(
-                comment: c,
-                isDark: isDark,
-                timeAgo: _timeAgo(DateTime.parse(c['created_at'] as String)),
-                onLongPress: () => _showCommentOptions(c),
-              )).toList(),
+              children: comments
+                  .map(
+                    (c) => _CommentTile(
+                      comment: c,
+                      isDark: isDark,
+                      timeAgo: _timeAgo(
+                        DateTime.parse(c['created_at'] as String),
+                      ),
+                      onLongPress: () => _showCommentOptions(c),
+                    ),
+                  )
+                  .toList(),
             );
           },
         ),
@@ -340,10 +346,12 @@ class _CommentTile extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 16,
-              backgroundColor:
-                  isDark ? AppColors.darkSurface : AppColors.lightSurface,
-              backgroundImage:
-                  avatarUrl != null ? NetworkImage(avatarUrl) : null,
+              backgroundColor: isDark
+                  ? AppColors.darkSurface
+                  : AppColors.lightSurface,
+              backgroundImage: avatarUrl != null
+                  ? NetworkImage(avatarUrl)
+                  : null,
               child: avatarUrl == null
                   ? Text(
                       name.isNotEmpty ? name[0].toUpperCase() : '?',

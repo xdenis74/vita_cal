@@ -26,9 +26,17 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
   late Animation<double> _fadeAnimation;
   late AnimationController _rankCountController;
 
-  List<String> _metrics(AppLocalizations l10n) => [l10n.leaderboardLongevity, l10n.leaderboardStreak, l10n.leaderboardExercises];
+  List<String> _metrics(AppLocalizations l10n) => [
+    l10n.leaderboardLongevity,
+    l10n.leaderboardStreak,
+    l10n.leaderboardExercises,
+  ];
   final _metricKeys = const ['longevity', 'streak', 'exercises'];
-  List<String> _tabs(AppLocalizations l10n) => [l10n.leaderboardFriends, l10n.leaderboardGlobal, l10n.leaderboardGroups];
+  List<String> _tabs(AppLocalizations l10n) => [
+    l10n.leaderboardFriends,
+    l10n.leaderboardGlobal,
+    l10n.leaderboardGroups,
+  ];
   final _tabKeys = const ['friends', 'global', 'groups'];
 
   static const _gold = Color(0xFFFFD700);
@@ -129,8 +137,9 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
     final userRankAsync = ref.watch(userRankProvider(metric));
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       body: SafeArea(
         child: Column(
           children: [
@@ -200,9 +209,8 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
               child: FadeTransition(
                 opacity: _fadeAnimation,
                 child: leaderboardAsync.when(
-                  loading: () => const Center(
-                    child: CupertinoActivityIndicator(),
-                  ),
+                  loading: () =>
+                      const Center(child: CupertinoActivityIndicator()),
                   error: (error, _) => Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -239,22 +247,27 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
                           loading: () => const SizedBox.shrink(),
                           error: (_, _) => const SizedBox.shrink(),
                           data: (rank) {
-                            final currentUser = entries.cast<LeaderboardEntry?>().firstWhere(
-                              (e) => e!.isCurrentUser,
-                              orElse: () => null,
-                            );
+                            final currentUser = entries
+                                .cast<LeaderboardEntry?>()
+                                .firstWhere(
+                                  (e) => e!.isCurrentUser,
+                                  orElse: () => null,
+                                );
                             if (currentUser == null) {
                               return const SizedBox.shrink();
                             }
                             final percentile = entries.isNotEmpty
                                 ? ((rank / entries.length) * 100)
-                                    .clamp(1, 100)
-                                    .toInt()
+                                      .clamp(1, 100)
+                                      .toInt()
                                 : 100;
                             return _CurrentUserCard(
                               entry: currentUser,
                               percentile: percentile,
-                              metricUnit: _metricUnit(_selectedMetricIndex, l10n),
+                              metricUnit: _metricUnit(
+                                _selectedMetricIndex,
+                                l10n,
+                              ),
                               isDark: isDark,
                               animationController: _rankCountController,
                             );
@@ -274,8 +287,10 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
                               return _LeaderboardRow(
                                 entry: entry,
                                 rankAccent: _rankAccentColor(entry.rank),
-                                metricUnit:
-                                    _metricUnit(_selectedMetricIndex, l10n),
+                                metricUnit: _metricUnit(
+                                  _selectedMetricIndex,
+                                  l10n,
+                                ),
                                 isDark: isDark,
                                 animationController: _rankCountController,
                                 delay: min(index * 0.08, 0.8),
@@ -426,13 +441,14 @@ class _MetricSelector extends StatelessWidget {
                     labels[index],
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
                       color: isSelected
                           ? Colors.white
                           : (isDark
-                              ? AppColors.darkTextSecondary
-                              : AppColors.lightTextSecondary),
+                                ? AppColors.darkTextSecondary
+                                : AppColors.lightTextSecondary),
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -478,9 +494,7 @@ class _TabBar extends StatelessWidget {
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
-                    color: isSelected
-                        ? AppColors.coral
-                        : Colors.transparent,
+                    color: isSelected ? AppColors.coral : Colors.transparent,
                     width: 2.5,
                   ),
                 ),
@@ -490,13 +504,12 @@ class _TabBar extends StatelessWidget {
                   labels[index],
                   style: TextStyle(
                     fontSize: 14,
-                    fontWeight:
-                        isSelected ? FontWeight.w700 : FontWeight.w500,
+                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                     color: isSelected
                         ? AppColors.coral
                         : (isDark
-                            ? AppColors.darkTextTertiary
-                            : AppColors.lightTextTertiary),
+                              ? AppColors.darkTextTertiary
+                              : AppColors.lightTextTertiary),
                     letterSpacing: -0.2,
                   ),
                 ),
@@ -551,14 +564,8 @@ class _CurrentUserCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isDark
-              ? [
-                  AppColors.primary.withValues(alpha: 0.2),
-                  AppColors.darkCard,
-                ]
-              : [
-                  AppColors.primary50,
-                  AppColors.lightCard,
-                ],
+              ? [AppColors.primary.withValues(alpha: 0.2), AppColors.darkCard]
+              : [AppColors.primary50, AppColors.lightCard],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
@@ -589,16 +596,12 @@ class _CurrentUserCard extends StatelessWidget {
             ),
             child: Center(
               child: entry.rank <= 3
-                  ? Icon(
-                      CupertinoIcons.flame_fill,
-                      size: 20,
-                      color: _rankColor,
-                    )
+                  ? Icon(CupertinoIcons.flame_fill, size: 20, color: _rankColor)
                   : AnimatedBuilder(
                       animation: animationController,
                       builder: (context, _) {
-                        final value =
-                            (entry.rank * animationController.value).round();
+                        final value = (entry.rank * animationController.value)
+                            .round();
                         return Text(
                           '#$value',
                           style: TextStyle(
@@ -622,9 +625,7 @@ class _CurrentUserCard extends StatelessWidget {
                 : null,
             child: entry.avatarUrl == null
                 ? Text(
-                    entry.name.isNotEmpty
-                        ? entry.name[0].toUpperCase()
-                        : '?',
+                    entry.name.isNotEmpty ? entry.name[0].toUpperCase() : '?',
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
@@ -653,8 +654,10 @@ class _CurrentUserCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 3),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.teal.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(6),
@@ -677,8 +680,7 @@ class _CurrentUserCard extends StatelessWidget {
           AnimatedBuilder(
             animation: animationController,
             builder: (context, _) {
-              final value =
-                  (entry.score * animationController.value).round();
+              final value = (entry.score * animationController.value).round();
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -687,8 +689,7 @@ class _CurrentUserCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color:
-                          isDark ? AppColors.darkText : AppColors.lightText,
+                      color: isDark ? AppColors.darkText : AppColors.lightText,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -759,8 +760,8 @@ class _LeaderboardRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: entry.isCurrentUser
               ? (isDark
-                  ? AppColors.primary.withValues(alpha: 0.12)
-                  : AppColors.primary50)
+                    ? AppColors.primary.withValues(alpha: 0.12)
+                    : AppColors.primary50)
               : (isDark ? AppColors.darkCard : AppColors.lightCard),
           borderRadius: BorderRadius.circular(14),
           border: entry.isCurrentUser
@@ -769,11 +770,8 @@ class _LeaderboardRow extends StatelessWidget {
                   width: 1,
                 )
               : isTop3
-                  ? Border.all(
-                      color: rankAccent.withValues(alpha: 0.2),
-                      width: 1,
-                    )
-                  : null,
+              ? Border.all(color: rankAccent.withValues(alpha: 0.2), width: 1)
+              : null,
         ),
         child: Row(
           children: [
@@ -831,15 +829,11 @@ class _LeaderboardRow extends StatelessWidget {
                   : null,
               child: entry.avatarUrl == null
                   ? Text(
-                      entry.name.isNotEmpty
-                          ? entry.name[0].toUpperCase()
-                          : '?',
+                      entry.name.isNotEmpty ? entry.name[0].toUpperCase() : '?',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
-                        color: isDark
-                            ? AppColors.darkText
-                            : AppColors.primary,
+                        color: isDark ? AppColors.darkText : AppColors.primary,
                       ),
                     )
                   : null,
@@ -867,8 +861,7 @@ class _LeaderboardRow extends StatelessWidget {
             AnimatedBuilder(
               animation: animationController,
               builder: (context, _) {
-                final val =
-                    (entry.score * animationController.value).round();
+                final val = (entry.score * animationController.value).round();
                 return Text(
                   '$val',
                   style: TextStyle(
@@ -876,9 +869,7 @@ class _LeaderboardRow extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                     color: isTop3
                         ? rankAccent
-                        : (isDark
-                            ? AppColors.darkText
-                            : AppColors.lightText),
+                        : (isDark ? AppColors.darkText : AppColors.lightText),
                     letterSpacing: -0.3,
                   ),
                 );

@@ -69,13 +69,14 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
     setState(() => _isStarting = true);
     HapticFeedback.mediumImpact();
 
-    final selectedExercises =
-        _allExercises.where((e) => _selectedIds.contains(e.id)).toList();
+    final selectedExercises = _allExercises
+        .where((e) => _selectedIds.contains(e.id))
+        .toList();
 
     final name = _nameController.text.trim().isEmpty
         ? (Localizations.localeOf(context).languageCode == 'ro'
-            ? 'Antrenament personalizat'
-            : 'Custom Workout')
+              ? 'Antrenament personalizat'
+              : 'Custom Workout')
         : _nameController.text.trim();
 
     final customCategory = WorkoutCategory(
@@ -89,9 +90,7 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
     );
 
     try {
-      await ref
-          .read(workoutProvider.notifier)
-          .startWorkout(customCategory);
+      await ref.read(workoutProvider.notifier).startWorkout(customCategory);
       if (mounted) {
         Navigator.of(context).pushReplacement(
           PageRouteBuilder(
@@ -119,16 +118,36 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
     final l10n = AppLocalizations.of(context);
     final isRo = Localizations.localeOf(context).languageCode == 'ro';
     final exercises = _filteredExercises;
-    final filterIds = ['chest', 'back', 'legs', 'shoulders', 'arms', 'fullBody', 'cardio'];
+    final filterIds = [
+      'chest',
+      'back',
+      'legs',
+      'shoulders',
+      'arms',
+      'fullBody',
+      'cardio',
+    ];
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark ? const Color(0xFF0D0F13) : AppColors.lightBackground;
+    final bgColor = isDark
+        ? const Color(0xFF0D0F13)
+        : AppColors.lightBackground;
     final cardColor = isDark ? const Color(0xFF111318) : AppColors.lightCard;
-    final surfaceColor = isDark ? const Color(0xFF1E2128) : AppColors.lightSurface;
-    final borderColor = isDark ? const Color(0xFF1E2128) : AppColors.lightDivider;
+    final surfaceColor = isDark
+        ? const Color(0xFF1E2128)
+        : AppColors.lightSurface;
+    final borderColor = isDark
+        ? const Color(0xFF1E2128)
+        : AppColors.lightDivider;
     final primaryText = isDark ? Colors.white : AppColors.lightText;
-    final secondaryText = isDark ? const Color(0xFFCCCCCC) : AppColors.lightTextSecondary;
-    final tertiaryText = isDark ? const Color(0xFF888888) : AppColors.lightTextTertiary;
-    final hintText = isDark ? const Color(0xFF555555) : AppColors.lightTextDisabled;
+    final secondaryText = isDark
+        ? const Color(0xFFCCCCCC)
+        : AppColors.lightTextSecondary;
+    final tertiaryText = isDark
+        ? const Color(0xFF888888)
+        : AppColors.lightTextTertiary;
+    final hintText = isDark
+        ? const Color(0xFF555555)
+        : AppColors.lightTextDisabled;
     final subBorder = isDark ? const Color(0xFF1A1D24) : AppColors.lightDivider;
 
     return Scaffold(
@@ -189,11 +208,20 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                         controller: _nameController,
                         style: TextStyle(color: primaryText, fontSize: 15),
                         decoration: InputDecoration(
-                          hintText: isRo ? 'Nume antrenament (opțional)' : 'Workout name (optional)',
+                          hintText: isRo
+                              ? 'Nume antrenament (opțional)'
+                              : 'Workout name (optional)',
                           hintStyle: TextStyle(color: hintText, fontSize: 15),
                           border: InputBorder.none,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                          prefixIcon: const Icon(Icons.edit_rounded, color: Color(0xFF464B65), size: 20),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 14,
+                          ),
+                          prefixIcon: const Icon(
+                            Icons.edit_rounded,
+                            color: Color(0xFF464B65),
+                            size: 20,
+                          ),
                         ),
                       ),
                     ),
@@ -215,13 +243,18 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                           isDark: isDark,
                           onTap: () => setState(() => _activeFilter = null),
                         ),
-                        ...filterIds.map((id) => _FilterChip(
-                              label: _localizedFilter(id, l10n),
-                              isActive: _activeFilter == id,
-                              isDark: isDark,
-                              onTap: () => setState(() =>
-                                  _activeFilter = _activeFilter == id ? null : id),
-                            )),
+                        ...filterIds.map(
+                          (id) => _FilterChip(
+                            label: _localizedFilter(id, l10n),
+                            isActive: _activeFilter == id,
+                            isDark: isDark,
+                            onTap: () => setState(
+                              () => _activeFilter = _activeFilter == id
+                                  ? null
+                                  : id,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -248,112 +281,124 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
 
                 // Exercise list
                 SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                      final exercise = exercises[index];
-                      final isSelected = _selectedIds.contains(exercise.id);
-                      final name = isRo ? exercise.name : exercise.nameEn;
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    final exercise = exercises[index];
+                    final isSelected = _selectedIds.contains(exercise.id);
+                    final name = isRo ? exercise.name : exercise.nameEn;
 
-                      return GestureDetector(
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          setState(() {
-                            if (isSelected) {
-                              _selectedIds.remove(exercise.id);
-                            } else {
-                              _selectedIds.add(exercise.id);
-                            }
-                          });
-                        },
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                          decoration: BoxDecoration(
+                    return GestureDetector(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        setState(() {
+                          if (isSelected) {
+                            _selectedIds.remove(exercise.id);
+                          } else {
+                            _selectedIds.add(exercise.id);
+                          }
+                        });
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 3,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? const Color(0xFF464B65).withValues(alpha: 0.1)
+                              : cardColor,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
                             color: isSelected
-                                ? const Color(0xFF464B65).withValues(alpha: 0.1)
-                                : cardColor,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: isSelected
-                                  ? const Color(0xFF464B65).withValues(alpha: 0.4)
-                                  : subBorder,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              // Check
-                              AnimatedContainer(
-                                duration: const Duration(milliseconds: 200),
-                                width: 24,
-                                height: 24,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: isSelected
-                                      ? const Color(0xFF464B65)
-                                      : Colors.transparent,
-                                  border: Border.all(
-                                    color: isSelected
-                                        ? const Color(0xFF464B65)
-                                        : (isDark
-                                            ? const Color(0xFF333333)
-                                            : AppColors.lightDivider),
-                                    width: 2,
-                                  ),
-                                ),
-                                child: isSelected
-                                    ? const Icon(Icons.check_rounded, color: Colors.white, size: 14)
-                                    : null,
-                              ),
-                              const SizedBox(width: 12),
-                              // Info
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      name,
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w500,
-                                        color: isSelected
-                                            ? (isDark ? Colors.white : primaryText)
-                                            : secondaryText,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      '${exercise.defaultSets} sets · ${exercise.defaultRepsMin}-${exercise.defaultRepsMax} rep${exercise.suggestedWeightKg != null ? ' · ${exercise.suggestedWeightKg}kg' : ''}',
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        color: tertiaryText,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              // Equipment tag
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: subBorder,
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Text(
-                                  exercise.equipment,
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    color: tertiaryText,
-                                  ),
-                                ),
-                              ),
-                            ],
+                                ? const Color(0xFF464B65).withValues(alpha: 0.4)
+                                : subBorder,
                           ),
                         ),
-                      );
-                    },
-                    childCount: exercises.length,
-                  ),
+                        child: Row(
+                          children: [
+                            // Check
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              width: 24,
+                              height: 24,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: isSelected
+                                    ? const Color(0xFF464B65)
+                                    : Colors.transparent,
+                                border: Border.all(
+                                  color: isSelected
+                                      ? const Color(0xFF464B65)
+                                      : (isDark
+                                            ? const Color(0xFF333333)
+                                            : AppColors.lightDivider),
+                                  width: 2,
+                                ),
+                              ),
+                              child: isSelected
+                                  ? const Icon(
+                                      Icons.check_rounded,
+                                      color: Colors.white,
+                                      size: 14,
+                                    )
+                                  : null,
+                            ),
+                            const SizedBox(width: 12),
+                            // Info
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    name,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      color: isSelected
+                                          ? (isDark
+                                                ? Colors.white
+                                                : primaryText)
+                                          : secondaryText,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    '${exercise.defaultSets} sets · ${exercise.defaultRepsMin}-${exercise.defaultRepsMax} rep${exercise.suggestedWeightKg != null ? ' · ${exercise.suggestedWeightKg}kg' : ''}',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: tertiaryText,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            // Equipment tag
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: subBorder,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                exercise.equipment,
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  color: tertiaryText,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }, childCount: exercises.length),
                 ),
 
                 const SliverToBoxAdapter(child: SizedBox(height: 100)),
@@ -371,9 +416,7 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
             ),
             decoration: BoxDecoration(
               color: bgColor,
-              border: Border(
-                top: BorderSide(color: subBorder),
-              ),
+              border: Border(top: BorderSide(color: subBorder)),
             ),
             child: GestureDetector(
               onTap: _selectedIds.isEmpty ? null : _startCustomWorkout,
@@ -413,10 +456,12 @@ class _CustomWorkoutScreenState extends ConsumerState<CustomWorkoutScreen> {
                           const SizedBox(width: 6),
                           Text(
                             _selectedIds.isEmpty
-                                ? (isRo ? 'Selectează exerciții' : 'Select exercises')
+                                ? (isRo
+                                      ? 'Selectează exerciții'
+                                      : 'Select exercises')
                                 : (isRo
-                                    ? 'Începe (${_selectedIds.length} exerciții)'
-                                    : 'Start (${_selectedIds.length} exercises)'),
+                                      ? 'Începe (${_selectedIds.length} exerciții)'
+                                      : 'Start (${_selectedIds.length} exercises)'),
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -476,8 +521,8 @@ class _FilterChip extends StatelessWidget {
             color: isActive
                 ? Colors.white
                 : (isDark
-                    ? const Color(0xFF888888)
-                    : AppColors.lightTextSecondary),
+                      ? const Color(0xFF888888)
+                      : AppColors.lightTextSecondary),
           ),
         ),
       ),

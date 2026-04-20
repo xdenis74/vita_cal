@@ -28,14 +28,14 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
   int _tabIndex = 0; // 0 = My Recipes, 1 = Community
 
   List<String> get _categories => [
-        AppLocalizations.of(context).recipesCategoryAll,
-        AppLocalizations.of(context).recipesCategoryBreakfast,
-        AppLocalizations.of(context).recipesCategoryLunch,
-        AppLocalizations.of(context).recipesCategoryDinner,
-        AppLocalizations.of(context).recipesCategorySnack,
-        AppLocalizations.of(context).recipesCategoryQuick,
-        AppLocalizations.of(context).recipesCategoryVegetarian,
-      ];
+    AppLocalizations.of(context).recipesCategoryAll,
+    AppLocalizations.of(context).recipesCategoryBreakfast,
+    AppLocalizations.of(context).recipesCategoryLunch,
+    AppLocalizations.of(context).recipesCategoryDinner,
+    AppLocalizations.of(context).recipesCategorySnack,
+    AppLocalizations.of(context).recipesCategoryQuick,
+    AppLocalizations.of(context).recipesCategoryVegetarian,
+  ];
 
   @override
   void dispose() {
@@ -67,26 +67,29 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             // ── Title (Claude Design: mono kicker + serif h1) ──
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              child: Builder(builder: (context) {
-                final p = PastelPalette.of(context);
-                final isRo = Localizations.localeOf(context).languageCode == 'ro';
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MonoKicker(isRo ? 'Bucătărie' : 'Kitchen', color: p.ink3),
-                    const SizedBox(height: 4),
-                    Text(
-                      AppLocalizations.of(context).recipesTitle,
-                      style: GoogleFonts.instrumentSerif(
-                        fontSize: 34,
-                        color: p.ink1,
-                        height: 1.0,
-                        letterSpacing: -0.6,
+              child: Builder(
+                builder: (context) {
+                  final p = PastelPalette.of(context);
+                  final isRo =
+                      Localizations.localeOf(context).languageCode == 'ro';
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      MonoKicker(isRo ? 'Bucătărie' : 'Kitchen', color: p.ink3),
+                      const SizedBox(height: 4),
+                      Text(
+                        AppLocalizations.of(context).recipesTitle,
+                        style: GoogleFonts.instrumentSerif(
+                          fontSize: 34,
+                          color: p.ink1,
+                          height: 1.0,
+                          letterSpacing: -0.6,
+                        ),
                       ),
-                    ),
-                  ],
-                );
-              }),
+                    ],
+                  );
+                },
+              ),
             ),
 
             const SizedBox(height: 12),
@@ -105,7 +108,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                   children: {
                     0: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       child: Text(
                         AppLocalizations.of(context).socialMyRecipes,
                         style: TextStyle(
@@ -117,7 +122,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                     ),
                     1: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       child: Text(
                         AppLocalizations.of(context).socialCommunity,
                         style: TextStyle(
@@ -143,7 +150,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: CupertinoSearchTextField(
                 controller: _searchController,
-                placeholder: AppLocalizations.of(context).recipesSearchPlaceholder,
+                placeholder: AppLocalizations.of(
+                  context,
+                ).recipesSearchPlaceholder,
                 onChanged: (_) => setState(() {}),
                 style: TextStyle(
                   color: isDark ? AppColors.darkText : AppColors.lightText,
@@ -177,16 +186,17 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                         color: selected
                             ? AppColors.accent
                             : (isDark
-                                ? AppColors.darkSurface
-                                : AppColors.lightSurface),
+                                  ? AppColors.darkSurface
+                                  : AppColors.lightSurface),
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: Text(
                         cat,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight:
-                              selected ? FontWeight.w600 : FontWeight.w500,
+                          fontWeight: selected
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                           letterSpacing: -0.2,
                           color: selected ? Colors.white : null,
                         ),
@@ -223,16 +233,16 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
               child: const Icon(CupertinoIcons.search, size: 24),
             )
           : FloatingActionButton(
-        heroTag: 'add_recipe_fab',
-        onPressed: () {
-          Haptics.light();
-          context.push('/recipes/add');
-        },
-        backgroundColor: AppColors.accent,
-        foregroundColor: Colors.white,
-        elevation: 4,
-        child: const Icon(CupertinoIcons.add, size: 24),
-      ),
+              heroTag: 'add_recipe_fab',
+              onPressed: () {
+                Haptics.light();
+                context.push('/recipes/add');
+              },
+              backgroundColor: AppColors.accent,
+              foregroundColor: Colors.white,
+              elevation: 4,
+              child: const Icon(CupertinoIcons.add, size: 24),
+            ),
     );
   }
 
@@ -331,14 +341,11 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
           sliver: SliverList(
-            delegate: SliverChildBuilderDelegate(
-              (context, index) {
-                if (index.isOdd) return const SizedBox(height: 16);
-                final itemIndex = index ~/ 2;
-                return _RecipeCard(recipe: recipes[itemIndex]);
-              },
-              childCount: recipes.length * 2 - 1,
-            ),
+            delegate: SliverChildBuilderDelegate((context, index) {
+              if (index.isOdd) return const SizedBox(height: 16);
+              final itemIndex = index ~/ 2;
+              return _RecipeCard(recipe: recipes[itemIndex]);
+            }, childCount: recipes.length * 2 - 1),
           ),
         ),
       ],
@@ -464,14 +471,21 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                 ),
                 const SizedBox(height: 16),
                 CupertinoButton(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 10,
+                  ),
                   color: AppColors.accent,
                   borderRadius: BorderRadius.circular(12),
                   onPressed: () {
                     Haptics.light();
                     ref.invalidate(communityRecipesProvider);
                   },
-                  child: const Icon(CupertinoIcons.refresh, size: 18, color: Colors.white),
+                  child: const Icon(
+                    CupertinoIcons.refresh,
+                    size: 18,
+                    color: Colors.white,
+                  ),
                 ),
               ],
             ),
@@ -528,7 +542,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         letterSpacing: -0.4,
-                        color: isDark ? AppColors.darkText : AppColors.lightText,
+                        color: isDark
+                            ? AppColors.darkText
+                            : AppColors.lightText,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -552,7 +568,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                           context.push('/recipes/add');
                         },
                         icon: const Icon(CupertinoIcons.share, size: 18),
-                        label: Text(AppLocalizations.of(context).addRecipeTitle),
+                        label: Text(
+                          AppLocalizations.of(context).addRecipeTitle,
+                        ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.accent,
                           foregroundColor: Colors.white,
@@ -589,18 +607,15 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
               sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    if (index.isOdd) return const SizedBox(height: 16);
-                    final itemIndex = index ~/ 2;
-                    final recipe = recipes[itemIndex];
-                    return _AnimatedCommunityCard(
-                      index: itemIndex,
-                      child: _CommunityRecipeCard(recipe: recipe, isDark: isDark),
-                    );
-                  },
-                  childCount: recipes.length * 2 - 1,
-                ),
+                delegate: SliverChildBuilderDelegate((context, index) {
+                  if (index.isOdd) return const SizedBox(height: 16);
+                  final itemIndex = index ~/ 2;
+                  final recipe = recipes[itemIndex];
+                  return _AnimatedCommunityCard(
+                    index: itemIndex,
+                    child: _CommunityRecipeCard(recipe: recipe, isDark: isDark),
+                  );
+                }, childCount: recipes.length * 2 - 1),
               ),
             ),
           ],
@@ -634,17 +649,11 @@ class _AnimatedCommunityCardState extends State<_AnimatedCommunityCard>
       vsync: this,
       duration: const Duration(milliseconds: 500),
     );
-    _opacity = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    );
+    _opacity = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
     _slide = Tween<Offset>(
       begin: const Offset(0, 0.08),
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     Future.delayed(Duration(milliseconds: 80 * widget.index), () {
       if (mounted) _controller.forward();
@@ -661,10 +670,7 @@ class _AnimatedCommunityCardState extends State<_AnimatedCommunityCard>
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _opacity,
-      child: SlideTransition(
-        position: _slide,
-        child: widget.child,
-      ),
+      child: SlideTransition(position: _slide, child: widget.child),
     );
   }
 }
@@ -705,7 +711,9 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
     try {
       final userId = ref.read(currentUserIdProvider);
       if (userId == null) return;
-      await ref.read(recipeRepositoryProvider).toggleLike(userId, widget.recipe.id);
+      await ref
+          .read(recipeRepositoryProvider)
+          .toggleLike(userId, widget.recipe.id);
     } catch (_) {
       // Revert on error
       if (mounted) {
@@ -752,11 +760,7 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   stops: [0.2, 0.6, 1.0],
-                  colors: [
-                    Colors.transparent,
-                    Colors.black26,
-                    Colors.black87,
-                  ],
+                  colors: [Colors.transparent, Colors.black26, Colors.black87],
                 ),
               ),
             ),
@@ -828,11 +832,16 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
                   const SizedBox(height: 8),
                   // Author pill
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.2),
+                      ),
                     ),
                     child: Text(
                       '${AppLocalizations.of(context).recipeByAuthor} ${recipe.authorName}',
@@ -851,7 +860,8 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
                       if (recipe.avgRating > 0) ...[
                         _InfoChip(
                           icon: Icons.star_rounded,
-                          text: '${recipe.avgRating.toStringAsFixed(1)} (${recipe.ratingsCount})',
+                          text:
+                              '${recipe.avgRating.toStringAsFixed(1)} (${recipe.ratingsCount})',
                           iconColor: const Color(0xFFF0A83C),
                         ),
                         const SizedBox(width: 8),
@@ -986,7 +996,10 @@ class _RecipeCard extends StatelessWidget {
               left: 14,
               top: 14,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: tone.base.withValues(alpha: 0.95),
                   borderRadius: BorderRadius.circular(999),
@@ -1029,8 +1042,11 @@ class _RecipeCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            const Icon(CupertinoIcons.timer,
-                                size: 14, color: Colors.white70),
+                            const Icon(
+                              CupertinoIcons.timer,
+                              size: 14,
+                              color: Colors.white70,
+                            ),
                             const SizedBox(width: 4),
                             Text(
                               '${recipe.prepTimeMinutes} min',
@@ -1049,8 +1065,11 @@ class _RecipeCard extends StatelessWidget {
                                 shape: BoxShape.circle,
                               ),
                             ),
-                            const Icon(CupertinoIcons.flame,
-                                size: 14, color: Colors.white70),
+                            const Icon(
+                              CupertinoIcons.flame,
+                              size: 14,
+                              color: Colors.white70,
+                            ),
                             const SizedBox(width: 4),
                             Text(
                               '${recipe.caloriesPerServing} kcal',
@@ -1062,7 +1081,9 @@ class _RecipeCard extends StatelessWidget {
                             ),
                             if (extra != null) ...[
                               Container(
-                                margin: const EdgeInsets.symmetric(horizontal: 8),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
                                 width: 3,
                                 height: 3,
                                 decoration: const BoxDecoration(
@@ -1153,7 +1174,9 @@ class _RecipePhoto extends StatelessWidget {
       fadeInDuration: const Duration(milliseconds: 200),
       placeholder: (context, url) => Shimmer.fromColors(
         baseColor: isDark ? const Color(0xFF1E2028) : const Color(0xFFE8E9F2),
-        highlightColor: isDark ? const Color(0xFF2A2D3A) : const Color(0xFFF5F5F8),
+        highlightColor: isDark
+            ? const Color(0xFF2A2D3A)
+            : const Color(0xFFF5F5F8),
         child: Container(color: AppColors.accentSurface),
       ),
       errorWidget: (_, _, _) => Container(

@@ -2,22 +2,9 @@ import 'package:flutter/material.dart';
 
 enum Sex { masculin, feminin }
 
-enum Goal {
-  slabesc,
-  mentin,
-  masa,
-  remodelare,
-  longevitate,
-  performanta,
-}
+enum Goal { slabesc, mentin, masa, remodelare, longevitate, performanta }
 
-enum ActivityLevel {
-  sedentar,
-  usorActiv,
-  moderatActiv,
-  foarteActiv,
-  atlet,
-}
+enum ActivityLevel { sedentar, usorActiv, moderatActiv, foarteActiv, atlet }
 
 class MacroTargets {
   final double protein;
@@ -223,5 +210,4 @@ class CalorieCalculator {
     if (bmi < 30.0) return Icons.warning_amber;
     return Icons.warning;
   }
-
 }

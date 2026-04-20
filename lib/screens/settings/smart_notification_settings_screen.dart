@@ -49,10 +49,7 @@ class _SmartNotificationSettingsScreenState
         hour: prefs.getInt(_kQuietStart) ?? 22,
         minute: 0,
       );
-      _quietEnd = TimeOfDay(
-        hour: prefs.getInt(_kQuietEnd) ?? 8,
-        minute: 0,
-      );
+      _quietEnd = TimeOfDay(hour: prefs.getInt(_kQuietEnd) ?? 8, minute: 0);
       _loaded = true;
     });
   }
@@ -117,31 +114,25 @@ class _SmartNotificationSettingsScreenState
                     _ToggleTile(
                       icon: CupertinoIcons.bell_fill,
                       label: 'Mese',
-                      subtitle:
-                          'Remindere pentru micul dejun, pranz si cina',
+                      subtitle: 'Remindere pentru micul dejun, pranz si cina',
                       value: _mealNotifs,
-                      onChanged: (v) =>
-                          _updateBool(() => _mealNotifs = v),
+                      onChanged: (v) => _updateBool(() => _mealNotifs = v),
                     ),
                     _Divider(isDark: isDark),
                     _ToggleTile(
                       icon: CupertinoIcons.flame_fill,
                       label: 'Streak',
-                      subtitle:
-                          'Alerte cand streak-ul tau e in pericol',
+                      subtitle: 'Alerte cand streak-ul tau e in pericol',
                       value: _streakNotifs,
-                      onChanged: (v) =>
-                          _updateBool(() => _streakNotifs = v),
+                      onChanged: (v) => _updateBool(() => _streakNotifs = v),
                     ),
                     _Divider(isDark: isDark),
                     _ToggleTile(
                       icon: CupertinoIcons.chart_bar_fill,
                       label: 'Rapoarte',
-                      subtitle:
-                          'Sumar saptamanal cu progresul tau',
+                      subtitle: 'Sumar saptamanal cu progresul tau',
                       value: _reportNotifs,
-                      onChanged: (v) =>
-                          _updateBool(() => _reportNotifs = v),
+                      onChanged: (v) => _updateBool(() => _reportNotifs = v),
                     ),
                     _Divider(isDark: isDark),
                     _ToggleTile(
@@ -248,9 +239,7 @@ class _SmartNotificationSettingsScreenState
       SnackBar(
         content: const Text('Notificare trimisa!'),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -325,10 +314,9 @@ class _ToggleTile extends StatelessWidget {
                   subtitle,
                   style: TextStyle(
                     fontSize: 12,
-                    color:
-                        Theme.of(context).brightness == Brightness.dark
-                            ? AppColors.darkTextSecondary
-                            : AppColors.lightTextSecondary,
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? AppColors.darkTextSecondary
+                        : AppColors.lightTextSecondary,
                   ),
                 ),
               ],
@@ -366,15 +354,10 @@ class _TimeTile extends StatelessWidget {
     return InkWell(
       onTap: () => _showTimePicker(context),
       child: Padding(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           children: [
-            Icon(
-              CupertinoIcons.moon_fill,
-              size: 22,
-              color: AppColors.accent,
-            ),
+            Icon(CupertinoIcons.moon_fill, size: 22, color: AppColors.accent),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -401,8 +384,7 @@ class _TimeTile extends StatelessWidget {
   }
 
   void _showTimePicker(BuildContext context) {
-    var selected =
-        Duration(hours: time.hour, minutes: time.minute);
+    var selected = Duration(hours: time.hour, minutes: time.minute);
     showCupertinoModalPopup(
       context: context,
       builder: (ctx) => Container(

@@ -209,20 +209,20 @@ class AppColors {
   // GRADIENT HELPERS
   // ═══════════════════════════════════════════════════════════════
   static LinearGradient get accentGradient => const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [primary, primary500],
-      );
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [primary, primary500],
+  );
 
   static LinearGradient get coralGradient => const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [coral, coral300],
-      );
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [coral, coral300],
+  );
 
   static LinearGradient get ringGradient => const LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [primary, primary500],
-      );
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [primary, primary500],
+  );
 }

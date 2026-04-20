@@ -78,9 +78,7 @@ final gymRepositoryProvider = Provider<GymRepository>(
   (ref) => GymRepository(ref.watch(supabaseProvider)),
 );
 
-final healthServiceProvider = Provider<HealthService>(
-  (ref) => HealthService(),
-);
+final healthServiceProvider = Provider<HealthService>((ref) => HealthService());
 
 final dailySnapshotServiceProvider = Provider<DailySnapshotService>(
   (ref) => DailySnapshotService(
@@ -104,8 +102,9 @@ final currentUserIdProvider = Provider<String?>(
 );
 
 // ── Profile ──
-final profileProvider =
-    AsyncNotifierProvider<ProfileNotifier, Profile?>(ProfileNotifier.new);
+final profileProvider = AsyncNotifierProvider<ProfileNotifier, Profile?>(
+  ProfileNotifier.new,
+);
 
 class ProfileNotifier extends AsyncNotifier<Profile?> {
   @override
@@ -138,7 +137,8 @@ class ProfileNotifier extends AsyncNotifier<Profile?> {
 // ── Today's Meals ──
 final todayMealsProvider =
     AsyncNotifierProvider<TodayMealsNotifier, List<Meal>>(
-        TodayMealsNotifier.new);
+      TodayMealsNotifier.new,
+    );
 
 class TodayMealsNotifier extends AsyncNotifier<List<Meal>> {
   @override
@@ -164,8 +164,9 @@ class TodayMealsNotifier extends AsyncNotifier<List<Meal>> {
   void _checkAchievements() {
     Future.microtask(() async {
       try {
-        final unlocked =
-            await ref.read(unlockedAchievementsProvider.notifier).checkAndUnlock();
+        final unlocked = await ref
+            .read(unlockedAchievementsProvider.notifier)
+            .checkAndUnlock();
         if (unlocked.isNotEmpty) {
           ref.read(achievementPopupProvider.notifier).state = unlocked.first;
         }
@@ -206,8 +207,9 @@ final todayFatProvider = Provider<double>((ref) {
 });
 
 // ── Recipes ──
-final recipesProvider =
-    AsyncNotifierProvider<RecipesNotifier, List<Recipe>>(RecipesNotifier.new);
+final recipesProvider = AsyncNotifierProvider<RecipesNotifier, List<Recipe>>(
+  RecipesNotifier.new,
+);
 
 class RecipesNotifier extends AsyncNotifier<List<Recipe>> {
   @override
@@ -217,23 +219,24 @@ class RecipesNotifier extends AsyncNotifier<List<Recipe>> {
 
   Future<void> search({String? category, String? query}) async {
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() =>
-        ref.read(recipeRepositoryProvider).getRecipes(
-              category: category,
-              search: query,
-            ));
+    state = await AsyncValue.guard(
+      () => ref
+          .read(recipeRepositoryProvider)
+          .getRecipes(category: category, search: query),
+    );
   }
 
   void refresh() => ref.invalidateSelf();
 }
 
 // ── Wellness completions ──
-final todayWellnessProvider =
-    FutureProvider<Set<String>>((ref) async {
+final todayWellnessProvider = FutureProvider<Set<String>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return {};
   try {
-    return await ref.read(wellnessRepositoryProvider).getTodayCompletions(userId);
+    return await ref
+        .read(wellnessRepositoryProvider)
+        .getTodayCompletions(userId);
   } catch (e) {
     if (kDebugMode) debugPrint('Wellness fetch error: $e');
     return {};
@@ -241,8 +244,7 @@ final todayWellnessProvider =
 });
 
 // ── Weight logs ──
-final weightLogsProvider =
-    FutureProvider<List<WeightLog>>((ref) async {
+final weightLogsProvider = FutureProvider<List<WeightLog>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
   try {
@@ -281,14 +283,15 @@ final activeDaysProvider = FutureProvider<int>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return 0;
   try {
-    final meals = await ref.read(mealRepositoryProvider).getMealsForDateRange(
-      userId,
-      DateTime.now().subtract(const Duration(days: 365)),
-      DateTime.now().add(const Duration(days: 1)),
-    );
+    final meals = await ref
+        .read(mealRepositoryProvider)
+        .getMealsForDateRange(
+          userId,
+          DateTime.now().subtract(const Duration(days: 365)),
+          DateTime.now().add(const Duration(days: 1)),
+        );
     final uniqueDays = meals
-        .map((m) =>
-            '${m.loggedAt.year}-${m.loggedAt.month}-${m.loggedAt.day}')
+        .map((m) => '${m.loggedAt.year}-${m.loggedAt.month}-${m.loggedAt.day}')
         .toSet();
     return uniqueDays.length;
   } catch (e) {
@@ -300,16 +303,20 @@ final activeDaysProvider = FutureProvider<int>((ref) async {
 // ── Social ──
 
 /// Check if current user follows a specific user.
-final isFollowingProvider =
-    FutureProvider.family<bool, String>((ref, targetId) async {
+final isFollowingProvider = FutureProvider.family<bool, String>((
+  ref,
+  targetId,
+) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return false;
   return ref.read(socialRepositoryProvider).isFollowing(userId, targetId);
 });
 
 /// Get a user's profile by ID.
-final userProfileProvider =
-    FutureProvider.family<Profile?, String>((ref, userId) async {
+final userProfileProvider = FutureProvider.family<Profile?, String>((
+  ref,
+  userId,
+) async {
   return ref.read(socialRepositoryProvider).getUserProfile(userId);
 });
 
@@ -317,54 +324,63 @@ final userProfileProvider =
 final communitySortProvider = StateProvider<String>((ref) => 'popular');
 
 /// Get community recipes (public, sorted by selected mode).
-final communityRecipesProvider =
-    FutureProvider<List<Recipe>>((ref) async {
+final communityRecipesProvider = FutureProvider<List<Recipe>>((ref) async {
   final sortBy = ref.watch(communitySortProvider);
-  final data =
-      await ref.read(socialRepositoryProvider).getCommunityRecipes(sortBy: sortBy);
+  final data = await ref
+      .read(socialRepositoryProvider)
+      .getCommunityRecipes(sortBy: sortBy);
   return data.map((json) => Recipe.fromJson(json)).toList();
 });
 
 /// Get ratings for a recipe.
 final recipeRatingsProvider =
-    FutureProvider.family<List<Map<String, dynamic>>, String>(
-        (ref, recipeId) async {
-  return ref.read(recipeRepositoryProvider).getRecipeRatings(recipeId);
-});
+    FutureProvider.family<List<Map<String, dynamic>>, String>((
+      ref,
+      recipeId,
+    ) async {
+      return ref.read(recipeRepositoryProvider).getRecipeRatings(recipeId);
+    });
 
 /// Get current user's rating for a recipe.
-final userRatingProvider =
-    FutureProvider.family<Map<String, dynamic>?, String>(
-        (ref, recipeId) async {
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) return null;
-  return ref.read(recipeRepositoryProvider).getUserRating(recipeId, userId);
-});
+final userRatingProvider = FutureProvider.family<Map<String, dynamic>?, String>(
+  (ref, recipeId) async {
+    final userId = ref.watch(currentUserIdProvider);
+    if (userId == null) return null;
+    return ref.read(recipeRepositoryProvider).getUserRating(recipeId, userId);
+  },
+);
 
 /// Get recipes by a specific user.
-final userRecipesProvider =
-    FutureProvider.family<List<Recipe>, String>((ref, userId) async {
-  final data =
-      await ref.read(socialRepositoryProvider).getUserRecipes(userId);
+final userRecipesProvider = FutureProvider.family<List<Recipe>, String>((
+  ref,
+  userId,
+) async {
+  final data = await ref.read(socialRepositoryProvider).getUserRecipes(userId);
   return data.map((json) => Recipe.fromJson(json)).toList();
 });
 
 /// Search users by name.
-final userSearchProvider =
-    FutureProvider.family<List<Profile>, String>((ref, query) async {
+final userSearchProvider = FutureProvider.family<List<Profile>, String>((
+  ref,
+  query,
+) async {
   if (query.trim().isEmpty) return [];
   return ref.read(socialRepositoryProvider).searchUsers(query);
 });
 
 /// Get followers list.
-final followersProvider =
-    FutureProvider.family<List<Profile>, String>((ref, userId) async {
+final followersProvider = FutureProvider.family<List<Profile>, String>((
+  ref,
+  userId,
+) async {
   return ref.read(socialRepositoryProvider).getFollowers(userId);
 });
 
 /// Get following list.
-final followingProvider =
-    FutureProvider.family<List<Profile>, String>((ref, userId) async {
+final followingProvider = FutureProvider.family<List<Profile>, String>((
+  ref,
+  userId,
+) async {
   return ref.read(socialRepositoryProvider).getFollowing(userId);
 });
 
@@ -378,15 +394,24 @@ final weeklyReportProvider = FutureProvider<ReportData>((ref) async {
     final profile = ref.read(profileProvider).valueOrNull;
 
     final now = DateTime.now();
-    final weekStart =
-        DateTime(now.year, now.month, now.day).subtract(const Duration(days: 6));
-    final weekEnd =
-        DateTime(now.year, now.month, now.day).add(const Duration(days: 1));
+    final weekStart = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).subtract(const Duration(days: 6));
+    final weekEnd = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).add(const Duration(days: 1));
     final prevStart = weekStart.subtract(const Duration(days: 7));
 
     final meals = await repo.getMealsForDateRange(userId, weekStart, weekEnd);
-    final prevMeals =
-        await repo.getMealsForDateRange(userId, prevStart, weekStart);
+    final prevMeals = await repo.getMealsForDateRange(
+      userId,
+      prevStart,
+      weekStart,
+    );
 
     return ReportData.compute(
       meals: meals,
@@ -411,15 +436,24 @@ final monthlyReportProvider = FutureProvider<ReportData>((ref) async {
     final profile = ref.read(profileProvider).valueOrNull;
 
     final now = DateTime.now();
-    final monthStart =
-        DateTime(now.year, now.month, now.day).subtract(const Duration(days: 29));
-    final monthEnd =
-        DateTime(now.year, now.month, now.day).add(const Duration(days: 1));
+    final monthStart = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).subtract(const Duration(days: 29));
+    final monthEnd = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).add(const Duration(days: 1));
     final prevStart = monthStart.subtract(const Duration(days: 30));
 
     final meals = await repo.getMealsForDateRange(userId, monthStart, monthEnd);
-    final prevMeals =
-        await repo.getMealsForDateRange(userId, prevStart, monthStart);
+    final prevMeals = await repo.getMealsForDateRange(
+      userId,
+      prevStart,
+      monthStart,
+    );
 
     return ReportData.compute(
       meals: meals,
@@ -438,8 +472,9 @@ final monthlyReportProvider = FutureProvider<ReportData>((ref) async {
 
 // ── Water ──
 
-final todayWaterProvider =
-    AsyncNotifierProvider<TodayWaterNotifier, int>(TodayWaterNotifier.new);
+final todayWaterProvider = AsyncNotifierProvider<TodayWaterNotifier, int>(
+  TodayWaterNotifier.new,
+);
 
 class TodayWaterNotifier extends AsyncNotifier<int> {
   @override
@@ -464,12 +499,14 @@ class TodayWaterNotifier extends AsyncNotifier<int> {
     final previous = state.valueOrNull ?? 0;
     state = AsyncValue.data(glasses);
     try {
-      await ref.read(waterRepositoryProvider).upsertWaterLog(
-        userId: userId,
-        glasses: glasses,
-        target: target,
-        date: DateTime.now(),
-      );
+      await ref
+          .read(waterRepositoryProvider)
+          .upsertWaterLog(
+            userId: userId,
+            glasses: glasses,
+            target: target,
+            date: DateTime.now(),
+          );
     } catch (e) {
       // Revert on failure
       state = AsyncValue.data(previous);
@@ -480,8 +517,9 @@ class TodayWaterNotifier extends AsyncNotifier<int> {
 
 // ── Manual Sleep ──
 
-final manualSleepProvider =
-    AsyncNotifierProvider<ManualSleepNotifier, double?>(ManualSleepNotifier.new);
+final manualSleepProvider = AsyncNotifierProvider<ManualSleepNotifier, double?>(
+  ManualSleepNotifier.new,
+);
 
 class ManualSleepNotifier extends AsyncNotifier<double?> {
   @override
@@ -506,7 +544,8 @@ final longevityScoreProvider = FutureProvider<LongevityResult>((ref) async {
   if (userId == null) return LongevityResult.empty;
   try {
     final service = ref.read(dailySnapshotServiceProvider);
-    return await service.captureAndScore(userId)
+    return await service
+        .captureAndScore(userId)
         .timeout(const Duration(seconds: 15));
   } catch (e) {
     if (kDebugMode) debugPrint('Longevity score error: $e');
@@ -523,8 +562,8 @@ final achievementRepositoryProvider = Provider<AchievementRepository>(
 /// Currently unlocked achievements for the logged-in user.
 final unlockedAchievementsProvider =
     AsyncNotifierProvider<UnlockedAchievementsNotifier, Set<String>>(
-  UnlockedAchievementsNotifier.new,
-);
+      UnlockedAchievementsNotifier.new,
+    );
 
 /// Provider that holds the key of achievement to show popup for.
 final achievementPopupProvider = StateProvider<String?>((ref) => null);
@@ -534,7 +573,9 @@ class UnlockedAchievementsNotifier extends AsyncNotifier<Set<String>> {
   Future<Set<String>> build() async {
     final userId = ref.watch(currentUserIdProvider);
     if (userId == null) return {};
-    return ref.read(achievementRepositoryProvider).getUnlockedAchievements(userId);
+    return ref
+        .read(achievementRepositoryProvider)
+        .getUnlockedAchievements(userId);
   }
 
   /// Check all achievement conditions and unlock any new ones.
@@ -595,8 +636,7 @@ final mealPatternServiceProvider = Provider<MealPatternService>(
   (ref) => MealPatternService(ref.watch(supabaseProvider)),
 );
 
-final mealPatternsProvider =
-    FutureProvider<List<MealPattern>>((ref) async {
+final mealPatternsProvider = FutureProvider<List<MealPattern>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
   try {
@@ -617,24 +657,29 @@ final mealSuggestionProvider = Provider<MealPattern?>((ref) {
 
 /// Get comments for a recipe.
 final recipeCommentsProvider =
-    FutureProvider.family<List<Map<String, dynamic>>, String>(
-        (ref, recipeId) async {
-  return ref.read(socialRepositoryProvider).getComments(recipeId);
-});
+    FutureProvider.family<List<Map<String, dynamic>>, String>((
+      ref,
+      recipeId,
+    ) async {
+      return ref.read(socialRepositoryProvider).getComments(recipeId);
+    });
 
 // ── Saved Recipes ──
 
 /// Check if a recipe is saved.
-final isRecipeSavedProvider =
-    FutureProvider.family<bool, String>((ref, recipeId) async {
+final isRecipeSavedProvider = FutureProvider.family<bool, String>((
+  ref,
+  recipeId,
+) async {
   return ref.read(socialRepositoryProvider).isRecipeSaved(recipeId);
 });
 
 // ── Activity Feed ──
 
 /// Get activity feed for current user.
-final activityFeedProvider =
-    FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final activityFeedProvider = FutureProvider<List<Map<String, dynamic>>>((
+  ref,
+) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
   return ref.read(socialRepositoryProvider).getActivityFeed();
@@ -661,10 +706,11 @@ final exerciseLibraryProvider = FutureProvider<List<GymExercise>>((ref) async {
 
 // Exercise library filtered by muscle group
 final exercisesByGroupProvider =
-    FutureProvider.family<List<GymExercise>, String?>(
-        (ref, muscleGroup) {
-  return ref.read(gymRepositoryProvider).getExercises(muscleGroup: muscleGroup);
-});
+    FutureProvider.family<List<GymExercise>, String?>((ref, muscleGroup) {
+      return ref
+          .read(gymRepositoryProvider)
+          .getExercises(muscleGroup: muscleGroup);
+    });
 
 // User's workout templates
 final workoutTemplatesProvider = FutureProvider<List<WorkoutTemplate>>((ref) {
@@ -676,15 +722,15 @@ final workoutTemplatesProvider = FutureProvider<List<WorkoutTemplate>>((ref) {
 // Active workout session
 final activeWorkoutProvider =
     AsyncNotifierProvider<ActiveWorkoutNotifier, ActiveWorkoutState>(
-  ActiveWorkoutNotifier.new,
-);
+      ActiveWorkoutNotifier.new,
+    );
 
 class ActiveWorkoutState {
   final GymSession? session;
   final Map<String, List<WorkoutSet>> setsByExercise; // exerciseId -> sets
   final Map<String, GymExercise> exerciseMap; // exerciseId -> exercise info
   final Map<String, List<WorkoutSet>>
-      previousSets; // exerciseId -> previous workout's sets
+  previousSets; // exerciseId -> previous workout's sets
   final List<String> exerciseOrder; // ordered exercise IDs
   final int elapsedSeconds;
   // Program tracking
@@ -819,44 +865,47 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
         exerciseOrder.add(te.exerciseId);
         final sets = <WorkoutSet>[];
         for (int i = 1; i <= te.targetSets; i++) {
-          final set = await repo.addSet(WorkoutSet(
-            id: '',
-            sessionId: session.id,
-            exerciseId: te.exerciseId,
-            setNumber: i,
-            setType: 'normal',
-            weight: te.targetWeight,
-            reps: int.tryParse(te.targetReps) ?? 0,
-            isCompleted: false,
-            isPr: false,
-          ));
+          final set = await repo.addSet(
+            WorkoutSet(
+              id: '',
+              sessionId: session.id,
+              exerciseId: te.exerciseId,
+              setNumber: i,
+              setType: 'normal',
+              weight: te.targetWeight,
+              reps: int.tryParse(te.targetReps) ?? 0,
+              isCompleted: false,
+              isPr: false,
+            ),
+          );
           sets.add(set);
         }
         setsByExercise[te.exerciseId] = sets;
 
         // Load previous sets for this exercise
-        final prev =
-            await repo.getPreviousSetsForExercise(userId, te.exerciseId);
+        final prev = await repo.getPreviousSetsForExercise(
+          userId,
+          te.exerciseId,
+        );
         if (prev.isNotEmpty) previousSets[te.exerciseId] = prev;
       }
 
-      state = AsyncData(ActiveWorkoutState(
-        session: session,
-        setsByExercise: setsByExercise,
-        exerciseMap: exerciseMap,
-        previousSets: previousSets,
-        exerciseOrder: exerciseOrder,
-      ));
+      state = AsyncData(
+        ActiveWorkoutState(
+          session: session,
+          setsByExercise: setsByExercise,
+          exerciseMap: exerciseMap,
+          previousSets: previousSets,
+          exerciseOrder: exerciseOrder,
+        ),
+      );
     } else {
       state = AsyncData(ActiveWorkoutState(session: session));
     }
   }
 
   /// Add an exercise to the current workout
-  Future<void> addExercise(
-    GymExercise exercise, {
-    int initialSets = 3,
-  }) async {
+  Future<void> addExercise(GymExercise exercise, {int initialSets = 3}) async {
     final current = state.value;
     if (current == null || current.session == null) return;
 
@@ -867,43 +916,46 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
     // Create initial empty sets for the exercise
     final sets = <WorkoutSet>[];
     for (int i = 1; i <= initialSets; i++) {
-      final set = await repo.addSet(WorkoutSet(
-        id: '',
-        sessionId: current.session!.id,
-        exerciseId: exercise.id,
-        setNumber: i,
-        setType: 'normal',
-        isCompleted: false,
-        isPr: false,
-      ));
+      final set = await repo.addSet(
+        WorkoutSet(
+          id: '',
+          sessionId: current.session!.id,
+          exerciseId: exercise.id,
+          setNumber: i,
+          setType: 'normal',
+          isCompleted: false,
+          isPr: false,
+        ),
+      );
       sets.add(set);
     }
 
     // Load previous sets for this exercise
-    final prev =
-        await repo.getPreviousSetsForExercise(userId, exercise.id);
+    final prev = await repo.getPreviousSetsForExercise(userId, exercise.id);
 
-    final newSetsByExercise =
-        Map<String, List<WorkoutSet>>.from(current.setsByExercise);
+    final newSetsByExercise = Map<String, List<WorkoutSet>>.from(
+      current.setsByExercise,
+    );
     newSetsByExercise[exercise.id] = sets;
 
-    final newExerciseMap =
-        Map<String, GymExercise>.from(current.exerciseMap);
+    final newExerciseMap = Map<String, GymExercise>.from(current.exerciseMap);
     newExerciseMap[exercise.id] = exercise;
 
-    final newPreviousSets =
-        Map<String, List<WorkoutSet>>.from(current.previousSets);
+    final newPreviousSets = Map<String, List<WorkoutSet>>.from(
+      current.previousSets,
+    );
     if (prev.isNotEmpty) newPreviousSets[exercise.id] = prev;
 
-    final newOrder = List<String>.from(current.exerciseOrder)
-      ..add(exercise.id);
+    final newOrder = List<String>.from(current.exerciseOrder)..add(exercise.id);
 
-    state = AsyncData(current.copyWith(
-      setsByExercise: newSetsByExercise,
-      exerciseMap: newExerciseMap,
-      previousSets: newPreviousSets,
-      exerciseOrder: newOrder,
-    ));
+    state = AsyncData(
+      current.copyWith(
+        setsByExercise: newSetsByExercise,
+        exerciseMap: newExerciseMap,
+        previousSets: newPreviousSets,
+        exerciseOrder: newOrder,
+      ),
+    );
   }
 
   /// Add a set to an exercise
@@ -915,23 +967,24 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
     final existingSets = current.setsByExercise[exerciseId] ?? [];
     final nextSetNumber = existingSets.isEmpty
         ? 1
-        : existingSets
-                .map((s) => s.setNumber)
-                .reduce((a, b) => a > b ? a : b) +
-            1;
+        : existingSets.map((s) => s.setNumber).reduce((a, b) => a > b ? a : b) +
+              1;
 
-    final set = await repo.addSet(WorkoutSet(
-      id: '',
-      sessionId: current.session!.id,
-      exerciseId: exerciseId,
-      setNumber: nextSetNumber,
-      setType: 'normal',
-      isCompleted: false,
-      isPr: false,
-    ));
+    final set = await repo.addSet(
+      WorkoutSet(
+        id: '',
+        sessionId: current.session!.id,
+        exerciseId: exerciseId,
+        setNumber: nextSetNumber,
+        setType: 'normal',
+        isCompleted: false,
+        isPr: false,
+      ),
+    );
 
-    final newSetsByExercise =
-        Map<String, List<WorkoutSet>>.from(current.setsByExercise);
+    final newSetsByExercise = Map<String, List<WorkoutSet>>.from(
+      current.setsByExercise,
+    );
     newSetsByExercise[exerciseId] = [...existingSets, set];
 
     state = AsyncData(current.copyWith(setsByExercise: newSetsByExercise));
@@ -973,12 +1026,12 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
 
     await repo.updateSet(updated);
 
-    final newSetsByExercise =
-        Map<String, List<WorkoutSet>>.from(current.setsByExercise);
-    newSetsByExercise[targetExerciseId] =
-        newSetsByExercise[targetExerciseId]!
-            .map((s) => s.id == setId ? updated : s)
-            .toList();
+    final newSetsByExercise = Map<String, List<WorkoutSet>>.from(
+      current.setsByExercise,
+    );
+    newSetsByExercise[targetExerciseId] = newSetsByExercise[targetExerciseId]!
+        .map((s) => s.id == setId ? updated : s)
+        .toList();
 
     state = AsyncData(current.copyWith(setsByExercise: newSetsByExercise));
   }
@@ -997,19 +1050,22 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
     final isPr = await repo.completeSet(setId, weight, reps);
 
     // Update set in local state
-    final newSetsByExercise =
-        Map<String, List<WorkoutSet>>.from(current.setsByExercise);
+    final newSetsByExercise = Map<String, List<WorkoutSet>>.from(
+      current.setsByExercise,
+    );
     final exerciseSets = newSetsByExercise[exerciseId];
     if (exerciseSets != null) {
       newSetsByExercise[exerciseId] = exerciseSets
-          .map((s) => s.id == setId
-              ? s.copyWith(
-                  isCompleted: true,
-                  weight: weight ?? s.weight,
-                  reps: reps ?? s.reps,
-                  isPr: isPr,
-                )
-              : s)
+          .map(
+            (s) => s.id == setId
+                ? s.copyWith(
+                    isCompleted: true,
+                    weight: weight ?? s.weight,
+                    reps: reps ?? s.reps,
+                    isPr: isPr,
+                  )
+                : s,
+          )
           .toList();
     }
 
@@ -1025,12 +1081,14 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
     final repo = ref.read(gymRepositoryProvider);
     await repo.deleteSet(setId);
 
-    final newSetsByExercise =
-        Map<String, List<WorkoutSet>>.from(current.setsByExercise);
+    final newSetsByExercise = Map<String, List<WorkoutSet>>.from(
+      current.setsByExercise,
+    );
     final exerciseSets = newSetsByExercise[exerciseId];
     if (exerciseSets != null) {
-      newSetsByExercise[exerciseId] =
-          exerciseSets.where((s) => s.id != setId).toList();
+      newSetsByExercise[exerciseId] = exerciseSets
+          .where((s) => s.id != setId)
+          .toList();
     }
 
     state = AsyncData(current.copyWith(setsByExercise: newSetsByExercise));
@@ -1049,24 +1107,25 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
       await repo.deleteSet(s.id);
     }
 
-    final newSetsByExercise =
-        Map<String, List<WorkoutSet>>.from(current.setsByExercise)
-          ..remove(exerciseId);
-    final newExerciseMap =
-        Map<String, GymExercise>.from(current.exerciseMap)
-          ..remove(exerciseId);
-    final newPreviousSets =
-        Map<String, List<WorkoutSet>>.from(current.previousSets)
-          ..remove(exerciseId);
+    final newSetsByExercise = Map<String, List<WorkoutSet>>.from(
+      current.setsByExercise,
+    )..remove(exerciseId);
+    final newExerciseMap = Map<String, GymExercise>.from(current.exerciseMap)
+      ..remove(exerciseId);
+    final newPreviousSets = Map<String, List<WorkoutSet>>.from(
+      current.previousSets,
+    )..remove(exerciseId);
     final newOrder = List<String>.from(current.exerciseOrder)
       ..remove(exerciseId);
 
-    state = AsyncData(current.copyWith(
-      setsByExercise: newSetsByExercise,
-      exerciseMap: newExerciseMap,
-      previousSets: newPreviousSets,
-      exerciseOrder: newOrder,
-    ));
+    state = AsyncData(
+      current.copyWith(
+        setsByExercise: newSetsByExercise,
+        exerciseMap: newExerciseMap,
+        previousSets: newPreviousSets,
+        exerciseOrder: newOrder,
+      ),
+    );
   }
 
   /// Start a workout from a program day
@@ -1094,37 +1153,40 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
       final sets = <WorkoutSet>[];
       final repsInt = int.tryParse(pe.targetReps.split('-').first) ?? 0;
       for (int i = 1; i <= pe.targetSets; i++) {
-        final set = await repo.addSet(WorkoutSet(
-          id: '',
-          sessionId: session.id,
-          exerciseId: pe.exerciseId,
-          setNumber: i,
-          setType: 'normal',
-          reps: repsInt,
-          isCompleted: false,
-          isPr: false,
-        ));
+        final set = await repo.addSet(
+          WorkoutSet(
+            id: '',
+            sessionId: session.id,
+            exerciseId: pe.exerciseId,
+            setNumber: i,
+            setType: 'normal',
+            reps: repsInt,
+            isCompleted: false,
+            isPr: false,
+          ),
+        );
         sets.add(set);
       }
       setsByExercise[pe.exerciseId] = sets;
 
-      final prev =
-          await repo.getPreviousSetsForExercise(userId, pe.exerciseId);
+      final prev = await repo.getPreviousSetsForExercise(userId, pe.exerciseId);
       if (prev.isNotEmpty) previousSets[pe.exerciseId] = prev;
     }
 
-    state = AsyncData(ActiveWorkoutState(
-      session: session,
-      setsByExercise: setsByExercise,
-      exerciseMap: exerciseMap,
-      previousSets: previousSets,
-      exerciseOrder: exerciseOrder,
-      programEnrollmentId: enrollment.id,
-      programDayId: programDay.id,
-      programPhaseNumber: enrollment.currentPhase,
-      programWeekNumber: enrollment.currentWeek,
-      programDayNumber: enrollment.currentDay,
-    ));
+    state = AsyncData(
+      ActiveWorkoutState(
+        session: session,
+        setsByExercise: setsByExercise,
+        exerciseMap: exerciseMap,
+        previousSets: previousSets,
+        exerciseOrder: exerciseOrder,
+        programEnrollmentId: enrollment.id,
+        programDayId: programDay.id,
+        programPhaseNumber: enrollment.currentPhase,
+        programWeekNumber: enrollment.currentWeek,
+        programDayNumber: enrollment.currentDay,
+      ),
+    );
   }
 
   /// Finish the workout
@@ -1158,8 +1220,10 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
               .read(programRepositoryProvider)
               .getProgramWithDetails(enrollment.programId);
 
-          final phaseIdx = (enrollment.currentPhase - 1)
-              .clamp(0, program.phases.length - 1);
+          final phaseIdx = (enrollment.currentPhase - 1).clamp(
+            0,
+            program.phases.length - 1,
+          );
           final phase = program.phases[phaseIdx];
           final totalDaysInPhase = phase.days.length;
 
@@ -1226,24 +1290,28 @@ final workoutHistoryProvider = FutureProvider<List<GymSession>>((ref) async {
 });
 
 // PRs for a specific exercise
-final exercisePRsProvider =
-    FutureProvider.family<List<PersonalRecord>, String>(
-        (ref, exerciseId) {
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) return [];
-  return ref.read(gymRepositoryProvider).getPRsForExercise(userId, exerciseId);
-});
+final exercisePRsProvider = FutureProvider.family<List<PersonalRecord>, String>(
+  (ref, exerciseId) {
+    final userId = ref.watch(currentUserIdProvider);
+    if (userId == null) return [];
+    return ref
+        .read(gymRepositoryProvider)
+        .getPRsForExercise(userId, exerciseId);
+  },
+);
 
 // Exercise history (for charts)
 final exerciseHistoryProvider =
-    FutureProvider.family<List<Map<String, dynamic>>, String>(
-        (ref, exerciseId) {
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) return [];
-  return ref
-      .read(gymRepositoryProvider)
-      .getExerciseHistory(userId, exerciseId);
-});
+    FutureProvider.family<List<Map<String, dynamic>>, String>((
+      ref,
+      exerciseId,
+    ) {
+      final userId = ref.watch(currentUserIdProvider);
+      if (userId == null) return [];
+      return ref
+          .read(gymRepositoryProvider)
+          .getExerciseHistory(userId, exerciseId);
+    });
 
 // Gym stats
 final gymStatsProvider = FutureProvider<GymStats>((ref) async {
@@ -1294,14 +1362,16 @@ final programRepositoryProvider = Provider<ProgramRepository>(
 );
 
 // All available programs (filtered by user's profile)
-final availableProgramsProvider = FutureProvider<List<WorkoutProgram>>((ref) async {
+final availableProgramsProvider = FutureProvider<List<WorkoutProgram>>((
+  ref,
+) async {
   final profile = ref.watch(profileProvider).valueOrNull;
   if (profile == null) {
     return ref.read(programRepositoryProvider).getAllPrograms();
   }
-  return ref.read(programRepositoryProvider).getPrograms(
-    gender: profile.sex.name,
-  );
+  return ref
+      .read(programRepositoryProvider)
+      .getPrograms(gender: profile.sex.name);
 });
 
 // Active enrollment for current user
@@ -1309,7 +1379,9 @@ final activeEnrollmentProvider = FutureProvider<UserEnrollment?>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return null;
   try {
-    return await ref.read(programRepositoryProvider).getActiveEnrollment(userId);
+    return await ref
+        .read(programRepositoryProvider)
+        .getActiveEnrollment(userId);
   } catch (e) {
     if (kDebugMode) debugPrint('Active enrollment fetch error: $e');
     return null;
@@ -1317,8 +1389,10 @@ final activeEnrollmentProvider = FutureProvider<UserEnrollment?>((ref) async {
 });
 
 // Program detail with all phases/days/exercises
-final programDetailProvider =
-    FutureProvider.family<WorkoutProgram, String>((ref, programId) {
+final programDetailProvider = FutureProvider.family<WorkoutProgram, String>((
+  ref,
+  programId,
+) {
   return ref.read(programRepositoryProvider).getProgramWithDetails(programId);
 });
 
@@ -1326,7 +1400,9 @@ final programDetailProvider =
 final programCompletedDaysProvider = FutureProvider<int>((ref) async {
   final enrollment = ref.watch(activeEnrollmentProvider).valueOrNull;
   if (enrollment == null) return 0;
-  return ref.read(programRepositoryProvider).getCompletedDaysCount(enrollment.id);
+  return ref
+      .read(programRepositoryProvider)
+      .getCompletedDaysCount(enrollment.id);
 });
 
 // ── Leaderboard ──
@@ -1337,49 +1413,53 @@ final leaderboardRepositoryProvider = Provider<LeaderboardRepository>(
 
 /// Leaderboard entries for a given metric and type.
 /// type: 'global', 'friends', or a group ID.
-final leaderboardProvider = FutureProvider.family<
-    List<LeaderboardEntry>,
-    ({String metric, String type})>((ref, params) async {
-  final userId = ref.watch(currentUserIdProvider);
-  if (userId == null) return [];
-  final repo = ref.read(leaderboardRepositoryProvider);
+final leaderboardProvider =
+    FutureProvider.family<
+      List<LeaderboardEntry>,
+      ({String metric, String type})
+    >((ref, params) async {
+      final userId = ref.watch(currentUserIdProvider);
+      if (userId == null) return [];
+      final repo = ref.read(leaderboardRepositoryProvider);
 
-  switch (params.type) {
-    case 'global':
-      return repo.getGlobalLeaderboard(params.metric);
-    case 'friends':
-      return repo.getFriendsLeaderboard(userId, params.metric);
-    default:
-      // Treat as group ID
-      return repo.getGroupLeaderboard(params.type, params.metric);
-  }
-});
+      switch (params.type) {
+        case 'global':
+          return repo.getGlobalLeaderboard(params.metric);
+        case 'friends':
+          return repo.getFriendsLeaderboard(userId, params.metric);
+        default:
+          // Treat as group ID
+          return repo.getGroupLeaderboard(params.type, params.metric);
+      }
+    });
 
 /// Current user's rank for a given metric.
-final userRankProvider =
-    FutureProvider.family<int, String>((ref, metric) async {
+final userRankProvider = FutureProvider.family<int, String>((
+  ref,
+  metric,
+) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return 0;
   return ref.read(leaderboardRepositoryProvider).getUserRank(userId, metric);
 });
 
 /// Groups the current user belongs to.
-final userGroupsProvider =
-    FutureProvider<List<CommunityGroup>>((ref) async {
+final userGroupsProvider = FutureProvider<List<CommunityGroup>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
   return ref.read(leaderboardRepositoryProvider).getUserGroups(userId);
 });
 
 /// Members of a specific group.
-final groupMembersProvider =
-    FutureProvider.family<List<GroupMember>, String>((ref, groupId) async {
+final groupMembersProvider = FutureProvider.family<List<GroupMember>, String>((
+  ref,
+  groupId,
+) async {
   return ref.read(leaderboardRepositoryProvider).getGroupMembers(groupId);
 });
 
 /// Active challenges for the current user (global + group-based).
-final activeChallengesProvider =
-    FutureProvider<List<Challenge>>((ref) async {
+final activeChallengesProvider = FutureProvider<List<Challenge>>((ref) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
   return ref.read(leaderboardRepositoryProvider).getActiveChallenges(userId);
@@ -1387,20 +1467,23 @@ final activeChallengesProvider =
 
 /// Challenge leaderboard (participants ranked by progress).
 final challengeLeaderboardProvider =
-    FutureProvider.family<List<ChallengeParticipant>, String>(
-        (ref, challengeId) async {
-  return ref
-      .read(leaderboardRepositoryProvider)
-      .getChallengeLeaderboard(challengeId);
-});
+    FutureProvider.family<List<ChallengeParticipant>, String>((
+      ref,
+      challengeId,
+    ) async {
+      return ref
+          .read(leaderboardRepositoryProvider)
+          .getChallengeLeaderboard(challengeId);
+    });
 
 // ── Messages ──
 final messageRepositoryProvider = Provider<MessageRepository>((ref) {
   return MessageRepository(ref.watch(supabaseProvider));
 });
 
-final conversationsProvider =
-    FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final conversationsProvider = FutureProvider<List<Map<String, dynamic>>>((
+  ref,
+) async {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return [];
   try {

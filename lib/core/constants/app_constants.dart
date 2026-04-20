@@ -3,7 +3,8 @@ class AppConstants {
 
   // Supabase — replace with your project values
   static const String supabaseUrl = 'https://bmahypujtnzwwnzdljbd.supabase.co';
-  static const String supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJtYWh5cHVqdG56d3duemRsamJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5ODUzMzAsImV4cCI6MjA4ODU2MTMzMH0.u2IDjylFqkFRVhfjhniqyeJZd0-3G7yW4mU-ZHOH5co';
+  static const String supabaseAnonKey =
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJtYWh5cHVqdG56d3duemRsamJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5ODUzMzAsImV4cCI6MjA4ODU2MTMzMH0.u2IDjylFqkFRVhfjhniqyeJZd0-3G7yW4mU-ZHOH5co';
 
   // Edge Function
   static const String analyzeFoodFunction = 'analyze-food';

@@ -157,8 +157,12 @@ class _LanguageSelectionScreenState
                                   color: isSelected
                                       ? AppColors.accent
                                       : (isDark
-                                          ? Colors.white.withValues(alpha: 0.1)
-                                          : Colors.black.withValues(alpha: 0.06)),
+                                            ? Colors.white.withValues(
+                                                alpha: 0.1,
+                                              )
+                                            : Colors.black.withValues(
+                                                alpha: 0.06,
+                                              )),
                                 ),
                                 child: Center(
                                   child: Text(
@@ -169,7 +173,9 @@ class _LanguageSelectionScreenState
                                       letterSpacing: 0.5,
                                       color: isSelected
                                           ? Colors.white
-                                          : (isDark ? Colors.white70 : Colors.black54),
+                                          : (isDark
+                                                ? Colors.white70
+                                                : Colors.black54),
                                     ),
                                   ),
                                 ),
@@ -245,10 +251,12 @@ class _LanguageSelectionScreenState
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.accent,
                         foregroundColor: Colors.white,
-                        disabledBackgroundColor:
-                            AppColors.accent.withValues(alpha: 0.3),
-                        disabledForegroundColor:
-                            Colors.white.withValues(alpha: 0.5),
+                        disabledBackgroundColor: AppColors.accent.withValues(
+                          alpha: 0.3,
+                        ),
+                        disabledForegroundColor: Colors.white.withValues(
+                          alpha: 0.5,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),

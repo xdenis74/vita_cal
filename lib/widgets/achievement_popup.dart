@@ -34,10 +34,7 @@ class _AchievementPopupState extends State<AchievementPopup>
       parent: _controller,
       curve: Curves.elasticOut,
     );
-    _fadeAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeIn,
-    );
+    _fadeAnimation = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
     _controller.forward();
     Haptics.success();
   }

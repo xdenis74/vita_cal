@@ -124,14 +124,14 @@ class LongevityCalculator {
       nutritionHealth = (avgHealthScore.clamp(0, 10) * 0.7).toDouble();
     }
     double nutritionMacro = mealsLogged > 0 ? min(4, mealsLogged * 1.33) : 0;
-    final scoreNutrition =
-        (nutritionCalorie + nutritionHealth + nutritionMacro).clamp(0.0, 18.0);
+    final scoreNutrition = (nutritionCalorie + nutritionHealth + nutritionMacro)
+        .clamp(0.0, 18.0);
 
     // ── HYDRATION (8 pts) ──
     double scoreHydration = 0;
     if (waterTarget > 0) {
-      scoreHydration =
-          (8 * (waterGlasses / waterTarget).clamp(0.0, 1.0)).toDouble();
+      scoreHydration = (8 * (waterGlasses / waterTarget).clamp(0.0, 1.0))
+          .toDouble();
     }
 
     // ── MOVEMENT (15 pts) ──
@@ -140,13 +140,13 @@ class LongevityCalculator {
       final stepScore = (9 * (steps / 8000).clamp(0.0, 1.0)).toDouble();
       final exerciseScore = exercisesTotal > 0
           ? (6 * (exercisesCompleted / exercisesTotal).clamp(0.0, 1.0))
-              .toDouble()
+                .toDouble()
           : 0.0;
       scoreMovement = (stepScore + exerciseScore).clamp(0.0, 15.0);
     } else {
       scoreMovement = exercisesTotal > 0
           ? (15 * (exercisesCompleted / exercisesTotal).clamp(0.0, 1.0))
-              .toDouble()
+                .toDouble()
           : 0.0;
     }
 
@@ -191,8 +191,10 @@ class LongevityCalculator {
     final exerciseDay = exercisesCompleted > 0 ? 1.0 : 0.0;
     final sleepDay = (sleepHours != null && sleepHours >= 6) ? 1.0 : 0.0;
     final scoreConsistency =
-        (mealsDay * 5 + exerciseDay * 4 + sleepDay * 4 + streakBonus)
-            .clamp(0.0, 18.0);
+        (mealsDay * 5 + exerciseDay * 4 + sleepDay * 4 + streakBonus).clamp(
+          0.0,
+          18.0,
+        );
 
     // ── STRENGTH (15 pts) ──
     double scoreStrength = 0;
@@ -207,13 +209,16 @@ class LongevityCalculator {
     }
     // Training frequency this week: 4 pts
     if (targetGymSessionsPerWeek > 0) {
-      final freqRatio =
-          (gymSessionsThisWeek / targetGymSessionsPerWeek).clamp(0.0, 1.0);
+      final freqRatio = (gymSessionsThisWeek / targetGymSessionsPerWeek).clamp(
+        0.0,
+        1.0,
+      );
       scoreStrength += (4 * freqRatio);
     }
     scoreStrength = scoreStrength.clamp(0.0, 15.0);
 
-    final totalScore = scoreNutrition +
+    final totalScore =
+        scoreNutrition +
         scoreHydration +
         scoreMovement +
         scoreSleep +
@@ -285,9 +290,7 @@ class LongevityCalculator {
   }
 
   /// Calculate the 7-day rolling average from daily logs.
-  static LongevityResult calculateRollingAverage(
-    List<DailyHealthLog> logs,
-  ) {
+  static LongevityResult calculateRollingAverage(List<DailyHealthLog> logs) {
     if (logs.isEmpty) return LongevityResult.empty;
 
     final daysWithData = logs.length;
@@ -338,8 +341,9 @@ class LongevityCalculator {
       avgRecovery = 0;
     }
 
-    final hasSleepData =
-        logs.any((l) => l.sleepHours != null && l.sleepHours! > 0);
+    final hasSleepData = logs.any(
+      (l) => l.sleepHours != null && l.sleepHours! > 0,
+    );
     if (!hasSleepData) {
       maxSleep = 0;
       maxNutrition += 7;
@@ -362,22 +366,24 @@ class LongevityCalculator {
       avgStrength = 0;
     }
 
-    final totalScore = (avgNutrition +
-            avgHydration +
-            avgMovement +
-            avgSleep +
-            avgRecovery +
-            avgConsistency +
-            avgStrength)
-        .clamp(0, 100)
-        .toDouble();
+    final totalScore =
+        (avgNutrition +
+                avgHydration +
+                avgMovement +
+                avgSleep +
+                avgRecovery +
+                avgConsistency +
+                avgStrength)
+            .clamp(0, 100)
+            .toDouble();
 
     final sleepDebt = calculateSleepDebt(logs);
 
     final sortedLogs = List<DailyHealthLog>.from(logs)
       ..sort((a, b) => a.logDate.compareTo(b.logDate));
-    final dailyScores =
-        sortedLogs.map((l) => l.totalScore.clamp(0.0, 100.0)).toList();
+    final dailyScores = sortedLogs
+        .map((l) => l.totalScore.clamp(0.0, 100.0))
+        .toList();
 
     return LongevityResult(
       scoreNutrition: avgNutrition.clamp(0, maxNutrition),

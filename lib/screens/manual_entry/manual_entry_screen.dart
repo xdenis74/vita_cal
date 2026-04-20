@@ -64,8 +64,9 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
     Haptics.medium();
 
     try {
-      final analysis =
-          await ref.read(mealRepositoryProvider).estimateFromText(name);
+      final analysis = await ref
+          .read(mealRepositoryProvider)
+          .estimateFromText(name);
 
       if (!mounted) return;
 
@@ -116,7 +117,8 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
     }
 
     // If no estimation and no calories entered, estimate first
-    final hasCals = _caloriesController.text.trim().isNotEmpty &&
+    final hasCals =
+        _caloriesController.text.trim().isNotEmpty &&
         (int.tryParse(_caloriesController.text.trim()) ?? 0) > 0;
     if (!hasCals && !_wasEstimated) {
       await _estimate();
@@ -136,7 +138,8 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
       final carbs = double.tryParse(_carbsController.text) ?? 0;
       final fat = double.tryParse(_fatController.text) ?? 0;
 
-      final analysis = _estimation ??
+      final analysis =
+          _estimation ??
           FoodAnalysis(
             mealName: _nameController.text.trim(),
             items: [
@@ -173,7 +176,9 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
         proverbKey: analysis.proverbKey,
       );
 
-      await ref.read(mealRepositoryProvider).addMeal(
+      await ref
+          .read(mealRepositoryProvider)
+          .addMeal(
             userId: userId,
             photoUrl: null,
             mealType: _selectedMealType,
@@ -269,17 +274,23 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
               decoration: InputDecoration(
                 hintText: l10n.manualEntryFoodNameHint,
                 filled: true,
-                fillColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                fillColor: isDark
+                    ? AppColors.darkSurface
+                    : AppColors.lightSurface,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide.none,
                 ),
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
                 suffixIcon: _nameController.text.trim().isNotEmpty
                     ? IconButton(
-                        icon: const Icon(CupertinoIcons.xmark_circle_fill,
-                            size: 18),
+                        icon: const Icon(
+                          CupertinoIcons.xmark_circle_fill,
+                          size: 18,
+                        ),
                         onPressed: () {
                           _nameController.clear();
                           setState(() {
@@ -312,8 +323,7 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
               width: double.infinity,
               height: 48,
               child: OutlinedButton.icon(
-                onPressed: _isEstimating ||
-                        _nameController.text.trim().isEmpty
+                onPressed: _isEstimating || _nameController.text.trim().isEmpty
                     ? null
                     : _estimate,
                 icon: _isEstimating
@@ -350,16 +360,21 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
             if (_wasEstimated) ...[
               const SizedBox(height: 12),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.accent.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
-                    const Icon(CupertinoIcons.checkmark_seal_fill,
-                        size: 16, color: AppColors.accent),
+                    const Icon(
+                      CupertinoIcons.checkmark_seal_fill,
+                      size: 16,
+                      color: AppColors.accent,
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -384,7 +399,9 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
               children: [
                 Expanded(
                   child: Divider(
-                    color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                    color: isDark
+                        ? AppColors.darkDivider
+                        : AppColors.lightDivider,
                   ),
                 ),
                 Padding(
@@ -400,7 +417,9 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
                 ),
                 Expanded(
                   child: Divider(
-                    color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                    color: isDark
+                        ? AppColors.darkDivider
+                        : AppColors.lightDivider,
                   ),
                 ),
               ],
@@ -450,8 +469,11 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
                 padding: const EdgeInsets.only(top: 6),
                 child: Row(
                   children: [
-                    Icon(CupertinoIcons.exclamationmark_triangle,
-                        size: 14, color: AppColors.healthYellow),
+                    Icon(
+                      CupertinoIcons.exclamationmark_triangle,
+                      size: 14,
+                      color: AppColors.healthYellow,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       l10n.manualEntryHighCalorieWarning,
@@ -475,10 +497,8 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
                     label: l10n.manualEntryProtein,
                     child: TextFormField(
                       controller: _proteinController,
-                      decoration:
-                          _inputDecoration(hint: '0', isDark: isDark),
-                      style:
-                          TextStyle(color: theme.colorScheme.onSurface),
+                      decoration: _inputDecoration(hint: '0', isDark: isDark),
+                      style: TextStyle(color: theme.colorScheme.onSurface),
                       keyboardType: TextInputType.number,
                       validator: (v) {
                         if (v == null || v.trim().isEmpty) return null;
@@ -498,10 +518,8 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
                     label: l10n.manualEntryCarbs,
                     child: TextFormField(
                       controller: _carbsController,
-                      decoration:
-                          _inputDecoration(hint: '0', isDark: isDark),
-                      style:
-                          TextStyle(color: theme.colorScheme.onSurface),
+                      decoration: _inputDecoration(hint: '0', isDark: isDark),
+                      style: TextStyle(color: theme.colorScheme.onSurface),
                       keyboardType: TextInputType.number,
                       validator: (v) {
                         if (v == null || v.trim().isEmpty) return null;
@@ -521,10 +539,8 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
                     label: l10n.manualEntryFat,
                     child: TextFormField(
                       controller: _fatController,
-                      decoration:
-                          _inputDecoration(hint: '0', isDark: isDark),
-                      style:
-                          TextStyle(color: theme.colorScheme.onSurface),
+                      decoration: _inputDecoration(hint: '0', isDark: isDark),
+                      style: TextStyle(color: theme.colorScheme.onSurface),
                       keyboardType: TextInputType.number,
                       validator: (v) {
                         if (v == null || v.trim().isEmpty) return null;
@@ -548,48 +564,49 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
               label: l10n.analysisMealType,
               child: Wrap(
                 spacing: 8,
-                children: [
-                  AppConstants.micDejun,
-                  AppConstants.pranz,
-                  AppConstants.cina,
-                  AppConstants.gustare,
-                ].map((type) {
-                  final isSelected = _selectedMealType == type;
-                  return ChoiceChip(
-                    label: Text(
-                      type,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: isSelected
-                            ? FontWeight.w600
-                            : FontWeight.w400,
-                        color: isSelected ? Colors.white : null,
-                        letterSpacing: -0.2,
-                      ),
-                    ),
-                    selected: isSelected,
-                    selectedColor: AppColors.accent,
-                    backgroundColor: isDark
-                        ? AppColors.darkSurface
-                        : AppColors.lightSurface,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    side: BorderSide(
-                      color: isSelected
-                          ? AppColors.accent
-                          : (isDark
-                              ? AppColors.darkDivider
-                              : AppColors.lightDivider),
-                    ),
-                    onSelected: (selected) {
-                      if (selected) {
-                        Haptics.selection();
-                        setState(() => _selectedMealType = type);
-                      }
-                    },
-                  );
-                }).toList(),
+                children:
+                    [
+                      AppConstants.micDejun,
+                      AppConstants.pranz,
+                      AppConstants.cina,
+                      AppConstants.gustare,
+                    ].map((type) {
+                      final isSelected = _selectedMealType == type;
+                      return ChoiceChip(
+                        label: Text(
+                          type,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: isSelected
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                            color: isSelected ? Colors.white : null,
+                            letterSpacing: -0.2,
+                          ),
+                        ),
+                        selected: isSelected,
+                        selectedColor: AppColors.accent,
+                        backgroundColor: isDark
+                            ? AppColors.darkSurface
+                            : AppColors.lightSurface,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        side: BorderSide(
+                          color: isSelected
+                              ? AppColors.accent
+                              : (isDark
+                                    ? AppColors.darkDivider
+                                    : AppColors.lightDivider),
+                        ),
+                        onSelected: (selected) {
+                          if (selected) {
+                            Haptics.selection();
+                            setState(() => _selectedMealType = type);
+                          }
+                        },
+                      );
+                    }).toList(),
               ),
             ),
           ],
@@ -632,8 +649,10 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
     );
   }
 
-  InputDecoration _inputDecoration(
-      {required String hint, required bool isDark}) {
+  InputDecoration _inputDecoration({
+    required String hint,
+    required bool isDark,
+  }) {
     return InputDecoration(
       hintText: hint,
       filled: true,
@@ -642,8 +661,7 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
         borderRadius: BorderRadius.circular(14),
         borderSide: BorderSide.none,
       ),
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     );
   }
 }

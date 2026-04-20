@@ -30,7 +30,8 @@ class AppSpacing {
   static const double radiusModal = 24;
 
   // ── Convenience EdgeInsets ──
-  static const EdgeInsets screenPadding =
-      EdgeInsets.symmetric(horizontal: screenH);
+  static const EdgeInsets screenPadding = EdgeInsets.symmetric(
+    horizontal: screenH,
+  );
   static const EdgeInsets cardInsets = EdgeInsets.all(cardPadding);
 }

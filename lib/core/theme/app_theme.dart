@@ -21,10 +21,12 @@ class AppTheme {
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
     final card = isDark ? AppColors.cardDark : AppColors.lightCard;
     final text = isDark ? AppColors.inkInverse : AppColors.inkPrimary;
-    final textSecondary =
-        isDark ? AppColors.inkDarkSecondary : AppColors.inkSecondary;
-    final textTertiary =
-        isDark ? AppColors.inkDarkTertiary : AppColors.inkTertiary;
+    final textSecondary = isDark
+        ? AppColors.inkDarkSecondary
+        : AppColors.inkSecondary;
+    final textTertiary = isDark
+        ? AppColors.inkDarkTertiary
+        : AppColors.inkTertiary;
     final divider = isDark
         ? AppColors.darkDivider
         : const Color(0xFF1B1A17).withValues(alpha: 0.08);
@@ -134,8 +136,10 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppSpacing.radiusInput),
           borderSide: const BorderSide(color: AppColors.primary, width: 2),
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 16,
+        ),
         hintStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
@@ -207,9 +211,7 @@ class AppTheme {
         backgroundColor: card,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titleTextStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
@@ -230,7 +232,9 @@ class AppTheme {
       ),
       // ── SnackBar — floating pill style ──
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: isDark ? const Color(0xFF272B3D) : const Color(0xFF1C1E27),
+        backgroundColor: isDark
+            ? const Color(0xFF272B3D)
+            : const Color(0xFF1C1E27),
         contentTextStyle: const TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
@@ -240,9 +244,7 @@ class AppTheme {
           letterSpacing: -0.15,
         ),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         elevation: 0,
         insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       ),
@@ -273,9 +275,7 @@ class AppTheme {
         color: card,
         surfaceTintColor: Colors.transparent,
         elevation: 8,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         textStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
@@ -298,26 +298,21 @@ class AppTheme {
         waitDuration: const Duration(milliseconds: 500),
       ),
       // ── Divider — subtle ──
-      dividerTheme: DividerThemeData(
-        color: divider,
-        thickness: 0.5,
-        space: 0,
-      ),
+      dividerTheme: DividerThemeData(color: divider, thickness: 0.5, space: 0),
       // ── ListTile — consistent padding ──
       listTileTheme: ListTileThemeData(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16),
         minLeadingWidth: 24,
-        iconColor: isDark ? AppColors.darkIconPrimary : AppColors.lightIconPrimary,
+        iconColor: isDark
+            ? AppColors.darkIconPrimary
+            : AppColors.lightIconPrimary,
         textColor: text,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
   }
 
-  static TextTheme _textTheme(
-      Color text, Color secondary, Color tertiary) {
+  static TextTheme _textTheme(Color text, Color secondary, Color tertiary) {
     return TextTheme(
       // ── Display: Hero numbers (calorie count, main score) ──
       displayLarge: TextStyle(

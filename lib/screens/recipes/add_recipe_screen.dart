@@ -108,8 +108,9 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
   Future<void> _save() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final hasIngredients =
-        _ingredients.any((e) => e.nameController.text.trim().isNotEmpty);
+    final hasIngredients = _ingredients.any(
+      (e) => e.nameController.text.trim().isNotEmpty,
+    );
     if (!hasIngredients) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -154,10 +155,12 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
 
       final ingredients = _ingredients
           .where((e) => e.nameController.text.trim().isNotEmpty)
-          .map((e) => RecipeIngredient(
-                name: e.nameController.text.trim(),
-                quantity: e.quantityController.text.trim(),
-              ))
+          .map(
+            (e) => RecipeIngredient(
+              name: e.nameController.text.trim(),
+              quantity: e.quantityController.text.trim(),
+            ),
+          )
           .toList();
 
       final steps = _steps
@@ -234,8 +237,9 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context);
-    final secondaryColor =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final secondaryColor = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     return Scaffold(
       appBar: AppBar(
@@ -285,8 +289,9 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
               controller: _titleController,
               style: const TextStyle(fontSize: 15, letterSpacing: -0.2),
               decoration: _inputDecoration(l10n.addRecipeRecipeNameHint),
-              validator: (v) =>
-                  v == null || v.trim().isEmpty ? l10n.addRecipeEnterTitle : null,
+              validator: (v) => v == null || v.trim().isEmpty
+                  ? l10n.addRecipeEnterTitle
+                  : null,
             ),
             const SizedBox(height: 20),
 
@@ -308,7 +313,9 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
               onPressed: _pickImage,
               icon: const Icon(CupertinoIcons.camera, size: 18),
               label: Text(
-                _pickedImage == null ? l10n.addRecipeChoosePhoto : l10n.addRecipeChangePhoto,
+                _pickedImage == null
+                    ? l10n.addRecipeChoosePhoto
+                    : l10n.addRecipeChangePhoto,
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
@@ -321,8 +328,10 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 14,
+                ),
               ),
             ),
             const SizedBox(height: 24),
@@ -336,8 +345,7 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black
-                        .withValues(alpha: isDark ? 0.3 : 0.05),
+                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
                     blurRadius: 12,
                     offset: const Offset(0, 2),
                   ),
@@ -357,8 +365,12 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                             child: TextFormField(
                               controller: entry.nameController,
                               style: const TextStyle(
-                                  fontSize: 14, letterSpacing: -0.2),
-                              decoration: _inputDecoration(l10n.addRecipeIngredient),
+                                fontSize: 14,
+                                letterSpacing: -0.2,
+                              ),
+                              decoration: _inputDecoration(
+                                l10n.addRecipeIngredient,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -367,8 +379,12 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                             child: TextFormField(
                               controller: entry.quantityController,
                               style: const TextStyle(
-                                  fontSize: 14, letterSpacing: -0.2),
-                              decoration: _inputDecoration(l10n.addRecipeQuantity),
+                                fontSize: 14,
+                                letterSpacing: -0.2,
+                              ),
+                              decoration: _inputDecoration(
+                                l10n.addRecipeQuantity,
+                              ),
                             ),
                           ),
                           if (_ingredients.length > 1)
@@ -379,8 +395,9 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                                 child: Icon(
                                   CupertinoIcons.minus_circle_fill,
                                   size: 22,
-                                  color: AppColors.destructive
-                                      .withValues(alpha: 0.8),
+                                  color: AppColors.destructive.withValues(
+                                    alpha: 0.8,
+                                  ),
                                 ),
                               ),
                             ),
@@ -396,13 +413,15 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
               alignment: Alignment.centerLeft,
               child: CupertinoButton(
                 onPressed: _addIngredient,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(CupertinoIcons.add_circled,
-                        size: 18, color: AppColors.accent),
+                    Icon(
+                      CupertinoIcons.add_circled,
+                      size: 18,
+                      color: AppColors.accent,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       l10n.addRecipeAddIngredient,
@@ -428,8 +447,7 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black
-                        .withValues(alpha: isDark ? 0.3 : 0.05),
+                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
                     blurRadius: 12,
                     offset: const Offset(0, 2),
                   ),
@@ -469,11 +487,14 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                             child: TextFormField(
                               controller: _steps[index],
                               style: const TextStyle(
-                                  fontSize: 14, letterSpacing: -0.2),
+                                fontSize: 14,
+                                letterSpacing: -0.2,
+                              ),
                               maxLines: 3,
                               minLines: 1,
-                              decoration:
-                                  _inputDecoration(l10n.addRecipeDescribeStep),
+                              decoration: _inputDecoration(
+                                l10n.addRecipeDescribeStep,
+                              ),
                             ),
                           ),
                           if (_steps.length > 1)
@@ -484,8 +505,9 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                                 child: Icon(
                                   CupertinoIcons.minus_circle_fill,
                                   size: 22,
-                                  color: AppColors.destructive
-                                      .withValues(alpha: 0.8),
+                                  color: AppColors.destructive.withValues(
+                                    alpha: 0.8,
+                                  ),
                                 ),
                               ),
                             ),
@@ -501,13 +523,15 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
               alignment: Alignment.centerLeft,
               child: CupertinoButton(
                 onPressed: _addStep,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(CupertinoIcons.add_circled,
-                        size: 18, color: AppColors.accent),
+                    Icon(
+                      CupertinoIcons.add_circled,
+                      size: 18,
+                      color: AppColors.accent,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       l10n.addRecipeAddStep,
@@ -536,14 +560,17 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                       TextFormField(
                         controller: _prepTimeController,
                         style: const TextStyle(
-                            fontSize: 14, letterSpacing: -0.2),
+                          fontSize: 14,
+                          letterSpacing: -0.2,
+                        ),
                         keyboardType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
                         decoration: _inputDecoration('ex. 30'),
-                        validator: (v) =>
-                            v == null || v.trim().isEmpty ? l10n.addRecipeRequired : null,
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? l10n.addRecipeRequired
+                            : null,
                       ),
                     ],
                   ),
@@ -558,14 +585,17 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                       TextFormField(
                         controller: _servingsController,
                         style: const TextStyle(
-                            fontSize: 14, letterSpacing: -0.2),
+                          fontSize: 14,
+                          letterSpacing: -0.2,
+                        ),
                         keyboardType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                         ],
                         decoration: _inputDecoration('ex. 4'),
-                        validator: (v) =>
-                            v == null || v.trim().isEmpty ? l10n.addRecipeRequired : null,
+                        validator: (v) => v == null || v.trim().isEmpty
+                            ? l10n.addRecipeRequired
+                            : null,
                       ),
                     ],
                   ),
@@ -596,10 +626,10 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _proteinController,
-                    style:
-                        const TextStyle(fontSize: 14, letterSpacing: -0.2),
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    style: const TextStyle(fontSize: 14, letterSpacing: -0.2),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: _inputDecoration(l10n.addRecipeProteinG),
                   ),
                 ),
@@ -607,10 +637,10 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _carbsController,
-                    style:
-                        const TextStyle(fontSize: 14, letterSpacing: -0.2),
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    style: const TextStyle(fontSize: 14, letterSpacing: -0.2),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: _inputDecoration(l10n.addRecipeCarbsG),
                   ),
                 ),
@@ -618,10 +648,10 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: _fatController,
-                    style:
-                        const TextStyle(fontSize: 14, letterSpacing: -0.2),
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
+                    style: const TextStyle(fontSize: 14, letterSpacing: -0.2),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: _inputDecoration(l10n.addRecipeFatG),
                   ),
                 ),
@@ -635,12 +665,18 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
             DropdownButtonFormField<String>(
               initialValue: _selectedCategory,
               items: _categoryOptions
-                  .map((c) => DropdownMenuItem(
-                        value: c,
-                        child: Text(c,
-                            style: const TextStyle(
-                                fontSize: 14, letterSpacing: -0.2)),
-                      ))
+                  .map(
+                    (c) => DropdownMenuItem(
+                      value: c,
+                      child: Text(
+                        c,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          letterSpacing: -0.2,
+                        ),
+                      ),
+                    ),
+                  )
                   .toList(),
               onChanged: (value) {
                 if (value != null) {
@@ -684,17 +720,13 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                       color: _isPublic
                           ? AppColors.accent.withValues(alpha: 0.12)
                           : (isDark
-                              ? AppColors.darkSurface
-                              : AppColors.lightSurface),
+                                ? AppColors.darkSurface
+                                : AppColors.lightSurface),
                     ),
                     child: Icon(
-                      _isPublic
-                          ? CupertinoIcons.globe
-                          : CupertinoIcons.lock,
+                      _isPublic ? CupertinoIcons.globe : CupertinoIcons.lock,
                       size: 20,
-                      color: _isPublic
-                          ? AppColors.accent
-                          : secondaryColor,
+                      color: _isPublic ? AppColors.accent : secondaryColor,
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -802,7 +834,9 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
       hintStyle: TextStyle(
         fontSize: 14,
         letterSpacing: -0.2,
-        color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+        color: isDark
+            ? AppColors.darkTextSecondary
+            : AppColors.lightTextSecondary,
       ),
       filled: true,
       fillColor: isDark ? AppColors.darkSurface : AppColors.lightSurface,
@@ -810,8 +844,7 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
         borderRadius: BorderRadius.circular(14),
         borderSide: BorderSide.none,
       ),
-      contentPadding:
-          const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     );
   }
 }

@@ -43,7 +43,8 @@ class VariableRewardsService {
     {
       'id': 'early_bird',
       'name': 'Early Bird',
-      'desc': 'Scanare \u00eenainte de 08:00 \u2014 diminea\u021b\u0103 productiv\u0103!',
+      'desc':
+          'Scanare \u00eenainte de 08:00 \u2014 diminea\u021b\u0103 productiv\u0103!',
     },
     {
       'id': 'quick_logger',
@@ -53,7 +54,8 @@ class VariableRewardsService {
     {
       'id': 'comeback',
       'name': 'Comeback',
-      'desc': 'Prima scanare dup\u0103 o pauz\u0103 \u2014 ai revenit mai puternic!',
+      'desc':
+          'Prima scanare dup\u0103 o pauz\u0103 \u2014 ai revenit mai puternic!',
     },
   ];
 
@@ -73,10 +75,7 @@ class VariableRewardsService {
     int nextBadgeAt = prefs.getInt(_nextBadgeAtKey) ?? _randomBetween(12, 18);
     if (scanCounter >= nextBadgeAt) {
       // Reset counter with new random target
-      await prefs.setInt(
-        _nextBadgeAtKey,
-        scanCounter + _randomBetween(12, 18),
-      );
+      await prefs.setInt(_nextBadgeAtKey, scanCounter + _randomBetween(12, 18));
 
       // Determine which mystery badge
       String badgeId = 'lucky_scan'; // default
@@ -105,13 +104,9 @@ class VariableRewardsService {
     }
 
     // Check for surprise insight
-    int nextInsightAt =
-        prefs.getInt(_nextInsightAtKey) ?? _randomBetween(5, 9);
+    int nextInsightAt = prefs.getInt(_nextInsightAtKey) ?? _randomBetween(5, 9);
     if (scanCounter >= nextInsightAt) {
-      await prefs.setInt(
-        _nextInsightAtKey,
-        scanCounter + _randomBetween(5, 9),
-      );
+      await prefs.setInt(_nextInsightAtKey, scanCounter + _randomBetween(5, 9));
 
       int lastIndex = prefs.getInt(_lastInsightIndexKey) ?? -1;
       int newIndex;
@@ -146,7 +141,8 @@ class VariableRewardsService {
         type: RewardType.longevityMilestone,
         title: 'Longevity Score nou: $currentScore/100!',
         message: 'Scorul tau de longevitate creste constant!',
-        description: 'Continu\u0103 tot a\u0219a pentru o via\u021b\u0103 mai lung\u0103 \u0219i s\u0103n\u0103toas\u0103.',
+        description:
+            'Continu\u0103 tot a\u0219a pentru o via\u021b\u0103 mai lung\u0103 \u0219i s\u0103n\u0103toas\u0103.',
         xpReward: 50,
       );
     }

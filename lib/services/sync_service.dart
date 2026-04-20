@@ -23,7 +23,9 @@ class SyncService {
       _connectivitySub = connectivity.onConnectivityChanged.listen(
         (results) {
           try {
-            final hasConnection = results.any((r) => r != ConnectivityResult.none);
+            final hasConnection = results.any(
+              (r) => r != ConnectivityResult.none,
+            );
             if (hasConnection) {
               _syncWithBackoff();
             }
@@ -99,7 +101,9 @@ class SyncService {
             data = jsonDecode(payload) as Map<String, dynamic>;
           } catch (_) {
             // Old format, skip
-            await LocalDatabaseService.removeSyncItem((item['id'] as num).toInt());
+            await LocalDatabaseService.removeSyncItem(
+              (item['id'] as num).toInt(),
+            );
             continue;
           }
 
@@ -122,11 +126,15 @@ class SyncService {
               break;
           }
 
-          await LocalDatabaseService.removeSyncItem((item['id'] as num).toInt());
+          await LocalDatabaseService.removeSyncItem(
+            (item['id'] as num).toInt(),
+          );
         } catch (e) {
           hadErrors = true;
           if (kDebugMode) debugPrint('Sync error for item ${item['id']}: $e');
-          await LocalDatabaseService.incrementRetry((item['id'] as num).toInt());
+          await LocalDatabaseService.incrementRetry(
+            (item['id'] as num).toInt(),
+          );
         }
       }
     } catch (e) {

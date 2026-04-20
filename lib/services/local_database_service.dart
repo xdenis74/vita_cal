@@ -15,11 +15,7 @@ class LocalDatabaseService {
     final dir = await getApplicationDocumentsDirectory();
     final path = join(dir.path, 'calora_ai.db');
 
-    return openDatabase(
-      path,
-      version: 1,
-      onCreate: _onCreate,
-    );
+    return openDatabase(path, version: 1, onCreate: _onCreate);
   }
 
   static Future<void> _onCreate(Database db, int version) async {
@@ -124,10 +120,16 @@ class LocalDatabaseService {
     ''');
 
     // Indexes
-    await db.execute('CREATE INDEX idx_meals_date ON cached_meals(user_id, meal_date)');
-    await db.execute('CREATE INDEX idx_water_date ON cached_water_logs(user_id, log_date)');
+    await db.execute(
+      'CREATE INDEX idx_meals_date ON cached_meals(user_id, meal_date)',
+    );
+    await db.execute(
+      'CREATE INDEX idx_water_date ON cached_water_logs(user_id, log_date)',
+    );
     await db.execute('CREATE INDEX idx_sync_queue ON sync_queue(created_at)');
-    await db.execute('CREATE INDEX idx_exercises_name ON cached_exercises(name)');
+    await db.execute(
+      'CREATE INDEX idx_exercises_name ON cached_exercises(name)',
+    );
   }
 
   // ── Meals ──
@@ -136,12 +138,19 @@ class LocalDatabaseService {
     final db = await database;
     final batch = db.batch();
     for (final meal in meals) {
-      batch.insert('cached_meals', meal, conflictAlgorithm: ConflictAlgorithm.replace);
+      batch.insert(
+        'cached_meals',
+        meal,
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
     }
     await batch.commit(noResult: true);
   }
 
-  static Future<List<Map<String, dynamic>>> getCachedMeals(String userId, String date) async {
+  static Future<List<Map<String, dynamic>>> getCachedMeals(
+    String userId,
+    String date,
+  ) async {
     final db = await database;
     return db.query(
       'cached_meals',
@@ -154,7 +163,11 @@ class LocalDatabaseService {
   static Future<void> insertOfflineMeal(Map<String, dynamic> meal) async {
     final db = await database;
     meal['synced'] = 0;
-    await db.insert('cached_meals', meal, conflictAlgorithm: ConflictAlgorithm.replace);
+    await db.insert(
+      'cached_meals',
+      meal,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
 
     // Add to sync queue
     await db.insert('sync_queue', {
@@ -170,10 +183,17 @@ class LocalDatabaseService {
 
   static Future<void> cacheWaterLog(Map<String, dynamic> log) async {
     final db = await database;
-    await db.insert('cached_water_logs', log, conflictAlgorithm: ConflictAlgorithm.replace);
+    await db.insert(
+      'cached_water_logs',
+      log,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
   }
 
-  static Future<Map<String, dynamic>?> getCachedWaterLog(String userId, String date) async {
+  static Future<Map<String, dynamic>?> getCachedWaterLog(
+    String userId,
+    String date,
+  ) async {
     final db = await database;
     final results = await db.query(
       'cached_water_logs',
@@ -184,7 +204,11 @@ class LocalDatabaseService {
     return results.isEmpty ? null : results.first;
   }
 
-  static Future<void> updateWaterOffline(String userId, String date, int glasses) async {
+  static Future<void> updateWaterOffline(
+    String userId,
+    String date,
+    int glasses,
+  ) async {
     final db = await database;
     final now = DateTime.now().toUtc().toIso8601String();
 
@@ -208,11 +232,17 @@ class LocalDatabaseService {
 
   // ── Exercises ──
 
-  static Future<void> cacheExercises(List<Map<String, dynamic>> exercises) async {
+  static Future<void> cacheExercises(
+    List<Map<String, dynamic>> exercises,
+  ) async {
     final db = await database;
     final batch = db.batch();
     for (final ex in exercises) {
-      batch.insert('cached_exercises', ex, conflictAlgorithm: ConflictAlgorithm.replace);
+      batch.insert(
+        'cached_exercises',
+        ex,
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
     }
     await batch.commit(noResult: true);
   }
@@ -224,7 +254,10 @@ class LocalDatabaseService {
 
   // ── Food Cache (barcode) ──
 
-  static Future<void> cacheBarcodeProduct(String barcode, String productJson) async {
+  static Future<void> cacheBarcodeProduct(
+    String barcode,
+    String productJson,
+  ) async {
     final db = await database;
     await db.insert('food_cache', {
       'barcode': barcode,
@@ -294,14 +327,22 @@ class LocalDatabaseService {
 
   static Future<void> incrementRetry(int id) async {
     final db = await database;
-    await db.rawUpdate('UPDATE sync_queue SET retry_count = retry_count + 1 WHERE id = ?', [id]);
+    await db.rawUpdate(
+      'UPDATE sync_queue SET retry_count = retry_count + 1 WHERE id = ?',
+      [id],
+    );
   }
 
   static Future<void> markMealsSynced(List<String> ids) async {
     final db = await database;
     final batch = db.batch();
     for (final id in ids) {
-      batch.update('cached_meals', {'synced': 1}, where: 'id = ?', whereArgs: [id]);
+      batch.update(
+        'cached_meals',
+        {'synced': 1},
+        where: 'id = ?',
+        whereArgs: [id],
+      );
     }
     await batch.commit(noResult: true);
   }

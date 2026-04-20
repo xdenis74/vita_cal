@@ -31,17 +31,18 @@ class RecipeRepository {
         .toList();
 
     if (tags != null && tags.isNotEmpty) {
-      return recipes
-          .where((r) => tags.any((t) => r.tags.contains(t)))
-          .toList();
+      return recipes.where((r) => tags.any((t) => r.tags.contains(t))).toList();
     }
 
     return recipes;
   }
 
   Future<Recipe> getRecipeById(String id) async {
-    final data =
-        await _client.from('recipes').select().eq('id', id).maybeSingle();
+    final data = await _client
+        .from('recipes')
+        .select()
+        .eq('id', id)
+        .maybeSingle();
     if (data == null) throw Exception('Recipe not found');
     return Recipe.fromJson(data);
   }
@@ -75,9 +76,10 @@ class RecipeRepository {
           .eq('user_id', userId)
           .eq('recipe_id', recipeId);
     } else {
-      await _client
-          .from('recipe_likes')
-          .insert({'user_id': userId, 'recipe_id': recipeId});
+      await _client.from('recipe_likes').insert({
+        'user_id': userId,
+        'recipe_id': recipeId,
+      });
     }
   }
 
@@ -87,9 +89,7 @@ class RecipeRepository {
         .select('recipe_id')
         .eq('user_id', userId);
 
-    return (data as List)
-        .map((e) => e['recipe_id'] as String)
-        .toSet();
+    return (data as List).map((e) => e['recipe_id'] as String).toSet();
   }
 
   // ── Ratings ──
@@ -103,7 +103,12 @@ class RecipeRepository {
     return List<Map<String, dynamic>>.from(data);
   }
 
-  Future<void> rateRecipe(String recipeId, String userId, int rating, String? review) async {
+  Future<void> rateRecipe(
+    String recipeId,
+    String userId,
+    int rating,
+    String? review,
+  ) async {
     await _client.from('recipe_ratings').upsert({
       'recipe_id': recipeId,
       'user_id': userId,
@@ -112,7 +117,10 @@ class RecipeRepository {
     });
   }
 
-  Future<Map<String, dynamic>?> getUserRating(String recipeId, String userId) async {
+  Future<Map<String, dynamic>?> getUserRating(
+    String recipeId,
+    String userId,
+  ) async {
     final data = await _client
         .from('recipe_ratings')
         .select()

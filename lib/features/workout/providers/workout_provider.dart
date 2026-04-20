@@ -50,9 +50,7 @@ class SetData {
           ? this.supabaseId
           : supabaseId as String?,
       setNumber: setNumber ?? this.setNumber,
-      weightKg: weightKg == _sentinel
-          ? this.weightKg
-          : weightKg as double?,
+      weightKg: weightKg == _sentinel ? this.weightKg : weightKg as double?,
       reps: reps == _sentinel ? this.reps : reps as int?,
       durationSeconds: durationSeconds == _sentinel
           ? this.durationSeconds
@@ -123,16 +121,14 @@ class WorkoutState {
 
   bool get isActive => sessionId != null && !isFinished;
 
-  int get totalSets =>
-      exercises.fold<int>(0, (sum, e) => sum + e.sets.length);
+  int get totalSets => exercises.fold<int>(0, (sum, e) => sum + e.sets.length);
 
   int get completedSets =>
       exercises.fold<int>(0, (sum, e) => sum + e.completedSets);
 
   int get totalExercises => exercises.length;
 
-  int get completedExercises =>
-      exercises.where((e) => e.isCompleted).length;
+  int get completedExercises => exercises.where((e) => e.isCompleted).length;
 
   int get remainingSets => totalSets - completedSets;
 
@@ -162,17 +158,14 @@ class WorkoutState {
     bool? isFinished,
   }) {
     return WorkoutState(
-      sessionId: sessionId == _sentinel
-          ? this.sessionId
-          : sessionId as String?,
+      sessionId: sessionId == _sentinel ? this.sessionId : sessionId as String?,
       categoryId: categoryId ?? this.categoryId,
       workoutName: workoutName ?? this.workoutName,
       startTime: startTime == _sentinel
           ? this.startTime
           : startTime as DateTime?,
       exercises: exercises ?? this.exercises,
-      currentExerciseIndex:
-          currentExerciseIndex ?? this.currentExerciseIndex,
+      currentExerciseIndex: currentExerciseIndex ?? this.currentExerciseIndex,
       restTimerSeconds: restTimerSeconds == _sentinel
           ? this.restTimerSeconds
           : restTimerSeconds as int?,
@@ -195,8 +188,7 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
   final String? _userId;
   Timer? _restTimer;
 
-  WorkoutNotifier(this._repo, this._userId)
-      : super(const WorkoutState());
+  WorkoutNotifier(this._repo, this._userId) : super(const WorkoutState());
 
   /// Start workout from a category template.
   /// Works offline — creates local session if Supabase is unreachable.
@@ -229,16 +221,18 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
           if (results.isNotEmpty) {
             exerciseLibId = results.first.id;
           } else {
-            final created = await _repo.createExercise(GymExercise(
-              id: '',
-              name: template.name,
-              nameEn: template.nameEn,
-              muscleGroup: _mapMuscleGroup(template.muscleGroup),
-              equipment: template.equipment == 'cardio'
-                  ? 'bodyweight'
-                  : template.equipment,
-              isCustom: true,
-            ));
+            final created = await _repo.createExercise(
+              GymExercise(
+                id: '',
+                name: template.name,
+                nameEn: template.nameEn,
+                muscleGroup: _mapMuscleGroup(template.muscleGroup),
+                equipment: template.equipment == 'cardio'
+                    ? 'bodyweight'
+                    : template.equipment,
+                isCustom: true,
+              ),
+            );
             exerciseLibId = created.id;
           }
         } catch (_) {
@@ -261,20 +255,22 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
         // Persist set to Supabase if possible
         if (exerciseLibId != null && !sessionId.startsWith('local_')) {
           try {
-            final persisted = await _repo.addSet(WorkoutSet(
-              id: '',
-              sessionId: sessionId,
-              exerciseId: exerciseLibId,
-              setNumber: i,
-              setType: 'normal',
-              weight: template.suggestedWeightKg,
-              reps: template.isCardio ? null : template.defaultRepsMin,
-              durationSeconds: template.isCardio
-                  ? (template.durationMinutes ?? 0) * 60
-                  : null,
-              isCompleted: false,
-              isPr: false,
-            ));
+            final persisted = await _repo.addSet(
+              WorkoutSet(
+                id: '',
+                sessionId: sessionId,
+                exerciseId: exerciseLibId,
+                setNumber: i,
+                setType: 'normal',
+                weight: template.suggestedWeightKg,
+                reps: template.isCardio ? null : template.defaultRepsMin,
+                durationSeconds: template.isCardio
+                    ? (template.durationMinutes ?? 0) * 60
+                    : null,
+                isCompleted: false,
+                isPr: false,
+              ),
+            );
             sets.add(setData.copyWith(supabaseId: persisted.id));
           } catch (_) {
             sets.add(setData);
@@ -284,11 +280,13 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
         }
       }
 
-      exercises.add(ExerciseData(
-        template: template,
-        exerciseLibraryId: exerciseLibId,
-        sets: sets,
-      ));
+      exercises.add(
+        ExerciseData(
+          template: template,
+          exerciseLibraryId: exerciseLibId,
+          sets: sets,
+        ),
+      );
     }
 
     state = WorkoutState(
@@ -341,11 +339,13 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
     // Persist to Supabase (non-blocking, rollback on failure)
     if (updatedSet.supabaseId != null) {
       try {
-        await _repo.completeSet(
-          updatedSet.supabaseId!,
-          updatedSet.weightKg,
-          updatedSet.reps,
-        ).timeout(const Duration(seconds: 10));
+        await _repo
+            .completeSet(
+              updatedSet.supabaseId!,
+              updatedSet.weightKg,
+              updatedSet.reps,
+            )
+            .timeout(const Duration(seconds: 10));
       } catch (_) {
         // Keep local state — will sync later
       }
@@ -355,10 +355,7 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
   /// Start the rest timer countdown.
   void startRestTimer(int seconds) {
     _restTimer?.cancel();
-    state = state.copyWith(
-      restTimerSeconds: seconds,
-      restTimerTotal: seconds,
-    );
+    state = state.copyWith(restTimerSeconds: seconds, restTimerTotal: seconds);
     _restTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       final remaining = (state.restTimerSeconds ?? 0) - 1;
       if (remaining <= 0) {
@@ -405,14 +402,12 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
   Future<void> addSet(int exerciseIndex) async {
     if (exerciseIndex < 0 || exerciseIndex >= state.exercises.length) return;
     final exercise = state.exercises[exerciseIndex];
-    final lastSet =
-        exercise.sets.isNotEmpty ? exercise.sets.last : null;
+    final lastSet = exercise.sets.isNotEmpty ? exercise.sets.last : null;
     final newSetNumber = (lastSet?.setNumber ?? 0) + 1;
 
     var newSet = SetData(
       setNumber: newSetNumber,
-      weightKg:
-          lastSet?.weightKg ?? exercise.template.suggestedWeightKg,
+      weightKg: lastSet?.weightKg ?? exercise.template.suggestedWeightKg,
       reps: lastSet?.reps ?? exercise.template.defaultRepsMin,
     );
 
@@ -421,17 +416,19 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
         state.sessionId != null &&
         !state.sessionId!.startsWith('local_')) {
       try {
-        final persisted = await _repo.addSet(WorkoutSet(
-          id: '',
-          sessionId: state.sessionId!,
-          exerciseId: exercise.exerciseLibraryId!,
-          setNumber: newSetNumber,
-          setType: 'normal',
-          weight: newSet.weightKg,
-          reps: newSet.reps,
-          isCompleted: false,
-          isPr: false,
-        ));
+        final persisted = await _repo.addSet(
+          WorkoutSet(
+            id: '',
+            sessionId: state.sessionId!,
+            exerciseId: exercise.exerciseLibraryId!,
+            setNumber: newSetNumber,
+            setType: 'normal',
+            weight: newSet.weightKg,
+            reps: newSet.reps,
+            isCompleted: false,
+            isPr: false,
+          ),
+        );
         newSet = newSet.copyWith(supabaseId: persisted.id);
       } catch (_) {}
     }
@@ -455,8 +452,7 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
       _repo.deleteSet(set.supabaseId!).catchError((_) => null);
     }
 
-    final newSets = List<SetData>.from(exercise.sets)
-      ..removeAt(setIndex);
+    final newSets = List<SetData>.from(exercise.sets)..removeAt(setIndex);
     final newExercise = exercise.copyWith(sets: newSets);
     final newExercises = List<ExerciseData>.from(state.exercises);
     newExercises[exerciseIndex] = newExercise;
@@ -496,23 +492,14 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
     if (state.sessionId != null && !state.sessionId!.startsWith('local_')) {
       try {
         final finished = await _repo.finishSession(state.sessionId!);
-        state = state.copyWith(
-          isFinished: true,
-          restTimerSeconds: null,
-        );
+        state = state.copyWith(isFinished: true, restTimerSeconds: null);
         return finished;
       } catch (_) {
-        state = state.copyWith(
-          isFinished: true,
-          restTimerSeconds: null,
-        );
+        state = state.copyWith(isFinished: true, restTimerSeconds: null);
         return null;
       }
     }
-    state = state.copyWith(
-      isFinished: true,
-      restTimerSeconds: null,
-    );
+    state = state.copyWith(isFinished: true, restTimerSeconds: null);
     return null;
   }
 
@@ -556,15 +543,15 @@ class WorkoutNotifier extends StateNotifier<WorkoutState> {
 
 // ── Providers ──
 
-final workoutProvider =
-    StateNotifierProvider<WorkoutNotifier, WorkoutState>((ref) {
+final workoutProvider = StateNotifierProvider<WorkoutNotifier, WorkoutState>((
+  ref,
+) {
   final repo = ref.watch(gymRepositoryProvider);
   final userId = ref.watch(currentUserIdProvider);
   return WorkoutNotifier(repo, userId);
 });
 
-final workoutHistoryProvider2 =
-    FutureProvider<List<GymSession>>((ref) {
+final workoutHistoryProvider2 = FutureProvider<List<GymSession>>((ref) {
   final userId = ref.watch(currentUserIdProvider);
   if (userId == null) return Future.value([]);
   return ref.read(gymRepositoryProvider).getSessionHistory(userId);

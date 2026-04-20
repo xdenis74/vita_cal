@@ -158,7 +158,9 @@ class NotificationSettingsScreen extends ConsumerWidget {
     AppLocalizations l10n,
   ) async {
     Haptics.selection();
-    await ref.read(notificationSettingsProvider.notifier).saveSettings(settings);
+    await ref
+        .read(notificationSettingsProvider.notifier)
+        .saveSettings(settings);
 
     await NotificationService.scheduleMealReminders(
       enabled: settings.mealReminders,
@@ -304,10 +306,7 @@ class _TimeTile extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(
-                  fontSize: 14,
-                  letterSpacing: -0.2,
-                ),
+                style: const TextStyle(fontSize: 14, letterSpacing: -0.2),
               ),
             ),
             Text(

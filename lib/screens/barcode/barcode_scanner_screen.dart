@@ -105,10 +105,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
       body: Stack(
         children: [
           // Camera
-          MobileScanner(
-            controller: _controller,
-            onDetect: _onDetect,
-          ),
+          MobileScanner(controller: _controller, onDetect: _onDetect),
 
           // Overlay
           _ScanOverlay(isProcessing: _isProcessing),
@@ -167,8 +164,10 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
             right: 0,
             child: Center(
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(20),
@@ -221,8 +220,11 @@ class _ScanOverlayPainter extends CustomPainter {
       ..addRect(Rect.fromLTWH(0, 0, size.width, size.height));
     final holePath = Path()
       ..addRRect(RRect.fromRectAndRadius(scanRect, const Radius.circular(16)));
-    final overlayPath =
-        Path.combine(PathOperation.difference, bgPath, holePath);
+    final overlayPath = Path.combine(
+      PathOperation.difference,
+      bgPath,
+      holePath,
+    );
 
     canvas.drawPath(
       overlayPath,
@@ -245,7 +247,11 @@ class _ScanOverlayPainter extends CustomPainter {
         ..moveTo(scanRect.left, scanRect.top + cornerLen)
         ..lineTo(scanRect.left, scanRect.top + r)
         ..quadraticBezierTo(
-            scanRect.left, scanRect.top, scanRect.left + r, scanRect.top)
+          scanRect.left,
+          scanRect.top,
+          scanRect.left + r,
+          scanRect.top,
+        )
         ..lineTo(scanRect.left + cornerLen, scanRect.top),
       cornerPaint,
     );
@@ -256,7 +262,11 @@ class _ScanOverlayPainter extends CustomPainter {
         ..moveTo(scanRect.right - cornerLen, scanRect.top)
         ..lineTo(scanRect.right - r, scanRect.top)
         ..quadraticBezierTo(
-            scanRect.right, scanRect.top, scanRect.right, scanRect.top + r)
+          scanRect.right,
+          scanRect.top,
+          scanRect.right,
+          scanRect.top + r,
+        )
         ..lineTo(scanRect.right, scanRect.top + cornerLen),
       cornerPaint,
     );
@@ -266,8 +276,12 @@ class _ScanOverlayPainter extends CustomPainter {
       Path()
         ..moveTo(scanRect.left, scanRect.bottom - cornerLen)
         ..lineTo(scanRect.left, scanRect.bottom - r)
-        ..quadraticBezierTo(scanRect.left, scanRect.bottom,
-            scanRect.left + r, scanRect.bottom)
+        ..quadraticBezierTo(
+          scanRect.left,
+          scanRect.bottom,
+          scanRect.left + r,
+          scanRect.bottom,
+        )
         ..lineTo(scanRect.left + cornerLen, scanRect.bottom),
       cornerPaint,
     );
@@ -277,8 +291,12 @@ class _ScanOverlayPainter extends CustomPainter {
       Path()
         ..moveTo(scanRect.right - cornerLen, scanRect.bottom)
         ..lineTo(scanRect.right - r, scanRect.bottom)
-        ..quadraticBezierTo(scanRect.right, scanRect.bottom, scanRect.right,
-            scanRect.bottom - r)
+        ..quadraticBezierTo(
+          scanRect.right,
+          scanRect.bottom,
+          scanRect.right,
+          scanRect.bottom - r,
+        )
         ..lineTo(scanRect.right, scanRect.bottom - cornerLen),
       cornerPaint,
     );

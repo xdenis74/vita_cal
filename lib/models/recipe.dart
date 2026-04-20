@@ -96,27 +96,28 @@ class Recipe {
       isVerified: json['is_verified'] as bool? ?? false,
       isPublic: json['is_public'] as bool? ?? true,
       createdAt: DateTime.parse(
-          json['created_at'] as String? ?? DateTime.now().toIso8601String()),
+        json['created_at'] as String? ?? DateTime.now().toIso8601String(),
+      ),
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'author_id': authorId,
-        'author_name': authorName,
-        'title': title,
-        'photo_url': photoUrl,
-        'ingredients': ingredients.map((e) => e.toJson()).toList(),
-        'steps': steps,
-        'prep_time_minutes': prepTimeMinutes,
-        'servings': servings,
-        'calories_per_serving': caloriesPerServing,
-        'protein': protein,
-        'carbs': carbs,
-        'fat': fat,
-        'category': category,
-        'tags': tags,
-        'is_public': isPublic,
-      };
+    'author_id': authorId,
+    'author_name': authorName,
+    'title': title,
+    'photo_url': photoUrl,
+    'ingredients': ingredients.map((e) => e.toJson()).toList(),
+    'steps': steps,
+    'prep_time_minutes': prepTimeMinutes,
+    'servings': servings,
+    'calories_per_serving': caloriesPerServing,
+    'protein': protein,
+    'carbs': carbs,
+    'fat': fat,
+    'category': category,
+    'tags': tags,
+    'is_public': isPublic,
+  };
 }
 
 class RecipeIngredient {

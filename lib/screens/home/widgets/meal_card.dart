@@ -13,10 +13,7 @@ import 'package:vita_cal/core/utils/l10n_helpers.dart';
 class MealCard extends StatefulWidget {
   final Meal meal;
 
-  const MealCard({
-    super.key,
-    required this.meal,
-  });
+  const MealCard({super.key, required this.meal});
 
   @override
   State<MealCard> createState() => _MealCardState();
@@ -79,154 +76,159 @@ class _MealCardState extends State<MealCard>
       onTapCancel: () => _scaleController.reverse(),
       child: AnimatedBuilder(
         animation: _scaleAnimation,
-        builder: (context, child) => Transform.scale(
-          scale: _scaleAnimation.value,
-          child: child,
-        ),
+        builder: (context, child) =>
+            Transform.scale(scale: _scaleAnimation.value, child: child),
         child: Stack(
           children: [
             Container(
-      decoration: BoxDecoration(
-        color: p.card,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: p.line2),
-        boxShadow: p.isDark
-            ? null
-            : [
-                BoxShadow(
-                  color: const Color(0xFF1B1A17).withValues(alpha: 0.03),
-                  blurRadius: 2,
-                  offset: const Offset(0, 1),
-                ),
-                BoxShadow(
-                  color: const Color(0xFF1B1A17).withValues(alpha: 0.04),
-                  blurRadius: 14,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            // Thumbnail
-            ClipRRect(
-              borderRadius: BorderRadius.circular(14),
-              child: SizedBox(
-                width: 56,
-                height: 56,
-                child: meal.photoUrl != null && meal.photoUrl!.isNotEmpty
-                    ? CachedNetworkImage(
-                        imageUrl: meal.photoUrl!,
-                        fit: BoxFit.cover,
-                        memCacheHeight: 120,
-                        memCacheWidth: 120,
-                        fadeInDuration: const Duration(milliseconds: 150),
-                        placeholder: (_, _) => Container(color: tone.base),
-                        errorWidget: (_, _, _) => _buildPlaceholder(tone),
-                      )
-                    : _buildPlaceholder(tone),
+              decoration: BoxDecoration(
+                color: p.card,
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(color: p.line2),
+                boxShadow: p.isDark
+                    ? null
+                    : [
+                        BoxShadow(
+                          color: const Color(
+                            0xFF1B1A17,
+                          ).withValues(alpha: 0.03),
+                          blurRadius: 2,
+                          offset: const Offset(0, 1),
+                        ),
+                        BoxShadow(
+                          color: const Color(
+                            0xFF1B1A17,
+                          ).withValues(alpha: 0.04),
+                          blurRadius: 14,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
               ),
-            ),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    // Thumbnail
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: SizedBox(
+                        width: 56,
+                        height: 56,
+                        child:
+                            meal.photoUrl != null && meal.photoUrl!.isNotEmpty
+                            ? CachedNetworkImage(
+                                imageUrl: meal.photoUrl!,
+                                fit: BoxFit.cover,
+                                memCacheHeight: 120,
+                                memCacheWidth: 120,
+                                fadeInDuration: const Duration(
+                                  milliseconds: 150,
+                                ),
+                                placeholder: (_, _) =>
+                                    Container(color: tone.base),
+                                errorWidget: (_, _, _) =>
+                                    _buildPlaceholder(tone),
+                              )
+                            : _buildPlaceholder(tone),
+                      ),
+                    ),
 
-            const SizedBox(width: 14),
+                    const SizedBox(width: 14),
 
-            // Meal info
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          AppLocalizations.of(context)
-                              .mealTypeName(meal.mealType),
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.3,
-                            color: p.ink1,
+                    // Meal info
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  ).mealTypeName(meal.mealType),
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: -0.3,
+                                    color: p.ink1,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                timeFormat.format(meal.loggedAt),
+                                style: GoogleFonts.jetBrainsMono(
+                                  fontSize: 10,
+                                  color: p.ink3,
+                                ),
+                              ),
+                            ],
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          const SizedBox(height: 4),
+                          // Mini macro badges
+                          Row(
+                            children: [
+                              _MiniMacroBadge(
+                                label: 'P',
+                                value: '${meal.totalProtein.round()}g',
+                                color: p.lilac.deep,
+                              ),
+                              const SizedBox(width: 6),
+                              _MiniMacroBadge(
+                                label: 'C',
+                                value: '${meal.totalCarbs.round()}g',
+                                color: p.peach.deep,
+                              ),
+                              const SizedBox(width: 6),
+                              _MiniMacroBadge(
+                                label: 'G',
+                                value: '${meal.totalFat.round()}g',
+                                color: p.mint.deep,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(width: 8),
+
+                    // Right side: serif kcal + small kcal label
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${meal.totalCalories}',
+                          style: GoogleFonts.instrumentSerif(
+                            fontSize: 22,
+                            color: p.ink1,
+                            height: 1.0,
+                            letterSpacing: -0.4,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        timeFormat.format(meal.loggedAt),
-                        style: GoogleFonts.jetBrainsMono(
-                          fontSize: 10,
-                          color: p.ink3,
+                        const SizedBox(height: 2),
+                        Text(
+                          'kcal',
+                          style: GoogleFonts.jetBrainsMono(
+                            fontSize: 9,
+                            color: p.ink3,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  // Mini macro badges
-                  Row(
-                    children: [
-                      _MiniMacroBadge(
-                        label: 'P',
-                        value: '${meal.totalProtein.round()}g',
-                        color: p.lilac.deep,
-                      ),
-                      const SizedBox(width: 6),
-                      _MiniMacroBadge(
-                        label: 'C',
-                        value: '${meal.totalCarbs.round()}g',
-                        color: p.peach.deep,
-                      ),
-                      const SizedBox(width: 6),
-                      _MiniMacroBadge(
-                        label: 'G',
-                        value: '${meal.totalFat.round()}g',
-                        color: p.mint.deep,
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                    const SizedBox(width: 8),
+                    HealthScoreBadge(score: meal.healthScore, size: 36),
+                  ],
+                ),
               ),
             ),
-
-            const SizedBox(width: 8),
-
-            // Right side: serif kcal + small kcal label
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '${meal.totalCalories}',
-                  style: GoogleFonts.instrumentSerif(
-                    fontSize: 22,
-                    color: p.ink1,
-                    height: 1.0,
-                    letterSpacing: -0.4,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  'kcal',
-                  style: GoogleFonts.jetBrainsMono(
-                    fontSize: 9,
-                    color: p.ink3,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(width: 8),
-            HealthScoreBadge(
-              score: meal.healthScore,
-              size: 36,
-            ),
-          ],
-        ),
-      ),
-    ),
             Positioned(
               top: 6,
               right: 8,
@@ -247,11 +249,7 @@ class _MealCardState extends State<MealCard>
           colors: [tone.base, tone.base.withValues(alpha: 0.7)],
         ),
       ),
-      child: Icon(
-        _mealTypeIcon(meal.mealType),
-        color: tone.deep,
-        size: 22,
-      ),
+      child: Icon(_mealTypeIcon(meal.mealType), color: tone.deep, size: 22),
     );
   }
 

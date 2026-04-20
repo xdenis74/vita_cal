@@ -13,10 +13,7 @@ class ProgramRepository {
     String? goal,
     String? gender,
   }) async {
-    var query = _client
-        .from('workout_programs')
-        .select()
-        .eq('is_active', true);
+    var query = _client.from('workout_programs').select().eq('is_active', true);
 
     if (goal != null) {
       query = query.eq('goal', goal);
@@ -87,8 +84,7 @@ class ProgramRepository {
             .order('exercise_order');
 
         final exercises = (exercisesData as List)
-            .map((e) =>
-                ProgramExercise.fromJson(e as Map<String, dynamic>))
+            .map((e) => ProgramExercise.fromJson(e as Map<String, dynamic>))
             .toList();
 
         days.add(ProgramDay.fromJson(dayJson).copyWith(exercises: exercises));
@@ -115,7 +111,9 @@ class ProgramRepository {
   }
 
   Future<UserEnrollment> enrollInProgram(
-      String userId, String programId) async {
+    String userId,
+    String programId,
+  ) async {
     // Abandon any existing active enrollment
     await _client
         .from('user_program_enrollment')
@@ -192,7 +190,8 @@ class ProgramRepository {
   }
 
   Future<List<ProgramWorkoutLog>> getLogsForEnrollment(
-      String enrollmentId) async {
+    String enrollmentId,
+  ) async {
     final data = await _client
         .from('program_workout_log')
         .select()
@@ -200,8 +199,7 @@ class ProgramRepository {
         .order('completed_at');
 
     return (data as List)
-        .map((json) =>
-            ProgramWorkoutLog.fromJson(json as Map<String, dynamic>))
+        .map((json) => ProgramWorkoutLog.fromJson(json as Map<String, dynamic>))
         .toList();
   }
 
