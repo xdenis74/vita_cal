@@ -4,9 +4,16 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 
 class RevenueCatService {
-  // Sandbox/test key — replace with production key before App Store release
+  // ─── RevenueCat Public API Key ───────────────────────────────────────
+  // One key handles both sandbox (TestFlight/Simulator) and production
+  // (App Store). RevenueCat detects the environment automatically.
+  //
+  // ACTION NEEDED before App Store submission:
+  //   1. Open RevenueCat Dashboard → Apps → Calora AI (iOS)
+  //   2. Copy the Public app-specific API key (starts with "appl_")
+  //   3. Paste it below, replacing the current test_ key
   static const _appleApiKey = 'test_ptkVAhCBUmPXnnzjiNkWEIBHdhE';
-  // Android not configured yet — use same test key for sandbox testing
+  // Android: configure separately when Google Play is ready
   static const _googleApiKey = 'test_ptkVAhCBUmPXnnzjiNkWEIBHdhE';
 
   static const entitlementId = 'Calora Ai Pro';
