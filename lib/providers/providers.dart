@@ -103,6 +103,9 @@ final currentUserIdProvider = Provider<String?>(
   (ref) => ref.watch(authRepositoryProvider).userId,
 );
 
+/// Pending profile collected during onboarding BEFORE account creation.
+final pendingOnboardingProfileProvider = StateProvider<Profile?>((ref) => null);
+
 // ── Profile ──
 final profileProvider =
     AsyncNotifierProvider<ProfileNotifier, Profile?>(ProfileNotifier.new);

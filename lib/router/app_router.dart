@@ -33,6 +33,7 @@ import '../screens/settings/privacy_policy_screen.dart';
 import '../screens/reports/reports_screen.dart';
 import '../screens/reports/monthly_snapshot_screen.dart';
 import '../screens/paywall/paywall_screen.dart';
+import '../screens/notifications/notification_permission_screen.dart';
 import '../screens/leaderboard/leaderboard_screen.dart';
 import '../screens/leaderboard/groups_screen.dart';
 import '../screens/leaderboard/group_detail_screen.dart';
@@ -48,15 +49,17 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/splash',
     redirect: (context, state) {
       final path = state.uri.path;
-      // Don't redirect splash or language screens
-      if (path == '/splash' || path == '/language' || path == '/language-settings') {
+      // Public routes — never redirect
+      if (path == '/splash' ||
+          path == '/language' ||
+          path == '/language-settings' ||
+          path == '/onboarding' ||
+          path == '/auth' ||
+          path == '/notification-ask') {
         return null;
       }
       final isLoggedIn = Supabase.instance.client.auth.currentUser != null;
-      // If on auth screen but already logged in, go home
-      if (path == '/auth' && isLoggedIn) return '/home';
-      // If on protected screen but not logged in, go to auth
-      if (path != '/auth' && !isLoggedIn) return '/auth';
+      if (!isLoggedIn) return '/onboarding';
       return null;
     },
     routes: [
@@ -80,6 +83,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/notification-ask',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: NotificationPermissionScreen(
+            onDone: () => GoRouter.of(context).go('/paywall'),
+          ),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
       ),
       GoRoute(
         path: '/paywall',

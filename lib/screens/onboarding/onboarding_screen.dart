@@ -21,30 +21,63 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
     with TickerProviderStateMixin {
-  static const _totalSteps = 3;
+  // ── Step 0: Goal  ── Step 1: Name + Sex
+  // ── Step 2: Age (wheel)
+  // ── Step 3: Height (wheel)
+  // ── Step 4: Weight (wheel)
+  // ── Step 5: Activity
+  // ── Step 6: Results / CTA
+  static const _totalSteps = 7;
 
   final _pageController = PageController();
   int _currentPage = 0;
   bool _isSaving = false;
 
-  // Step 1 — goal
+  // Step 0
   Goal? _goal;
 
-  // Step 2 — personal data
+  // Step 1
   final _nameController = TextEditingController();
   Sex _sex = Sex.masculin;
-  final _ageController = TextEditingController();
-  final _weightController = TextEditingController();
-  final _heightController = TextEditingController();
+
+  // Step 2 — Age
+  int _age = 25;
+  static const _ageMin = 12;
+  static const _ageMax = 100;
+  late final FixedExtentScrollController _ageScrollCtrl;
+
+  // Step 3 — Height
+  int _heightCm = 170;
+  static const _heightMin = 100;
+  static const _heightMax = 250;
+  late final FixedExtentScrollController _heightScrollCtrl;
+
+  // Step 4 — Weight
+  double _weightKg = 70.0;
+  static const _weightMin = 30.0;
+  static const _weightMax = 250.0;
+  static const _weightStep = 0.5;
+  late final FixedExtentScrollController _weightScrollCtrl;
+
+  // Step 5 — Activity
   ActivityLevel? _activityLevel;
 
-  // Animation controllers for staggered fade-in
+  // Stagger animations
   late AnimationController _staggerController;
   late AnimationController _resultsStaggerController;
 
   @override
   void initState() {
     super.initState();
+
+    _ageScrollCtrl =
+        FixedExtentScrollController(initialItem: _age - _ageMin);
+    _heightScrollCtrl =
+        FixedExtentScrollController(initialItem: _heightCm - _heightMin);
+    _weightScrollCtrl = FixedExtentScrollController(
+      initialItem: ((_weightKg - _weightMin) / _weightStep).round(),
+    );
+
     _staggerController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
@@ -59,33 +92,41 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
   void dispose() {
     _pageController.dispose();
     _nameController.dispose();
-    _ageController.dispose();
-    _weightController.dispose();
-    _heightController.dispose();
+    _ageScrollCtrl.dispose();
+    _heightScrollCtrl.dispose();
+    _weightScrollCtrl.dispose();
     _staggerController.dispose();
     _resultsStaggerController.dispose();
     super.dispose();
   }
 
+  // ─── Keyboard dismissal ──────────────────────────
+
+  void _dismissKeyboard() {
+    FocusScope.of(context).unfocus();
+  }
+
   // ─── Navigation ──────────────────────────────────
 
   void _nextPage() {
+    _dismissKeyboard();
     Haptics.light();
     if (_currentPage < _totalSteps - 1) {
       _pageController.animateToPage(
         _currentPage + 1,
-        duration: const Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 450),
         curve: Curves.easeOutCubic,
       );
     }
   }
 
   void _previousPage() {
+    _dismissKeyboard();
     Haptics.light();
     if (_currentPage > 0) {
       _pageController.animateToPage(
         _currentPage - 1,
-        duration: const Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 450),
         curve: Curves.easeOutCubic,
       );
     }
@@ -93,16 +134,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
 
   // ─── Computed values ─────────────────────────────
 
-  int get _parsedAge => int.tryParse(_ageController.text.trim()) ?? 25;
-  double get _parsedWeight =>
-      double.tryParse(_weightController.text.trim()) ?? 70;
-  double get _parsedHeight =>
-      double.tryParse(_heightController.text.trim()) ?? 170;
-
   int get _calculatedCalories => CalorieCalculator.dailyCalories(
-        weight: _parsedWeight,
-        height: _parsedHeight,
-        age: _parsedAge,
+        weight: _weightKg,
+        height: _heightCm.toDouble(),
+        age: _age,
         sex: _sex,
         activityLevel: _activityLevel ?? ActivityLevel.moderatActiv,
         goal: _goal ?? Goal.mentin,
@@ -112,25 +147,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       CalorieCalculator.macroTargets(_goal ?? Goal.mentin);
 
   double get _calculatedBmi =>
-      CalorieCalculator.bmi(weight: _parsedWeight, height: _parsedHeight);
+      CalorieCalculator.bmi(weight: _weightKg, height: _heightCm.toDouble());
 
-  bool get _isStep2Valid {
-    final name = _nameController.text.trim();
-    final age = int.tryParse(_ageController.text.trim());
-    final weight = double.tryParse(_weightController.text.trim());
-    final height = double.tryParse(_heightController.text.trim());
-    return name.isNotEmpty &&
-        age != null &&
-        age >= 14 &&
-        age <= 100 &&
-        weight != null &&
-        weight > 20 &&
-        weight < 400 &&
-        height != null &&
-        height > 80 &&
-        height < 260 &&
-        _activityLevel != null;
-  }
+  bool get _isStep1Valid => _nameController.text.trim().isNotEmpty;
 
   // ─── Save & finish ──────────────────────────────
 
@@ -140,20 +159,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
     Haptics.success();
 
     final userId = ref.read(currentUserIdProvider);
-    if (userId == null) {
-      setState(() => _isSaving = false);
-      return;
-    }
 
     final calories = _calculatedCalories;
     final macros = _macroTargets;
 
     final profile = Profile(
-      id: userId,
+      id: userId ?? '',
       name: _nameController.text.trim(),
-      age: _parsedAge,
-      weight: _parsedWeight,
-      height: _parsedHeight,
+      age: _age,
+      weight: _weightKg,
+      height: _heightCm.toDouble(),
       sex: _sex,
       goal: _goal ?? Goal.mentin,
       activityLevel: _activityLevel ?? ActivityLevel.moderatActiv,
@@ -168,107 +183,126 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       longevityScore: 50,
     );
 
-    await ref.read(profileProvider.notifier).saveProfile(profile);
+    if (userId != null) {
+      // Already logged in — save directly and move on
+      await ref.read(profileProvider.notifier).saveProfile(profile);
+      if (!mounted) return;
+      context.go('/notification-ask');
+    } else {
+      // Not logged in — store profile for later, go create account
+      ref.read(pendingOnboardingProfileProvider.notifier).state = profile;
+      if (!mounted) return;
+      context.go('/auth');
+    }
 
-    if (mounted) context.go('/paywall');
+    if (mounted) setState(() => _isSaving = false);
   }
 
   // ─── Build ──────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            // ── Top bar: back arrow + progress dots ──
-            Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Row(
-                children: [
-                  // Back arrow (hidden on step 1)
-                  SizedBox(
-                    width: 40,
-                    child: _currentPage > 0
-                        ? GestureDetector(
-                            onTap: _previousPage,
-                            child: Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .onSurface
-                                    .withValues(alpha: 0.05),
-                                borderRadius: BorderRadius.circular(12),
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: _dismissKeyboard,
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              // ── Top bar: back arrow + progress dots ──
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                child: Row(
+                  children: [
+                    // Back arrow (hidden on step 0)
+                    SizedBox(
+                      width: 40,
+                      child: _currentPage > 0
+                          ? GestureDetector(
+                              onTap: _previousPage,
+                              child: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface
+                                      .withValues(alpha: 0.05),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(
+                                  CupertinoIcons.back,
+                                  size: 20,
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
+                                ),
                               ),
-                              child: Icon(
-                                CupertinoIcons.back,
-                                size: 20,
-                                color:
-                                    Theme.of(context).colorScheme.onSurface,
-                              ),
-                            ),
-                          )
-                        : null,
-                  ),
-                  const Spacer(),
-                  // Progress dots
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: List.generate(_totalSteps, (i) {
-                      final isActive = i <= _currentPage;
-                      final isCurrent = i == _currentPage;
-                      return AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeOutCubic,
-                        width: isCurrent ? 28 : 8,
-                        height: 8,
-                        margin: const EdgeInsets.symmetric(horizontal: 3),
-                        decoration: BoxDecoration(
-                          color: isActive
-                              ? AppColors.accent
-                              : AppColors.accent.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                      );
-                    }),
-                  ),
-                  const Spacer(),
-                  const SizedBox(width: 40),
-                ],
+                            )
+                          : null,
+                    ),
+                    const Spacer(),
+                    // Progress dots
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: List.generate(_totalSteps, (i) {
+                        final isActive = i <= _currentPage;
+                        final isCurrent = i == _currentPage;
+                        return AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOutCubic,
+                          width: isCurrent ? 28 : 8,
+                          height: 8,
+                          margin: const EdgeInsets.symmetric(horizontal: 2),
+                          decoration: BoxDecoration(
+                            color: isActive
+                                ? AppColors.accent
+                                : AppColors.accent.withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        );
+                      }),
+                    ),
+                    const Spacer(),
+                    const SizedBox(width: 40),
+                  ],
+                ),
               ),
-            ),
 
-            // ── Pages ──
-            Expanded(
-              child: PageView(
-                controller: _pageController,
-                physics: const NeverScrollableScrollPhysics(),
-                onPageChanged: (page) {
-                  setState(() => _currentPage = page);
-                  if (page == 1) {
-                    _staggerController.forward(from: 0);
-                  } else if (page == 2) {
-                    _resultsStaggerController.forward(from: 0);
-                  }
-                },
-                children: [
-                  _buildGoalStep(),
-                  _buildPersonalDataStep(),
-                  _buildResultsStep(),
-                ],
+              // ── Pages ──
+              Expanded(
+                child: PageView(
+                  controller: _pageController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  onPageChanged: (page) {
+                    _dismissKeyboard();
+                    setState(() => _currentPage = page);
+                    if (page == 1) {
+                      _staggerController.forward(from: 0);
+                    } else if (page == _totalSteps - 1) {
+                      _resultsStaggerController.forward(from: 0);
+                    }
+                  },
+                  children: [
+                    _buildGoalStep(),       // 0
+                    _buildNameSexStep(),    // 1
+                    _buildAgeStep(),        // 2
+                    _buildHeightStep(),     // 3
+                    _buildWeightStep(),     // 4
+                    _buildActivityStep(),   // 5
+                    _buildResultsStep(),    // 6
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
   // ════════════════════════════════════════════════
-  // STEP 1: Alege obiectivul
+  // STEP 0: Alege obiectivul
   // ════════════════════════════════════════════════
 
   Widget _buildGoalStep() {
@@ -380,7 +414,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                               size: 36,
                               color: isSelected
                                   ? AppColors.accent
-                                  : theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                                  : theme.colorScheme.onSurface
+                                      .withValues(alpha: 0.5),
                             ),
                             const SizedBox(width: 16),
                             Expanded(
@@ -405,7 +440,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                                     desc,
                                     style: TextStyle(
                                       fontSize: 14,
-                                      color: theme.textTheme.bodySmall?.color,
+                                      color:
+                                          theme.textTheme.bodySmall?.color,
                                       letterSpacing: -0.2,
                                       height: 1.3,
                                     ),
@@ -442,45 +478,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
   }
 
   // ════════════════════════════════════════════════
-  // STEP 2: Despre tine
+  // STEP 1: Nume + Sex
   // ════════════════════════════════════════════════
 
-  Widget _buildPersonalDataStep() {
+  Widget _buildNameSexStep() {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
-
-    final activityLevels = <(ActivityLevel, IconData, String, String)>[
-      (
-        ActivityLevel.sedentar,
-        CalorieCalculator.activityIcon(ActivityLevel.sedentar),
-        l10n.activityLabel(ActivityLevel.sedentar),
-        l10n.activityDesc(ActivityLevel.sedentar),
-      ),
-      (
-        ActivityLevel.usorActiv,
-        CalorieCalculator.activityIcon(ActivityLevel.usorActiv),
-        l10n.activityLabel(ActivityLevel.usorActiv),
-        l10n.activityDesc(ActivityLevel.usorActiv),
-      ),
-      (
-        ActivityLevel.moderatActiv,
-        CalorieCalculator.activityIcon(ActivityLevel.moderatActiv),
-        l10n.activityLabel(ActivityLevel.moderatActiv),
-        l10n.activityDesc(ActivityLevel.moderatActiv),
-      ),
-      (
-        ActivityLevel.foarteActiv,
-        CalorieCalculator.activityIcon(ActivityLevel.foarteActiv),
-        l10n.activityLabel(ActivityLevel.foarteActiv),
-        l10n.activityDesc(ActivityLevel.foarteActiv),
-      ),
-      (
-        ActivityLevel.atlet,
-        CalorieCalculator.activityIcon(ActivityLevel.atlet),
-        l10n.activityLabel(ActivityLevel.atlet),
-        l10n.activityDesc(ActivityLevel.atlet),
-      ),
-    ];
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -512,7 +515,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
               ),
             ),
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: 32),
 
           // ── Name ──
           _buildStaggeredField(
@@ -530,9 +533,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                 color: theme.colorScheme.onSurface,
               ),
               onChanged: (_) => setState(() {}),
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _dismissKeyboard(),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 24),
 
           // ── Sex ──
           _buildStaggeredField(
@@ -549,7 +554,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                     letterSpacing: -0.2,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 SizedBox(
                   width: double.infinity,
                   child: CupertinoSlidingSegmentedControl<Sex>(
@@ -599,173 +604,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 48),
 
-          // ── Age ──
-          _buildStaggeredField(
-            index: 3,
-            child: TextField(
-              controller: _ageController,
-              decoration: InputDecoration(
-                labelText: l10n.onboardingAge,
-                hintText: '25',
-                suffixText: l10n.onboardingAgeSuffix,
-              ),
-              keyboardType: TextInputType.number,
-              style: TextStyle(
-                fontSize: 17,
-                letterSpacing: -0.4,
-                color: theme.colorScheme.onSurface,
-              ),
-              onChanged: (_) => setState(() {}),
-            ),
-          ),
-          const SizedBox(height: 20),
-
-          // ── Height & Weight row ──
-          _buildStaggeredField(
-            index: 4,
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _heightController,
-                    decoration: InputDecoration(
-                      labelText: l10n.onboardingHeightCm,
-                      hintText: '170',
-                      suffixText: 'cm',
-                    ),
-                    keyboardType: TextInputType.number,
-                    style: TextStyle(
-                      fontSize: 17,
-                      letterSpacing: -0.4,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                    onChanged: (_) => setState(() {}),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: TextField(
-                    controller: _weightController,
-                    decoration: InputDecoration(
-                      labelText: l10n.onboardingWeightKg,
-                      hintText: '70',
-                      suffixText: 'kg',
-                    ),
-                    keyboardType: TextInputType.number,
-                    style: TextStyle(
-                      fontSize: 17,
-                      letterSpacing: -0.4,
-                      color: theme.colorScheme.onSurface,
-                    ),
-                    onChanged: (_) => setState(() {}),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 28),
-
-          // ── Activity Level ──
-          _buildStaggeredField(
-            index: 5,
-            child: Text(
-              l10n.onboardingActivityLevelLabel,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: theme.textTheme.bodySmall?.color,
-                letterSpacing: -0.2,
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          ...List.generate(activityLevels.length, (index) {
-            final (level, icon, title, subtitle) = activityLevels[index];
-            final isSelected = _activityLevel == level;
-
-            return _buildStaggeredField(
-              index: 6,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: GestureDetector(
-                  onTap: () {
-                    Haptics.selection();
-                    setState(() => _activityLevel = level);
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    curve: Curves.easeOutCubic,
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? AppColors.accent.withValues(alpha: 0.06)
-                          : theme.cardColor,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: isSelected
-                            ? AppColors.accent
-                            : theme.dividerColor,
-                        width: isSelected ? 2 : 1,
-                      ),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          icon,
-                          size: 24,
-                          color: isSelected
-                              ? AppColors.accent
-                              : theme.colorScheme.onSurface
-                                  .withValues(alpha: 0.5),
-                        ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                title,
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: isSelected
-                                      ? AppColors.accent
-                                      : theme.colorScheme.onSurface,
-                                  letterSpacing: -0.3,
-                                ),
-                              ),
-                              Text(
-                                subtitle,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: theme.textTheme.bodySmall?.color,
-                                  letterSpacing: -0.1,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        if (isSelected)
-                          const Icon(
-                            CupertinoIcons.checkmark_circle_fill,
-                            color: AppColors.accent,
-                            size: 22,
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }),
-          const SizedBox(height: 24),
           _ContinueButton(
-            onPressed: _isStep2Valid ? _nextPage : null,
+            onPressed: _isStep1Valid ? _nextPage : null,
           ),
           const SizedBox(height: 40),
         ],
@@ -773,54 +615,426 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
     );
   }
 
-  Widget _buildStaggeredField({required int index, required Widget child}) {
-    final begin = (index * 0.12).clamp(0.0, 1.0);
-    final end = (begin + 0.4).clamp(0.0, 1.0);
+  // ════════════════════════════════════════════════
+  // STEP 2: Vârstă (wheel)
+  // ════════════════════════════════════════════════
 
-    final curved = CurvedAnimation(
-      parent: _staggerController,
-      curve: Interval(begin, end, curve: Curves.easeOut),
-    );
+  Widget _buildAgeStep() {
+    final l10n = AppLocalizations.of(context);
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final itemCount = _ageMax - _ageMin + 1;
 
-    return AnimatedBuilder(
-      animation: curved,
-      builder: (context, _) {
-        return Opacity(
-          opacity: curved.value,
-          child: Transform.translate(
-            offset: Offset(0, 20 * (1 - curved.value)),
-            child: child,
-          ),
-        );
+    return _buildWheelStep(
+      title: l10n.onboardingAge,
+      subtitle: isRo
+          ? 'Vârsta influențează metabolismul tău zilnic.'
+          : 'Your age affects your daily metabolism.',
+      displayText: '$_age',
+      unit: l10n.onboardingAgeSuffix,
+      itemCount: itemCount,
+      controller: _ageScrollCtrl,
+      onSelectedItemChanged: (i) {
+        Haptics.selection();
+        setState(() => _age = _ageMin + i);
       },
-    );
-  }
-
-  Widget _staggeredItem({required int index, required Widget child}) {
-    final begin = (index * 0.12).clamp(0.0, 1.0);
-    final end = (begin + 0.35).clamp(0.0, 1.0);
-
-    final curved = CurvedAnimation(
-      parent: _staggerController,
-      curve: Interval(begin, end, curve: Curves.easeOut),
-    );
-
-    return AnimatedBuilder(
-      animation: curved,
-      builder: (context, _) {
-        return Opacity(
-          opacity: curved.value,
-          child: Transform.translate(
-            offset: Offset(0, 24 * (1 - curved.value)),
-            child: child,
-          ),
-        );
-      },
+      itemBuilder: (i) => '${_ageMin + i}',
     );
   }
 
   // ════════════════════════════════════════════════
-  // STEP 3: Planul tău e gata!
+  // STEP 3: Înălțime (wheel)
+  // ════════════════════════════════════════════════
+
+  Widget _buildHeightStep() {
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final itemCount = _heightMax - _heightMin + 1;
+
+    return _buildWheelStep(
+      title: isRo ? 'Înălțimea ta' : 'Your height',
+      subtitle: isRo
+          ? 'Necesarul caloric depinde și de înălțimea ta.'
+          : 'Calorie needs depend on your height.',
+      displayText: '$_heightCm',
+      unit: 'cm',
+      itemCount: itemCount,
+      controller: _heightScrollCtrl,
+      onSelectedItemChanged: (i) {
+        Haptics.selection();
+        setState(() => _heightCm = _heightMin + i);
+      },
+      itemBuilder: (i) => '${_heightMin + i}',
+    );
+  }
+
+  // ════════════════════════════════════════════════
+  // STEP 4: Greutate (wheel)
+  // ════════════════════════════════════════════════
+
+  Widget _buildWeightStep() {
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final totalItems =
+        ((_weightMax - _weightMin) / _weightStep).round() + 1; // 441
+
+    String formatWeight(double w) =>
+        w % 1 == 0 ? '${w.toInt()}' : w.toStringAsFixed(1);
+
+    return _buildWheelStep(
+      title: isRo ? 'Greutatea ta' : 'Your weight',
+      subtitle: isRo
+          ? 'Vom ajusta planul pe măsură ce progresezi.'
+          : 'We\'ll adjust your plan as you progress.',
+      displayText: formatWeight(_weightKg),
+      unit: 'kg',
+      itemCount: totalItems,
+      controller: _weightScrollCtrl,
+      onSelectedItemChanged: (i) {
+        Haptics.selection();
+        setState(() => _weightKg = _weightMin + i * _weightStep);
+      },
+      itemBuilder: (i) {
+        final w = _weightMin + i * _weightStep;
+        return formatWeight(w);
+      },
+    );
+  }
+
+  // ─── Shared wheel step layout ─────────────────
+
+  Widget _buildWheelStep({
+    required String title,
+    required String subtitle,
+    required String displayText,
+    required String unit,
+    required int itemCount,
+    required FixedExtentScrollController controller,
+    required void Function(int) onSelectedItemChanged,
+    required String Function(int) itemBuilder,
+  }) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final bgColor = theme.scaffoldBackgroundColor;
+
+    return Column(
+      children: [
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: GoogleFonts.instrumentSerif(
+                  fontSize: 38,
+                  color: theme.colorScheme.onSurface,
+                  letterSpacing: -0.6,
+                  height: 1.05,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 15,
+                  color: theme.textTheme.bodySmall?.color,
+                  letterSpacing: -0.2,
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        const Spacer(),
+
+        // Big animated number
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 120),
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 0.15),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
+            ),
+          ),
+          child: Text(
+            displayText,
+            key: ValueKey(displayText),
+            style: GoogleFonts.instrumentSerif(
+              fontSize: 88,
+              color: AppColors.accent,
+              height: 1.0,
+              letterSpacing: -3,
+            ),
+          ),
+        ),
+        Text(
+          unit,
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w500,
+            color: theme.textTheme.bodySmall?.color,
+            letterSpacing: -0.3,
+          ),
+        ),
+
+        const SizedBox(height: 16),
+
+        // Drum-roll picker
+        SizedBox(
+          height: 200,
+          child: Stack(
+            children: [
+              CupertinoPicker(
+                scrollController: controller,
+                itemExtent: 50,
+                selectionOverlay: const SizedBox.shrink(),
+                onSelectedItemChanged: onSelectedItemChanged,
+                children: List.generate(
+                  itemCount,
+                  (i) => Center(
+                    child: Text(
+                      itemBuilder(i),
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w500,
+                        color: theme.colorScheme.onSurface
+                            .withValues(alpha: 0.55),
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // Gradient fade top
+              IgnorePointer(
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.center,
+                      colors: [
+                        bgColor,
+                        bgColor.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              // Gradient fade bottom
+              IgnorePointer(
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    height: 100,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                        colors: [
+                          bgColor,
+                          bgColor.withValues(alpha: 0),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // Selection band
+              IgnorePointer(
+                child: Center(
+                  child: Container(
+                    height: 50,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        top: BorderSide(
+                          color: AppColors.accent.withValues(alpha: 0.35),
+                          width: 1.5,
+                        ),
+                        bottom: BorderSide(
+                          color: AppColors.accent.withValues(alpha: 0.35),
+                          width: 1.5,
+                        ),
+                      ),
+                      color: AppColors.accent.withValues(alpha: isDark ? 0.08 : 0.04),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        const Spacer(),
+
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: _ContinueButton(onPressed: _nextPage),
+        ),
+        const SizedBox(height: 32),
+      ],
+    );
+  }
+
+  // ════════════════════════════════════════════════
+  // STEP 5: Nivel de activitate
+  // ════════════════════════════════════════════════
+
+  Widget _buildActivityStep() {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+
+    final activityLevels = <(ActivityLevel, IconData, String, String)>[
+      (
+        ActivityLevel.sedentar,
+        CalorieCalculator.activityIcon(ActivityLevel.sedentar),
+        l10n.activityLabel(ActivityLevel.sedentar),
+        l10n.activityDesc(ActivityLevel.sedentar),
+      ),
+      (
+        ActivityLevel.usorActiv,
+        CalorieCalculator.activityIcon(ActivityLevel.usorActiv),
+        l10n.activityLabel(ActivityLevel.usorActiv),
+        l10n.activityDesc(ActivityLevel.usorActiv),
+      ),
+      (
+        ActivityLevel.moderatActiv,
+        CalorieCalculator.activityIcon(ActivityLevel.moderatActiv),
+        l10n.activityLabel(ActivityLevel.moderatActiv),
+        l10n.activityDesc(ActivityLevel.moderatActiv),
+      ),
+      (
+        ActivityLevel.foarteActiv,
+        CalorieCalculator.activityIcon(ActivityLevel.foarteActiv),
+        l10n.activityLabel(ActivityLevel.foarteActiv),
+        l10n.activityDesc(ActivityLevel.foarteActiv),
+      ),
+      (
+        ActivityLevel.atlet,
+        CalorieCalculator.activityIcon(ActivityLevel.atlet),
+        l10n.activityLabel(ActivityLevel.atlet),
+        l10n.activityDesc(ActivityLevel.atlet),
+      ),
+    ];
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 16),
+          Text(
+            l10n.onboardingActivityTitle,
+            style: GoogleFonts.instrumentSerif(
+              fontSize: 38,
+              color: theme.colorScheme.onSurface,
+              letterSpacing: -0.6,
+              height: 1.05,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.onboardingActivityLevelLabel,
+            style: TextStyle(
+              fontSize: 15,
+              color: theme.textTheme.bodySmall?.color,
+              letterSpacing: -0.2,
+            ),
+          ),
+          const SizedBox(height: 24),
+          ...List.generate(activityLevels.length, (index) {
+            final (level, icon, title, subtitle) = activityLevels[index];
+            final isSelected = _activityLevel == level;
+
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: GestureDetector(
+                onTap: () {
+                  Haptics.selection();
+                  setState(() => _activityLevel = level);
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOutCubic,
+                  decoration: BoxDecoration(
+                    color: isSelected
+                        ? AppColors.accent.withValues(alpha: 0.06)
+                        : theme.cardColor,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: isSelected
+                          ? AppColors.accent
+                          : theme.dividerColor,
+                      width: isSelected ? 2 : 1,
+                    ),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 14,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        icon,
+                        size: 24,
+                        color: isSelected
+                            ? AppColors.accent
+                            : theme.colorScheme.onSurface
+                                .withValues(alpha: 0.5),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              title,
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                                color: isSelected
+                                    ? AppColors.accent
+                                    : theme.colorScheme.onSurface,
+                                letterSpacing: -0.3,
+                              ),
+                            ),
+                            Text(
+                              subtitle,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: theme.textTheme.bodySmall?.color,
+                                letterSpacing: -0.1,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (isSelected)
+                        const Icon(
+                          CupertinoIcons.checkmark_circle_fill,
+                          color: AppColors.accent,
+                          size: 22,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }),
+          const SizedBox(height: 24),
+          _ContinueButton(
+            onPressed: _activityLevel != null ? _nextPage : null,
+          ),
+          const SizedBox(height: 40),
+        ],
+      ),
+    );
+  }
+
+  // ════════════════════════════════════════════════
+  // STEP 6: Planul tău e gata!
   // ════════════════════════════════════════════════
 
   Widget _buildResultsStep() {
@@ -834,6 +1048,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
     final bmi = _calculatedBmi;
     final bmiCat = CalorieCalculator.bmiCategory(bmi);
     final bmiLabel = l10n.bmiCategoryLabel(bmiCat);
+
+    final userId = ref.read(currentUserIdProvider);
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -978,7 +1195,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
             index: 3,
             child: Row(
               children: [
-                // BMI card
                 Expanded(
                   child: Container(
                     padding: const EdgeInsets.all(20),
@@ -1035,7 +1251,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                   ),
                 ),
                 const SizedBox(width: 12),
-                // Longevity Score card
                 Expanded(
                   child: Container(
                     padding: const EdgeInsets.all(20),
@@ -1112,53 +1327,75 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
           ),
           const SizedBox(height: 28),
 
-          // ── Start button ──
+          // ── CTA button ──
           _resultsStaggerItem(
             index: 5,
             child: SizedBox(
               width: double.infinity,
-              height: 54,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: AppColors.accentGradient,
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.accent.withValues(alpha: 0.3),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    height: 56,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: AppColors.accentGradient,
+                        borderRadius: BorderRadius.circular(14),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.accent.withValues(alpha: 0.3),
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: ElevatedButton(
+                        onPressed: _isSaving ? null : _finishOnboarding,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          shadowColor: Colors.transparent,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          minimumSize: const Size(double.infinity, 56),
+                        ),
+                        child: _isSaving
+                            ? const SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.5,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Text(
+                                userId != null
+                                    ? l10n.onboardingStartNow
+                                    : (isRo
+                                        ? 'Creează cont gratuit'
+                                        : 'Create free account'),
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                  letterSpacing: -0.3,
+                                ),
+                              ),
+                      ),
+                    ),
+                  ),
+                  if (userId == null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      isRo ? 'Durează 30 de secunde' : 'Takes 30 seconds',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: theme.textTheme.bodySmall?.color,
+                        letterSpacing: -0.1,
+                      ),
                     ),
                   ],
-                ),
-                child: ElevatedButton(
-                  onPressed: _isSaving ? null : _finishOnboarding,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.transparent,
-                    shadowColor: Colors.transparent,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    minimumSize: const Size(double.infinity, 54),
-                  ),
-                  child: _isSaving
-                      ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.5,
-                            color: Colors.white,
-                          ),
-                        )
-                      : Text(
-                          l10n.onboardingStartNow,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                            letterSpacing: -0.3,
-                          ),
-                        ),
-                ),
+                ],
               ),
             ),
           ),
@@ -1168,15 +1405,57 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
     );
   }
 
+  // ─── Animation helpers ───────────────────────────
+
+  Widget _buildStaggeredField({required int index, required Widget child}) {
+    final begin = (index * 0.12).clamp(0.0, 1.0);
+    final end = (begin + 0.4).clamp(0.0, 1.0);
+    final curved = CurvedAnimation(
+      parent: _staggerController,
+      curve: Interval(begin, end, curve: Curves.easeOut),
+    );
+    return AnimatedBuilder(
+      animation: curved,
+      builder: (context, _) {
+        return Opacity(
+          opacity: curved.value,
+          child: Transform.translate(
+            offset: Offset(0, 20 * (1 - curved.value)),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _staggeredItem({required int index, required Widget child}) {
+    final begin = (index * 0.12).clamp(0.0, 1.0);
+    final end = (begin + 0.35).clamp(0.0, 1.0);
+    final curved = CurvedAnimation(
+      parent: _staggerController,
+      curve: Interval(begin, end, curve: Curves.easeOut),
+    );
+    return AnimatedBuilder(
+      animation: curved,
+      builder: (context, _) {
+        return Opacity(
+          opacity: curved.value,
+          child: Transform.translate(
+            offset: Offset(0, 24 * (1 - curved.value)),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
   Widget _resultsStaggerItem({required int index, required Widget child}) {
     final begin = (index * 0.12).clamp(0.0, 1.0);
     final end = (begin + 0.35).clamp(0.0, 1.0);
-
     final curved = CurvedAnimation(
       parent: _resultsStaggerController,
       curve: Interval(begin, end, curve: Curves.easeOut),
     );
-
     return AnimatedBuilder(
       animation: curved,
       builder: (context, _) {

@@ -18,10 +18,11 @@ class NotificationService {
 
     const androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
+    // All false — we ask explicitly via NotificationPermissionScreen.
     const iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
     const settings = InitializationSettings(
       android: androidSettings,
@@ -37,6 +38,20 @@ class NotificationService {
         ?.requestPermissions(alert: true, badge: true, sound: true);
   }
 
+  // ── Permission flag ──
+
+  static const _permKey = 'notifications_permission_granted';
+
+  static Future<bool> hasPermission() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_permKey) ?? false;
+  }
+
+  static Future<void> markPermissionGranted() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_permKey, true);
+  }
+
   // ── Schedule smart daily notifications ──
   // 4 notifications per day at optimal times
 
@@ -44,7 +59,10 @@ class NotificationService {
     required bool enabled,
     required bool isRo,
   }) async {
-    // Cancel all existing
+    // Never schedule without explicit user permission — avoids iOS auto-popup.
+    final granted = await hasPermission();
+    if (!granted) return;
+
     await _plugin.cancelAll();
     if (!enabled) return;
 

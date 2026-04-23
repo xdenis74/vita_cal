@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
+import 'package:vita_cal/models/profile.dart';
 import 'package:vita_cal/providers/providers.dart';
 
 class AuthScreen extends ConsumerStatefulWidget {
@@ -79,6 +80,37 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     final userId = ref.read(authRepositoryProvider).userId;
     if (userId == null) return;
 
+    // If there's a pending onboarding profile (user went through onboarding
+    // before creating an account), save it now with the real userId.
+    final pendingProfile = ref.read(pendingOnboardingProfileProvider);
+    if (pendingProfile != null) {
+      final profile = Profile(
+        id: userId,
+        name: pendingProfile.name,
+        age: pendingProfile.age,
+        weight: pendingProfile.weight,
+        height: pendingProfile.height,
+        sex: pendingProfile.sex,
+        goal: pendingProfile.goal,
+        activityLevel: pendingProfile.activityLevel,
+        dailyCalorieTarget: pendingProfile.dailyCalorieTarget,
+        proteinTarget: pendingProfile.proteinTarget,
+        carbsTarget: pendingProfile.carbsTarget,
+        fatTarget: pendingProfile.fatTarget,
+        dietaryPreference: pendingProfile.dietaryPreference,
+        waterGoalGlasses: pendingProfile.waterGoalGlasses,
+        mealsPerDay: pendingProfile.mealsPerDay,
+        bio: pendingProfile.bio,
+        longevityScore: pendingProfile.longevityScore,
+      );
+      await ref.read(profileProvider.notifier).saveProfile(profile);
+      ref.read(pendingOnboardingProfileProvider.notifier).state = null;
+      if (!mounted) return;
+      context.go('/notification-ask');
+      return;
+    }
+
+    // Regular login — check if profile exists
     final profile =
         await ref.read(profileRepositoryProvider).getProfile(userId);
 

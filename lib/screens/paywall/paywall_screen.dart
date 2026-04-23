@@ -148,7 +148,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
 
       if (success) {
         Haptics.success();
-        Navigator.of(context).pop(true);
+        context.go('/home');
       }
     } catch (_) {
       if (!mounted) return;
@@ -167,7 +167,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
 
       if (success) {
         Haptics.success();
-        Navigator.of(context).pop(true);
+        context.go('/home');
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -285,7 +285,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                   child: GestureDetector(
                     onTap: () {
                       Haptics.light();
-                      Navigator.of(context).pop();
+                      context.go('/home');
                     },
                     child: Container(
                       width: 44,
