@@ -33,6 +33,7 @@ import '../screens/settings/privacy_policy_screen.dart';
 import '../screens/reports/reports_screen.dart';
 import '../screens/reports/monthly_snapshot_screen.dart';
 import '../screens/paywall/paywall_screen.dart';
+import '../screens/notifications/notification_permission_screen.dart';
 import '../screens/leaderboard/leaderboard_screen.dart';
 import '../screens/leaderboard/groups_screen.dart';
 import '../screens/leaderboard/group_detail_screen.dart';
@@ -48,17 +49,17 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/splash',
     redirect: (context, state) {
       final path = state.uri.path;
-      // Don't redirect splash or language screens
+      // Public routes — never redirect
       if (path == '/splash' ||
           path == '/language' ||
-          path == '/language-settings') {
+          path == '/language-settings' ||
+          path == '/onboarding' ||
+          path == '/auth' ||
+          path == '/notification-ask') {
         return null;
       }
       final isLoggedIn = Supabase.instance.client.auth.currentUser != null;
-      // If on auth screen but already logged in, go home
-      if (path == '/auth' && isLoggedIn) return '/home';
-      // If on protected screen but not logged in, go to auth
-      if (path != '/auth' && !isLoggedIn) return '/auth';
+      if (!isLoggedIn) return '/onboarding';
       return null;
     },
     routes: [
@@ -75,10 +76,25 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             const LanguageSelectionScreen(isFromSettings: true),
       ),
-      GoRoute(path: '/auth', builder: (context, state) => const AuthScreen()),
+      GoRoute(
+        path: '/auth',
+        builder: (context, state) => const AuthScreen(),
+      ),
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/notification-ask',
+        pageBuilder: (context, state) => CustomTransitionPage(
+          key: state.pageKey,
+          child: NotificationPermissionScreen(
+            onDone: () => GoRouter.of(context).go('/paywall'),
+          ),
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
       ),
       GoRoute(
         path: '/paywall',
@@ -95,18 +111,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(
             path: '/home',
-            pageBuilder: (context, state) =>
-                const NoTransitionPage(child: HomeScreen()),
+            pageBuilder: (context, state) => const NoTransitionPage(
+              child: HomeScreen(),
+            ),
           ),
           GoRoute(
             path: '/recipes',
-            pageBuilder: (context, state) =>
-                const NoTransitionPage(child: RecipesScreen()),
+            pageBuilder: (context, state) => const NoTransitionPage(
+              child: RecipesScreen(),
+            ),
             routes: [
               GoRoute(
                 path: 'add',
-                pageBuilder: (context, state) =>
-                    const CupertinoPage(child: AddRecipeScreen()),
+                pageBuilder: (context, state) => const CupertinoPage(
+                  child: AddRecipeScreen(),
+                ),
               ),
               GoRoute(
                 path: ':id',
@@ -120,30 +139,22 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/wellness',
-            pageBuilder: (context, state) =>
-                const NoTransitionPage(child: WellnessScreen()),
+            pageBuilder: (context, state) => const NoTransitionPage(
+              child: WellnessScreen(),
+            ),
           ),
           GoRoute(
             path: '/workout',
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const WorkoutScreen(),
-              transitionsBuilder:
-                  (context, animation, secondaryAnimation, child) {
-                    return SlideTransition(
-                      position:
-                          Tween<Offset>(
-                            begin: const Offset(1, 0),
-                            end: Offset.zero,
-                          ).animate(
-                            CurvedAnimation(
-                              parent: animation,
-                              curve: Curves.easeOutCubic,
-                            ),
-                          ),
-                      child: child,
-                    );
-                  },
+              transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                return SlideTransition(
+                  position: Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
+                      .animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+                  child: child,
+                );
+              },
             ),
           ),
           GoRoute(
@@ -151,22 +162,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const AiCoachScreen(),
-              transitionsBuilder:
-                  (context, animation, secondaryAnimation, child) {
-                    return SlideTransition(
-                      position:
-                          Tween<Offset>(
-                            begin: const Offset(1, 0),
-                            end: Offset.zero,
-                          ).animate(
-                            CurvedAnimation(
-                              parent: animation,
-                              curve: Curves.easeOutCubic,
-                            ),
-                          ),
-                      child: child,
-                    );
-                  },
+              transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                return SlideTransition(
+                  position: Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
+                      .animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+                  child: child,
+                );
+              },
             ),
           ),
           GoRoute(
@@ -174,28 +176,20 @@ final routerProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => CustomTransitionPage(
               key: state.pageKey,
               child: const WorkoutPickerScreen(),
-              transitionsBuilder:
-                  (context, animation, secondaryAnimation, child) {
-                    return SlideTransition(
-                      position:
-                          Tween<Offset>(
-                            begin: const Offset(1, 0),
-                            end: Offset.zero,
-                          ).animate(
-                            CurvedAnimation(
-                              parent: animation,
-                              curve: Curves.easeOutCubic,
-                            ),
-                          ),
-                      child: child,
-                    );
-                  },
+              transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                return SlideTransition(
+                  position: Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
+                      .animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+                  child: child,
+                );
+              },
             ),
           ),
           GoRoute(
             path: '/profile',
-            pageBuilder: (context, state) =>
-                const NoTransitionPage(child: ProfileScreen()),
+            pageBuilder: (context, state) => const NoTransitionPage(
+              child: ProfileScreen(),
+            ),
           ),
         ],
       ),
@@ -207,7 +201,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           if (extra is Map<String, dynamic>) {
             initialMode = extra['mode'] as String?;
           }
-          return CupertinoPage(child: CameraScreen(initialMode: initialMode));
+          return CupertinoPage(
+            child: CameraScreen(initialMode: initialMode),
+          );
         },
       ),
       GoRoute(
@@ -232,16 +228,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           barrierDismissible: true,
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return SlideTransition(
-              position:
-                  Tween<Offset>(
-                    begin: const Offset(0, 1),
-                    end: Offset.zero,
-                  ).animate(
-                    CurvedAnimation(
-                      parent: animation,
-                      curve: Curves.easeOutCubic,
-                    ),
-                  ),
+              position: Tween<Offset>(
+                begin: const Offset(0, 1),
+                end: Offset.zero,
+              ).animate(CurvedAnimation(
+                parent: animation,
+                curve: Curves.easeOutCubic,
+              )),
               child: child,
             );
           },
@@ -265,13 +258,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/manual-entry',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: ManualEntryScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: ManualEntryScreen(),
+        ),
       ),
       GoRoute(
         path: '/barcode-scanner',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: BarcodeScannerScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: BarcodeScannerScreen(),
+        ),
       ),
       GoRoute(
         path: '/barcode-result',
@@ -280,7 +275,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           if (extra is! BarcodeProduct) {
             return const CupertinoPage(child: HomeScreen());
           }
-          return CupertinoPage(child: BarcodeResultScreen(product: extra));
+          return CupertinoPage(
+            child: BarcodeResultScreen(product: extra),
+          );
         },
       ),
       GoRoute(
@@ -290,13 +287,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           if (extra is! FridgeAnalysis) {
             return const CupertinoPage(child: HomeScreen());
           }
-          return CupertinoPage(child: FridgeResultsScreen(analysis: extra));
+          return CupertinoPage(
+            child: FridgeResultsScreen(analysis: extra),
+          );
         },
       ),
       GoRoute(
         path: '/user/:id',
         pageBuilder: (context, state) => CupertinoPage(
-          child: UserProfileScreen(userId: state.pathParameters['id'] ?? ''),
+          child: UserProfileScreen(
+            userId: state.pathParameters['id'] ?? '',
+          ),
         ),
       ),
       GoRoute(
@@ -319,55 +320,66 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/search-users',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: UserSearchScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: UserSearchScreen(),
+        ),
       ),
       GoRoute(
         path: '/activity',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: ActivityFeedScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: ActivityFeedScreen(),
+        ),
       ),
       GoRoute(
         path: '/notification-settings',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: NotificationSettingsScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: NotificationSettingsScreen(),
+        ),
       ),
       GoRoute(
         path: '/notification-settings-smart',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: SmartNotificationSettingsScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: SmartNotificationSettingsScreen(),
+        ),
       ),
       GoRoute(
         path: '/reports',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: ReportsScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: ReportsScreen(),
+        ),
       ),
       GoRoute(
         path: '/monthly-snapshot',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: MonthlySnapshotScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: MonthlySnapshotScreen(),
+        ),
       ),
       GoRoute(
         path: '/privacy-policy',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: PrivacyPolicyScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: PrivacyPolicyScreen(),
+        ),
       ),
 
       // ── Leaderboard & Community ──
       GoRoute(
         path: '/leaderboard',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: LeaderboardScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: LeaderboardScreen(),
+        ),
       ),
       GoRoute(
         path: '/groups',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: GroupsScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: GroupsScreen(),
+        ),
       ),
       GoRoute(
         path: '/groups/:id',
         pageBuilder: (context, state) => CupertinoPage(
-          child: GroupDetailScreen(groupId: state.pathParameters['id'] ?? ''),
+          child: GroupDetailScreen(
+            groupId: state.pathParameters['id'] ?? '',
+          ),
         ),
       ),
       GoRoute(
@@ -382,13 +394,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       // ── Messages & Chat ──
       GoRoute(
         path: '/messages',
-        pageBuilder: (context, state) =>
-            const CupertinoPage(child: ConversationsScreen()),
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: ConversationsScreen(),
+        ),
       ),
       GoRoute(
         path: '/chat/:id',
         pageBuilder: (context, state) => CupertinoPage(
-          child: ChatScreen(conversationId: state.pathParameters['id'] ?? ''),
+          child: ChatScreen(
+            conversationId: state.pathParameters['id'] ?? '',
+          ),
         ),
       ),
     ],

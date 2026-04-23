@@ -16,13 +16,13 @@ class NotificationService {
       _tzInitialized = true;
     }
 
-    const androidSettings = AndroidInitializationSettings(
-      '@mipmap/ic_launcher',
-    );
+    const androidSettings =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
+    // All false — we ask explicitly via NotificationPermissionScreen.
     const iosSettings = DarwinInitializationSettings(
-      requestAlertPermission: true,
-      requestBadgePermission: true,
-      requestSoundPermission: true,
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
     );
     const settings = InitializationSettings(
       android: androidSettings,
@@ -34,9 +34,22 @@ class NotificationService {
   static Future<void> requestPermissions() async {
     await _plugin
         .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin
-        >()
+            IOSFlutterLocalNotificationsPlugin>()
         ?.requestPermissions(alert: true, badge: true, sound: true);
+  }
+
+  // ── Permission flag ──
+
+  static const _permKey = 'notifications_permission_granted';
+
+  static Future<bool> hasPermission() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_permKey) ?? false;
+  }
+
+  static Future<void> markPermissionGranted() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_permKey, true);
   }
 
   // ── Schedule smart daily notifications ──
@@ -46,7 +59,10 @@ class NotificationService {
     required bool enabled,
     required bool isRo,
   }) async {
-    // Cancel all existing
+    // Never schedule without explicit user permission — avoids iOS auto-popup.
+    final granted = await hasPermission();
+    if (!granted) return;
+
     await _plugin.cancelAll();
     if (!enabled) return;
 
@@ -134,7 +150,8 @@ class NotificationService {
     ];
 
     if (mealsPerDay >= 4) {
-      meals.add(MapEntry(113, TimeOfDay(hour: snackHour, minute: snackMinute)));
+      meals.add(
+          MapEntry(113, TimeOfDay(hour: snackHour, minute: snackMinute)));
     }
 
     for (final entry in meals) {
@@ -211,14 +228,7 @@ class NotificationService {
     required String body,
   }) async {
     final now = tz.TZDateTime.now(tz.local);
-    var scheduled = tz.TZDateTime(
-      tz.local,
-      now.year,
-      now.month,
-      now.day,
-      hour,
-      minute,
-    );
+    var scheduled = tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
 
     // If the time already passed today, schedule for tomorrow
     if (scheduled.isBefore(now)) {

@@ -100,13 +100,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
             route = '/home';
           }
         } else {
-          route = '/auth';
+          route = '/onboarding';
         }
       }
 
-      // Schedule smart daily notifications
+      // Only schedule if user already granted permission via our custom screen.
       final locale = await ref.read(localeProvider.future);
-      NotificationService.requestPermissions();
       NotificationService.scheduleSmartNotifications(
         enabled: true,
         isRo: locale.languageCode == 'ro',
