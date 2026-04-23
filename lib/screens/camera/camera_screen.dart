@@ -104,8 +104,11 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.initialMode == 'label') {
         _pickAndAnalyze(ImageSource.camera, mode: 'label');
+      } else if (widget.initialMode == 'fridge') {
+        _pickAndAnalyze(ImageSource.camera, mode: 'fridge');
       } else {
-        _showPickerOptions();
+        // Default: go directly to camera for food scan
+        _pickAndAnalyze(ImageSource.camera);
       }
     });
   }
@@ -144,7 +147,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
       _analyzeMode = null;
       _loadingTextIndex = 0;
     });
-    _showPickerOptions();
+    // Go straight back to camera instead of showing the picker sheet
+    _pickAndAnalyze(ImageSource.camera);
   }
 
   Future<void> _showPickerOptions() async {
@@ -617,7 +621,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                       children: [
                         Text(
                           _randomProverb.latin,
-                          style: GoogleFonts.cormorantGaramond(
+                          style: GoogleFonts.instrumentSerif(
                             fontSize: 16,
                             fontStyle: FontStyle.italic,
                             color: Colors.white.withValues(alpha: 0.9),

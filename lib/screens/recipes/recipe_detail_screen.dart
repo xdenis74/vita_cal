@@ -713,7 +713,7 @@ class _InfoBar extends StatelessWidget {
                   ),
                   Text(
                     item.label,
-                    style: GoogleFonts.jetBrainsMono(
+                    style: TextStyle(
                       fontSize: 10,
                       color: isDark
                           ? AppColors.darkTextSecondary
@@ -779,7 +779,7 @@ class _MacroPill extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               label,
-              style: GoogleFonts.jetBrainsMono(
+              style: TextStyle(
                 fontSize: 10,
                 color: isDark
                     ? AppColors.darkTextSecondary

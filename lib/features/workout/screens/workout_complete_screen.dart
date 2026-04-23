@@ -444,7 +444,7 @@ class _AnimatedStatTile extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             label,
-            style: GoogleFonts.jetBrainsMono(
+            style: TextStyle(
               fontSize: 10,
               color: c.tertiaryText,
               letterSpacing: 1.2,

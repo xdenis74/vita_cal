@@ -163,7 +163,7 @@ class _MealCardState extends State<MealCard>
                               const SizedBox(width: 8),
                               Text(
                                 timeFormat.format(meal.loggedAt),
-                                style: GoogleFonts.jetBrainsMono(
+                                style: TextStyle(
                                   fontSize: 10,
                                   color: p.ink3,
                                 ),
@@ -216,7 +216,7 @@ class _MealCardState extends State<MealCard>
                         const SizedBox(height: 2),
                         Text(
                           'kcal',
-                          style: GoogleFonts.jetBrainsMono(
+                          style: TextStyle(
                             fontSize: 9,
                             color: p.ink3,
                           ),

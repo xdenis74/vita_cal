@@ -1102,7 +1102,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen>
         children: [
           Text(
             '\u201E${proverb.latin}\u201D',
-            style: GoogleFonts.cormorantGaramond(
+            style: GoogleFonts.instrumentSerif(
               fontSize: 15,
               fontStyle: FontStyle.italic,
               color: AppColors.accent,

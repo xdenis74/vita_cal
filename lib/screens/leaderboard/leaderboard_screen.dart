@@ -31,7 +31,11 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
     l10n.leaderboardStreak,
     l10n.leaderboardExercises,
   ];
-  final _metricKeys = const ['longevity', 'streak', 'exercises'];
+  final _metricKeys = const [
+    'longevity_score',
+    'current_streak',
+    'exercises_completed',
+  ];
   List<String> _tabs(AppLocalizations l10n) => [
     l10n.leaderboardFriends,
     l10n.leaderboardGlobal,

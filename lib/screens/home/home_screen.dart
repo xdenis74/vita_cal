@@ -2725,7 +2725,7 @@ class _AiCoachHomeCard extends ConsumerWidget {
                           children: [
                             Text(
                               'AI COACH',
-                              style: GoogleFonts.jetBrainsMono(
+                              style: TextStyle(
                                 fontSize: 10,
                                 letterSpacing: 1.2,
                                 color: Colors.white.withValues(alpha: 0.5),

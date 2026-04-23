@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/theme/pastel_palette.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 
@@ -224,12 +225,12 @@ class _PrimaryTile extends StatelessWidget {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF4A3A6A), Color(0xFF8A77B5)],
+              colors: [AppColors.primary800, AppColors.primary],
             ),
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF4A3A6A).withValues(alpha: 0.28),
+                color: AppColors.primary800.withValues(alpha: 0.30),
                 blurRadius: 24,
                 offset: const Offset(0, 10),
               ),
@@ -264,7 +265,7 @@ class _PrimaryTile extends StatelessWidget {
                         color: const Color(0xFFA3E635),
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: const Color(0xFF4A3A6A),
+                          color: AppColors.primary800,
                           width: 2,
                         ),
                       ),
@@ -280,7 +281,7 @@ class _PrimaryTile extends StatelessWidget {
                   children: [
                     Text(
                       'AI POWERED',
-                      style: GoogleFonts.jetBrainsMono(
+                      style: TextStyle(
                         fontSize: 10,
                         letterSpacing: 1.2,
                         color: Colors.white.withValues(alpha: 0.6),

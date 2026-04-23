@@ -149,7 +149,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
                       titlePadding: const EdgeInsets.only(left: 52, bottom: 16),
                       title: Text(
                         plan.name,
-                        style: GoogleFonts.dmSerifDisplay(
+                        style: GoogleFonts.instrumentSerif(
                           fontSize: 20,
                           fontStyle: FontStyle.italic,
                           color: isDark
@@ -328,7 +328,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
       children: [
         Text(
           day.name,
-          style: GoogleFonts.dmSerifDisplay(
+          style: GoogleFonts.instrumentSerif(
             fontSize: 22,
             fontStyle: FontStyle.italic,
             color: isDark ? AppColors.darkText : AppColors.lightText,
@@ -569,7 +569,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
           children: [
             Text(
               AppLocalizations.of(context).workoutComplete,
-              style: GoogleFonts.dmSerifDisplay(
+              style: GoogleFonts.instrumentSerif(
                 fontSize: 24,
                 fontStyle: FontStyle.italic,
                 color: AppColors.accent,
@@ -638,7 +638,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
                             const SizedBox(width: 8),
                             Text(
                               'Premium',
-                              style: GoogleFonts.dmSerifDisplay(
+                              style: GoogleFonts.instrumentSerif(
                                 fontSize: 20,
                                 fontStyle: FontStyle.italic,
                                 color: Colors.white,
@@ -717,7 +717,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen>
             ),
             child: Text(
               '+$_xpAmount XP',
-              style: GoogleFonts.dmSans(
+              style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,

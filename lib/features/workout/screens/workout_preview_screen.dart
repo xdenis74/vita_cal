@@ -248,7 +248,7 @@ class _WorkoutPreviewScreenState extends ConsumerState<WorkoutPreviewScreen>
                             const SizedBox(height: 8),
                             Text(
                               '${l10n.workoutExerciseCount(widget.category.exerciseCount)} · ${l10n.workoutEstimatedMin(estimatedMin)}',
-                              style: GoogleFonts.jetBrainsMono(
+                              style: TextStyle(
                                 fontSize: 11,
                                 color: c.tertiaryText,
                                 letterSpacing: 1.2,

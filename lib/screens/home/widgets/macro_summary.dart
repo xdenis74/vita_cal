@@ -103,9 +103,9 @@ class _MacroBar extends StatelessWidget {
       children: [
         Text(
           label.toUpperCase(),
-          style: GoogleFonts.jetBrainsMono(
+          style: TextStyle(
             fontSize: 10,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w600,
             color: p.ink3,
             letterSpacing: 1.2,
           ),
@@ -118,7 +118,6 @@ class _MacroBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
           children: [
-            // Serif number
             TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: consumed),
               duration: const Duration(milliseconds: 1000),
@@ -139,7 +138,10 @@ class _MacroBar extends StatelessWidget {
             const SizedBox(width: 2),
             Text(
               '/ ${target}g',
-              style: GoogleFonts.jetBrainsMono(fontSize: 10, color: p.ink3),
+              style: TextStyle(
+                fontSize: 10,
+                color: p.ink3,
+              ),
             ),
           ],
         ),

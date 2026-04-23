@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 
@@ -8,10 +9,10 @@ class AppTheme {
   static ThemeData get light => _buildTheme(Brightness.light);
   static ThemeData get dark => _buildTheme(Brightness.dark);
 
-  // ── SF Pro via system font (iOS) with Roboto fallback (Android) ──
-  static const String _fontFamily = '.SF Pro Text';
-  static const String _displayFamily = '.SF Pro Display';
-  static const List<String> _fallback = ['Roboto', 'sans-serif'];
+  // ── Lora — elegant serif with full weight range, excellent screen legibility ──
+  static final String _fontFamily = GoogleFonts.lora().fontFamily!;
+  static final String _displayFamily = GoogleFonts.lora().fontFamily!;
+  static const List<String> _fallback = ['Georgia', 'serif'];
 
   static ThemeData _buildTheme(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
@@ -52,7 +53,9 @@ class AppTheme {
       canvasColor: bg,
       cardColor: card,
       dividerColor: divider,
-      textTheme: _textTheme(text, textSecondary, textTertiary),
+      textTheme: GoogleFonts.loraTextTheme(
+        _textTheme(text, textSecondary, textTertiary),
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: bg,
         foregroundColor: text,
@@ -86,7 +89,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
           ),
-          textStyle: const TextStyle(
+          textStyle: TextStyle(
             fontFamily: _fontFamily,
             fontFamilyFallback: _fallback,
             fontSize: 17,
@@ -104,7 +107,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
           ),
-          textStyle: const TextStyle(
+          textStyle: TextStyle(
             fontFamily: _fontFamily,
             fontFamilyFallback: _fallback,
             fontSize: 17,
@@ -156,14 +159,14 @@ class AppTheme {
             : AppColors.lightIconSecondary,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
-        selectedLabelStyle: const TextStyle(
+        selectedLabelStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
           fontSize: 10,
           fontWeight: FontWeight.w500,
           letterSpacing: 0.12,
         ),
-        unselectedLabelStyle: const TextStyle(
+        unselectedLabelStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
           fontSize: 10,
@@ -235,7 +238,7 @@ class AppTheme {
         backgroundColor: isDark
             ? const Color(0xFF272B3D)
             : const Color(0xFF1C1E27),
-        contentTextStyle: const TextStyle(
+        contentTextStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
           fontSize: 14,
@@ -255,14 +258,14 @@ class AppTheme {
         indicatorColor: AppColors.primary,
         indicatorSize: TabBarIndicatorSize.label,
         dividerColor: Colors.transparent,
-        labelStyle: const TextStyle(
+        labelStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
           fontSize: 15,
           fontWeight: FontWeight.w600,
           letterSpacing: -0.2,
         ),
-        unselectedLabelStyle: const TextStyle(
+        unselectedLabelStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
           fontSize: 15,
@@ -289,7 +292,7 @@ class AppTheme {
           color: isDark ? const Color(0xFF272B3D) : const Color(0xFF1C1E27),
           borderRadius: BorderRadius.circular(8),
         ),
-        textStyle: const TextStyle(
+        textStyle: TextStyle(
           fontFamily: _fontFamily,
           fontFamilyFallback: _fallback,
           fontSize: 13,

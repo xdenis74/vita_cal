@@ -1585,7 +1585,7 @@ class _ClaudeWellnessHero extends StatelessWidget {
                     const SizedBox(width: 8),
                     Text(
                       isRo ? 'SCOR DE LONGEVITATE' : 'LONGEVITY SCORE',
-                      style: GoogleFonts.jetBrainsMono(
+                      style: TextStyle(
                         fontSize: 10,
                         letterSpacing: 1.6,
                         color: Colors.white.withValues(alpha: 0.6),
@@ -1665,7 +1665,7 @@ class _ClaudeWellnessHero extends StatelessWidget {
                           const SizedBox(height: 5),
                           Text(
                             dayLabels[i],
-                            style: GoogleFonts.jetBrainsMono(
+                            style: TextStyle(
                               fontSize: 9,
                               color: Colors.white.withValues(alpha: 0.45),
                               fontWeight: FontWeight.w600,
@@ -1949,7 +1949,7 @@ class _StreakBannerState extends State<_StreakBanner>
                 Text(
                   widget.proverb.latin,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.cormorantGaramond(
+                  style: GoogleFonts.instrumentSerif(
                     fontSize: 18,
                     fontStyle: FontStyle.italic,
                     color: AppColors.accent,
@@ -2923,7 +2923,7 @@ class _BodyGoalSection extends StatelessWidget {
                   children: [
                     Text(
                       'Roma non fuit una die condita',
-                      style: GoogleFonts.cormorantGaramond(
+                      style: GoogleFonts.instrumentSerif(
                         fontSize: 16,
                         fontStyle: FontStyle.italic,
                         color: AppColors.accent,

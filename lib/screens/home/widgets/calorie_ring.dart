@@ -1,8 +1,9 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:vita_cal/core/theme/pastel_palette.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
@@ -184,7 +185,7 @@ class _CalorieRingState extends State<CalorieRing>
                   fatColor: fatColor,
                 ),
               ),
-              // Center: Instrument Serif big number
+              // Center: Instrument Serif hero number
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -214,7 +215,7 @@ class _CalorieRingState extends State<CalorieRing>
                     AppLocalizations.of(
                       context,
                     ).calorieOf(formatter.format(widget.target)),
-                    style: GoogleFonts.jetBrainsMono(
+                    style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w400,
                       color: p.ink3,

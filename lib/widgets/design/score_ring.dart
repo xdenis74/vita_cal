@@ -72,7 +72,7 @@ class ScoreRing extends StatelessWidget {
           const SizedBox(height: 3),
           Text(
             'ZILE',
-            style: GoogleFonts.jetBrainsMono(
+            style: TextStyle(
               fontSize: 9,
               color: Colors.white.withValues(alpha: 0.55),
               letterSpacing: 1.2,
@@ -97,7 +97,7 @@ class ScoreRing extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           '/$max',
-          style: GoogleFonts.jetBrainsMono(
+          style: TextStyle(
             fontSize: 9,
             color: Colors.white.withValues(alpha: 0.55),
             letterSpacing: 1.2,

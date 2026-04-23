@@ -70,7 +70,7 @@ class MonoKicker extends StatelessWidget {
     final p = PastelPalette.of(context);
     return Text(
       text.toUpperCase(),
-      style: GoogleFonts.jetBrainsMono(
+      style: TextStyle(
         fontSize: size,
         color: color ?? p.ink3,
         letterSpacing: letterSpacing,
@@ -100,7 +100,7 @@ class MonoLabel extends StatelessWidget {
     final p = PastelPalette.of(context);
     return Text(
       text,
-      style: GoogleFonts.jetBrainsMono(
+      style: TextStyle(
         fontSize: size,
         color: color ?? p.ink3,
         fontWeight: weight ?? FontWeight.w400,
