@@ -20,7 +20,6 @@ class PaywallScreen extends ConsumerStatefulWidget {
 
 class _PaywallScreenState extends ConsumerState<PaywallScreen>
     with TickerProviderStateMixin {
-  bool _isAnnual = true;
   bool _isLoading = false;
   bool _showCloseButton = false;
 
@@ -70,7 +69,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
         return;
       }
 
-      final package = _isAnnual ? sub.annualPackage : sub.monthlyPackage;
+      final package = sub.monthlyPackage;
       if (package == null) {
         if (!mounted) return;
         setState(() => _isLoading = false);
@@ -154,10 +153,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
     final l10n = AppLocalizations.of(context);
     final sub = ref.watch(subscriptionProvider).valueOrNull;
 
-    final annualPrice =
-        sub?.annualPackage?.storeProduct.priceString ?? '\$49.99';
     final monthlyPrice =
-        sub?.monthlyPackage?.storeProduct.priceString ?? '\$9.99';
+        sub?.monthlyPackage?.storeProduct.priceString ?? '19,99 lei';
 
     return Scaffold(
       backgroundColor: const Color(0xFF0C0C12),
@@ -200,9 +197,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
                       const SizedBox(height: 28),
                       _buildFeatureGrid(l10n),
                       const SizedBox(height: 28),
-                      _buildPricingToggle(l10n, annualPrice, monthlyPrice),
+                      _buildPricing(l10n, monthlyPrice),
                       const SizedBox(height: 24),
-                      _buildCTA(l10n, annualPrice, monthlyPrice),
+                      _buildCTA(l10n, monthlyPrice),
                       const SizedBox(height: 20),
                       _buildFooter(l10n),
                       const SizedBox(height: 40),
@@ -426,160 +423,27 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   }
 
   // ═══════════════════════════════════════════════════════════════
-  // Pricing Toggle
+  // Pricing — monthly only
   // ═══════════════════════════════════════════════════════════════
-  Widget _buildPricingToggle(
-    AppLocalizations l10n,
-    String annualPrice,
-    String monthlyPrice,
-  ) {
+  Widget _buildPricing(AppLocalizations l10n, String monthlyPrice) {
     return Column(
       children: [
-        // Pill toggle
-        Container(
-          height: 50,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            color: Colors.white.withValues(alpha: 0.06),
-          ),
-          child: Row(
-            children: [
-              // Annual tab
-              Expanded(
-                child: GestureDetector(
-                  onTap: () {
-                    Haptics.selection();
-                    setState(() => _isAnnual = true);
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOutCubic,
-                    margin: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      gradient: _isAnnual
-                          ? const LinearGradient(
-                              colors: [AppColors.primary400, AppColors.primary700],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            )
-                          : null,
-                      boxShadow: _isAnnual
-                          ? [
-                              BoxShadow(
-                                color: AppColors.primary.withValues(alpha: 0.35),
-                                blurRadius: 10,
-                                offset: const Offset(0, 3),
-                              ),
-                            ]
-                          : null,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          l10n.paywallAnnual,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: _isAnnual ? Colors.white : Colors.white38,
-                            letterSpacing: -0.2,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: _isAnnual
-                                ? Colors.white.withValues(alpha: 0.25)
-                                : Colors.white.withValues(alpha: 0.07),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            '−70%',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              color: _isAnnual ? Colors.white : Colors.white38,
-                              letterSpacing: 0.2,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-
-              // Monthly tab
-              Expanded(
-                child: GestureDetector(
-                  onTap: () {
-                    Haptics.selection();
-                    setState(() => _isAnnual = false);
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOutCubic,
-                    margin: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: !_isAnnual
-                          ? Colors.white.withValues(alpha: 0.10)
-                          : null,
-                    ),
-                    child: Center(
-                      child: Text(
-                        l10n.paywallMonthly,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: !_isAnnual ? Colors.white : Colors.white38,
-                          letterSpacing: -0.2,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
+        Text(
+          monthlyPrice,
+          style: GoogleFonts.instrumentSerif(
+            fontSize: 52,
+            color: Colors.white,
+            letterSpacing: -1.5,
+            height: 1.0,
           ),
         ),
-
-        const SizedBox(height: 16),
-
-        // Price display
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          transitionBuilder: (child, anim) =>
-              FadeTransition(opacity: anim, child: child),
-          child: Column(
-            key: ValueKey(_isAnnual),
-            children: [
-              Text(
-                _isAnnual ? annualPrice : monthlyPrice,
-                style: GoogleFonts.instrumentSerif(
-                  fontSize: 44,
-                  color: Colors.white,
-                  letterSpacing: -1.5,
-                  height: 1.0,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                _isAnnual
-                    ? l10n.paywallAnnualPrice(annualPrice)
-                    : l10n.paywallMonthlyPrice(monthlyPrice),
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: Colors.white38,
-                  letterSpacing: -0.1,
-                ),
-              ),
-            ],
+        const SizedBox(height: 6),
+        Text(
+          l10n.paywallMonthlyPrice(monthlyPrice),
+          style: const TextStyle(
+            fontSize: 14,
+            color: Colors.white38,
+            letterSpacing: -0.1,
           ),
         ),
       ],
@@ -589,11 +453,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
   // ═══════════════════════════════════════════════════════════════
   // CTA Button
   // ═══════════════════════════════════════════════════════════════
-  Widget _buildCTA(
-    AppLocalizations l10n,
-    String annualPrice,
-    String monthlyPrice,
-  ) {
+  Widget _buildCTA(AppLocalizations l10n, String monthlyPrice) {
     return Column(
       children: [
         GestureDetector(
@@ -650,13 +510,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen>
             ),
           ),
         ),
-
         const SizedBox(height: 8),
-
         Text(
-          _isAnnual
-              ? l10n.paywallAnnualDisclaimer(annualPrice)
-              : l10n.paywallMonthlyDisclaimer(monthlyPrice),
+          l10n.paywallMonthlyDisclaimer(monthlyPrice),
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontSize: 12,

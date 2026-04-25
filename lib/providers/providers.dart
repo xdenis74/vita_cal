@@ -1195,8 +1195,10 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
   /// Finish the workout
   Future<GymSession> finishWorkout() async {
     final repo = ref.read(gymRepositoryProvider);
-    final current = state.value!;
-    final session = current.session!;
+    final current = state.valueOrNull;
+    if (current == null) throw StateError('No active workout to finish');
+    final session = current.session;
+    if (session == null) throw StateError('Workout has no active session');
     final finished = await repo.finishSession(session.id);
 
     // If this workout is from a program, log completion and advance

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -662,9 +663,15 @@ class _GroupCard extends StatelessWidget {
               child: group.avatarUrl != null
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(14),
-                      child: Image.network(
-                        group.avatarUrl ?? '',
+                      child: CachedNetworkImage(
+                        imageUrl: group.avatarUrl!,
                         fit: BoxFit.cover,
+                        placeholder: (context, url) => const SizedBox.shrink(),
+                        errorWidget: (context, url, error) => const Icon(
+                          CupertinoIcons.person_3_fill,
+                          color: Colors.white54,
+                          size: 20,
+                        ),
                       ),
                     )
                   : Center(

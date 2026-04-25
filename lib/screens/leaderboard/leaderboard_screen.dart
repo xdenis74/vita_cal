@@ -109,12 +109,6 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
     }
   }
 
-  // ignore: unused_element
-  IconData _rankIcon(int rank) {
-    if (rank <= 3) return CupertinoIcons.flame_fill;
-    return CupertinoIcons.circle_fill;
-  }
-
   String _metricUnit(int metricIndex, AppLocalizations l10n) {
     switch (metricIndex) {
       case 0:
