@@ -105,11 +105,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
       }
 
       // Only schedule if user already granted permission via our custom screen.
-      final locale = await ref.read(localeProvider.future);
-      NotificationService.scheduleSmartNotifications(
-        enabled: true,
-        isRo: locale.languageCode == 'ro',
-      );
+      final hasNotifPermission = await NotificationService.hasPermission();
+      if (hasNotifPermission) {
+        final locale = await ref.read(localeProvider.future);
+        await NotificationService.scheduleSmartNotifications(
+          enabled: true,
+          isRo: locale.languageCode == 'ro',
+        );
+      }
 
       if (!mounted) return;
       await _fadeOutController.forward();
