@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "कमरे का तापमान: 18-20°C",
   "sleepSaved": "नींद सफलतापूर्वक सेव हो गई!",
   "privacySleepData": "Apple Health से कनेक्ट करने पर, हम रिकवरी स्कोर और नींद के कर्ज़ की गणना के लिए नींद का डेटा भी पढ़ते हैं।",
-  "paywallTitle": "Calora Ai Pro अनलॉक करें",
-  "paywallSubtitle": "प्रीमियम सुविधाओं से अपने लक्ष्य तेज़ी से पूरे करें",
-  "paywallFeature1": "असीमित भोजन स्कैन",
-  "paywallFeature2": "उन्नत रिपोर्ट और विश्लेषण",
-  "paywallFeature3": "AI-संचालित व्यक्तिगत पोषण योजना",
-  "paywallFeature4": "विस्तृत दीर्घायु स्कोर",
-  "paywallFeature5": "प्रीमियम रेसिपी और भोजन योजनाएं",
-  "paywallFeature6": "विज्ञापन मुक्त",
-  "paywallTestimonial": "Calora Ai Pro से 3 महीने में 12 किलो वज़न कम किया!",
-  "paywallMonthly": "मासिक",
-  "paywallAnnual": "वार्षिक",
-  "paywallSavePercent": "{percent}% बचाएं",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "paywallCTA": "मुफ़्त ट्रायल शुरू करें",
-  "paywallDisclaimer": "सदस्यता स्वचालित रूप से नवीनीकृत होती है। आप कभी भी रद्द कर सकते हैं।",
-  "paywallRestore": "खरीदारी पुनर्स्थापित करें",
+  "paywallTitle": "अपनी पूरी क्षमता अनलॉक करें",
+  "paywallSubtitle": "सभी प्रीमियम सुविधाएं पाएं",
   "levelBeginner": "शुरुआती",
   "levelWarrior": "योद्धा",
   "levelChampion": "चैंपियन",
@@ -1959,21 +1939,8 @@
   "challengeYourProgress": "आपकी प्रगति",
   "calorieRemaining": "शेष",
   "calorieOf": "{target} kcal में से",
-  "paywallTitle": "अपनी पूरी क्षमता अनलॉक करें",
-  "paywallSubtitle": "सभी प्रीमियम सुविधाएं पाएं",
-  "paywallBestValue": "सबसे अच्छा मूल्य",
-  "paywallStartTrial": "मुफ़्त ट्रायल शुरू करें",
-  "paywallTrialInfo": "7 दिन मुफ़्त, फिर {price}/वर्ष। कभी भी रद्द करें।",
-  "paywallRestore": "खरीदारी पुनर्स्थापित करें",
   "paywallTerms": "शर्तें",
   "paywallPrivacy": "गोपनीयता",
-  "paywallRating": "App Store पर 4.8",
-  "paywallFeature1": "असीमित AI फूड स्कैन",
-  "paywallFeature2": "व्यक्तिगत पोषण योजना",
-  "paywallFeature3": "उन्नत प्रगति विश्लेषण",
-  "paywallFeature4": "कस्टम वर्कआउट प्रोग्राम",
-  "paywallFeature5": "प्राथमिकता सहायता",
-  "paywallFeature6": "विज्ञापन-मुक्त अनुभव",
   "exerciseCompleted": "एक्सरसाइज़ पूरी हो गई!",
   "homeLeaderboardTitle": "लीडरबोर्ड और चुनौतियां",
   "homeLeaderboardSubtitle": "अपने दोस्तों से प्रतिस्पर्धा करें",
@@ -2128,8 +2095,7 @@
   "workoutCardio": "कार्डियो",
   "workoutCustom": "कस्टम",
   "workoutCreateYour": "अपना बनाएं",
-  "workoutWorkoutName": "{name} वर्कआउट"
-,
+  "workoutWorkoutName": "{name} वर्कआउट",
   "authErrorInvalidCredentials": "Incorrect email or password",
   "authErrorEmailExists": "This email is already registered",
   "authErrorEmailNotConfirmed": "Confirm your email to sign in",
@@ -2145,7 +2111,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

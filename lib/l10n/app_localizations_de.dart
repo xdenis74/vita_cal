@@ -5073,49 +5073,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywallSubtitle => 'Erhalte Zugang zu allen Premium-Funktionen';
 
   @override
-  String get paywallFeature1 => 'Unbegrenzte KI-Lebensmittelscans';
-
-  @override
-  String get paywallFeature2 => 'Personalisierter Ernährungsplan';
-
-  @override
-  String get paywallFeature3 => 'Erweiterte Fortschrittsanalysen';
-
-  @override
-  String get paywallFeature4 => 'Individuelle Trainingsprogramme';
-
-  @override
-  String get paywallFeature5 => 'Prioritäts-Support';
-
-  @override
-  String get paywallFeature6 => 'Werbefreies Erlebnis';
-
-  @override
-  String get paywallTestimonial =>
-      'Ich habe mit Calora Ai Pro in 3 Monaten 12 kg abgenommen!';
-
-  @override
-  String get paywallMonthly => 'Monatlich';
-
-  @override
-  String get paywallAnnual => 'Jährlich';
-
-  @override
-  String paywallSavePercent(int percent) {
-    return '$percent% sparen';
-  }
-
-  @override
-  String get paywallCTA => 'Kostenlose Testphase starten';
-
-  @override
-  String get paywallDisclaimer =>
-      'Das Abo verlängert sich automatisch. Jederzeit kündbar.';
-
-  @override
-  String get paywallRestore => 'Käufe wiederherstellen';
-
-  @override
   String get levelBeginner => 'Anfänger';
 
   @override
@@ -5234,12 +5191,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingMotivation => 'Fiecare zi contează. Hai să începem!';
 
   @override
-  String get paywallPremiumTitle => 'Calora Ai Premium';
-
-  @override
-  String get paywallUnlockPotential => 'Deblochează tot potențialul';
-
-  @override
   String get paywallFeatureScans => 'Scanări AI nelimitate';
 
   @override
@@ -5258,24 +5209,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paywallFeatureBadge => 'Badge Premium exclusiv';
 
   @override
-  String get paywallTestimonialText => 'Am slăbit 8kg în 2 luni';
-
-  @override
-  String get paywallTestimonialAuthor => '-- Maria, 28 ani';
-
-  @override
-  String paywallAnnualPrice(String price) {
-    return '$price/an';
-  }
-
-  @override
   String paywallMonthlyPrice(String price) {
     return '$price/lună';
-  }
-
-  @override
-  String paywallAnnualDisclaimer(String price) {
-    return 'Apoi $price/an. Anulează oricând.';
   }
 
   @override
@@ -6215,24 +6150,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get paywallBestValue => 'Bester Wert';
-
-  @override
-  String get paywallStartTrial => 'Kostenlose Testphase starten';
-
-  @override
-  String paywallTrialInfo(Object price) {
-    return '7 Tage kostenlos, dann $price/Jahr. Jederzeit kündbar.';
-  }
-
-  @override
   String get paywallTerms => 'AGB';
 
   @override
   String get paywallPrivacy => 'Datenschutz';
-
-  @override
-  String get paywallRating => '4,8 im App Store';
 
   @override
   String get exerciseCompleted => 'Übung abgeschlossen!';

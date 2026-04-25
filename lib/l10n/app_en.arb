@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "Room temperature: 18-20°C",
   "sleepSaved": "Sleep logged successfully!",
   "privacySleepData": "If you connect Apple Health, we also read sleep data to calculate your recovery score and sleep debt.",
-
-  "paywallTitle": "Unlock Calora Ai Pro",
-  "paywallSubtitle": "Reach your goals faster with premium features",
-  "paywallFeature1": "Unlimited meal scans",
-  "paywallFeature2": "Advanced reports and analytics",
-  "paywallFeature3": "AI-powered personalized nutrition plan",
-  "paywallFeature4": "Detailed longevity score",
-  "paywallFeature5": "Premium recipes and meal plans",
-  "paywallFeature6": "No ads",
-  "paywallTestimonial": "I lost 12 kg in 3 months with Calora Ai Pro!",
-  "paywallMonthly": "Monthly",
-  "paywallAnnual": "Annual",
-  "paywallSavePercent": "Save {percent}%",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {"type": "int"}
-    }
-  },
-  "paywallCTA": "Start your free trial",
-  "paywallDisclaimer": "Subscription renews automatically. You can cancel anytime.",
-  "paywallRestore": "Restore purchases",
-
+  "paywallTitle": "Unlock your full potential",
+  "paywallSubtitle": "Get access to all premium features",
   "levelBeginner": "Beginner",
   "levelWarrior": "Warrior",
   "levelChampion": "Champion",
@@ -1783,46 +1763,53 @@
   "levelUp": "You've leveled up to {level}!",
   "@levelUp": {
     "placeholders": {
-      "level": {"type": "String"}
+      "level": {
+        "type": "String"
+      }
     }
   },
   "dailyMissions": "Daily missions",
   "missionScanMeals": "Scan {count} meals",
   "@missionScanMeals": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "missionDrinkWater": "Drink {count} glasses of water",
   "@missionDrinkWater": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "missionStayUnder": "Stay under your calorie limit",
   "xpLabel": "{count} XP",
   "@xpLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
-
   "onboardingGoalLose": "I want to lose weight",
   "onboardingGoalMuscle": "I want to build muscle",
   "onboardingGoalMaintain": "I want to maintain",
   "onboardingAboutTitle": "A few details about you",
   "onboardingPlanReady": "Your plan is ready!",
   "onboardingStartNow": "Start now",
-
   "scanLimitReached": "You've reached the free scan limit",
   "scansRemaining": "{count} scans remaining",
   "@scansRemaining": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "scansUnlimited": "Unlimited scans",
-
   "onboardingGoalStepTitle": "Choose your goal",
   "onboardingGoalStepSubtitle": "What do you want to achieve with Calora?",
   "onboardingGoalSlabireTitle": "Weight loss",
@@ -1839,39 +1826,26 @@
   "onboardingLongevityScore": "Longevity Score",
   "onboardingStartingPoint": "Starting point",
   "onboardingMotivation": "Every day counts. Let's start!",
-
-  "paywallPremiumTitle": "Calora Ai Premium",
-  "paywallUnlockPotential": "Unlock your full potential",
   "paywallFeatureScans": "Unlimited AI scans",
   "paywallFeatureCoach": "Personal AI Coach",
   "paywallFeatureWorkout": "Complete workout plans",
   "paywallFeatureRecipes": "Premium recipes",
   "paywallFeatureExport": "PDF data export",
   "paywallFeatureBadge": "Exclusive Premium badge",
-  "paywallTestimonialText": "I lost 8kg in 2 months",
-  "paywallTestimonialAuthor": "-- Maria, 28 years",
-  "paywallAnnualPrice": "{price}/year",
-  "@paywallAnnualPrice": {
-    "placeholders": {
-      "price": {"type": "String"}
-    }
-  },
   "paywallMonthlyPrice": "{price}/month",
   "@paywallMonthlyPrice": {
     "placeholders": {
-      "price": {"type": "String"}
-    }
-  },
-  "paywallAnnualDisclaimer": "Then {price}/year. Cancel anytime.",
-  "@paywallAnnualDisclaimer": {
-    "placeholders": {
-      "price": {"type": "String"}
+      "price": {
+        "type": "String"
+      }
     }
   },
   "paywallMonthlyDisclaimer": "Then {price}/month. Cancel anytime.",
   "@paywallMonthlyDisclaimer": {
     "placeholders": {
-      "price": {"type": "String"}
+      "price": {
+        "type": "String"
+      }
     }
   },
   "paywallStartFreeTrial": "Start 7 days FREE",
@@ -1879,25 +1853,30 @@
   "paywallStoreSoon": "Store will be available soon!",
   "paywallNoPurchaseFound": "No previous purchase found.",
   "paywallRestoreError": "Error restoring purchase.",
-
   "streakLostTitle": "Streak lost...",
   "streakLostSubtitle": "You held {days} consecutive days — that's extraordinary!",
   "@streakLostSubtitle": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "streakLostRecord": "Your record of {days} days stays forever",
   "@streakLostRecord": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "streakLostRestart": "Restart today",
   "streakLostBuyFreeze": "Buy Streak Freeze ({xp} XP)",
   "@streakLostBuyFreeze": {
     "placeholders": {
-      "xp": {"type": "int"}
+      "xp": {
+        "type": "int"
+      }
     }
   },
   "streakLostMotivation": "Even champions have bad days. What matters is coming back.",
@@ -1905,12 +1884,15 @@
   "streakDaysLabel": "{current} / {total} days",
   "@streakDaysLabel": {
     "placeholders": {
-      "current": {"type": "int"},
-      "total": {"type": "int"}
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "streakConsecutiveDays": "consecutive days",
-
   "emptyMealsTitle": "How was your breakfast?",
   "emptyMealsSubtitle": "Scan your first meal and discover the nutrients",
   "emptyMealsButton": "Scan now",
@@ -1918,7 +1900,9 @@
   "emptyFirstDayTitle": "Welcome, {name}!",
   "@emptyFirstDayTitle": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "emptyFirstDaySubtitle": "You're 1 step away from your first badge",
@@ -1941,7 +1925,6 @@
   "emptyNoWorkoutTitle": "Your first workout awaits",
   "emptyNoWorkoutSubtitle": "Choose a plan based on your goal",
   "emptyNoWorkoutButton": "Choose Workout Plan",
-
   "voiceLoggingTitle": "Voice Logging",
   "voiceDescribeFood": "Describe what you ate",
   "voicePressAndSpeak": "Press and speak",
@@ -1952,33 +1935,42 @@
   "voiceHealthScore": "Health score: {score}/10",
   "@voiceHealthScore": {
     "placeholders": {
-      "score": {"type": "int"}
+      "score": {
+        "type": "int"
+      }
     }
   },
   "voiceAddCalories": "Add {calories} kcal",
   "@voiceAddCalories": {
     "placeholders": {
-      "calories": {"type": "int"}
+      "calories": {
+        "type": "int"
+      }
     }
   },
   "voiceRetry": "Retry",
   "voiceMealAdded": "{name} added — {calories} kcal",
   "@voiceMealAdded": {
     "placeholders": {
-      "name": {"type": "String"},
-      "calories": {"type": "int"}
+      "name": {
+        "type": "String"
+      },
+      "calories": {
+        "type": "int"
+      }
     }
   },
   "voiceSaveError": "Error saving: {error}",
   "@voiceSaveError": {
     "placeholders": {
-      "error": {"type": "String"}
+      "error": {
+        "type": "String"
+      }
     }
   },
   "voiceNotUnderstood": "Didn't understand — try again or scan",
   "voiceSpeechUnavailable": "Speech recognition is not available on this device",
   "voiceAnalysisError": "Analysis error — check your connection",
-
   "aiCoachTitle": "AI Coach",
   "aiCoachEmptyTitle": "Your personal coach",
   "aiCoachEmptySubtitle": "Ask anything about nutrition\nand get personalized advice",
@@ -1991,129 +1983,164 @@
   "aiCoachPremiumTitle": "Premium Feature",
   "aiCoachPremiumSubtitle": "Unlock AI Coach for\nunlimited personalized advice",
   "aiCoachPremiumCTA": "See plans",
-
   "workoutError": "Error: {error}",
   "@workoutError": {
     "placeholders": {
-      "error": {"type": "String"}
+      "error": {
+        "type": "String"
+      }
     }
   },
   "workoutProfileUnavailable": "Profile unavailable",
   "workoutDaysPerWeek": "{count} days / week",
   "@workoutDaysPerWeek": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "workoutDayTab": "Day {number}",
   "@workoutDayTab": {
     "placeholders": {
-      "number": {"type": "int"}
+      "number": {
+        "type": "int"
+      }
     }
   },
   "workoutExercisesCount": "{count} exercises",
   "@workoutExercisesCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "workoutRestSeconds": "{seconds}s rest",
   "@workoutRestSeconds": {
     "placeholders": {
-      "seconds": {"type": "int"}
+      "seconds": {
+        "type": "int"
+      }
     }
   },
   "workoutComplete": "Workout complete!",
   "workoutCongrats": "Congratulations! You finished all exercises.",
   "workoutPremiumTitle": "Unlock personalized workout plans",
   "workoutPremiumSubtitle": "Tap to see options",
-
   "homeDailyMissions": "Daily missions",
   "homeInsightsAvailable": "Weekly insights available",
   "homeLevel": "Level: {name}",
   "@homeLevel": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
-
   "goalGradientStreakWarningEvening": "One meal and your {days}-day streak is safe!",
   "@goalGradientStreakWarningEvening": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "goalGradientStreakWarning": "Log today to continue your {days}-day streak!",
   "@goalGradientStreakWarning": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "goalGradientTargetPerfect": "Target hit perfectly! Excellent day!",
   "goalGradientOverCalories": "You exceeded by {count} kcal — tomorrow is a new day",
   "@goalGradientOverCalories": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientAlmostLimit": "Close to the limit — {count} kcal remaining",
   "@goalGradientAlmostLimit": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientAlmostDone": "Almost there! Only {count} kcal left — watch dinner",
   "@goalGradientAlmostDone": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientHalfway": "Halfway! {count} kcal more you can have today",
   "@goalGradientHalfway": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientGoingWell": "Going well! {count} kcal remaining — think about lunch",
   "@goalGradientGoingWell": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientGoodDay": "Good day! {count} kcal available for today",
   "@goalGradientGoodDay": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientProtein100": "{count}g protein left — equivalent to two chicken breasts",
   "@goalGradientProtein100": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientProtein60": "{count}g protein left — equivalent to a chicken breast",
   "@goalGradientProtein60": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientProtein30": "{count}g protein left — equivalent to a can of tuna",
   "@goalGradientProtein30": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientProteinSmall": "{count}g protein left — equivalent to a boiled egg",
   "@goalGradientProteinSmall": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientWaterRemaining": "{count} glasses remaining for perfect hydration",
   "@goalGradientWaterRemaining": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientWaterComplete": "Perfect hydration today!",
@@ -2121,11 +2148,14 @@
   "goalGradientAlmostPerfect": "{completed}/{total} missions completed — one more and you get Perfect Day!",
   "@goalGradientAlmostPerfect": {
     "placeholders": {
-      "completed": {"type": "int"},
-      "total": {"type": "int"}
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
-
   "missionScan2Meals": "Scan 2 meals",
   "missionHitProtein": "Hit protein target",
   "missionStayUnderCal": "Stay under calorie target",
@@ -2325,21 +2355,8 @@
   "challengeYourProgress": "Your Progress",
   "calorieRemaining": "remaining",
   "calorieOf": "of {target} kcal",
-  "paywallTitle": "Unlock your full potential",
-  "paywallSubtitle": "Get access to all premium features",
-  "paywallBestValue": "Best value",
-  "paywallStartTrial": "Start free trial",
-  "paywallTrialInfo": "7-day free trial, then {price}/year. Cancel anytime.",
-  "paywallRestore": "Restore Purchases",
   "paywallTerms": "Terms",
   "paywallPrivacy": "Privacy",
-  "paywallRating": "4.8 on App Store",
-  "paywallFeature1": "Unlimited AI food scans",
-  "paywallFeature2": "Personalized nutrition plan",
-  "paywallFeature3": "Advanced progress analytics",
-  "paywallFeature4": "Custom workout programs",
-  "paywallFeature5": "Priority support",
-  "paywallFeature6": "Ad-free experience",
   "exerciseCompleted": "Exercise completed!",
   "homeLeaderboardTitle": "Leaderboard & Challenges",
   "homeLeaderboardSubtitle": "Compete with your friends",
@@ -2511,7 +2528,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

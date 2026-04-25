@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "Temperatura ambiente: 18-20°C",
   "sleepSaved": "Sonno salvato con successo!",
   "privacySleepData": "Se colleghi Apple Health, leggiamo anche i dati sul sonno per calcolare il punteggio di recupero e il debito di sonno.",
-  "paywallTitle": "Sblocca Calora Ai Pro",
-  "paywallSubtitle": "Raggiungi i tuoi obiettivi più velocemente con le funzioni premium",
-  "paywallFeature1": "Scansioni pasti illimitate",
-  "paywallFeature2": "Report e analisi avanzate",
-  "paywallFeature3": "Piano nutrizionale personalizzato con IA",
-  "paywallFeature4": "Punteggio di longevità dettagliato",
-  "paywallFeature5": "Ricette premium e piani alimentari",
-  "paywallFeature6": "Senza pubblicità",
-  "paywallTestimonial": "Ho perso 12 kg in 3 mesi con Calora Ai Pro!",
-  "paywallMonthly": "Mensile",
-  "paywallAnnual": "Annuale",
-  "paywallSavePercent": "Risparmia {percent}%",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "paywallCTA": "Inizia la prova gratuita",
-  "paywallDisclaimer": "L'abbonamento si rinnova automaticamente. Puoi annullare in qualsiasi momento.",
-  "paywallRestore": "Ripristina acquisti",
+  "paywallTitle": "Sblocca il tuo pieno potenziale",
+  "paywallSubtitle": "Accedi a tutte le funzionalità premium",
   "levelBeginner": "Principiante",
   "levelWarrior": "Guerriero",
   "levelChampion": "Campione",
@@ -1959,21 +1939,8 @@
   "challengeYourProgress": "Il Tuo Progresso",
   "calorieRemaining": "rimanenti",
   "calorieOf": "di {target} kcal",
-  "paywallTitle": "Sblocca il tuo pieno potenziale",
-  "paywallSubtitle": "Accedi a tutte le funzionalità premium",
-  "paywallBestValue": "Miglior valore",
-  "paywallStartTrial": "Inizia la prova gratuita",
-  "paywallTrialInfo": "7 giorni gratis, poi {price}/anno. Cancella quando vuoi.",
-  "paywallRestore": "Ripristina Acquisti",
   "paywallTerms": "Termini",
   "paywallPrivacy": "Privacy",
-  "paywallRating": "4,8 su App Store",
-  "paywallFeature1": "Scansioni alimentari IA illimitate",
-  "paywallFeature2": "Piano nutrizionale personalizzato",
-  "paywallFeature3": "Analisi avanzata dei progressi",
-  "paywallFeature4": "Programmi di allenamento personalizzati",
-  "paywallFeature5": "Supporto prioritario",
-  "paywallFeature6": "Senza pubblicità",
   "exerciseCompleted": "Esercizio completato!",
   "homeLeaderboardTitle": "Classifica & Sfide",
   "homeLeaderboardSubtitle": "Sfida i tuoi amici",
@@ -2128,8 +2095,7 @@
   "workoutCardio": "Cardio",
   "workoutCustom": "Personalizzato",
   "workoutCreateYour": "Crea il tuo",
-  "workoutWorkoutName": "Allenamento {name}"
-,
+  "workoutWorkoutName": "Allenamento {name}",
   "authErrorInvalidCredentials": "Incorrect email or password",
   "authErrorEmailExists": "This email is already registered",
   "authErrorEmailNotConfirmed": "Confirm your email to sign in",
@@ -2145,7 +2111,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

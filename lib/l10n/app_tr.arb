@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "Oda sıcaklığı: 18-20°C",
   "sleepSaved": "Uyku başarıyla kaydedildi!",
   "privacySleepData": "Apple Health'e bağlanırsanız, toparlanma puanı ve uyku borcunu hesaplamak için uyku verilerini de okuruz.",
-  "paywallTitle": "Calora Ai Pro'nun Kilidini Aç",
-  "paywallSubtitle": "Premium özelliklerle hedeflerinize daha hızlı ulaşın",
-  "paywallFeature1": "Sınırsız yemek taraması",
-  "paywallFeature2": "Gelişmiş raporlar ve analizler",
-  "paywallFeature3": "Yapay zeka destekli kişisel beslenme planı",
-  "paywallFeature4": "Detaylı uzun ömür puanı",
-  "paywallFeature5": "Premium tarifler ve öğün planları",
-  "paywallFeature6": "Reklamsız",
-  "paywallTestimonial": "Calora Ai Pro ile 3 ayda 12 kg verdim!",
-  "paywallMonthly": "Aylık",
-  "paywallAnnual": "Yıllık",
-  "paywallSavePercent": "{percent}% tasarruf",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "paywallCTA": "Ücretsiz denemeyi başlat",
-  "paywallDisclaimer": "Abonelik otomatik olarak yenilenir. İstediğiniz zaman iptal edebilirsiniz.",
-  "paywallRestore": "Satın almaları geri yükle",
+  "paywallTitle": "Tüm potansiyelini aç",
+  "paywallSubtitle": "Tüm premium özelliklere eriş",
   "levelBeginner": "Başlangıç",
   "levelWarrior": "Savaşçı",
   "levelChampion": "Şampiyon",
@@ -1959,21 +1939,8 @@
   "challengeYourProgress": "İlerlemeniz",
   "calorieRemaining": "kalan",
   "calorieOf": "{target} kcal üzerinden",
-  "paywallTitle": "Tüm potansiyelini aç",
-  "paywallSubtitle": "Tüm premium özelliklere eriş",
-  "paywallBestValue": "En iyi değer",
-  "paywallStartTrial": "Ücretsiz denemeyi başlat",
-  "paywallTrialInfo": "7 gün ücretsiz, sonra {price}/yıl. İstediğin zaman iptal et.",
-  "paywallRestore": "Satın Alımları Geri Yükle",
   "paywallTerms": "Koşullar",
   "paywallPrivacy": "Gizlilik",
-  "paywallRating": "App Store'da 4,8",
-  "paywallFeature1": "Sınırsız AI yemek taraması",
-  "paywallFeature2": "Kişiselleştirilmiş beslenme planı",
-  "paywallFeature3": "Gelişmiş ilerleme analitiği",
-  "paywallFeature4": "Özel antrenman programları",
-  "paywallFeature5": "Öncelikli destek",
-  "paywallFeature6": "Reklamsız deneyim",
   "exerciseCompleted": "Egzersiz tamamlandı!",
   "homeLeaderboardTitle": "Sıralama ve Meydan Okumalar",
   "homeLeaderboardSubtitle": "Arkadaşlarınla yarış",
@@ -2128,8 +2095,7 @@
   "workoutCardio": "Kardiyo",
   "workoutCustom": "Özel",
   "workoutCreateYour": "Kendinkini oluştur",
-  "workoutWorkoutName": "{name} Antrenmanı"
-,
+  "workoutWorkoutName": "{name} Antrenmanı",
   "authErrorInvalidCredentials": "Incorrect email or password",
   "authErrorEmailExists": "This email is already registered",
   "authErrorEmailNotConfirmed": "Confirm your email to sign in",
@@ -2145,7 +2111,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

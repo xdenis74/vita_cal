@@ -9540,84 +9540,6 @@ abstract class AppLocalizations {
   /// **'Acces la toate funcțiile premium'**
   String get paywallSubtitle;
 
-  /// No description provided for @paywallFeature1.
-  ///
-  /// In ro, this message translates to:
-  /// **'Scanări AI nelimitate'**
-  String get paywallFeature1;
-
-  /// No description provided for @paywallFeature2.
-  ///
-  /// In ro, this message translates to:
-  /// **'Plan nutrițional personalizat'**
-  String get paywallFeature2;
-
-  /// No description provided for @paywallFeature3.
-  ///
-  /// In ro, this message translates to:
-  /// **'Analiză avansată a progresului'**
-  String get paywallFeature3;
-
-  /// No description provided for @paywallFeature4.
-  ///
-  /// In ro, this message translates to:
-  /// **'Programe de antrenament personalizate'**
-  String get paywallFeature4;
-
-  /// No description provided for @paywallFeature5.
-  ///
-  /// In ro, this message translates to:
-  /// **'Suport prioritar'**
-  String get paywallFeature5;
-
-  /// No description provided for @paywallFeature6.
-  ///
-  /// In ro, this message translates to:
-  /// **'Fără reclame'**
-  String get paywallFeature6;
-
-  /// No description provided for @paywallTestimonial.
-  ///
-  /// In ro, this message translates to:
-  /// **'Am slăbit 12 kg în 3 luni cu Calora Ai Pro!'**
-  String get paywallTestimonial;
-
-  /// No description provided for @paywallMonthly.
-  ///
-  /// In ro, this message translates to:
-  /// **'Lunar'**
-  String get paywallMonthly;
-
-  /// No description provided for @paywallAnnual.
-  ///
-  /// In ro, this message translates to:
-  /// **'Anual'**
-  String get paywallAnnual;
-
-  /// No description provided for @paywallSavePercent.
-  ///
-  /// In ro, this message translates to:
-  /// **'Economisești {percent}%'**
-  String paywallSavePercent(int percent);
-
-  /// No description provided for @paywallCTA.
-  ///
-  /// In ro, this message translates to:
-  /// **'Începe perioada de probă gratuită'**
-  String get paywallCTA;
-
-  /// No description provided for @paywallDisclaimer.
-  ///
-  /// In ro, this message translates to:
-  /// **'Abonamentul se reînnoiește automat. Poți anula oricând.'**
-  String get paywallDisclaimer;
-
-  /// No description provided for @paywallRestore.
-  ///
-  /// In ro, this message translates to:
-  /// **'Restaurează Achizițiile'**
-  String get paywallRestore;
-
   /// No description provided for @levelBeginner.
   ///
   /// In ro, this message translates to:
@@ -9828,18 +9750,6 @@ abstract class AppLocalizations {
   /// **'Fiecare zi contează. Hai să începem!'**
   String get onboardingMotivation;
 
-  /// No description provided for @paywallPremiumTitle.
-  ///
-  /// In ro, this message translates to:
-  /// **'Calora Ai Premium'**
-  String get paywallPremiumTitle;
-
-  /// No description provided for @paywallUnlockPotential.
-  ///
-  /// In ro, this message translates to:
-  /// **'Deblochează tot potențialul'**
-  String get paywallUnlockPotential;
-
   /// No description provided for @paywallFeatureScans.
   ///
   /// In ro, this message translates to:
@@ -9876,35 +9786,11 @@ abstract class AppLocalizations {
   /// **'Badge Premium exclusiv'**
   String get paywallFeatureBadge;
 
-  /// No description provided for @paywallTestimonialText.
-  ///
-  /// In ro, this message translates to:
-  /// **'Am slăbit 8kg în 2 luni'**
-  String get paywallTestimonialText;
-
-  /// No description provided for @paywallTestimonialAuthor.
-  ///
-  /// In ro, this message translates to:
-  /// **'-- Maria, 28 ani'**
-  String get paywallTestimonialAuthor;
-
-  /// No description provided for @paywallAnnualPrice.
-  ///
-  /// In ro, this message translates to:
-  /// **'{price}/an'**
-  String paywallAnnualPrice(String price);
-
   /// No description provided for @paywallMonthlyPrice.
   ///
   /// In ro, this message translates to:
   /// **'{price}/lună'**
   String paywallMonthlyPrice(String price);
-
-  /// No description provided for @paywallAnnualDisclaimer.
-  ///
-  /// In ro, this message translates to:
-  /// **'Apoi {price}/an. Anulează oricând.'**
-  String paywallAnnualDisclaimer(String price);
 
   /// No description provided for @paywallMonthlyDisclaimer.
   ///
@@ -11556,24 +11442,6 @@ abstract class AppLocalizations {
   /// **'din {target} kcal'**
   String calorieOf(Object target);
 
-  /// No description provided for @paywallBestValue.
-  ///
-  /// In ro, this message translates to:
-  /// **'Cea mai bună valoare'**
-  String get paywallBestValue;
-
-  /// No description provided for @paywallStartTrial.
-  ///
-  /// In ro, this message translates to:
-  /// **'Începe perioada gratuită'**
-  String get paywallStartTrial;
-
-  /// No description provided for @paywallTrialInfo.
-  ///
-  /// In ro, this message translates to:
-  /// **'7 zile gratuit, apoi {price}/an. Anulezi oricând.'**
-  String paywallTrialInfo(Object price);
-
   /// No description provided for @paywallTerms.
   ///
   /// In ro, this message translates to:
@@ -11585,12 +11453,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Confidențialitate'**
   String get paywallPrivacy;
-
-  /// No description provided for @paywallRating.
-  ///
-  /// In ro, this message translates to:
-  /// **'4.8 pe App Store'**
-  String get paywallRating;
 
   /// No description provided for @exerciseCompleted.
   ///

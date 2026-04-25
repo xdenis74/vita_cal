@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "Kamertemperatuur: 18-20°C",
   "sleepSaved": "Slaap succesvol opgeslagen!",
   "privacySleepData": "Als je Apple Health koppelt, lezen we ook slaapgegevens om je herstelscore en slaapschuld te berekenen.",
-  "paywallTitle": "Ontgrendel Calora Ai Pro",
-  "paywallSubtitle": "Bereik je doelen sneller met premiumfuncties",
-  "paywallFeature1": "Onbeperkt maaltijden scannen",
-  "paywallFeature2": "Geavanceerde rapporten en analyses",
-  "paywallFeature3": "Gepersonaliseerd voedingsplan met AI",
-  "paywallFeature4": "Gedetailleerde levensduurscore",
-  "paywallFeature5": "Premium recepten en maaltijdplannen",
-  "paywallFeature6": "Geen advertenties",
-  "paywallTestimonial": "Ik ben 12 kg afgevallen in 3 maanden met Calora Ai Pro!",
-  "paywallMonthly": "Maandelijks",
-  "paywallAnnual": "Jaarlijks",
-  "paywallSavePercent": "Bespaar {percent}%",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "paywallCTA": "Start je gratis proefperiode",
-  "paywallDisclaimer": "Het abonnement wordt automatisch verlengd. Je kunt altijd opzeggen.",
-  "paywallRestore": "Aankopen herstellen",
+  "paywallTitle": "Ontgrendel je volledige potentieel",
+  "paywallSubtitle": "Krijg toegang tot alle premium functies",
   "levelBeginner": "Beginner",
   "levelWarrior": "Krijger",
   "levelChampion": "Kampioen",
@@ -1959,21 +1939,8 @@
   "challengeYourProgress": "Jouw Voortgang",
   "calorieRemaining": "over",
   "calorieOf": "van {target} kcal",
-  "paywallTitle": "Ontgrendel je volledige potentieel",
-  "paywallSubtitle": "Krijg toegang tot alle premium functies",
-  "paywallBestValue": "Beste waarde",
-  "paywallStartTrial": "Gratis proefperiode starten",
-  "paywallTrialInfo": "7 dagen gratis, daarna {price}/jaar. Op elk moment opzegbaar.",
-  "paywallRestore": "Aankopen Herstellen",
   "paywallTerms": "Voorwaarden",
   "paywallPrivacy": "Privacy",
-  "paywallRating": "4,8 in de App Store",
-  "paywallFeature1": "Onbeperkte AI-voedselscans",
-  "paywallFeature2": "Persoonlijk voedingsplan",
-  "paywallFeature3": "Geavanceerde voortgangsanalyse",
-  "paywallFeature4": "Aangepaste trainingsschema's",
-  "paywallFeature5": "Prioriteitssupport",
-  "paywallFeature6": "Reclamevrije ervaring",
   "exerciseCompleted": "Oefening voltooid!",
   "homeLeaderboardTitle": "Ranglijst & Uitdagingen",
   "homeLeaderboardSubtitle": "Neem het op tegen je vrienden",
@@ -2128,8 +2095,7 @@
   "workoutCardio": "Cardio",
   "workoutCustom": "Aangepast",
   "workoutCreateYour": "Maak je eigen",
-  "workoutWorkoutName": "{name}-training"
-,
+  "workoutWorkoutName": "{name}-training",
   "authErrorInvalidCredentials": "Incorrect email or password",
   "authErrorEmailExists": "This email is already registered",
   "authErrorEmailNotConfirmed": "Confirm your email to sign in",
@@ -2145,7 +2111,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

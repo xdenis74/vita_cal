@@ -4789,47 +4789,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallSubtitle => 'すべてのプレミアム機能にアクセス';
 
   @override
-  String get paywallFeature1 => '無制限のAIフードスキャン';
-
-  @override
-  String get paywallFeature2 => 'パーソナライズ栄養プラン';
-
-  @override
-  String get paywallFeature3 => '高度な進捗分析';
-
-  @override
-  String get paywallFeature4 => 'カスタムワークアウトプログラム';
-
-  @override
-  String get paywallFeature5 => '優先サポート';
-
-  @override
-  String get paywallFeature6 => '広告なし';
-
-  @override
-  String get paywallTestimonial => 'Calora Ai Proで3ヶ月で12kg減量しました！';
-
-  @override
-  String get paywallMonthly => '月額';
-
-  @override
-  String get paywallAnnual => '年額';
-
-  @override
-  String paywallSavePercent(int percent) {
-    return '$percent%お得';
-  }
-
-  @override
-  String get paywallCTA => '無料トライアルを開始';
-
-  @override
-  String get paywallDisclaimer => 'サブスクリプションは自動更新されます。いつでもキャンセルできます。';
-
-  @override
-  String get paywallRestore => '購入を復元';
-
-  @override
   String get levelBeginner => 'ビギナー';
 
   @override
@@ -4948,12 +4907,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingMotivation => 'Fiecare zi contează. Hai să începem!';
 
   @override
-  String get paywallPremiumTitle => 'Calora Ai Premium';
-
-  @override
-  String get paywallUnlockPotential => 'Deblochează tot potențialul';
-
-  @override
   String get paywallFeatureScans => 'Scanări AI nelimitate';
 
   @override
@@ -4972,24 +4925,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallFeatureBadge => 'Badge Premium exclusiv';
 
   @override
-  String get paywallTestimonialText => 'Am slăbit 8kg în 2 luni';
-
-  @override
-  String get paywallTestimonialAuthor => '-- Maria, 28 ani';
-
-  @override
-  String paywallAnnualPrice(String price) {
-    return '$price/an';
-  }
-
-  @override
   String paywallMonthlyPrice(String price) {
     return '$price/lună';
-  }
-
-  @override
-  String paywallAnnualDisclaimer(String price) {
-    return 'Apoi $price/an. Anulează oricând.';
   }
 
   @override
@@ -5923,24 +5860,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get paywallBestValue => '最もお得';
-
-  @override
-  String get paywallStartTrial => '無料トライアルを開始';
-
-  @override
-  String paywallTrialInfo(Object price) {
-    return '7日間無料、その後$price/年。いつでも解約可能。';
-  }
-
-  @override
   String get paywallTerms => '利用規約';
 
   @override
   String get paywallPrivacy => 'プライバシー';
-
-  @override
-  String get paywallRating => 'App Storeで4.8';
 
   @override
   String get exerciseCompleted => 'エクササイズ完了！';

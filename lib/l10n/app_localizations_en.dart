@@ -5053,49 +5053,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallSubtitle => 'Get access to all premium features';
 
   @override
-  String get paywallFeature1 => 'Unlimited AI food scans';
-
-  @override
-  String get paywallFeature2 => 'Personalized nutrition plan';
-
-  @override
-  String get paywallFeature3 => 'Advanced progress analytics';
-
-  @override
-  String get paywallFeature4 => 'Custom workout programs';
-
-  @override
-  String get paywallFeature5 => 'Priority support';
-
-  @override
-  String get paywallFeature6 => 'Ad-free experience';
-
-  @override
-  String get paywallTestimonial =>
-      'I lost 12 kg in 3 months with Calora Ai Pro!';
-
-  @override
-  String get paywallMonthly => 'Monthly';
-
-  @override
-  String get paywallAnnual => 'Annual';
-
-  @override
-  String paywallSavePercent(int percent) {
-    return 'Save $percent%';
-  }
-
-  @override
-  String get paywallCTA => 'Start your free trial';
-
-  @override
-  String get paywallDisclaimer =>
-      'Subscription renews automatically. You can cancel anytime.';
-
-  @override
-  String get paywallRestore => 'Restore Purchases';
-
-  @override
   String get levelBeginner => 'Beginner';
 
   @override
@@ -5215,12 +5172,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingMotivation => 'Every day counts. Let\'s start!';
 
   @override
-  String get paywallPremiumTitle => 'Calora Ai Premium';
-
-  @override
-  String get paywallUnlockPotential => 'Unlock your full potential';
-
-  @override
   String get paywallFeatureScans => 'Unlimited AI scans';
 
   @override
@@ -5239,24 +5190,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallFeatureBadge => 'Exclusive Premium badge';
 
   @override
-  String get paywallTestimonialText => 'I lost 8kg in 2 months';
-
-  @override
-  String get paywallTestimonialAuthor => '-- Maria, 28 years';
-
-  @override
-  String paywallAnnualPrice(String price) {
-    return '$price/year';
-  }
-
-  @override
   String paywallMonthlyPrice(String price) {
     return '$price/month';
-  }
-
-  @override
-  String paywallAnnualDisclaimer(String price) {
-    return 'Then $price/year. Cancel anytime.';
   }
 
   @override
@@ -6190,24 +6125,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paywallBestValue => 'Best value';
-
-  @override
-  String get paywallStartTrial => 'Start free trial';
-
-  @override
-  String paywallTrialInfo(Object price) {
-    return '7-day free trial, then $price/year. Cancel anytime.';
-  }
-
-  @override
   String get paywallTerms => 'Terms';
 
   @override
   String get paywallPrivacy => 'Privacy';
-
-  @override
-  String get paywallRating => '4.8 on App Store';
 
   @override
   String get exerciseCompleted => 'Exercise completed!';

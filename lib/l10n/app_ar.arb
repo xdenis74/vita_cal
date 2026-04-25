@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "درجة حرارة الغرفة: 18-20°C",
   "sleepSaved": "تم حفظ النوم بنجاح!",
   "privacySleepData": "عند ربط Apple Health، نقرأ أيضًا بيانات النوم لحساب درجة التعافي وعجز النوم.",
-  "paywallTitle": "افتح Calora Ai Pro",
-  "paywallSubtitle": "حقق أهدافك أسرع مع الميزات المميزة",
-  "paywallFeature1": "مسح وجبات غير محدود",
-  "paywallFeature2": "تقارير وتحليلات متقدمة",
-  "paywallFeature3": "خطة تغذية مخصصة بالذكاء الاصطناعي",
-  "paywallFeature4": "درجة طول العمر المفصلة",
-  "paywallFeature5": "وصفات مميزة وخطط وجبات",
-  "paywallFeature6": "بدون إعلانات",
-  "paywallTestimonial": "خسرت 12 كغ في 3 أشهر مع Calora Ai Pro!",
-  "paywallMonthly": "شهري",
-  "paywallAnnual": "سنوي",
-  "paywallSavePercent": "وفر {percent}%",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "paywallCTA": "ابدأ التجربة المجانية",
-  "paywallDisclaimer": "يتجدد الاشتراك تلقائيًا. يمكنك الإلغاء في أي وقت.",
-  "paywallRestore": "استعادة المشتريات",
+  "paywallTitle": "أطلق إمكاناتك الكاملة",
+  "paywallSubtitle": "احصل على جميع الميزات المتقدمة",
   "levelBeginner": "مبتدئ",
   "levelWarrior": "محارب",
   "levelChampion": "بطل",
@@ -1959,21 +1939,8 @@
   "challengeYourProgress": "تقدمك",
   "calorieRemaining": "متبقي",
   "calorieOf": "من {target} سعرة",
-  "paywallTitle": "أطلق إمكاناتك الكاملة",
-  "paywallSubtitle": "احصل على جميع الميزات المتقدمة",
-  "paywallBestValue": "أفضل قيمة",
-  "paywallStartTrial": "ابدأ التجربة المجانية",
-  "paywallTrialInfo": "7 أيام مجاناً، ثم {price}/سنة. يمكنك الإلغاء في أي وقت.",
-  "paywallRestore": "استعادة المشتريات",
   "paywallTerms": "الشروط",
   "paywallPrivacy": "الخصوصية",
-  "paywallRating": "4.8 على App Store",
-  "paywallFeature1": "مسح طعام بالذكاء الاصطناعي غير محدود",
-  "paywallFeature2": "خطة تغذية مخصصة",
-  "paywallFeature3": "تحليلات تقدم متقدمة",
-  "paywallFeature4": "برامج تمارين مخصصة",
-  "paywallFeature5": "دعم ذو أولوية",
-  "paywallFeature6": "بدون إعلانات",
   "exerciseCompleted": "تم إكمال التمرين!",
   "homeLeaderboardTitle": "المتصدرون والتحديات",
   "homeLeaderboardSubtitle": "تنافس مع أصدقائك",
@@ -2128,8 +2095,7 @@
   "workoutCardio": "كارديو",
   "workoutCustom": "مخصص",
   "workoutCreateYour": "أنشئ تمرينك",
-  "workoutWorkoutName": "تمرين {name}"
-,
+  "workoutWorkoutName": "تمرين {name}",
   "authErrorInvalidCredentials": "Incorrect email or password",
   "authErrorEmailExists": "This email is already registered",
   "authErrorEmailNotConfirmed": "Confirm your email to sign in",
@@ -2145,7 +2111,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

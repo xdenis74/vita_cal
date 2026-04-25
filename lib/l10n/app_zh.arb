@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "室温：18-20°C",
   "sleepSaved": "睡眠记录成功！",
   "privacySleepData": "连接Apple Health后，我们还会读取睡眠数据来计算恢复评分和睡眠欠债。",
-  "paywallTitle": "解锁 Calora Ai Pro",
-  "paywallSubtitle": "通过高级功能更快实现目标",
-  "paywallFeature1": "无限餐食扫描",
-  "paywallFeature2": "高级报告和分析",
-  "paywallFeature3": "AI个性化营养方案",
-  "paywallFeature4": "详细长寿评分",
-  "paywallFeature5": "高级食谱和饮食计划",
-  "paywallFeature6": "无广告",
-  "paywallTestimonial": "使用Calora Ai Pro，3个月减重12公斤！",
-  "paywallMonthly": "月付",
-  "paywallAnnual": "年付",
-  "paywallSavePercent": "节省{percent}%",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "paywallCTA": "开始免费试用",
-  "paywallDisclaimer": "订阅自动续费，随时可取消。",
-  "paywallRestore": "恢复购买",
+  "paywallTitle": "解锁你的全部潜力",
+  "paywallSubtitle": "获取所有高级功能",
   "levelBeginner": "新手",
   "levelWarrior": "战士",
   "levelChampion": "冠军",
@@ -1959,21 +1939,8 @@
   "challengeYourProgress": "你的进度",
   "calorieRemaining": "剩余",
   "calorieOf": "共{target}千卡",
-  "paywallTitle": "解锁你的全部潜力",
-  "paywallSubtitle": "获取所有高级功能",
-  "paywallBestValue": "最超值",
-  "paywallStartTrial": "开始免费试用",
-  "paywallTrialInfo": "7天免费试用，之后{price}/年。随时取消。",
-  "paywallRestore": "恢复购买",
   "paywallTerms": "条款",
   "paywallPrivacy": "隐私",
-  "paywallRating": "App Store 4.8分",
-  "paywallFeature1": "无限AI食物扫描",
-  "paywallFeature2": "个性化营养计划",
-  "paywallFeature3": "高级进度分析",
-  "paywallFeature4": "定制训练计划",
-  "paywallFeature5": "优先客服支持",
-  "paywallFeature6": "无广告体验",
   "exerciseCompleted": "动作完成！",
   "homeLeaderboardTitle": "排行榜与挑战",
   "homeLeaderboardSubtitle": "与好友一决高下",
@@ -2128,8 +2095,7 @@
   "workoutCardio": "有氧",
   "workoutCustom": "自定义",
   "workoutCreateYour": "创建你的",
-  "workoutWorkoutName": "{name}训练"
-,
+  "workoutWorkoutName": "{name}训练",
   "authErrorInvalidCredentials": "Incorrect email or password",
   "authErrorEmailExists": "This email is already registered",
   "authErrorEmailNotConfirmed": "Confirm your email to sign in",
@@ -2145,7 +2111,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

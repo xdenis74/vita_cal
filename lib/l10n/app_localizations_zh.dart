@@ -4778,47 +4778,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallSubtitle => '获取所有高级功能';
 
   @override
-  String get paywallFeature1 => '无限AI食物扫描';
-
-  @override
-  String get paywallFeature2 => '个性化营养计划';
-
-  @override
-  String get paywallFeature3 => '高级进度分析';
-
-  @override
-  String get paywallFeature4 => '定制训练计划';
-
-  @override
-  String get paywallFeature5 => '优先客服支持';
-
-  @override
-  String get paywallFeature6 => '无广告体验';
-
-  @override
-  String get paywallTestimonial => '使用Calora Ai Pro，3个月减重12公斤！';
-
-  @override
-  String get paywallMonthly => '月付';
-
-  @override
-  String get paywallAnnual => '年付';
-
-  @override
-  String paywallSavePercent(int percent) {
-    return '节省$percent%';
-  }
-
-  @override
-  String get paywallCTA => '开始免费试用';
-
-  @override
-  String get paywallDisclaimer => '订阅自动续费，随时可取消。';
-
-  @override
-  String get paywallRestore => '恢复购买';
-
-  @override
   String get levelBeginner => '新手';
 
   @override
@@ -4937,12 +4896,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingMotivation => 'Fiecare zi contează. Hai să începem!';
 
   @override
-  String get paywallPremiumTitle => 'Calora Ai Premium';
-
-  @override
-  String get paywallUnlockPotential => 'Deblochează tot potențialul';
-
-  @override
   String get paywallFeatureScans => 'Scanări AI nelimitate';
 
   @override
@@ -4961,24 +4914,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallFeatureBadge => 'Badge Premium exclusiv';
 
   @override
-  String get paywallTestimonialText => 'Am slăbit 8kg în 2 luni';
-
-  @override
-  String get paywallTestimonialAuthor => '-- Maria, 28 ani';
-
-  @override
-  String paywallAnnualPrice(String price) {
-    return '$price/an';
-  }
-
-  @override
   String paywallMonthlyPrice(String price) {
     return '$price/lună';
-  }
-
-  @override
-  String paywallAnnualDisclaimer(String price) {
-    return 'Apoi $price/an. Anulează oricând.';
   }
 
   @override
@@ -5912,24 +5849,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get paywallBestValue => '最超值';
-
-  @override
-  String get paywallStartTrial => '开始免费试用';
-
-  @override
-  String paywallTrialInfo(Object price) {
-    return '7天免费试用，之后$price/年。随时取消。';
-  }
-
-  @override
   String get paywallTerms => '条款';
 
   @override
   String get paywallPrivacy => '隐私';
-
-  @override
-  String get paywallRating => 'App Store 4.8分';
 
   @override
   String get exerciseCompleted => '动作完成！';

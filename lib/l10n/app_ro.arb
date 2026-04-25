@@ -216,9 +216,15 @@
   "wellnessStudyBy": "Studiu de {authors}, {journal} ({year})",
   "@wellnessStudyBy": {
     "placeholders": {
-      "authors": {"type": "String"},
-      "journal": {"type": "String"},
-      "year": {"type": "String"}
+      "authors": {
+        "type": "String"
+      },
+      "journal": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
     }
   },
   "wellnessReadFullStudy": "Citește studiul complet",
@@ -751,7 +757,6 @@
   "onboardingNotifSubtitle": "Primește remindere blânde pentru mese, apă și exerciții",
   "onboardingNotifEnable": "Activează notificările",
   "onboardingNotifSkip": "Poate mai târziu",
-
   "recipeTitle_local_16": "Sarmale",
   "recipeCat_local_16": "Cină",
   "recipeIng_local_16_0": "Varză murată",
@@ -773,7 +778,6 @@
   "recipeStep_local_16_2": "Rulează fiecare frunză și aranjează sarmalele în straturi într-o oală, adăugând bulion amestecat cu apă.",
   "recipeStep_local_16_3": "Acoperă și gătește la foc mic 2 ore, verificând nivelul lichidului periodic.",
   "recipeStep_local_16_4": "Servește fierbinți cu smântână deasupra.",
-
   "recipeTitle_local_17": "Ciorbă de Burtă",
   "recipeCat_local_17": "Prânz",
   "recipeIng_local_17_0": "Burtă de vită",
@@ -798,7 +802,6 @@
   "recipeStep_local_17_3": "Fierbe 15 minute, apoi adaugă fâșiile de burtă.",
   "recipeStep_local_17_4": "Amestecă gălbenușurile cu smântâna și oțetul, temperează cu zeamă fierbinte, apoi toarnă în ciorbă.",
   "recipeStep_local_17_5": "Servește fierbinte cu ardei iute și oțet suplimentar.",
-
   "recipeTitle_local_18": "Ardei Umpluți",
   "recipeCat_local_18": "Cină",
   "recipeIng_local_18_0": "Ardei grași",
@@ -820,7 +823,6 @@
   "recipeStep_local_18_2": "Umple fiecare ardei cu compoziția și aranjează-i în picioare într-o oală.",
   "recipeStep_local_18_3": "Toarnă roșiile conservă peste ardei, adaugă apă la jumătate și fierbe la foc mic 45 minute.",
   "recipeStep_local_18_4": "Servește cu smântână deasupra.",
-
   "recipeTitle_local_19": "Energy Balls",
   "recipeCat_local_19": "Gustare",
   "recipeIng_local_19_0": "Fulgi de ovăz",
@@ -839,7 +841,6 @@
   "recipeStep_local_19_1": "Pune amestecul la frigider 15 minute până se întărește.",
   "recipeStep_local_19_2": "Formează biluțe cu mâinile umede.",
   "recipeStep_local_19_3": "Tăvălește fiecare bilă în fulgi de cocos și pune la frigider minim 30 minute.",
-
   "recipeTitle_local_20": "Bol Somon Teriyaki",
   "recipeCat_local_20": "Cină",
   "recipeIng_local_20_0": "File de somon",
@@ -861,7 +862,6 @@
   "recipeStep_local_20_2": "Gătește orezul conform instrucțiunilor, aburește broccoli.",
   "recipeStep_local_20_3": "Prăjește somonul la tigaie 3-4 minute pe fiecare parte, ungând cu restul glazurii.",
   "recipeStep_local_20_4": "Servește în bol cu orez și broccoli, presărat cu semințe de susan.",
-
   "recipeTitle_local_21": "Gazpacho",
   "recipeCat_local_21": "Prânz",
   "recipeIng_local_21_0": "Roșii coapte",
@@ -880,7 +880,6 @@
   "recipeStep_local_21_1": "Blendează toate legumele cu usturoiul, uleiul de măsline și oțetul până obții o cremă fină.",
   "recipeStep_local_21_2": "Asezonează cu sare și piper, pune la frigider minim 1 oră.",
   "recipeStep_local_21_3": "Servește rece cu un fir de ulei de măsline și cubulețe de castravete deasupra.",
-
   "recipeTitle_local_22": "Stir-Fry cu Curcan",
   "recipeCat_local_22": "Cină",
   "recipeIng_local_22_0": "Piept de curcan",
@@ -902,7 +901,6 @@
   "recipeStep_local_22_2": "Adaugă ardeii feliați, broccoli, usturoiul tocat și ghimbirul ras, gătește 4 minute.",
   "recipeStep_local_22_3": "Toarnă sosul de soia și amestecă bine.",
   "recipeStep_local_22_4": "Servește stir-fry-ul peste orezul brun.",
-
   "recipeTitle_local_23": "Omletă din Albușuri",
   "recipeCat_local_23": "Mic dejun",
   "recipeIng_local_23_0": "Albușuri de ou",
@@ -921,7 +919,6 @@
   "recipeStep_local_23_1": "Călește ciupercile feliate și spanacul într-o tigaie antiadezivă 2 minute.",
   "recipeStep_local_23_2": "Toarnă albușurile și gătește la foc mic până se prind aproape complet.",
   "recipeStep_local_23_3": "Adaugă roșiile tăiate și brânza, pliază și servește imediat.",
-
   "recipeTitle_local_24": "Cotlete de Miel cu Ierburi",
   "recipeCat_local_24": "Cină",
   "recipeIng_local_24_0": "Cotlete de miel",
@@ -946,7 +943,6 @@
   "recipeStep_local_24_3": "Încinge o tigaie din fontă la foc mare. Prăjește cotletele 3 minute pe parte pentru medium-rare.",
   "recipeStep_local_24_4": "Lasă carnea să se odihnească 5 minute înainte de servire.",
   "recipeStep_local_24_5": "Servește cu cartoful dulce copt și o stoarcere de lămâie.",
-
   "recipeTitle_local_25": "Smoothie Banane cu Ovăz",
   "recipeCat_local_25": "Mic dejun",
   "recipeIng_local_25_0": "Banană coaptă",
@@ -965,7 +961,6 @@
   "recipeStep_local_25_1": "Adaugă cuburile de gheață și blendează la viteză mare 45 secunde până e cremos.",
   "recipeStep_local_25_2": "Toarnă într-un pahar înalt.",
   "recipeStep_local_25_3": "Presară un praf de scorțișoară deasupra și servește imediat.",
-
   "recipeTitle_local_26": "Musaca",
   "recipeCat_local_26": "Cină",
   "recipeIng_local_26_0": "Cartofi",
@@ -990,7 +985,6 @@
   "recipeStep_local_26_3": "Bate ouăle cu smântâna și toarnă peste ultimul strat.",
   "recipeStep_local_26_4": "Coace la 180°C 35-40 minute până se rumenește deasupra.",
   "recipeStep_local_26_5": "Lasă să se răcească 5 minute, ornează cu mărar proaspăt și servește.",
-
   "recipeTitle_local_27": "Bol de Iaurt Grecesc",
   "recipeCat_local_27": "Mic dejun",
   "recipeIng_local_27_0": "Iaurt grecesc",
@@ -1006,7 +1000,6 @@
   "recipeStep_local_27_0": "Pune iaurtul într-un bol.",
   "recipeStep_local_27_1": "Adaugă granola, nucile și fructele proaspete deasupra.",
   "recipeStep_local_27_2": "Toarnă un fir de miere și servește imediat.",
-
   "recipeTitle_local_28": "Bol Chicken Tikka",
   "recipeCat_local_28": "Prânz",
   "recipeIng_local_28_0": "Pulpă de pui",
@@ -1028,7 +1021,6 @@
   "recipeStep_local_28_2": "Grătarește sau prăjește puiul marinat 6-8 minute până se rumenește.",
   "recipeStep_local_28_3": "Taie castravetele și ceapa roșie cubulețe pentru o salată rapidă.",
   "recipeStep_local_28_4": "Aranjează în bol orezul, puiul, salata și coriandru proaspăt.",
-
   "recipeTitle_local_29": "Toast Caprese",
   "recipeCat_local_29": "Mic dejun",
   "recipeIng_local_29_0": "Pâine cu maia",
@@ -1047,7 +1039,6 @@
   "recipeStep_local_29_1": "Taie mozzarella și roșiile în felii uniforme.",
   "recipeStep_local_29_2": "Aranjează pe toast roșia și mozzarella, adaugă frunze de busuioc.",
   "recipeStep_local_29_3": "Stropește cu glazură balsamică și ulei de măsline, asezonează cu sare.",
-
   "recipeTitle_local_30": "Tocitură",
   "recipeCat_local_30": "Cină",
   "recipeIng_local_30_0": "Spată de porc",
@@ -1071,7 +1062,6 @@
   "recipeStep_local_30_2": "Adaugă sosul de roșii și boia, completează cu apă și fierbe la foc mic 30 minute.",
   "recipeStep_local_30_3": "În ultimele 5 minute, prăjește ouăle ochi într-o tigaie separată.",
   "recipeStep_local_30_4": "Servește tocătura peste mămăligă, cu ouăle ochi deasupra.",
-
   "recipeTitle_local_31": "Smoothie Bowl cu Fructe de Pădure",
   "recipeCat_local_31": "Mic dejun",
   "recipeIng_local_31_0": "Fructe de pădure congelate",
@@ -1090,7 +1080,6 @@
   "recipeStep_local_31_1": "Toarnă compoziția într-un bol larg.",
   "recipeStep_local_31_2": "Decorează cu granola, semințe de chia și un fir de miere.",
   "recipeStep_local_31_3": "Servește imediat pentru a păstra textura cremoasă.",
-
   "recipeTitle_local_32": "Supă Cremă de Dovleac",
   "recipeCat_local_32": "Prânz",
   "recipeIng_local_32_0": "Dovleac plăcintar",
@@ -1112,7 +1101,6 @@
   "recipeStep_local_32_2": "Adaugă dovleacul și bulionul, lasă să fiarbă 20 minute până se înmoaie.",
   "recipeStep_local_32_3": "Blendează totul cu un blender vertical, adaugă smântâna și condimentele.",
   "recipeStep_local_32_4": "Servește fierbinte cu semințe de dovleac prăjite deasupra.",
-
   "recipeTitle_local_33": "Bowl cu Quinoa și Avocado",
   "recipeCat_local_33": "Prânz",
   "recipeIng_local_33_0": "Quinoa",
@@ -1133,7 +1121,6 @@
   "recipeStep_local_33_1": "Taie avocado felii și roșiile cherry în jumătăți.",
   "recipeStep_local_33_2": "Aranjează în bol: quinoa, avocado, roșii, porumb și fasole neagră.",
   "recipeStep_local_33_3": "Stropește cu zeamă de lime și ulei de măsline, condimentează după gust.",
-
   "recipeTitle_local_34": "Clătite Proteice cu Banană",
   "recipeCat_local_34": "Mic dejun",
   "recipeIng_local_34_0": "Banană coaptă",
@@ -1152,7 +1139,6 @@
   "recipeStep_local_34_1": "Încinge o tigaie antiadezivă cu puțin ulei de cocos la foc mediu.",
   "recipeStep_local_34_2": "Toarnă câte 2-3 linguri de aluat și gătește 2 minute pe fiecare parte.",
   "recipeStep_local_34_3": "Servește cu fructe proaspete și un fir de miere sau sirop de arțar.",
-
   "recipeTitle_local_35": "Wrap cu Hummus și Legume",
   "recipeCat_local_35": "Prânz",
   "recipeIng_local_35_0": "Tortilla integrală",
@@ -1171,7 +1157,6 @@
   "recipeStep_local_35_1": "Rade morcovul și taie castravetele julienne, toacă roșiile uscate.",
   "recipeStep_local_35_2": "Aranjează legumele și frunzele de salată pe tortilla.",
   "recipeStep_local_35_3": "Rulează strâns, taie în jumătate pe diagonală și servește.",
-
   "recipeTitle_local_36": "Salată Caesar cu Pui",
   "recipeCat_local_36": "Prânz",
   "recipeIng_local_36_0": "Piept de pui",
@@ -1193,7 +1178,6 @@
   "recipeStep_local_36_2": "Rupe salata romană în bucăți și pune-o într-un bol mare.",
   "recipeStep_local_36_3": "Taie puiul în fâșii, adaugă-l peste salată cu crutoanele.",
   "recipeStep_local_36_4": "Toarnă dressingul, amestecă ușor și servește imediat.",
-
   "recipeTitle_local_37": "Tartine cu Avocado și Ou",
   "recipeCat_local_37": "Mic dejun",
   "recipeIng_local_37_0": "Pâine cu semințe",
@@ -1209,7 +1193,6 @@
   "recipeStep_local_37_0": "Prăjește pâinea și pregătește ouăle poșate sau ochiuri.",
   "recipeStep_local_37_1": "Zdrobește avocado pe pâinea prăjită, condimentează cu sare și piper.",
   "recipeStep_local_37_2": "Pune ouăle deasupra, presară fulgi de chili și servește.",
-
   "recipeTitle_local_38": "Curry de Linte Roșie",
   "recipeCat_local_38": "Cină",
   "recipeIng_local_38_0": "Linte roșie",
@@ -1231,7 +1214,6 @@
   "recipeStep_local_38_2": "Adaugă lintea spălată, laptele de cocos și 200 ml apă. Fierbe 20 minute.",
   "recipeStep_local_38_3": "Adaugă spanacul proaspăt, amestecă până se ofilește, potrivește de sare.",
   "recipeStep_local_38_4": "Servește peste orez basmati fiert cu o felie de lime.",
-
   "recipeTitle_local_39": "Bowl Poke cu Somon",
   "recipeCat_local_39": "Cină",
   "recipeIng_local_39_0": "Somon proaspăt (sashimi)",
@@ -1253,7 +1235,6 @@
   "recipeStep_local_39_2": "Feliază avocado și castravetele subțire.",
   "recipeStep_local_39_3": "Aranjează în bol: orez, somon marinat, avocado, castravete și edamame.",
   "recipeStep_local_39_4": "Presară semințe de susan și stropește cu restul de sos de soia.",
-
   "recipeTitle_local_40": "Budincă de Chia cu Mango",
   "recipeCat_local_40": "Gustare",
   "recipeIng_local_40_0": "Semințe de chia",
@@ -1269,7 +1250,6 @@
   "recipeStep_local_40_0": "Amestecă semințele de chia cu laptele de cocos, mierea și vanilia.",
   "recipeStep_local_40_1": "Acoperă și pune la frigider minimum 4 ore sau peste noapte.",
   "recipeStep_local_40_2": "Taie mango cubulețe și decorează budinca înainte de servire.",
-
   "recipeTitle_local_41": "Paste Integrale cu Pesto de Busuioc",
   "recipeCat_local_41": "Cină",
   "recipeIng_local_41_0": "Paste integrale",
@@ -1288,7 +1268,6 @@
   "recipeStep_local_41_1": "Prepară pesto: blendează busuiocul, nucile pin, parmezanul, usturoiul și uleiul.",
   "recipeStep_local_41_2": "Scurge pastele, păstrând 2-3 linguri din apa de fierbere.",
   "recipeStep_local_41_3": "Amestecă pastele cu pesto și apa de fierbere pentru o consistență cremoasă.",
-
   "recipeTitle_local_42": "Bruschetă cu Roșii și Busuioc",
   "recipeCat_local_42": "Gustare",
   "recipeIng_local_42_0": "Baghetă rustică",
@@ -1307,7 +1286,6 @@
   "recipeStep_local_42_1": "Taie roșiile cubulețe mici, amestecă cu busuioc tocat, ulei și sare.",
   "recipeStep_local_42_2": "Freacă usturoiul pe fiecare felie de pâine prăjită.",
   "recipeStep_local_42_3": "Pune amestecul de roșii deasupra și servește imediat.",
-
   "recipeTitle_local_43": "Chili con Carne Sănătos",
   "recipeCat_local_43": "Cină",
   "recipeIng_local_43_0": "Carne tocată de vită (slabă)",
@@ -1331,7 +1309,6 @@
   "recipeStep_local_43_2": "Adaugă carnea înapoi, roșiile pasate, chimionul și boia. Amestecă bine.",
   "recipeStep_local_43_3": "Adaugă fasolea, completează cu 100 ml apă și lasă la fiert lent 25 minute.",
   "recipeStep_local_43_4": "Potrivește de sare și servește cu iaurt grecesc sau avocado feliat.",
-
   "recipeTitle_local_44": "Overnight Oats cu Mere și Scorțișoară",
   "recipeCat_local_44": "Mic dejun",
   "recipeIng_local_44_0": "Fulgi de ovăz",
@@ -1349,7 +1326,6 @@
   "recipeStep_local_44_0": "Amestecă fulgii de ovăz, laptele de migdale, iaurtul, scorțișoara și mierea într-un borcan.",
   "recipeStep_local_44_1": "Acoperă și pune la frigider peste noapte (minim 6 ore).",
   "recipeStep_local_44_2": "Dimineața, rade mărul deasupra sau taie-l cubulețe și presară scorțișoară extra.",
-
   "recipeTitle_local_45": "Piept de Pui la Grătar cu Legume",
   "recipeCat_local_45": "Cină",
   "recipeIng_local_45_0": "Piept de pui",
@@ -1371,7 +1347,6 @@
   "recipeStep_local_45_2": "Grătarește puiul 6 minute pe fiecare parte la foc mediu-mare.",
   "recipeStep_local_45_3": "Grătarește legumele unse cu ulei 4-5 minute, întorcând ocazional.",
   "recipeStep_local_45_4": "Servește puiul feliat alături de legumele la grătar.",
-
   "recipeTitle_local_46": "Huevos Rancheros Sănătoși",
   "recipeCat_local_46": "Mic dejun",
   "recipeIng_local_46_0": "Ouă",
@@ -1393,7 +1368,6 @@
   "recipeStep_local_46_2": "Acoperă și gătește 5-7 minute până se coagulează ouăle.",
   "recipeStep_local_46_3": "Încălzește tortillele de porumb pe grătar sau în tigaie uscată.",
   "recipeStep_local_46_4": "Servește ouăle cu sos peste tortille, cu avocado feliat și coriandru.",
-
   "recipeTitle_local_47": "Salată de Ton cu Fasole",
   "recipeCat_local_47": "Prânz",
   "recipeIng_local_47_0": "Ton în apă (conservă)",
@@ -1412,7 +1386,6 @@
   "recipeStep_local_47_1": "Taie ceapa roșie felii subțiri și roșiile cubulețe.",
   "recipeStep_local_47_2": "Combină totul, adaugă pătrunjelul, uleiul și zeama de lămâie.",
   "recipeStep_local_47_3": "Amestecă ușor, condimentează cu sare și piper și servește.",
-
   "recipeTitle_local_48": "Falafel la Cuptor cu Sos Tahini",
   "recipeCat_local_48": "Cină",
   "recipeIng_local_48_0": "Năut conservă",
@@ -1434,7 +1407,6 @@
   "recipeStep_local_48_2": "Formează bile de mărimea unei nuci și așază-le pe tavă cu hârtie de copt.",
   "recipeStep_local_48_3": "Coace 25 minute, întorcând la jumătate, până sunt aurii.",
   "recipeStep_local_48_4": "Prepară sosul tahini cu apă și lămâie, servește alături de falafel.",
-
   "recipeTitle_local_49": "Granola Făcută în Casă",
   "recipeCat_local_49": "Gustare",
   "recipeIng_local_49_0": "Fulgi de ovăz",
@@ -1453,7 +1425,6 @@
   "recipeStep_local_49_1": "Încălzește mierea cu uleiul de cocos și toarnă peste amestecul uscat.",
   "recipeStep_local_49_2": "Întinde uniform pe o tavă de copt și coace 20 minute, amestecând la jumătate.",
   "recipeStep_local_49_3": "Lasă să se răcească complet, adaugă stafidele și depozitează în borcan ermetic.",
-
   "recipeTitle_local_50": "Risotto cu Ciuperci",
   "recipeCat_local_50": "Cină",
   "recipeIng_local_50_0": "Orez arborio",
@@ -1475,7 +1446,6 @@
   "recipeStep_local_50_2": "Toarnă vinul alb și amestecă până se absoarbe complet.",
   "recipeStep_local_50_3": "Adaugă bulionul cald câte un polonic, amestecând des, timp de 18-20 minute.",
   "recipeStep_local_50_4": "Ia oala de pe foc, adaugă parmezanul ras, amestecă și servește imediat.",
-
   "socialFollowers": "Urmăritori",
   "socialFollowing": "Urmărești",
   "socialStreak": "Serie",
@@ -1500,16 +1470,19 @@
   "socialProfileFollowers": "{count} urmăritori",
   "@socialProfileFollowers": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "socialProfileFollowing": "{count} urmăriți",
   "@socialProfileFollowing": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
-
   "notifSettingsTitle": "Setări notificări",
   "notifMealReminders": "Remindere mese",
   "notifMealRemindersDesc": "Primește notificări la orele meselor tale",
@@ -1536,7 +1509,6 @@
   "achievementFirstFollow": "Primul prieten urmărit",
   "achievementWellnessComplete": "Wellness complet",
   "achievementWeightGoal": "Obiectiv de greutate atins",
-
   "reportsTitle": "Rapoarte",
   "reportsWeekly": "Săptămânal",
   "reportsMonthly": "Lunar",
@@ -1599,7 +1571,9 @@
   },
   "@wellnessYearsYounger": {
     "placeholders": {
-      "years": {"type": "int"}
+      "years": {
+        "type": "int"
+      }
     }
   },
   "dayMon": "L",
@@ -1637,20 +1611,26 @@
   "profileEstimateMonths": "~{count} luni",
   "@profileEstimateMonths": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "profileCurrentWeight": "Greutatea ta actuală: {weight} kg",
   "@profileCurrentWeight": {
     "placeholders": {
-      "weight": {"type": "String"}
+      "weight": {
+        "type": "String"
+      }
     }
   },
   "profileTargetWeight": "Greutatea dorită (kg)",
   "profileEstimateLabel": "Estimare: {estimate}",
   "@profileEstimateLabel": {
     "placeholders": {
-      "estimate": {"type": "String"}
+      "estimate": {
+        "type": "String"
+      }
     }
   },
   "profileNewPlan": "Noul tău plan",
@@ -1708,7 +1688,6 @@
   "privacySection6Title": "6. Păstrarea datelor",
   "privacySection6Body": "Datele tale sunt păstrate atâta timp cât contul este activ. Când ștergi contul, toate datele personale sunt eliminate permanent din sistemele noastre în 30 de zile.",
   "privacyContact": "Întrebări? Contactează-ne la: support@caloraai.com",
-
   "wellnessScoreSleep": "Somn",
   "wellnessSleepExplanation": "Durata și calitatea somnului din ultima noapte",
   "wellnessSleepTip": "Țintește 7-9 ore de somn pentru recuperare optimă",
@@ -1716,8 +1695,12 @@
   "sleepHoursLogged": "{hours}h {minutes}m",
   "@sleepHoursLogged": {
     "placeholders": {
-      "hours": {"type": "int"},
-      "minutes": {"type": "int"}
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "sleepNoDataYet": "Nu avem date despre somnul tău",
@@ -1727,20 +1710,26 @@
   "sleepDebtHours": "{hours}h restante",
   "@sleepDebtHours": {
     "placeholders": {
-      "hours": {"type": "String"}
+      "hours": {
+        "type": "String"
+      }
     }
   },
   "sleepNoDebt": "Felicitări! Fără deficit de somn",
   "sleepRecoveryEstimate": "Recuperare în ~{nights} nopți",
   "@sleepRecoveryEstimate": {
     "placeholders": {
-      "nights": {"type": "int"}
+      "nights": {
+        "type": "int"
+      }
     }
   },
   "sleepAverage7Days": "Media pe 7 zile: {hours}h",
   "@sleepAverage7Days": {
     "placeholders": {
-      "hours": {"type": "String"}
+      "hours": {
+        "type": "String"
+      }
     }
   },
   "sleepOptimalRange": "Zona optimă: 7-9 ore",
@@ -1751,7 +1740,9 @@
   "sleepDialogHours": "{hours} ore",
   "@sleepDialogHours": {
     "placeholders": {
-      "hours": {"type": "String"}
+      "hours": {
+        "type": "String"
+      }
     }
   },
   "sleepQualityGreat": "Somn excelent!",
@@ -1763,28 +1754,8 @@
   "sleepTipTemperature": "Temperatura camerei: 18-20°C",
   "sleepSaved": "Somn salvat cu succes!",
   "privacySleepData": "Dacă conectezi Apple Health, citim și datele despre somn pentru a calcula scorul de recuperare și deficitul de somn.",
-
-  "paywallTitle": "Deblochează Calora Ai Pro",
-  "paywallSubtitle": "Atinge-ți obiectivele mai rapid cu funcții premium",
-  "paywallFeature1": "Scanări nelimitate de mese",
-  "paywallFeature2": "Rapoarte și analize avansate",
-  "paywallFeature3": "Plan nutrițional personalizat cu AI",
-  "paywallFeature4": "Scor de longevitate detaliat",
-  "paywallFeature5": "Rețete premium și planuri de masă",
-  "paywallFeature6": "Fără reclame",
-  "paywallTestimonial": "Am slăbit 12 kg în 3 luni cu Calora Ai Pro!",
-  "paywallMonthly": "Lunar",
-  "paywallAnnual": "Anual",
-  "paywallSavePercent": "Economisești {percent}%",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {"type": "int"}
-    }
-  },
-  "paywallCTA": "Începe perioada de probă gratuită",
-  "paywallDisclaimer": "Abonamentul se reînnoiește automat. Poți anula oricând.",
-  "paywallRestore": "Restaurează achiziții",
-
+  "paywallTitle": "Deblochează potențialul maxim",
+  "paywallSubtitle": "Acces la toate funcțiile premium",
   "levelBeginner": "Începător",
   "levelWarrior": "Războinic",
   "levelChampion": "Campion",
@@ -1792,46 +1763,53 @@
   "levelUp": "Ai avansat la nivel {level}!",
   "@levelUp": {
     "placeholders": {
-      "level": {"type": "String"}
+      "level": {
+        "type": "String"
+      }
     }
   },
   "dailyMissions": "Misiunile zilei",
   "missionScanMeals": "Scanează {count} mese",
   "@missionScanMeals": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "missionDrinkWater": "Bea {count} pahare de apă",
   "@missionDrinkWater": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "missionStayUnder": "Rămâi sub limita de calorii",
   "xpLabel": "{count} XP",
   "@xpLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
-
   "onboardingGoalLose": "Vreau să slăbesc",
   "onboardingGoalMuscle": "Vreau masă musculară",
   "onboardingGoalMaintain": "Vreau să mă mențin",
   "onboardingAboutTitle": "Câteva detalii despre tine",
   "onboardingPlanReady": "Planul tău e gata!",
   "onboardingStartNow": "Începe acum",
-
   "scanLimitReached": "Ai atins limita de scanări gratuite",
   "scansRemaining": "{count} scanări rămase",
   "@scansRemaining": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "scansUnlimited": "Scanări nelimitate",
-
   "onboardingGoalStepTitle": "Alege obiectivul",
   "onboardingGoalStepSubtitle": "Ce vrei să atingi cu Calora?",
   "onboardingGoalSlabireTitle": "Slăbire",
@@ -1848,39 +1826,26 @@
   "onboardingLongevityScore": "Longevity Score",
   "onboardingStartingPoint": "Punct de start",
   "onboardingMotivation": "Fiecare zi contează. Hai să începem!",
-
-  "paywallPremiumTitle": "Calora Ai Premium",
-  "paywallUnlockPotential": "Deblochează tot potențialul",
   "paywallFeatureScans": "Scanări AI nelimitate",
   "paywallFeatureCoach": "AI Coach personal",
   "paywallFeatureWorkout": "Workout plans complete",
   "paywallFeatureRecipes": "Rețete premium",
   "paywallFeatureExport": "Export date PDF",
   "paywallFeatureBadge": "Badge Premium exclusiv",
-  "paywallTestimonialText": "Am slăbit 8kg în 2 luni",
-  "paywallTestimonialAuthor": "-- Maria, 28 ani",
-  "paywallAnnualPrice": "{price}/an",
-  "@paywallAnnualPrice": {
-    "placeholders": {
-      "price": {"type": "String"}
-    }
-  },
   "paywallMonthlyPrice": "{price}/lună",
   "@paywallMonthlyPrice": {
     "placeholders": {
-      "price": {"type": "String"}
-    }
-  },
-  "paywallAnnualDisclaimer": "Apoi {price}/an. Anulează oricând.",
-  "@paywallAnnualDisclaimer": {
-    "placeholders": {
-      "price": {"type": "String"}
+      "price": {
+        "type": "String"
+      }
     }
   },
   "paywallMonthlyDisclaimer": "Apoi {price}/lună. Anulează oricând.",
   "@paywallMonthlyDisclaimer": {
     "placeholders": {
-      "price": {"type": "String"}
+      "price": {
+        "type": "String"
+      }
     }
   },
   "paywallStartFreeTrial": "Începe 7 zile GRATUIT",
@@ -1888,25 +1853,30 @@
   "paywallStoreSoon": "Magazinul va fi disponibil în curând!",
   "paywallNoPurchaseFound": "Nu am găsit nicio achiziție anterioară.",
   "paywallRestoreError": "Eroare la restaurarea achiziției.",
-
   "streakLostTitle": "Streak pierdut...",
   "streakLostSubtitle": "Ai ținut {days} zile consecutive — asta e extraordinar!",
   "@streakLostSubtitle": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "streakLostRecord": "Recordul tău de {days} zile rămâne pentru totdeauna",
   "@streakLostRecord": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "streakLostRestart": "Reîncepe azi",
   "streakLostBuyFreeze": "Cumpără Streak Freeze ({xp} XP)",
   "@streakLostBuyFreeze": {
     "placeholders": {
-      "xp": {"type": "int"}
+      "xp": {
+        "type": "int"
+      }
     }
   },
   "streakLostMotivation": "Chiar și campionii au zile proaste. Important e să revii.",
@@ -1914,12 +1884,15 @@
   "streakDaysLabel": "{current} / {total} zile",
   "@streakDaysLabel": {
     "placeholders": {
-      "current": {"type": "int"},
-      "total": {"type": "int"}
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "streakConsecutiveDays": "zile consecutiv",
-
   "emptyMealsTitle": "Cum a fost micul tău dejun?",
   "emptyMealsSubtitle": "Scanează prima masă și descoperă nutrienții",
   "emptyMealsButton": "Scanează acum",
@@ -1927,7 +1900,9 @@
   "emptyFirstDayTitle": "Bun venit, {name}!",
   "@emptyFirstDayTitle": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "emptyFirstDaySubtitle": "Ești la 1 pas de primul tău badge",
@@ -1950,7 +1925,6 @@
   "emptyNoWorkoutTitle": "Primul antrenament te așteaptă",
   "emptyNoWorkoutSubtitle": "Alege un plan bazat pe obiectivul tău",
   "emptyNoWorkoutButton": "Alege Plan Workout",
-
   "voiceLoggingTitle": "Voice Logging",
   "voiceDescribeFood": "Descrie ce ai mâncat",
   "voicePressAndSpeak": "Apasă și vorbește",
@@ -1961,33 +1935,42 @@
   "voiceHealthScore": "Scor sănătate: {score}/10",
   "@voiceHealthScore": {
     "placeholders": {
-      "score": {"type": "int"}
+      "score": {
+        "type": "int"
+      }
     }
   },
   "voiceAddCalories": "Adaugă {calories} kcal",
   "@voiceAddCalories": {
     "placeholders": {
-      "calories": {"type": "int"}
+      "calories": {
+        "type": "int"
+      }
     }
   },
   "voiceRetry": "Reîncearcă",
   "voiceMealAdded": "{name} adăugat — {calories} kcal",
   "@voiceMealAdded": {
     "placeholders": {
-      "name": {"type": "String"},
-      "calories": {"type": "int"}
+      "name": {
+        "type": "String"
+      },
+      "calories": {
+        "type": "int"
+      }
     }
   },
   "voiceSaveError": "Eroare la salvare: {error}",
   "@voiceSaveError": {
     "placeholders": {
-      "error": {"type": "String"}
+      "error": {
+        "type": "String"
+      }
     }
   },
   "voiceNotUnderstood": "Nu am înțeles — încearcă din nou sau scanează",
   "voiceSpeechUnavailable": "Speech recognition nu este disponibil pe acest dispozitiv",
   "voiceAnalysisError": "Eroare la analiză — verifică conexiunea",
-
   "aiCoachTitle": "AI Coach",
   "aiCoachEmptyTitle": "Coach-ul tău personal",
   "aiCoachEmptySubtitle": "Întreabă orice despre nutriție\nși primește sfaturi personalizate",
@@ -2000,129 +1983,164 @@
   "aiCoachPremiumTitle": "Funcție Premium",
   "aiCoachPremiumSubtitle": "Deblochează AI Coach pentru\nsfaturi personalizate nelimitate",
   "aiCoachPremiumCTA": "Vezi planuri",
-
   "workoutError": "Eroare: {error}",
   "@workoutError": {
     "placeholders": {
-      "error": {"type": "String"}
+      "error": {
+        "type": "String"
+      }
     }
   },
   "workoutProfileUnavailable": "Profil indisponibil",
   "workoutDaysPerWeek": "{count} zile / săptămână",
   "@workoutDaysPerWeek": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "workoutDayTab": "Ziua {number}",
   "@workoutDayTab": {
     "placeholders": {
-      "number": {"type": "int"}
+      "number": {
+        "type": "int"
+      }
     }
   },
   "workoutExercisesCount": "{count} exerciții",
   "@workoutExercisesCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "workoutRestSeconds": "{seconds}s pauză",
   "@workoutRestSeconds": {
     "placeholders": {
-      "seconds": {"type": "int"}
+      "seconds": {
+        "type": "int"
+      }
     }
   },
   "workoutComplete": "Antrenament complet!",
   "workoutCongrats": "Felicitări! Ai terminat toate exercițiile.",
   "workoutPremiumTitle": "Deblochează planuri de antrenament personalizate",
   "workoutPremiumSubtitle": "Apasă pentru a vedea opțiunile",
-
   "homeDailyMissions": "Misiuni zilnice",
   "homeInsightsAvailable": "Insights săptămânale disponibile",
   "homeLevel": "Level: {name}",
   "@homeLevel": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
-
   "goalGradientStreakWarningEvening": "O masă și streak-ul tău de {days} zile e în siguranță!",
   "@goalGradientStreakWarningEvening": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "goalGradientStreakWarning": "Loghează azi pentru a continua streak-ul de {days} zile!",
   "@goalGradientStreakWarning": {
     "placeholders": {
-      "days": {"type": "int"}
+      "days": {
+        "type": "int"
+      }
     }
   },
   "goalGradientTargetPerfect": "Target atins perfect! Zi excelentă!",
   "goalGradientOverCalories": "Ai depășit cu {count} kcal — mâine e o nouă zi",
   "@goalGradientOverCalories": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientAlmostLimit": "Aproape de limită — {count} kcal rămase",
   "@goalGradientAlmostLimit": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientAlmostDone": "Aproape! Doar {count} kcal rămase — fii atent la cină",
   "@goalGradientAlmostDone": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientHalfway": "Pe jumătate! {count} kcal mai poți consuma azi",
   "@goalGradientHalfway": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientGoingWell": "Merge bine! Ai {count} kcal rămase — gândește-te la prânz",
   "@goalGradientGoingWell": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientGoodDay": "Zi bună! Ai {count} kcal disponibile pentru azi",
   "@goalGradientGoodDay": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientProtein100": "Mai ai {count}g proteine — echivalent cu două piepturi de pui",
   "@goalGradientProtein100": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientProtein60": "Mai ai {count}g proteine — echivalent cu un piept de pui",
   "@goalGradientProtein60": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientProtein30": "Mai ai {count}g proteine — echivalent cu o cutie de ton",
   "@goalGradientProtein30": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientProteinSmall": "Mai ai {count}g proteine — echivalent cu un ou fiert",
   "@goalGradientProteinSmall": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientWaterRemaining": "{count} pahare rămase pentru hidratare perfectă",
   "@goalGradientWaterRemaining": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "goalGradientWaterComplete": "Hidratare perfectă azi!",
@@ -2130,11 +2148,14 @@
   "goalGradientAlmostPerfect": "{completed}/{total} misiuni completate — una mai și ai Perfect Day!",
   "@goalGradientAlmostPerfect": {
     "placeholders": {
-      "completed": {"type": "int"},
-      "total": {"type": "int"}
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
-
   "missionScan2Meals": "Scanează 2 mese",
   "missionHitProtein": "Atinge target proteine",
   "missionStayUnderCal": "Rămâi sub target calorii",
@@ -2334,21 +2355,8 @@
   "challengeYourProgress": "Progresul Tău",
   "calorieRemaining": "rămase",
   "calorieOf": "din {target} kcal",
-  "paywallTitle": "Deblochează potențialul maxim",
-  "paywallSubtitle": "Acces la toate funcțiile premium",
-  "paywallBestValue": "Cea mai bună valoare",
-  "paywallStartTrial": "Începe perioada gratuită",
-  "paywallTrialInfo": "7 zile gratuit, apoi {price}/an. Anulezi oricând.",
-  "paywallRestore": "Restaurează Achizițiile",
   "paywallTerms": "Termeni",
   "paywallPrivacy": "Confidențialitate",
-  "paywallRating": "4.8 pe App Store",
-  "paywallFeature1": "Scanări AI nelimitate",
-  "paywallFeature2": "Plan nutrițional personalizat",
-  "paywallFeature3": "Analiză avansată a progresului",
-  "paywallFeature4": "Programe de antrenament personalizate",
-  "paywallFeature5": "Suport prioritar",
-  "paywallFeature6": "Fără reclame",
   "exerciseCompleted": "Exercițiu completat!",
   "homeLeaderboardTitle": "Clasament & Provocări",
   "homeLeaderboardSubtitle": "Concurează cu prietenii tăi",
@@ -2468,9 +2476,21 @@
   "workoutStartWorkout": "Începe antrenamentul",
   "workoutCustomize": "Personalizează",
   "workoutEstimatedMin": "~{min} min estimat",
-  "@workoutEstimatedMin": {"placeholders": {"min": {"type": "int"}}},
+  "@workoutEstimatedMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
   "workoutExerciseCount": "{count} exerciții",
-  "@workoutExerciseCount": {"placeholders": {"count": {"type": "int"}}},
+  "@workoutExerciseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workoutPause": "Pauză",
   "workoutSkipRest": "Sari pauza",
   "workoutFinishBtn": "Termină",
@@ -2489,7 +2509,13 @@
   "workoutMinLabel": "MIN",
   "workoutUnfinishedTitle": "Seturi necompletate",
   "workoutUnfinishedMessage": "Ai {count} seturi rămase. Termini totuși?",
-  "@workoutUnfinishedMessage": {"placeholders": {"count": {"type": "int"}}},
+  "@workoutUnfinishedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workoutCancel": "Anulează",
   "workoutDiscardTitle": "Renunți la antrenament?",
   "workoutDiscardMessage": "Tot progresul va fi pierdut.",
@@ -2497,7 +2523,13 @@
   "workoutDiscard": "Renunță",
   "workoutChooseFirst": "Alege primul antrenament",
   "workoutMinutes": "{min} minute",
-  "@workoutMinutes": {"placeholders": {"min": {"type": "int"}}},
+  "@workoutMinutes": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
   "workoutChest": "Piept",
   "workoutBack": "Spate",
   "workoutLegs": "Picioare",
@@ -2509,7 +2541,13 @@
   "workoutHome": "Acasă",
   "workoutCreateYour": "Creează tu",
   "workoutWorkoutName": "Antrenament {name}",
-  "@workoutWorkoutName": {"placeholders": {"name": {"type": "String"}}},
+  "@workoutWorkoutName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "authErrorInvalidCredentials": "Email sau parolă incorectă",
   "authErrorEmailExists": "Acest email este deja înregistrat",
   "authErrorEmailNotConfirmed": "Confirmă emailul pentru a te autentifica",
@@ -2525,7 +2563,9 @@
   "servingsLabel": "{count} porții",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "실내 온도: 18-20°C",
   "sleepSaved": "수면이 성공적으로 기록되었습니다!",
   "privacySleepData": "Apple Health에 연결하면 회복 점수와 수면 부채를 계산하기 위해 수면 데이터도 읽습니다.",
-  "paywallTitle": "Calora Ai Pro 잠금 해제",
-  "paywallSubtitle": "프리미엄 기능으로 목표를 더 빠르게 달성하세요",
-  "paywallFeature1": "무제한 식사 스캔",
-  "paywallFeature2": "고급 보고서 및 분석",
-  "paywallFeature3": "AI 기반 맞춤 영양 계획",
-  "paywallFeature4": "상세한 장수 점수",
-  "paywallFeature5": "프리미엄 레시피와 식단 계획",
-  "paywallFeature6": "광고 없음",
-  "paywallTestimonial": "Calora Ai Pro로 3개월 만에 12kg 감량했어요!",
-  "paywallMonthly": "월간",
-  "paywallAnnual": "연간",
-  "paywallSavePercent": "{percent}% 절약",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "paywallCTA": "무료 체험 시작",
-  "paywallDisclaimer": "구독은 자동으로 갱신됩니다. 언제든 취소할 수 있습니다.",
-  "paywallRestore": "구매 복원",
+  "paywallTitle": "잠재력을 최대한 발휘하세요",
+  "paywallSubtitle": "모든 프리미엄 기능 이용",
   "levelBeginner": "초보자",
   "levelWarrior": "전사",
   "levelChampion": "챔피언",
@@ -1959,21 +1939,8 @@
   "challengeYourProgress": "나의 진행 상황",
   "calorieRemaining": "남음",
   "calorieOf": "{target} kcal 중",
-  "paywallTitle": "잠재력을 최대한 발휘하세요",
-  "paywallSubtitle": "모든 프리미엄 기능 이용",
-  "paywallBestValue": "최고의 가성비",
-  "paywallStartTrial": "무료 체험 시작",
-  "paywallTrialInfo": "7일 무료, 이후 {price}/년. 언제든 해지 가능.",
-  "paywallRestore": "구매 복원",
   "paywallTerms": "이용약관",
   "paywallPrivacy": "개인정보 처리방침",
-  "paywallRating": "App Store 4.8점",
-  "paywallFeature1": "무제한 AI 음식 스캔",
-  "paywallFeature2": "맞춤 영양 계획",
-  "paywallFeature3": "고급 진행 분석",
-  "paywallFeature4": "맞춤 운동 프로그램",
-  "paywallFeature5": "우선 지원",
-  "paywallFeature6": "광고 없는 경험",
   "exerciseCompleted": "운동 완료!",
   "homeLeaderboardTitle": "리더보드 & 챌린지",
   "homeLeaderboardSubtitle": "친구들과 경쟁하세요",
@@ -2128,8 +2095,7 @@
   "workoutCardio": "유산소",
   "workoutCustom": "커스텀",
   "workoutCreateYour": "나만의 운동 만들기",
-  "workoutWorkoutName": "{name} 운동"
-,
+  "workoutWorkoutName": "{name} 운동",
   "authErrorInvalidCredentials": "Incorrect email or password",
   "authErrorEmailExists": "This email is already registered",
   "authErrorEmailNotConfirmed": "Confirm your email to sign in",
@@ -2145,7 +2111,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }

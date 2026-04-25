@@ -1754,28 +1754,8 @@
   "sleepTipTemperature": "Температура в комнате: 18-20°C",
   "sleepSaved": "Сон успешно сохранён!",
   "privacySleepData": "При подключении Apple Health мы также читаем данные о сне для расчёта показателя восстановления и дефицита сна.",
-  "paywallTitle": "Разблокировать Calora Ai Pro",
-  "paywallSubtitle": "Достигайте целей быстрее с премиум-функциями",
-  "paywallFeature1": "Безлимитное сканирование блюд",
-  "paywallFeature2": "Расширенные отчёты и аналитика",
-  "paywallFeature3": "Персональный план питания с ИИ",
-  "paywallFeature4": "Подробный показатель долголетия",
-  "paywallFeature5": "Премиум-рецепты и планы питания",
-  "paywallFeature6": "Без рекламы",
-  "paywallTestimonial": "Я похудела на 12 кг за 3 месяца с Calora Ai Pro!",
-  "paywallMonthly": "Ежемесячно",
-  "paywallAnnual": "Ежегодно",
-  "paywallSavePercent": "Экономия {percent}%",
-  "@paywallSavePercent": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "paywallCTA": "Начать бесплатный пробный период",
-  "paywallDisclaimer": "Подписка продлевается автоматически. Отменить можно в любое время.",
-  "paywallRestore": "Восстановить покупки",
+  "paywallTitle": "Раскройте свой потенциал",
+  "paywallSubtitle": "Получите доступ ко всем премиум-функциям",
   "levelBeginner": "Новичок",
   "levelWarrior": "Воин",
   "levelChampion": "Чемпион",
@@ -1959,21 +1939,8 @@
   "challengeYourProgress": "Ваш прогресс",
   "calorieRemaining": "осталось",
   "calorieOf": "из {target} ккал",
-  "paywallTitle": "Раскройте свой потенциал",
-  "paywallSubtitle": "Получите доступ ко всем премиум-функциям",
-  "paywallBestValue": "Лучшее предложение",
-  "paywallStartTrial": "Начать бесплатный период",
-  "paywallTrialInfo": "7 дней бесплатно, затем {price}/год. Отмена в любое время.",
-  "paywallRestore": "Восстановить покупки",
   "paywallTerms": "Условия",
   "paywallPrivacy": "Конфиденциальность",
-  "paywallRating": "4,8 в App Store",
-  "paywallFeature1": "Безлимитное AI-сканирование еды",
-  "paywallFeature2": "Персональный план питания",
-  "paywallFeature3": "Расширенная аналитика прогресса",
-  "paywallFeature4": "Индивидуальные программы тренировок",
-  "paywallFeature5": "Приоритетная поддержка",
-  "paywallFeature6": "Без рекламы",
   "exerciseCompleted": "Упражнение выполнено!",
   "homeLeaderboardTitle": "Рейтинг и челленджи",
   "homeLeaderboardSubtitle": "Соревнуйтесь с друзьями",
@@ -2128,8 +2095,7 @@
   "workoutCardio": "Кардио",
   "workoutCustom": "Своя",
   "workoutCreateYour": "Создай свою",
-  "workoutWorkoutName": "Тренировка {name}"
-,
+  "workoutWorkoutName": "Тренировка {name}",
   "authErrorInvalidCredentials": "Incorrect email or password",
   "authErrorEmailExists": "This email is already registered",
   "authErrorEmailNotConfirmed": "Confirm your email to sign in",
@@ -2145,7 +2111,9 @@
   "servingsLabel": "{count} servings",
   "@servingsLabel": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   }
 }
