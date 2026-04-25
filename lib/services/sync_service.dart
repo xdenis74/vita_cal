@@ -30,17 +30,17 @@ class SyncService {
               _syncWithBackoff();
             }
           } catch (e) {
-            debugPrint('Sync listener callback error: $e');
+            if (kDebugMode) debugPrint('Sync listener callback error: $e');
           }
         },
         onError: (e) {
-          debugPrint('Sync service connectivity error: $e');
+          if (kDebugMode) debugPrint('Sync service connectivity error: $e');
         },
         cancelOnError: false,
       );
     } catch (e) {
       // Connectivity plugin can crash on iOS 26 simulator — app works without sync
-      debugPrint('Sync service init error (non-fatal): $e');
+      if (kDebugMode) debugPrint('Sync service init error (non-fatal): $e');
     }
   }
 
@@ -70,7 +70,7 @@ class SyncService {
       return results.any((r) => r != ConnectivityResult.none);
     } catch (e) {
       // Can crash on iOS simulator; treat as offline
-      debugPrint('Connectivity check error: $e');
+      if (kDebugMode) debugPrint('Connectivity check error: $e');
       return false;
     }
   }

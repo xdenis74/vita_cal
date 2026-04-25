@@ -421,7 +421,7 @@ class GymRepository {
           .toList();
     } catch (e) {
       // Don't crash if previous sets can't be loaded
-      debugPrint('getPreviousSetsForExercise error: $e');
+      if (kDebugMode) debugPrint('getPreviousSetsForExercise error: $e');
       return [];
     }
   }

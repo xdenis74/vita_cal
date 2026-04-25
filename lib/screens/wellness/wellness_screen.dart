@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -576,7 +577,7 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
         await repo.uncompleteExercise(userId, exerciseId);
       }
     } catch (e) {
-      debugPrint('Error toggling exercise: $e');
+      if (kDebugMode) debugPrint('Error toggling exercise: $e');
     }
 
     ref.invalidate(todayWellnessProvider);
