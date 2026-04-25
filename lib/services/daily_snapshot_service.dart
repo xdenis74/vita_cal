@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/wellness_exercise.dart';
 import '../core/utils/longevity_calculator.dart';
@@ -206,7 +207,8 @@ class DailySnapshotService {
         avgVolume: avgVolume,
         sessionsThisWeek: weekSessions,
       );
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('[DailySnapshotService] gym data error: $e');
       return _GymData();
     }
   }

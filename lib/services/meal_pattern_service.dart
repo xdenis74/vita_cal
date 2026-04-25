@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MealPattern {
@@ -111,7 +112,8 @@ class MealPatternService {
       // Sort by frequency descending
       patterns.sort((a, b) => b.frequencyCount.compareTo(a.frequencyCount));
       return patterns.take(10).toList();
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('[MealPatternService] pattern load error: $e');
       return [];
     }
   }

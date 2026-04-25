@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:vita_cal/providers/providers.dart';
 import 'package:vita_cal/providers/subscription_provider.dart';
@@ -79,7 +80,8 @@ class StreakFreezeNotifier extends AsyncNotifier<StreakFreezeState> {
             ? DateTime.parse(response['last_used_at'] as String)
             : null,
       );
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('[StreakFreezeProvider] Supabase fetch error: $e');
       return const StreakFreezeState();
     }
   }

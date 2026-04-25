@@ -1263,8 +1263,8 @@ class ActiveWorkoutNotifier extends AsyncNotifier<ActiveWorkoutState> {
 
         ref.invalidate(activeEnrollmentProvider);
         ref.invalidate(programCompletedDaysProvider);
-      } catch (_) {
-        // Don't fail the workout finish if program logging fails
+      } catch (e) {
+        if (kDebugMode) debugPrint('[WorkoutProvider] program logging error: $e');
       }
     }
 
@@ -1493,7 +1493,8 @@ final conversationsProvider = FutureProvider<List<Map<String, dynamic>>>((
   if (userId == null) return [];
   try {
     return await ref.read(messageRepositoryProvider).getConversations(userId);
-  } catch (_) {
+  } catch (e) {
+    if (kDebugMode) debugPrint('[conversationsProvider] error: $e');
     return [];
   }
 });
@@ -1503,7 +1504,8 @@ final unreadMessagesProvider = FutureProvider<int>((ref) async {
   if (userId == null) return 0;
   try {
     return await ref.read(messageRepositoryProvider).getUnreadCount(userId);
-  } catch (_) {
+  } catch (e) {
+    if (kDebugMode) debugPrint('[unreadMessagesProvider] error: $e');
     return 0;
   }
 });

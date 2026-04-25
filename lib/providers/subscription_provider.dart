@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:vita_cal/providers/providers.dart';
@@ -62,8 +63,8 @@ class SubscriptionNotifier extends AsyncNotifier<SubscriptionState> {
     // Login to RevenueCat with the user's ID
     try {
       await RevenueCatService.login(userId);
-    } catch (_) {
-      // RevenueCat login failed, continue with local state
+    } catch (e) {
+      if (kDebugMode) debugPrint('[SubscriptionProvider] RevenueCat login error: $e');
     }
 
     // Check premium status from RevenueCat
@@ -118,8 +119,8 @@ class SubscriptionNotifier extends AsyncNotifier<SubscriptionState> {
           }
         }
       }
-    } catch (_) {
-      // Supabase call failed, continue with RevenueCat state
+    } catch (e) {
+      if (kDebugMode) debugPrint('[SubscriptionProvider] Supabase sync error: $e');
     }
 
     // Get account creation date for free tier logic
@@ -158,8 +159,8 @@ class SubscriptionNotifier extends AsyncNotifier<SubscriptionState> {
             'scan_date': today.toIso8601String(),
           })
           .eq('user_id', userId);
-    } catch (_) {
-      // Continue even if Supabase fails
+    } catch (e) {
+      if (kDebugMode) debugPrint('[SubscriptionProvider] incrementScanCount error: $e');
     }
 
     state = AsyncData(currentState.copyWith(scansToday: newCount));
@@ -180,7 +181,9 @@ class SubscriptionNotifier extends AsyncNotifier<SubscriptionState> {
               .from('user_subscriptions')
               .update({'is_premium': true})
               .eq('user_id', userId);
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('[SubscriptionProvider] purchase Supabase sync error: $e');
+        }
       }
     }
     return success;
@@ -201,7 +204,9 @@ class SubscriptionNotifier extends AsyncNotifier<SubscriptionState> {
               .from('user_subscriptions')
               .update({'is_premium': true})
               .eq('user_id', userId);
-        } catch (_) {}
+        } catch (e) {
+          if (kDebugMode) debugPrint('[SubscriptionProvider] restore Supabase sync error: $e');
+        }
       }
     }
     return success;

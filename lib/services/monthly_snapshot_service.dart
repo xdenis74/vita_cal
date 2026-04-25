@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class MonthlySnapshot {
@@ -158,7 +159,8 @@ class MonthlySnapshotService {
         );
       }
       return null;
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('[MonthlySnapshotService] fetch error: $e');
       return null;
     }
   }
@@ -308,7 +310,9 @@ class MonthlySnapshotService {
         'snapshot_data': snapshot.toJson(),
         'generated_at': DateTime.now().toIso8601String(),
       });
-    } catch (_) {}
+    } catch (e) {
+      if (kDebugMode) debugPrint('[MonthlySnapshotService] save error: $e');
+    }
 
     return snapshot;
   }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/barcode_product.dart';
 import 'local_database_service.dart';
@@ -58,7 +59,8 @@ class OpenFoodFactsService {
       LocalDatabaseService.cacheBarcodeProduct(barcode, response.body);
 
       return BarcodeProduct.fromOpenFoodFacts(json);
-    } catch (_) {
+    } catch (e) {
+      if (kDebugMode) debugPrint('[OpenFoodFactsService] fetch error: $e');
       return null;
     }
   }
