@@ -32,9 +32,6 @@ class SubscriptionState {
   bool get canScan => isPremium || scansToday < maxFreeScans;
   int get scansRemaining => isPremium ? -1 : maxFreeScans - scansToday;
 
-  Package? get annualPackage =>
-      packages.where((p) => p.packageType == PackageType.annual).firstOrNull;
-
   Package? get monthlyPackage =>
       packages.where((p) => p.packageType == PackageType.monthly).firstOrNull;
 
