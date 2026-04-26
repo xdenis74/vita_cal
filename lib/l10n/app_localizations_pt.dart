@@ -6698,4 +6698,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get commonBack => 'Înapoi';
+
+  @override
+  String get monthlySnapshotLoading => 'Generăm raportul tău...';
+
+  @override
+  String get monthlySnapshotError => 'Nu am putut genera raportul.';
+
+  @override
+  String get monthlySnapshotNoData =>
+      'Nu există date suficiente pentru raport.';
 }

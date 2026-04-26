@@ -123,9 +123,9 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Raport Lunar',
-          style: TextStyle(
+        title: Text(
+          l10n.monthlySnapshotPageTitle,
+          style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w600,
             letterSpacing: -0.4,
@@ -138,15 +138,15 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
         ),
       ),
       body: snapshotAsync.when(
-        loading: () => const Center(
+        loading: () => Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CupertinoActivityIndicator(radius: 14),
-              SizedBox(height: 16),
+              const CupertinoActivityIndicator(radius: 14),
+              const SizedBox(height: 16),
               Text(
-                'Generam raportul tau...',
-                style: TextStyle(
+                l10n.monthlySnapshotLoading,
+                style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
                   letterSpacing: -0.3,
@@ -167,9 +167,9 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
                   color: AppColors.accent,
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Nu am putut genera raportul.',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                Text(
+                  l10n.monthlySnapshotError,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -188,10 +188,10 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
         ),
         data: (snapshot) {
           if (snapshot == null) {
-            return const Center(
+            return Center(
               child: Text(
-                'Nu exista date suficiente pentru raport.',
-                style: TextStyle(fontSize: 15),
+                l10n.monthlySnapshotNoData,
+                style: const TextStyle(fontSize: 15),
               ),
             );
           }

@@ -2536,5 +2536,8 @@
   "monthlySnapshotPageTitle": "Monthly Report",
   "authRequiredBody": "You need to be logged in.",
   "notifTestSent": "Notification sent!",
-  "commonBack": "Back"
+  "commonBack": "Back",
+  "monthlySnapshotLoading": "Generating your report...",
+  "monthlySnapshotError": "Could not generate the report.",
+  "monthlySnapshotNoData": "Not enough data available for the report."
 }

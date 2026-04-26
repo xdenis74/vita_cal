@@ -12491,6 +12491,24 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Înapoi'**
   String get commonBack;
+
+  /// No description provided for @monthlySnapshotLoading.
+  ///
+  /// In ro, this message translates to:
+  /// **'Generăm raportul tău...'**
+  String get monthlySnapshotLoading;
+
+  /// No description provided for @monthlySnapshotError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut genera raportul.'**
+  String get monthlySnapshotError;
+
+  /// No description provided for @monthlySnapshotNoData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu există date suficiente pentru raport.'**
+  String get monthlySnapshotNoData;
 }
 
 class _AppLocalizationsDelegate

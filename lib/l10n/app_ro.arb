@@ -2571,5 +2571,8 @@
   "monthlySnapshotPageTitle": "Raport Lunar",
   "authRequiredBody": "Trebuie să fii autentificat.",
   "notifTestSent": "Notificare trimisă!",
-  "commonBack": "Înapoi"
+  "commonBack": "Înapoi",
+  "monthlySnapshotLoading": "Generăm raportul tău...",
+  "monthlySnapshotError": "Nu am putut genera raportul.",
+  "monthlySnapshotNoData": "Nu există date suficiente pentru raport."
 }

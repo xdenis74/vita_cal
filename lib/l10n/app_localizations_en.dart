@@ -6690,4 +6690,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonBack => 'Back';
+
+  @override
+  String get monthlySnapshotLoading => 'Generating your report...';
+
+  @override
+  String get monthlySnapshotError => 'Could not generate the report.';
+
+  @override
+  String get monthlySnapshotNoData =>
+      'Not enough data available for the report.';
 }
