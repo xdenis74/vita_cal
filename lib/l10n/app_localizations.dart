@@ -12635,6 +12635,78 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Vom ajusta planul pe măsură ce progresezi.'**
   String get onboardingWeightSubtitle;
+
+  /// No description provided for @dateToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Astăzi'**
+  String get dateToday;
+
+  /// No description provided for @dateYesterday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieri'**
+  String get dateYesterday;
+
+  /// No description provided for @notifPermTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămâi motivat(ă)'**
+  String get notifPermTitle;
+
+  /// No description provided for @notifPermSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trimite-ți remindere prietenoase pentru a-ți atinge obiectivul zilnic.'**
+  String get notifPermSubtitle;
+
+  /// No description provided for @notifPermActivate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Activează notificările'**
+  String get notifPermActivate;
+
+  /// No description provided for @notifPermSkip.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu acum'**
+  String get notifPermSkip;
+
+  /// No description provided for @notifPreview1Title.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu uita de prânz!'**
+  String get notifPreview1Title;
+
+  /// No description provided for @notifPreview1Body.
+  ///
+  /// In ro, this message translates to:
+  /// **'E momentul perfect să loghezi masa.'**
+  String get notifPreview1Body;
+
+  /// No description provided for @notifPreview2Title.
+  ///
+  /// In ro, this message translates to:
+  /// **'Streak-ul tău contează!'**
+  String get notifPreview2Title;
+
+  /// No description provided for @notifPreview2Body.
+  ///
+  /// In ro, this message translates to:
+  /// **'5 zile consecutive — ești pe drumul cel bun.'**
+  String get notifPreview2Body;
+
+  /// No description provided for @notifPreview3Title.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai băut suficientă apă?'**
+  String get notifPreview3Title;
+
+  /// No description provided for @notifPreview3Body.
+  ///
+  /// In ro, this message translates to:
+  /// **'Hidratarea îți susține metabolismul.'**
+  String get notifPreview3Body;
 }
 
 class _AppLocalizationsDelegate

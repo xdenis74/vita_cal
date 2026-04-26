@@ -2560,5 +2560,17 @@
   "onboardingHeightTitle": "Your height",
   "onboardingHeightSubtitle": "Calorie needs depend on your height.",
   "onboardingWeightTitle": "Your weight",
-  "onboardingWeightSubtitle": "We'll adjust your plan as you progress."
+  "onboardingWeightSubtitle": "We'll adjust your plan as you progress.",
+  "dateToday": "Today",
+  "dateYesterday": "Yesterday",
+  "notifPermTitle": "Stay motivated",
+  "notifPermSubtitle": "Get friendly reminders to hit your daily goal.",
+  "notifPermActivate": "Enable notifications",
+  "notifPermSkip": "Not now",
+  "notifPreview1Title": "Don't forget lunch!",
+  "notifPreview1Body": "Perfect time to log your meal.",
+  "notifPreview2Title": "Your streak matters!",
+  "notifPreview2Body": "5 days in a row — keep going!",
+  "notifPreview3Title": "Had enough water?",
+  "notifPreview3Body": "Hydration supports your metabolism."
 }

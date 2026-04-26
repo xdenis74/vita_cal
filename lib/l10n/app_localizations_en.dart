@@ -6765,4 +6765,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingWeightSubtitle =>
       'We\'ll adjust your plan as you progress.';
+
+  @override
+  String get dateToday => 'Today';
+
+  @override
+  String get dateYesterday => 'Yesterday';
+
+  @override
+  String get notifPermTitle => 'Stay motivated';
+
+  @override
+  String get notifPermSubtitle =>
+      'Get friendly reminders to hit your daily goal.';
+
+  @override
+  String get notifPermActivate => 'Enable notifications';
+
+  @override
+  String get notifPermSkip => 'Not now';
+
+  @override
+  String get notifPreview1Title => 'Don\'t forget lunch!';
+
+  @override
+  String get notifPreview1Body => 'Perfect time to log your meal.';
+
+  @override
+  String get notifPreview2Title => 'Your streak matters!';
+
+  @override
+  String get notifPreview2Body => '5 days in a row — keep going!';
+
+  @override
+  String get notifPreview3Title => 'Had enough water?';
+
+  @override
+  String get notifPreview3Body => 'Hydration supports your metabolism.';
 }

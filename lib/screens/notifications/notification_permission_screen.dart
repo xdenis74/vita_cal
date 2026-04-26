@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/services/notification_service.dart';
 
 /// Custom "soft-ask" screen shown before the system notification permission popup.
@@ -72,6 +73,7 @@ class _NotificationPermissionScreenState
   Future<void> _activate() async {
     Haptics.medium();
     setState(() => _isLoading = true);
+    final isRo = Localizations.localeOf(context).languageCode == 'ro';
     // Mark permission as granted BEFORE requesting — so scheduleSmartNotifications works
     await NotificationService.markPermissionGranted();
     // Show the Apple system dialog
@@ -79,7 +81,7 @@ class _NotificationPermissionScreenState
     // Schedule notifications now that we have permission
     await NotificationService.scheduleSmartNotifications(
       enabled: true,
-      isRo: _isRo,
+      isRo: isRo,
     );
     if (!mounted) return;
     setState(() => _isLoading = false);
@@ -99,35 +101,32 @@ class _NotificationPermissionScreenState
     }
   }
 
-  bool get _isRo =>
-      Localizations.localeOf(context).languageCode == 'ro';
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final isRo = _isRo;
+    final l10n = AppLocalizations.of(context);
 
     final previews = [
       (
         CupertinoIcons.flame_fill,
         const Color(0xFFFF6B35),
-        isRo ? 'Nu uita de prânz!' : 'Don\'t forget lunch!',
-        isRo ? 'E momentul perfect să loghezi masa.' : 'Perfect time to log your meal.',
+        l10n.notifPreview1Title,
+        l10n.notifPreview1Body,
         '12:30',
       ),
       (
         CupertinoIcons.star_fill,
         const Color(0xFF6C63FF),
-        isRo ? 'Streak-ul tău contează!' : 'Your streak matters!',
-        isRo ? '5 zile consecutive — ești pe drumul cel bun.' : '5 days in a row — keep going!',
+        l10n.notifPreview2Title,
+        l10n.notifPreview2Body,
         '20:00',
       ),
       (
         CupertinoIcons.drop_fill,
         const Color(0xFF3B9EE8),
-        isRo ? 'Ai băut suficientă apă?' : 'Had enough water?',
-        isRo ? 'Hidratarea îți susține metabolismul.' : 'Hydration supports your metabolism.',
+        l10n.notifPreview3Title,
+        l10n.notifPreview3Body,
         '15:00',
       ),
     ];
@@ -183,7 +182,7 @@ class _NotificationPermissionScreenState
 
                   // ── Title ──
                   Text(
-                    isRo ? 'Rămâi motivat(ă)' : 'Stay motivated',
+                    l10n.notifPermTitle,
                     textAlign: TextAlign.center,
                     style: GoogleFonts.instrumentSerif(
                       fontSize: 36,
@@ -194,9 +193,7 @@ class _NotificationPermissionScreenState
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    isRo
-                        ? 'Trimite-ți remindere prietenoase pentru a-ți atinge obiectivul zilnic.'
-                        : 'Get friendly reminders to hit your daily goal.',
+                    l10n.notifPermSubtitle,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
@@ -267,9 +264,7 @@ class _NotificationPermissionScreenState
                                   ),
                                   const SizedBox(width: 10),
                                   Text(
-                                    isRo
-                                        ? 'Activează notificările'
-                                        : 'Enable notifications',
+                                    l10n.notifPermActivate,
                                     style: const TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w700,
@@ -292,7 +287,7 @@ class _NotificationPermissionScreenState
                       minimumSize: const Size(double.infinity, 44),
                     ),
                     child: Text(
-                      isRo ? 'Nu acum' : 'Not now',
+                      l10n.notifPermSkip,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w500,

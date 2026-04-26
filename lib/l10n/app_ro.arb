@@ -2595,5 +2595,17 @@
   "onboardingHeightTitle": "Înălțimea ta",
   "onboardingHeightSubtitle": "Necesarul caloric depinde și de înălțimea ta.",
   "onboardingWeightTitle": "Greutatea ta",
-  "onboardingWeightSubtitle": "Vom ajusta planul pe măsură ce progresezi."
+  "onboardingWeightSubtitle": "Vom ajusta planul pe măsură ce progresezi.",
+  "dateToday": "Astăzi",
+  "dateYesterday": "Ieri",
+  "notifPermTitle": "Rămâi motivat(ă)",
+  "notifPermSubtitle": "Trimite-ți remindere prietenoase pentru a-ți atinge obiectivul zilnic.",
+  "notifPermActivate": "Activează notificările",
+  "notifPermSkip": "Nu acum",
+  "notifPreview1Title": "Nu uita de prânz!",
+  "notifPreview1Body": "E momentul perfect să loghezi masa.",
+  "notifPreview2Title": "Streak-ul tău contează!",
+  "notifPreview2Body": "5 zile consecutive — ești pe drumul cel bun.",
+  "notifPreview3Title": "Ai băut suficientă apă?",
+  "notifPreview3Body": "Hidratarea îți susține metabolismul."
 }

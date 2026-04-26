@@ -6785,4 +6785,42 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get onboardingWeightSubtitle =>
       'Vom ajusta planul pe măsură ce progresezi.';
+
+  @override
+  String get dateToday => 'Astăzi';
+
+  @override
+  String get dateYesterday => 'Ieri';
+
+  @override
+  String get notifPermTitle => 'Rămâi motivat(ă)';
+
+  @override
+  String get notifPermSubtitle =>
+      'Trimite-ți remindere prietenoase pentru a-ți atinge obiectivul zilnic.';
+
+  @override
+  String get notifPermActivate => 'Activează notificările';
+
+  @override
+  String get notifPermSkip => 'Nu acum';
+
+  @override
+  String get notifPreview1Title => 'Nu uita de prânz!';
+
+  @override
+  String get notifPreview1Body => 'E momentul perfect să loghezi masa.';
+
+  @override
+  String get notifPreview2Title => 'Streak-ul tău contează!';
+
+  @override
+  String get notifPreview2Body =>
+      '5 zile consecutive — ești pe drumul cel bun.';
+
+  @override
+  String get notifPreview3Title => 'Ai băut suficientă apă?';
+
+  @override
+  String get notifPreview3Body => 'Hidratarea îți susține metabolismul.';
 }

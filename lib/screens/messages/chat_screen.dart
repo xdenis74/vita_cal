@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
 import 'package:vita_cal/l10n/app_localizations.dart';
@@ -34,7 +35,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   // Animation tracking for new messages
   final Set<String> _animatedMessageIds = {};
 
-  bool get _isRo => Localizations.localeOf(context).languageCode == 'ro';
 
   @override
   void initState() {
@@ -325,7 +325,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                 currentDate.year != nextDate.year)) {
                           dateSeparator = _DateSeparator(
                             date: nextDate,
-                            isRo: _isRo,
                             isDark: isDark,
                           );
                         }
@@ -336,7 +335,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                         if (date != null) {
                           dateSeparator = _DateSeparator(
                             date: date,
-                            isRo: _isRo,
                             isDark: isDark,
                           );
                         }
@@ -354,7 +352,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                         message: message,
                         isMine: isMine,
                         isDark: isDark,
-                        isRo: _isRo,
                         shouldAnimate: shouldAnimate,
                       );
 
@@ -456,56 +453,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
 class _DateSeparator extends StatelessWidget {
   final DateTime date;
-  final bool isRo;
   final bool isDark;
 
   const _DateSeparator({
     required this.date,
-    required this.isRo,
     required this.isDark,
   });
 
-  String _formatDate() {
+  String _formatDate(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final dateDay = DateTime(date.year, date.month, date.day);
     final diff = today.difference(dateDay).inDays;
 
-    if (diff == 0) return isRo ? 'Astazi' : 'Today';
-    if (diff == 1) return isRo ? 'Ieri' : 'Yesterday';
-
-    final months = isRo
-        ? [
-            '',
-            'Ian',
-            'Feb',
-            'Mar',
-            'Apr',
-            'Mai',
-            'Iun',
-            'Iul',
-            'Aug',
-            'Sep',
-            'Oct',
-            'Nov',
-            'Dec',
-          ]
-        : [
-            '',
-            'Jan',
-            'Feb',
-            'Mar',
-            'Apr',
-            'May',
-            'Jun',
-            'Jul',
-            'Aug',
-            'Sep',
-            'Oct',
-            'Nov',
-            'Dec',
-          ];
-    return '${date.day} ${months[date.month]}';
+    if (diff == 0) return l10n.dateToday;
+    if (diff == 1) return l10n.dateYesterday;
+    return '${date.day} ${DateFormat.MMM(locale).format(date)}';
   }
 
   @override
@@ -522,7 +487,7 @@ class _DateSeparator extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
           child: Text(
-            _formatDate(),
+            _formatDate(context),
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w500,
@@ -541,14 +506,12 @@ class _MessageBubble extends StatefulWidget {
   final Map<String, dynamic> message;
   final bool isMine;
   final bool isDark;
-  final bool isRo;
   final bool shouldAnimate;
 
   const _MessageBubble({
     required this.message,
     required this.isMine,
     required this.isDark,
-    required this.isRo,
     required this.shouldAnimate,
   });
 
