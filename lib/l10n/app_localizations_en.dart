@@ -6687,4 +6687,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifTestSent => 'Notification sent!';
+
+  @override
+  String get commonBack => 'Back';
 }

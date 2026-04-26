@@ -247,6 +247,7 @@ class _ManualEntryScreenState extends ConsumerState<ManualEntryScreen> {
       appBar: AppBar(
         title: Text(l10n.manualEntryTitle),
         leading: IconButton(
+          tooltip: AppLocalizations.of(context).commonBack,
           icon: const Icon(CupertinoIcons.back),
           onPressed: () => context.pop(),
         ),

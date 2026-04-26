@@ -12485,6 +12485,12 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Notificare trimisă!'**
   String get notifTestSent;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înapoi'**
+  String get commonBack;
 }
 
 class _AppLocalizationsDelegate

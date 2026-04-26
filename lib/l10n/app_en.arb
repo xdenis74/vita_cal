@@ -2535,5 +2535,6 @@
   },
   "monthlySnapshotPageTitle": "Monthly Report",
   "authRequiredBody": "You need to be logged in.",
-  "notifTestSent": "Notification sent!"
+  "notifTestSent": "Notification sent!",
+  "commonBack": "Back"
 }

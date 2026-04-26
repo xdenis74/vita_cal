@@ -144,6 +144,7 @@ class _BarcodeResultScreenState extends ConsumerState<BarcodeResultScreen> {
       appBar: AppBar(
         title: Text(l10n.cameraScanBarcode),
         leading: IconButton(
+          tooltip: AppLocalizations.of(context).commonBack,
           icon: const Icon(CupertinoIcons.back),
           onPressed: () => context.pop(),
         ),

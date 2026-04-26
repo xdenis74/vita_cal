@@ -6659,4 +6659,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notifTestSent => 'Notificare trimisă!';
+
+  @override
+  String get commonBack => 'Înapoi';
 }

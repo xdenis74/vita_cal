@@ -15,6 +15,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(l10n.profilePrivacyPolicy),
         leading: IconButton(
+          tooltip: AppLocalizations.of(context).commonBack,
           icon: const Icon(CupertinoIcons.back),
           onPressed: () => Navigator.of(context).pop(),
         ),

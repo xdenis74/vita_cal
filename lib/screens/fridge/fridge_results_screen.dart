@@ -26,6 +26,7 @@ class FridgeResultsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.fridgeScanTitle),
         leading: IconButton(
+          tooltip: AppLocalizations.of(context).commonBack,
           icon: const Icon(CupertinoIcons.back),
           onPressed: () => context.pop(),
         ),
