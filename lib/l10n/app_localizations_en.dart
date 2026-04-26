@@ -6802,4 +6802,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifPreview3Body => 'Hydration supports your metabolism.';
+
+  @override
+  String get addFoodTitle => 'Add food';
+
+  @override
+  String get addFoodSubtitle => 'Choose how to log';
+
+  @override
+  String get addFoodScan => 'Scan food';
+
+  @override
+  String get addFoodScanSub => 'Automatic AI detection';
+
+  @override
+  String get addFoodBarcode => 'Barcode';
+
+  @override
+  String get addFoodBarcodeSub => 'Scan product barcode';
+
+  @override
+  String get addFoodLabel => 'Nutrition label';
+
+  @override
+  String get addFoodLabelSub => 'Photograph the label';
+
+  @override
+  String get addFoodManual => 'Add manually';
+
+  @override
+  String get addFoodManualSub => 'Enter nutrition values';
+
+  @override
+  String get addFoodVoice => 'Voice Logging';
+
+  @override
+  String get addFoodVoiceSub => 'Describe your meal with voice';
+
+  @override
+  String get addFoodFridge => 'Scan fridge';
+
+  @override
+  String get addFoodFridgeSub => 'Discover recipes from ingredients';
 }

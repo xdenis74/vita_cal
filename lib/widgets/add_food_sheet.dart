@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/theme/pastel_palette.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
 
 /// Claude Design "Adaugă alimente" sheet — shown when tapping camera FAB.
 ///
@@ -26,7 +27,7 @@ class AddFoodSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = PastelPalette.of(context);
-    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final l10n = AppLocalizations.of(context);
 
     return Container(
       decoration: BoxDecoration(
@@ -64,7 +65,7 @@ class AddFoodSheet extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  isRo ? 'Adaugă alimente' : 'Add food',
+                  l10n.addFoodTitle,
                   style: GoogleFonts.instrumentSerif(
                     fontSize: 30,
                     color: p.ink1,
@@ -74,7 +75,7 @@ class AddFoodSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  isRo ? 'Alege cum vrei să loghezi' : 'Choose how to log',
+                  l10n.addFoodSubtitle,
                   style: TextStyle(
                     fontSize: 13,
                     color: p.ink3,
@@ -89,7 +90,7 @@ class AddFoodSheet extends StatelessWidget {
 
           // Primary option — Crown Blue gradient
           _PrimaryTile(
-            isRo: isRo,
+            l10n: l10n,
             onTap: () {
               Navigator.of(context).pop();
               Haptics.medium();
@@ -110,10 +111,8 @@ class AddFoodSheet extends StatelessWidget {
                       child: _GridTile(
                         icon: CupertinoIcons.barcode,
                         tone: p.peach,
-                        label: isRo ? 'Cod de bare' : 'Barcode',
-                        sub: isRo
-                            ? 'Scanează codul produsului'
-                            : 'Scan product barcode',
+                        label: l10n.addFoodBarcode,
+                        sub: l10n.addFoodBarcodeSub,
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
@@ -126,12 +125,8 @@ class AddFoodSheet extends StatelessWidget {
                       child: _GridTile(
                         icon: CupertinoIcons.tag,
                         tone: p.sand,
-                        label: isRo
-                            ? 'Etichetă nutrițională'
-                            : 'Nutrition label',
-                        sub: isRo
-                            ? 'Fotografiază eticheta'
-                            : 'Photograph the label',
+                        label: l10n.addFoodLabel,
+                        sub: l10n.addFoodLabelSub,
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
@@ -148,10 +143,8 @@ class AddFoodSheet extends StatelessWidget {
                       child: _GridTile(
                         icon: CupertinoIcons.pencil,
                         tone: p.mint,
-                        label: isRo ? 'Adaugă manual' : 'Add manually',
-                        sub: isRo
-                            ? 'Introdu valorile nutriționale'
-                            : 'Enter nutrition values',
+                        label: l10n.addFoodManual,
+                        sub: l10n.addFoodManualSub,
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
@@ -164,10 +157,8 @@ class AddFoodSheet extends StatelessWidget {
                       child: _GridTile(
                         icon: CupertinoIcons.mic_fill,
                         tone: p.blush,
-                        label: isRo ? 'Voice Logging' : 'Voice Logging',
-                        sub: isRo
-                            ? 'Descrie ce ai mâncat cu vocea'
-                            : 'Describe your meal with voice',
+                        label: l10n.addFoodVoice,
+                        sub: l10n.addFoodVoiceSub,
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
@@ -184,10 +175,8 @@ class AddFoodSheet extends StatelessWidget {
                       child: _GridTile(
                         icon: CupertinoIcons.cube_box,
                         tone: p.sky,
-                        label: isRo ? 'Scanează frigiderul' : 'Scan fridge',
-                        sub: isRo
-                            ? 'Descoperă rețete din ingrediente'
-                            : 'Discover recipes from ingredients',
+                        label: l10n.addFoodFridge,
+                        sub: l10n.addFoodFridgeSub,
                         onTap: () {
                           Navigator.of(context).pop();
                           Haptics.light();
@@ -209,9 +198,9 @@ class AddFoodSheet extends StatelessWidget {
 }
 
 class _PrimaryTile extends StatelessWidget {
-  final bool isRo;
+  final AppLocalizations l10n;
   final VoidCallback onTap;
-  const _PrimaryTile({required this.isRo, required this.onTap});
+  const _PrimaryTile({required this.l10n, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -290,7 +279,7 @@ class _PrimaryTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      isRo ? 'Scanează mâncarea' : 'Scan food',
+                      l10n.addFoodScan,
                       style: GoogleFonts.instrumentSerif(
                         fontSize: 22,
                         color: Colors.white,
@@ -300,9 +289,7 @@ class _PrimaryTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      isRo
-                          ? 'Detectare automată cu AI'
-                          : 'Automatic AI detection',
+                      l10n.addFoodScanSub,
                       style: TextStyle(
                         fontSize: 12,
                         color: Colors.white.withValues(alpha: 0.75),

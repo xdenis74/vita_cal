@@ -12707,6 +12707,90 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Hidratarea îți susține metabolismul.'**
   String get notifPreview3Body;
+
+  /// No description provided for @addFoodTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă alimente'**
+  String get addFoodTitle;
+
+  /// No description provided for @addFoodSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege cum vrei să loghezi'**
+  String get addFoodSubtitle;
+
+  /// No description provided for @addFoodScan.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scanează mâncarea'**
+  String get addFoodScan;
+
+  /// No description provided for @addFoodScanSub.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detectare automată cu AI'**
+  String get addFoodScanSub;
+
+  /// No description provided for @addFoodBarcode.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cod de bare'**
+  String get addFoodBarcode;
+
+  /// No description provided for @addFoodBarcodeSub.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scanează codul produsului'**
+  String get addFoodBarcodeSub;
+
+  /// No description provided for @addFoodLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Etichetă nutrițională'**
+  String get addFoodLabel;
+
+  /// No description provided for @addFoodLabelSub.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fotografiază eticheta'**
+  String get addFoodLabelSub;
+
+  /// No description provided for @addFoodManual.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă manual'**
+  String get addFoodManual;
+
+  /// No description provided for @addFoodManualSub.
+  ///
+  /// In ro, this message translates to:
+  /// **'Introdu valorile nutriționale'**
+  String get addFoodManualSub;
+
+  /// No description provided for @addFoodVoice.
+  ///
+  /// In ro, this message translates to:
+  /// **'Voice Logging'**
+  String get addFoodVoice;
+
+  /// No description provided for @addFoodVoiceSub.
+  ///
+  /// In ro, this message translates to:
+  /// **'Descrie ce ai mâncat cu vocea'**
+  String get addFoodVoiceSub;
+
+  /// No description provided for @addFoodFridge.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scanează frigiderul'**
+  String get addFoodFridge;
+
+  /// No description provided for @addFoodFridgeSub.
+  ///
+  /// In ro, this message translates to:
+  /// **'Descoperă rețete din ingrediente'**
+  String get addFoodFridgeSub;
 }
 
 class _AppLocalizationsDelegate

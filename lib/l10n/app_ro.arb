@@ -2607,5 +2607,19 @@
   "notifPreview2Title": "Streak-ul tău contează!",
   "notifPreview2Body": "5 zile consecutive — ești pe drumul cel bun.",
   "notifPreview3Title": "Ai băut suficientă apă?",
-  "notifPreview3Body": "Hidratarea îți susține metabolismul."
+  "notifPreview3Body": "Hidratarea îți susține metabolismul.",
+  "addFoodTitle": "Adaugă alimente",
+  "addFoodSubtitle": "Alege cum vrei să loghezi",
+  "addFoodScan": "Scanează mâncarea",
+  "addFoodScanSub": "Detectare automată cu AI",
+  "addFoodBarcode": "Cod de bare",
+  "addFoodBarcodeSub": "Scanează codul produsului",
+  "addFoodLabel": "Etichetă nutrițională",
+  "addFoodLabelSub": "Fotografiază eticheta",
+  "addFoodManual": "Adaugă manual",
+  "addFoodManualSub": "Introdu valorile nutriționale",
+  "addFoodVoice": "Voice Logging",
+  "addFoodVoiceSub": "Descrie ce ai mâncat cu vocea",
+  "addFoodFridge": "Scanează frigiderul",
+  "addFoodFridgeSub": "Descoperă rețete din ingrediente"
 }

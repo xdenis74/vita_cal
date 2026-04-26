@@ -2572,5 +2572,19 @@
   "notifPreview2Title": "Your streak matters!",
   "notifPreview2Body": "5 days in a row — keep going!",
   "notifPreview3Title": "Had enough water?",
-  "notifPreview3Body": "Hydration supports your metabolism."
+  "notifPreview3Body": "Hydration supports your metabolism.",
+  "addFoodTitle": "Add food",
+  "addFoodSubtitle": "Choose how to log",
+  "addFoodScan": "Scan food",
+  "addFoodScanSub": "Automatic AI detection",
+  "addFoodBarcode": "Barcode",
+  "addFoodBarcodeSub": "Scan product barcode",
+  "addFoodLabel": "Nutrition label",
+  "addFoodLabelSub": "Photograph the label",
+  "addFoodManual": "Add manually",
+  "addFoodManualSub": "Enter nutrition values",
+  "addFoodVoice": "Voice Logging",
+  "addFoodVoiceSub": "Describe your meal with voice",
+  "addFoodFridge": "Scan fridge",
+  "addFoodFridgeSub": "Discover recipes from ingredients"
 }

@@ -6535,4 +6535,46 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notifPreview3Body => 'Hidratarea îți susține metabolismul.';
+
+  @override
+  String get addFoodTitle => 'Adaugă alimente';
+
+  @override
+  String get addFoodSubtitle => 'Alege cum vrei să loghezi';
+
+  @override
+  String get addFoodScan => 'Scanează mâncarea';
+
+  @override
+  String get addFoodScanSub => 'Detectare automată cu AI';
+
+  @override
+  String get addFoodBarcode => 'Cod de bare';
+
+  @override
+  String get addFoodBarcodeSub => 'Scanează codul produsului';
+
+  @override
+  String get addFoodLabel => 'Etichetă nutrițională';
+
+  @override
+  String get addFoodLabelSub => 'Fotografiază eticheta';
+
+  @override
+  String get addFoodManual => 'Adaugă manual';
+
+  @override
+  String get addFoodManualSub => 'Introdu valorile nutriționale';
+
+  @override
+  String get addFoodVoice => 'Voice Logging';
+
+  @override
+  String get addFoodVoiceSub => 'Descrie ce ai mâncat cu vocea';
+
+  @override
+  String get addFoodFridge => 'Scanează frigiderul';
+
+  @override
+  String get addFoodFridgeSub => 'Descoperă rețete din ingrediente';
 }
