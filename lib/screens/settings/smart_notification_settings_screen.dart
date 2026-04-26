@@ -4,6 +4,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/services/smart_notification_service.dart';
 
 // ── Preference keys ──
@@ -237,7 +238,7 @@ class _SmartNotificationSettingsScreenState
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text('Notificare trimisa!'),
+        content: Text(AppLocalizations.of(context).notifTestSent),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         duration: const Duration(seconds: 2),

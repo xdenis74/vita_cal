@@ -1840,7 +1840,7 @@
       }
     }
   },
-  "paywallMonthlyDisclaimer": "Then {price}/month. Cancel anytime.",
+  "paywallMonthlyDisclaimer": "Subscription auto-renews at {price}/month unless cancelled at least 24 hours before the renewal date. Manage in Settings → Apple ID → Subscriptions.",
   "@paywallMonthlyDisclaimer": {
     "placeholders": {
       "price": {
@@ -2532,5 +2532,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "monthlySnapshotPageTitle": "Monthly Report",
+  "authRequiredBody": "You need to be logged in.",
+  "notifTestSent": "Notification sent!"
 }

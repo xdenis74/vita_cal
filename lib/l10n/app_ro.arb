@@ -1840,7 +1840,7 @@
       }
     }
   },
-  "paywallMonthlyDisclaimer": "Apoi {price}/lună. Anulează oricând.",
+  "paywallMonthlyDisclaimer": "Abonamentul se reînnoiește automat cu {price}/lună dacă nu dezactivezi auto-reînnoirea cu cel puțin 24 h înainte de expirare. Gestionează în Setări → ID Apple → Abonamente.",
   "@paywallMonthlyDisclaimer": {
     "placeholders": {
       "price": {
@@ -2567,5 +2567,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "monthlySnapshotPageTitle": "Raport Lunar",
+  "authRequiredBody": "Trebuie să fii autentificat.",
+  "notifTestSent": "Notificare trimisă!"
 }

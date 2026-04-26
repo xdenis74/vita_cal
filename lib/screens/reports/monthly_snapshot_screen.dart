@@ -7,6 +7,7 @@ import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/services/monthly_snapshot_service.dart';
 import 'package:vita_cal/services/share_card_service.dart';
 import 'package:vita_cal/providers/providers.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/providers/subscription_provider.dart';
 
 // ── Provider ──
@@ -109,10 +110,12 @@ class _MonthlySnapshotScreenState extends ConsumerState<MonthlySnapshotScreen>
     final subState = ref.watch(subscriptionProvider).valueOrNull;
     final isPremium = subState?.isPremium ?? false;
 
+    final l10n = AppLocalizations.of(context);
+
     if (userId == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Raport Lunar')),
-        body: const Center(child: Text('Trebuie sa fii autentificat.')),
+        appBar: AppBar(title: Text(l10n.monthlySnapshotPageTitle)),
+        body: Center(child: Text(l10n.authRequiredBody)),
       );
     }
 

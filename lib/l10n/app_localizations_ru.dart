@@ -5166,7 +5166,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paywallMonthlyDisclaimer(String price) {
-    return 'Apoi $price/lună. Anulează oricând.';
+    return 'Abonamentul se reînnoiește automat cu $price/lună dacă nu dezactivezi auto-reînnoirea cu cel puțin 24 h înainte de expirare. Gestionează în Setări → ID Apple → Abonamente.';
   }
 
   @override
@@ -6655,4 +6655,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String servingsLabel(int count) {
     return '$count servings';
   }
+
+  @override
+  String get monthlySnapshotPageTitle => 'Raport Lunar';
+
+  @override
+  String get authRequiredBody => 'Trebuie să fii autentificat.';
+
+  @override
+  String get notifTestSent => 'Notificare trimisă!';
 }

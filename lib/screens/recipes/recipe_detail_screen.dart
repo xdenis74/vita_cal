@@ -1458,7 +1458,7 @@ class _RatingBottomSheetState extends ConsumerState<_RatingBottomSheet>
         Haptics.error();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error: $e'),
+            content: Text('${AppLocalizations.of(context).commonError}: $e'),
             behavior: SnackBarBehavior.floating,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),

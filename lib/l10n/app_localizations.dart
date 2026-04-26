@@ -9795,7 +9795,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallMonthlyDisclaimer.
   ///
   /// In ro, this message translates to:
-  /// **'Apoi {price}/lună. Anulează oricând.'**
+  /// **'Abonamentul se reînnoiește automat cu {price}/lună dacă nu dezactivezi auto-reînnoirea cu cel puțin 24 h înainte de expirare. Gestionează în Setări → ID Apple → Abonamente.'**
   String paywallMonthlyDisclaimer(String price);
 
   /// No description provided for @paywallStartFreeTrial.
@@ -12467,6 +12467,24 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'{count} porții'**
   String servingsLabel(int count);
+
+  /// No description provided for @monthlySnapshotPageTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Raport Lunar'**
+  String get monthlySnapshotPageTitle;
+
+  /// No description provided for @authRequiredBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trebuie să fii autentificat.'**
+  String get authRequiredBody;
+
+  /// No description provided for @notifTestSent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Notificare trimisă!'**
+  String get notifTestSent;
 }
 
 class _AppLocalizationsDelegate

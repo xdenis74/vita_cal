@@ -5196,7 +5196,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String paywallMonthlyDisclaimer(String price) {
-    return 'Then $price/month. Cancel anytime.';
+    return 'Subscription auto-renews at $price/month unless cancelled at least 24 hours before the renewal date. Manage in Settings → Apple ID → Subscriptions.';
   }
 
   @override
@@ -6678,4 +6678,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String servingsLabel(int count) {
     return '$count servings';
   }
+
+  @override
+  String get monthlySnapshotPageTitle => 'Monthly Report';
+
+  @override
+  String get authRequiredBody => 'You need to be logged in.';
+
+  @override
+  String get notifTestSent => 'Notification sent!';
 }
