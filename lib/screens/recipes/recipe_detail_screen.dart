@@ -283,6 +283,7 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                       shape: BoxShape.circle,
                     ),
                     child: IconButton(
+                      tooltip: l10n.recipeLike,
                       icon: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 250),
                         transitionBuilder: (child, animation) =>
@@ -311,6 +312,7 @@ class _DetailBodyState extends ConsumerState<_DetailBody> {
                     shape: BoxShape.circle,
                   ),
                   child: IconButton(
+                    tooltip: l10n.recipeBookmark,
                     icon: Icon(
                       _bookmarked
                           ? CupertinoIcons.bookmark_fill

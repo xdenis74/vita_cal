@@ -156,6 +156,7 @@ class _LeaderboardScreenState extends ConsumerState<LeaderboardScreen>
                   ),
                   const Spacer(),
                   IconButton(
+                    tooltip: l10n.commonRefresh,
                     onPressed: () {
                       HapticFeedback.lightImpact();
                       ref.invalidate(

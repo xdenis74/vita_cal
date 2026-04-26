@@ -12509,6 +12509,54 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Nu există date suficiente pentru raport.'**
   String get monthlySnapshotNoData;
+
+  /// No description provided for @convDeleteTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge conversația'**
+  String get convDeleteTitle;
+
+  /// No description provided for @convDeleteBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ești sigur că vrei să ștergi această conversație?'**
+  String get convDeleteBody;
+
+  /// No description provided for @commonRefresh.
+  ///
+  /// In ro, this message translates to:
+  /// **'Reîmprospătează'**
+  String get commonRefresh;
+
+  /// No description provided for @commonPasswordShow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Arată parola'**
+  String get commonPasswordShow;
+
+  /// No description provided for @commonPasswordHide.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunde parola'**
+  String get commonPasswordHide;
+
+  /// No description provided for @recipeLike.
+  ///
+  /// In ro, this message translates to:
+  /// **'Apreciază rețeta'**
+  String get recipeLike;
+
+  /// No description provided for @recipeBookmark.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează rețeta'**
+  String get recipeBookmark;
+
+  /// No description provided for @convNewMessage.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj nou'**
+  String get convNewMessage;
 }
 
 class _AppLocalizationsDelegate

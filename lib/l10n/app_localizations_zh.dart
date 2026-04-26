@@ -6408,4 +6408,29 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get monthlySnapshotNoData =>
       'Nu există date suficiente pentru raport.';
+
+  @override
+  String get convDeleteTitle => 'Șterge conversația';
+
+  @override
+  String get convDeleteBody =>
+      'Ești sigur că vrei să ștergi această conversație?';
+
+  @override
+  String get commonRefresh => 'Reîmprospătează';
+
+  @override
+  String get commonPasswordShow => 'Arată parola';
+
+  @override
+  String get commonPasswordHide => 'Ascunde parola';
+
+  @override
+  String get recipeLike => 'Apreciază rețeta';
+
+  @override
+  String get recipeBookmark => 'Salvează rețeta';
+
+  @override
+  String get convNewMessage => 'Mesaj nou';
 }

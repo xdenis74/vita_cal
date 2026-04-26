@@ -2539,5 +2539,13 @@
   "commonBack": "Back",
   "monthlySnapshotLoading": "Generating your report...",
   "monthlySnapshotError": "Could not generate the report.",
-  "monthlySnapshotNoData": "Not enough data available for the report."
+  "monthlySnapshotNoData": "Not enough data available for the report.",
+  "convDeleteTitle": "Delete conversation",
+  "convDeleteBody": "Are you sure you want to delete this conversation?",
+  "commonRefresh": "Refresh",
+  "commonPasswordShow": "Show password",
+  "commonPasswordHide": "Hide password",
+  "recipeLike": "Like recipe",
+  "recipeBookmark": "Save recipe",
+  "convNewMessage": "New message"
 }

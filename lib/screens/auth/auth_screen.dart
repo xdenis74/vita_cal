@@ -548,6 +548,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                       suffixIcon: Padding(
                         padding: const EdgeInsets.only(right: 4),
                         child: IconButton(
+                          tooltip: _obscurePassword
+                              ? l10n.commonPasswordShow
+                              : l10n.commonPasswordHide,
                           icon: Icon(
                             _obscurePassword
                                 ? CupertinoIcons.eye_slash

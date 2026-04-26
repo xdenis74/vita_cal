@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/providers/providers.dart';
 
 class ConversationsScreen extends ConsumerStatefulWidget {
@@ -43,24 +44,21 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
   }
 
   void _deleteConversation(String conversationId) async {
+    final l10n = AppLocalizations.of(context);
     final confirmed = await showCupertinoDialog<bool>(
       context: context,
       builder: (ctx) => CupertinoAlertDialog(
-        title: Text(_isRo ? 'Sterge conversatia' : 'Delete conversation'),
-        content: Text(
-          _isRo
-              ? 'Esti sigur ca vrei sa stergi aceasta conversatie?'
-              : 'Are you sure you want to delete this conversation?',
-        ),
+        title: Text(l10n.convDeleteTitle),
+        content: Text(l10n.convDeleteBody),
         actions: [
           CupertinoDialogAction(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(_isRo ? 'Anuleaza' : 'Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           CupertinoDialogAction(
             isDestructiveAction: true,
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(_isRo ? 'Sterge' : 'Delete'),
+            child: Text(l10n.commonDelete),
           ),
         ],
       ),
@@ -82,6 +80,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context);
     final convosAsync = ref.watch(conversationsProvider);
 
     return Scaffold(
@@ -106,6 +105,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
         ),
         actions: [
           IconButton(
+            tooltip: l10n.convNewMessage,
             onPressed: () {
               Haptics.light();
               context.push('/search-users');

@@ -2574,5 +2574,13 @@
   "commonBack": "Înapoi",
   "monthlySnapshotLoading": "Generăm raportul tău...",
   "monthlySnapshotError": "Nu am putut genera raportul.",
-  "monthlySnapshotNoData": "Nu există date suficiente pentru raport."
+  "monthlySnapshotNoData": "Nu există date suficiente pentru raport.",
+  "convDeleteTitle": "Șterge conversația",
+  "convDeleteBody": "Ești sigur că vrei să ștergi această conversație?",
+  "commonRefresh": "Reîmprospătează",
+  "commonPasswordShow": "Arată parola",
+  "commonPasswordHide": "Ascunde parola",
+  "recipeLike": "Apreciază rețeta",
+  "recipeBookmark": "Salvează rețeta",
+  "convNewMessage": "Mesaj nou"
 }

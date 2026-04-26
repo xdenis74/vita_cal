@@ -6700,4 +6700,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get monthlySnapshotNoData =>
       'Not enough data available for the report.';
+
+  @override
+  String get convDeleteTitle => 'Delete conversation';
+
+  @override
+  String get convDeleteBody =>
+      'Are you sure you want to delete this conversation?';
+
+  @override
+  String get commonRefresh => 'Refresh';
+
+  @override
+  String get commonPasswordShow => 'Show password';
+
+  @override
+  String get commonPasswordHide => 'Hide password';
+
+  @override
+  String get recipeLike => 'Like recipe';
+
+  @override
+  String get recipeBookmark => 'Save recipe';
+
+  @override
+  String get convNewMessage => 'New message';
 }
