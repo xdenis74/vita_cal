@@ -35,8 +35,6 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
     super.dispose();
   }
 
-  bool get _isRo => Localizations.localeOf(context).languageCode == 'ro';
-
   Future<void> _refresh() async {
     ref.invalidate(conversationsProvider);
     ref.invalidate(unreadMessagesProvider);
@@ -95,7 +93,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
         scrolledUnderElevation: 0,
         centerTitle: false,
         title: Text(
-          _isRo ? 'Mesaje' : 'Messages',
+          l10n.messagesTitle,
           style: GoogleFonts.instrumentSerif(
             fontSize: 34,
             color: isDark ? AppColors.darkText : AppColors.lightText,
@@ -123,7 +121,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
         loading: () => const Center(child: CupertinoActivityIndicator()),
         error: (_, _) => Center(
           child: Text(
-            _isRo ? 'Eroare la incarcare' : 'Error loading conversations',
+            l10n.messagesLoadError,
             style: TextStyle(
               color: isDark
                   ? AppColors.darkTextSecondary
@@ -133,7 +131,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
         ),
         data: (conversations) {
           if (conversations.isEmpty) {
-            return _EmptyState(isRo: _isRo, isDark: isDark);
+            return _EmptyState(isDark: isDark);
           }
 
           return RefreshIndicator(
@@ -174,7 +172,6 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
                   child: _ConversationTile(
                     conversation: conv,
                     isDark: isDark,
-                    isRo: _isRo,
                     onTap: () {
                       Haptics.light();
                       context.push('/chat/${conv['id']}');
@@ -192,13 +189,13 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen>
 }
 
 class _EmptyState extends StatelessWidget {
-  final bool isRo;
   final bool isDark;
 
-  const _EmptyState({required this.isRo, required this.isDark});
+  const _EmptyState({required this.isDark});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(40),
@@ -220,7 +217,7 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              isRo ? 'Nicio conversatie' : 'No conversations yet',
+              l10n.messagesEmpty,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
@@ -229,9 +226,7 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              isRo
-                  ? 'Trimite un mesaj cuiva pentru a incepe'
-                  : 'Send a message to someone to get started',
+              l10n.messagesEmptyHint,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -256,7 +251,7 @@ class _EmptyState extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  isRo ? 'Cauta utilizatori' : 'Find people',
+                  l10n.commonFindPeople,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -275,26 +270,24 @@ class _EmptyState extends StatelessWidget {
 class _ConversationTile extends StatelessWidget {
   final Map<String, dynamic> conversation;
   final bool isDark;
-  final bool isRo;
   final VoidCallback onTap;
   final VoidCallback onDelete;
 
   const _ConversationTile({
     required this.conversation,
     required this.isDark,
-    required this.isRo,
     required this.onTap,
     required this.onDelete,
   });
 
-  String _formatTime(String? dateStr) {
+  String _formatTime(String? dateStr, String nowLabel) {
     if (dateStr == null) return '';
     final date = DateTime.tryParse(dateStr);
     if (date == null) return '';
     final now = DateTime.now();
     final diff = now.difference(date);
 
-    if (diff.inMinutes < 1) return isRo ? 'acum' : 'now';
+    if (diff.inMinutes < 1) return nowLabel;
     if (diff.inMinutes < 60) return '${diff.inMinutes}m';
     if (diff.inHours < 24) return '${diff.inHours}h';
     if (diff.inDays < 7) return '${diff.inDays}d';
@@ -303,9 +296,9 @@ class _ConversationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final otherUser = conversation['other_user'] as Map<String, dynamic>?;
-    final name =
-        otherUser?['name'] as String? ?? (isRo ? 'Utilizator' : 'User');
+    final name = otherUser?['name'] as String? ?? l10n.commonUser;
     final avatarUrl = otherUser?['avatar_url'] as String?;
     final lastMessage = conversation['last_message_text'] as String? ?? '';
     final lastMessageAt = conversation['last_message_at'] as String?;
@@ -403,7 +396,7 @@ class _ConversationTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    _formatTime(lastMessageAt),
+                    _formatTime(lastMessageAt, l10n.timeNow),
                     style: TextStyle(
                       fontSize: 12,
                       color: unreadCount > 0

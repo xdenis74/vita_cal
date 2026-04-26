@@ -2547,5 +2547,18 @@
   "commonPasswordHide": "Hide password",
   "recipeLike": "Like recipe",
   "recipeBookmark": "Save recipe",
-  "convNewMessage": "New message"
+  "convNewMessage": "New message",
+  "messagesTitle": "Messages",
+  "messagesLoadError": "Error loading conversations",
+  "messagesEmpty": "No conversations yet",
+  "messagesEmptyHint": "Send a message to someone to get started",
+  "commonFindPeople": "Find people",
+  "timeNow": "now",
+  "commonUser": "User",
+  "chatMessageHint": "Message...",
+  "onboardingAgeSubtitle": "Your age affects your daily metabolism.",
+  "onboardingHeightTitle": "Your height",
+  "onboardingHeightSubtitle": "Calorie needs depend on your height.",
+  "onboardingWeightTitle": "Your weight",
+  "onboardingWeightSubtitle": "We'll adjust your plan as you progress."
 }

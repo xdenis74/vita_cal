@@ -621,14 +621,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
 
   Widget _buildAgeStep() {
     final l10n = AppLocalizations.of(context);
-    final isRo = Localizations.localeOf(context).languageCode == 'ro';
     final itemCount = _ageMax - _ageMin + 1;
 
     return _buildWheelStep(
       title: l10n.onboardingAge,
-      subtitle: isRo
-          ? 'Vârsta influențează metabolismul tău zilnic.'
-          : 'Your age affects your daily metabolism.',
+      subtitle: l10n.onboardingAgeSubtitle,
       displayText: '$_age',
       unit: l10n.onboardingAgeSuffix,
       itemCount: itemCount,
@@ -646,14 +643,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
   // ════════════════════════════════════════════════
 
   Widget _buildHeightStep() {
-    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final l10n = AppLocalizations.of(context);
     final itemCount = _heightMax - _heightMin + 1;
 
     return _buildWheelStep(
-      title: isRo ? 'Înălțimea ta' : 'Your height',
-      subtitle: isRo
-          ? 'Necesarul caloric depinde și de înălțimea ta.'
-          : 'Calorie needs depend on your height.',
+      title: l10n.onboardingHeightTitle,
+      subtitle: l10n.onboardingHeightSubtitle,
       displayText: '$_heightCm',
       unit: 'cm',
       itemCount: itemCount,
@@ -671,7 +666,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
   // ════════════════════════════════════════════════
 
   Widget _buildWeightStep() {
-    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+    final l10n = AppLocalizations.of(context);
     final totalItems =
         ((_weightMax - _weightMin) / _weightStep).round() + 1; // 441
 
@@ -679,10 +674,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
         w % 1 == 0 ? '${w.toInt()}' : w.toStringAsFixed(1);
 
     return _buildWheelStep(
-      title: isRo ? 'Greutatea ta' : 'Your weight',
-      subtitle: isRo
-          ? 'Vom ajusta planul pe măsură ce progresezi.'
-          : 'We\'ll adjust your plan as you progress.',
+      title: l10n.onboardingWeightTitle,
+      subtitle: l10n.onboardingWeightSubtitle,
       displayText: formatWeight(_weightKg),
       unit: 'kg',
       itemCount: totalItems,

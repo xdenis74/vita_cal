@@ -12557,6 +12557,84 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Mesaj nou'**
   String get convNewMessage;
+
+  /// No description provided for @messagesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaje'**
+  String get messagesTitle;
+
+  /// No description provided for @messagesLoadError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Eroare la încărcare'**
+  String get messagesLoadError;
+
+  /// No description provided for @messagesEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio conversație'**
+  String get messagesEmpty;
+
+  /// No description provided for @messagesEmptyHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trimite un mesaj cuiva pentru a începe'**
+  String get messagesEmptyHint;
+
+  /// No description provided for @commonFindPeople.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută utilizatori'**
+  String get commonFindPeople;
+
+  /// No description provided for @timeNow.
+  ///
+  /// In ro, this message translates to:
+  /// **'acum'**
+  String get timeNow;
+
+  /// No description provided for @commonUser.
+  ///
+  /// In ro, this message translates to:
+  /// **'Utilizator'**
+  String get commonUser;
+
+  /// No description provided for @chatMessageHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie un mesaj...'**
+  String get chatMessageHint;
+
+  /// No description provided for @onboardingAgeSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vârsta influențează metabolismul tău zilnic.'**
+  String get onboardingAgeSubtitle;
+
+  /// No description provided for @onboardingHeightTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înălțimea ta'**
+  String get onboardingHeightTitle;
+
+  /// No description provided for @onboardingHeightSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Necesarul caloric depinde și de înălțimea ta.'**
+  String get onboardingHeightSubtitle;
+
+  /// No description provided for @onboardingWeightTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Greutatea ta'**
+  String get onboardingWeightTitle;
+
+  /// No description provided for @onboardingWeightSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vom ajusta planul pe măsură ce progresezi.'**
+  String get onboardingWeightSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -6658,4 +6658,46 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get convNewMessage => 'Mesaj nou';
+
+  @override
+  String get messagesTitle => 'Mesaje';
+
+  @override
+  String get messagesLoadError => 'Eroare la încărcare';
+
+  @override
+  String get messagesEmpty => 'Nicio conversație';
+
+  @override
+  String get messagesEmptyHint => 'Trimite un mesaj cuiva pentru a începe';
+
+  @override
+  String get commonFindPeople => 'Caută utilizatori';
+
+  @override
+  String get timeNow => 'acum';
+
+  @override
+  String get commonUser => 'Utilizator';
+
+  @override
+  String get chatMessageHint => 'Scrie un mesaj...';
+
+  @override
+  String get onboardingAgeSubtitle =>
+      'Vârsta influențează metabolismul tău zilnic.';
+
+  @override
+  String get onboardingHeightTitle => 'Înălțimea ta';
+
+  @override
+  String get onboardingHeightSubtitle =>
+      'Necesarul caloric depinde și de înălțimea ta.';
+
+  @override
+  String get onboardingWeightTitle => 'Greutatea ta';
+
+  @override
+  String get onboardingWeightSubtitle =>
+      'Vom ajusta planul pe măsură ce progresezi.';
 }

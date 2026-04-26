@@ -2582,5 +2582,18 @@
   "commonPasswordHide": "Ascunde parola",
   "recipeLike": "Apreciază rețeta",
   "recipeBookmark": "Salvează rețeta",
-  "convNewMessage": "Mesaj nou"
+  "convNewMessage": "Mesaj nou",
+  "messagesTitle": "Mesaje",
+  "messagesLoadError": "Eroare la încărcare",
+  "messagesEmpty": "Nicio conversație",
+  "messagesEmptyHint": "Trimite un mesaj cuiva pentru a începe",
+  "commonFindPeople": "Caută utilizatori",
+  "timeNow": "acum",
+  "commonUser": "Utilizator",
+  "chatMessageHint": "Scrie un mesaj...",
+  "onboardingAgeSubtitle": "Vârsta influențează metabolismul tău zilnic.",
+  "onboardingHeightTitle": "Înălțimea ta",
+  "onboardingHeightSubtitle": "Necesarul caloric depinde și de înălțimea ta.",
+  "onboardingWeightTitle": "Greutatea ta",
+  "onboardingWeightSubtitle": "Vom ajusta planul pe măsură ce progresezi."
 }

@@ -6725,4 +6725,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get convNewMessage => 'New message';
+
+  @override
+  String get messagesTitle => 'Messages';
+
+  @override
+  String get messagesLoadError => 'Error loading conversations';
+
+  @override
+  String get messagesEmpty => 'No conversations yet';
+
+  @override
+  String get messagesEmptyHint => 'Send a message to someone to get started';
+
+  @override
+  String get commonFindPeople => 'Find people';
+
+  @override
+  String get timeNow => 'now';
+
+  @override
+  String get commonUser => 'User';
+
+  @override
+  String get chatMessageHint => 'Message...';
+
+  @override
+  String get onboardingAgeSubtitle => 'Your age affects your daily metabolism.';
+
+  @override
+  String get onboardingHeightTitle => 'Your height';
+
+  @override
+  String get onboardingHeightSubtitle => 'Calorie needs depend on your height.';
+
+  @override
+  String get onboardingWeightTitle => 'Your weight';
+
+  @override
+  String get onboardingWeightSubtitle =>
+      'We\'ll adjust your plan as you progress.';
 }

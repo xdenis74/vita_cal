@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/haptics.dart';
+import 'package:vita_cal/l10n/app_localizations.dart';
 import 'package:vita_cal/providers/providers.dart';
 
 class ChatScreen extends ConsumerStatefulWidget {
@@ -212,11 +213,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context);
     final userId = ref.watch(currentUserIdProvider);
     final bottomPadding = MediaQuery.of(context).padding.bottom;
 
     final otherName =
-        _otherUser?['name'] as String? ?? (_isRo ? 'Utilizator' : 'User');
+        _otherUser?['name'] as String? ?? l10n.commonUser;
     final otherAvatar = _otherUser?['avatar_url'] as String?;
     final otherUserId = _otherUser?['id'] as String?;
 
@@ -408,9 +410,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                                   : AppColors.lightText,
                             ),
                             decoration: InputDecoration(
-                              hintText: _isRo
-                                  ? 'Scrie un mesaj...'
-                                  : 'Message...',
+                              hintText: l10n.chatMessageHint,
                               hintStyle: TextStyle(
                                 color: isDark
                                     ? AppColors.darkTextTertiary
