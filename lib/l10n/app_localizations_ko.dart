@@ -5221,42 +5221,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeInsightsAvailable => 'Insights săptămânale disponibile';
 
   @override
-  String get homeNewMealsTitle => 'Mesele tale';
-
-  @override
-  String get homeNewMealsNotLogged => 'Nu ai logat încă';
-
-  @override
-  String get homeNewWeekTitle => 'Săptămâna ta';
-
-  @override
-  String get homeNewInsightTitle => 'Insight zilnic';
-
-  @override
-  String get homeNewInsightViewCoach => 'Deschide Coach →';
-
-  @override
-  String homeNewInsightProtein(int remaining) {
-    return 'Ai $remaining kcal rămase — perfecte pentru o gustare cu proteine.';
-  }
-
-  @override
-  String get homeNewInsightLow =>
-      'Ai mâncat puțin azi — atinge targetul pentru energie optimă.';
-
-  @override
-  String get homeNewInsightOnTrack =>
-      'Ești pe drumul bun! Continuă să loghezi mesele.';
-
-  @override
-  String get homeNewInsightOver =>
-      'Ai depășit targetul. O plimbare ușoară ar ajuta!';
-
-  @override
-  String get homeNewInsightEmpty =>
-      'Fotografiază prima masă pentru insight-ul zilnic.';
-
-  @override
   String homeLevel(String name) {
     return 'Level: $name';
   }

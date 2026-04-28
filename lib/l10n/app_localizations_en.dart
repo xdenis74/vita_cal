@@ -5471,41 +5471,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeInsightsAvailable => 'Weekly insights available';
 
   @override
-  String get homeNewMealsTitle => 'Your meals';
-
-  @override
-  String get homeNewMealsNotLogged => 'Not logged yet';
-
-  @override
-  String get homeNewWeekTitle => 'Your week';
-
-  @override
-  String get homeNewInsightTitle => 'Daily insight';
-
-  @override
-  String get homeNewInsightViewCoach => 'Open Coach →';
-
-  @override
-  String homeNewInsightProtein(int remaining) {
-    return 'You have $remaining kcal left — perfect for a protein-rich snack.';
-  }
-
-  @override
-  String get homeNewInsightLow =>
-      'You\'ve eaten little today — hit your target for optimal energy.';
-
-  @override
-  String get homeNewInsightOnTrack =>
-      'You\'re on track! Keep logging your meals.';
-
-  @override
-  String get homeNewInsightOver => 'Exceeded target. A light walk would help!';
-
-  @override
-  String get homeNewInsightEmpty =>
-      'Log your first meal to see daily insights.';
-
-  @override
   String homeLevel(String name) {
     return 'Level: $name';
   }
