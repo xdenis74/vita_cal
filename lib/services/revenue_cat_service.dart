@@ -1,5 +1,7 @@
 import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 
@@ -109,6 +111,36 @@ class RevenueCatService {
     }
   }
 
+  /// Like [presentPaywall] but shows a friendly Romanian dialog on error
+  /// instead of the native RevenueCat error alert.
+  static Future<bool> presentPaywallWithContext(BuildContext context) async {
+    if (!_initialized) {
+      await _showUnavailableDialog(context);
+      return false;
+    }
+    // Check offerings first — avoids the native SDK error dialog on Error 23
+    final packages = await getOfferings();
+    if (packages.isEmpty) {
+      if (context.mounted) await _showUnavailableDialog(context);
+      return false;
+    }
+    try {
+      final result = await RevenueCatUI.presentPaywallIfNeeded(
+        entitlementId,
+        displayCloseButton: true,
+      );
+      return result == PaywallResult.purchased ||
+          result == PaywallResult.restored;
+    } on PlatformException catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat presentPaywall error: $e');
+      if (context.mounted) await _showUnavailableDialog(context);
+      return false;
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat presentPaywall error: $e');
+      return false;
+    }
+  }
+
   /// Shows the RevenueCat Customer Center (manage subscription, restore, etc.)
   static Future<void> presentCustomerCenter() async {
     if (!_initialized) return;
@@ -117,5 +149,42 @@ class RevenueCatService {
     } catch (e) {
       if (kDebugMode) debugPrint('RevenueCat presentCustomerCenter error: $e');
     }
+  }
+
+  /// Like [presentCustomerCenter] but shows a friendly dialog on error.
+  static Future<void> presentCustomerCenterWithContext(
+      BuildContext context) async {
+    if (!_initialized) {
+      await _showUnavailableDialog(context);
+      return;
+    }
+    try {
+      await RevenueCatUI.presentCustomerCenter();
+    } on PlatformException catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat presentCustomerCenter error: $e');
+      if (context.mounted) await _showUnavailableDialog(context);
+    } catch (e) {
+      if (kDebugMode) debugPrint('RevenueCat presentCustomerCenter error: $e');
+    }
+  }
+
+  static Future<void> _showUnavailableDialog(BuildContext context) {
+    return showCupertinoDialog<void>(
+      context: context,
+      builder: (_) => CupertinoAlertDialog(
+        title: const Text('Premium momentan indisponibil'),
+        content: const Text(
+          'Abonamentele se pot activa doar pe iPhone fizic cu cont App Store activ. '
+          'Pe simulator sau fără produse configurate în RevenueCat nu funcționează.',
+        ),
+        actions: [
+          CupertinoDialogAction(
+            isDefaultAction: true,
+            child: const Text('OK'),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -1505,7 +1505,7 @@ class _SettingsSection extends ConsumerWidget {
                 ),
                 onTap: () async {
                   Haptics.light();
-                  await RevenueCatService.presentCustomerCenter();
+                  await RevenueCatService.presentCustomerCenterWithContext(context);
                 },
                 showDivider: true,
               ),

@@ -575,11 +575,7 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
                     padding: EdgeInsets.zero,
                     onPressed: () async {
                       Haptics.light();
-                      if (RevenueCatService.isInitialized) {
-                        await RevenueCatService.presentPaywall();
-                      } else {
-                        context.push('/paywall');
-                      }
+                      await RevenueCatService.presentPaywallWithContext(context);
                     },
                     child: Container(
                       padding: const EdgeInsets.symmetric(

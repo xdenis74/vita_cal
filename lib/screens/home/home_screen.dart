@@ -2673,10 +2673,8 @@ class _AiCoachHomeCard extends ConsumerWidget {
         Haptics.light();
         if (isPremium) {
           context.push('/ai-coach');
-        } else if (RevenueCatService.isInitialized) {
-          await RevenueCatService.presentPaywall();
         } else {
-          context.push('/paywall');
+          await RevenueCatService.presentPaywallWithContext(context);
         }
       },
       child: Container(
