@@ -2030,6 +2030,23 @@
   "workoutPremiumSubtitle": "Apasă pentru a vedea opțiunile",
   "homeDailyMissions": "Misiuni zilnice",
   "homeInsightsAvailable": "Insights săptămânale disponibile",
+  "homeNewMealsTitle": "Mesele tale",
+  "homeNewMealsNotLogged": "Nu ai logat încă",
+  "homeNewWeekTitle": "Săptămâna ta",
+  "homeNewInsightTitle": "Insight zilnic",
+  "homeNewInsightViewCoach": "Deschide Coach →",
+  "homeNewInsightProtein": "Ai {remaining} kcal rămase — perfecte pentru o gustare cu proteine.",
+  "@homeNewInsightProtein": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNewInsightLow": "Ai mâncat puțin azi — atinge targetul pentru energie optimă.",
+  "homeNewInsightOnTrack": "Ești pe drumul bun! Continuă să loghezi mesele.",
+  "homeNewInsightOver": "Ai depășit targetul. O plimbare ușoară ar ajuta!",
+  "homeNewInsightEmpty": "Fotografiază prima masă pentru insight-ul zilnic.",
   "homeLevel": "Level: {name}",
   "@homeLevel": {
     "placeholders": {

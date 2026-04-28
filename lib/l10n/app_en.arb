@@ -2030,6 +2030,23 @@
   "workoutPremiumSubtitle": "Tap to see options",
   "homeDailyMissions": "Daily missions",
   "homeInsightsAvailable": "Weekly insights available",
+  "homeNewMealsTitle": "Your meals",
+  "homeNewMealsNotLogged": "Not logged yet",
+  "homeNewWeekTitle": "Your week",
+  "homeNewInsightTitle": "Daily insight",
+  "homeNewInsightViewCoach": "Open Coach →",
+  "homeNewInsightProtein": "You have {remaining} kcal left — perfect for a protein-rich snack.",
+  "@homeNewInsightProtein": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNewInsightLow": "You've eaten little today — hit your target for optimal energy.",
+  "homeNewInsightOnTrack": "You're on track! Keep logging your meals.",
+  "homeNewInsightOver": "Exceeded target. A light walk would help!",
+  "homeNewInsightEmpty": "Log your first meal to see daily insights.",
   "homeLevel": "Level: {name}",
   "@homeLevel": {
     "placeholders": {

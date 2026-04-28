@@ -10266,6 +10266,66 @@ abstract class AppLocalizations {
   /// **'Insights săptămânale disponibile'**
   String get homeInsightsAvailable;
 
+  /// No description provided for @homeNewMealsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesele tale'**
+  String get homeNewMealsTitle;
+
+  /// No description provided for @homeNewMealsNotLogged.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu ai logat încă'**
+  String get homeNewMealsNotLogged;
+
+  /// No description provided for @homeNewWeekTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Săptămâna ta'**
+  String get homeNewWeekTitle;
+
+  /// No description provided for @homeNewInsightTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Insight zilnic'**
+  String get homeNewInsightTitle;
+
+  /// No description provided for @homeNewInsightViewCoach.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide Coach →'**
+  String get homeNewInsightViewCoach;
+
+  /// No description provided for @homeNewInsightProtein.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai {remaining} kcal rămase — perfecte pentru o gustare cu proteine.'**
+  String homeNewInsightProtein(int remaining);
+
+  /// No description provided for @homeNewInsightLow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai mâncat puțin azi — atinge targetul pentru energie optimă.'**
+  String get homeNewInsightLow;
+
+  /// No description provided for @homeNewInsightOnTrack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ești pe drumul bun! Continuă să loghezi mesele.'**
+  String get homeNewInsightOnTrack;
+
+  /// No description provided for @homeNewInsightOver.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai depășit targetul. O plimbare ușoară ar ajuta!'**
+  String get homeNewInsightOver;
+
+  /// No description provided for @homeNewInsightEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fotografiază prima masă pentru insight-ul zilnic.'**
+  String get homeNewInsightEmpty;
+
   /// No description provided for @homeLevel.
   ///
   /// In ro, this message translates to:
