@@ -30,6 +30,7 @@ import '../screens/social/activity_feed_screen.dart';
 import '../screens/settings/notification_settings_screen.dart';
 import '../screens/settings/smart_notification_settings_screen.dart';
 import '../screens/settings/privacy_policy_screen.dart';
+import '../screens/legal/terms_of_service_screen.dart';
 import '../screens/reports/reports_screen.dart';
 import '../screens/reports/monthly_snapshot_screen.dart';
 import '../screens/paywall/paywall_screen.dart';
@@ -55,7 +56,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           path == '/language-settings' ||
           path == '/onboarding' ||
           path == '/auth' ||
-          path == '/notification-ask') {
+          path == '/notification-ask' ||
+          path == '/terms') {
         return null;
       }
       final isLoggedIn = Supabase.instance.client.auth.currentUser != null;
@@ -358,6 +360,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/privacy-policy',
         pageBuilder: (context, state) => const CupertinoPage(
           child: PrivacyPolicyScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/terms',
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: TermsOfServiceScreen(),
         ),
       ),
 

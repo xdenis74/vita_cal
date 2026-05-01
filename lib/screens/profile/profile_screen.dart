@@ -1494,6 +1494,17 @@ class _SettingsSection extends ConsumerWidget {
                 showDivider: true,
               ),
               _SettingsTile(
+                icon: CupertinoIcons.doc_plaintext,
+                label: AppLocalizations.of(context).settingsTerms,
+                trailing: Icon(
+                  CupertinoIcons.chevron_right,
+                  size: 16,
+                  color: theme.textTheme.bodySmall?.color,
+                ),
+                onTap: () => context.push('/terms'),
+                showDivider: true,
+              ),
+              _SettingsTile(
                 icon: CupertinoIcons.creditcard_fill,
                 label: Localizations.localeOf(context).languageCode == 'ro'
                     ? 'Gestionează Abonamentul'

@@ -10626,6 +10626,84 @@ abstract class AppLocalizations {
   /// **'Raport trimis. Mulțumim!'**
   String get reportSent;
 
+  /// No description provided for @reportReasonHateSpeech.
+  ///
+  /// In ro, this message translates to:
+  /// **'Discurs de ură'**
+  String get reportReasonHateSpeech;
+
+  /// No description provided for @reportMessageTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Raportează mesaj'**
+  String get reportMessageTitle;
+
+  /// No description provided for @reportUserTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Raportează utilizatorul'**
+  String get reportUserTitle;
+
+  /// No description provided for @reportDetailsLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detalii (opțional)'**
+  String get reportDetailsLabel;
+
+  /// No description provided for @reportDetailsHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Spune-ne ce s-a întâmplat...'**
+  String get reportDetailsHint;
+
+  /// No description provided for @chatBlockedBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai blocat acest utilizator.'**
+  String get chatBlockedBanner;
+
+  /// No description provided for @chatBlockConfirmTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Blochează utilizatorul?'**
+  String get chatBlockConfirmTitle;
+
+  /// No description provided for @chatBlockConfirmBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu vei mai vedea mesajele sale. Îl poți debloca din profilul său.'**
+  String get chatBlockConfirmBody;
+
+  /// No description provided for @chatBlockSuccess.
+  ///
+  /// In ro, this message translates to:
+  /// **'Utilizator blocat.'**
+  String get chatBlockSuccess;
+
+  /// No description provided for @tosTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Termeni și Condiții'**
+  String get tosTitle;
+
+  /// No description provided for @authAcceptTerms.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept Termenii și Politica de Confidențialitate'**
+  String get authAcceptTerms;
+
+  /// No description provided for @authAcceptTermsRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trebuie să accepți termenii pentru a continua.'**
+  String get authAcceptTermsRequired;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In ro, this message translates to:
+  /// **'Termeni și condiții'**
+  String get settingsTerms;
+
   /// No description provided for @deleteComment.
   ///
   /// In ro, this message translates to:

@@ -5697,6 +5697,48 @@ class AppLocalizationsRo extends AppLocalizations {
   String get reportSent => 'Raport trimis. Mulțumim!';
 
   @override
+  String get reportReasonHateSpeech => 'Discurs de ură';
+
+  @override
+  String get reportMessageTitle => 'Raportează mesaj';
+
+  @override
+  String get reportUserTitle => 'Raportează utilizatorul';
+
+  @override
+  String get reportDetailsLabel => 'Detalii (opțional)';
+
+  @override
+  String get reportDetailsHint => 'Spune-ne ce s-a întâmplat...';
+
+  @override
+  String get chatBlockedBanner => 'Ai blocat acest utilizator.';
+
+  @override
+  String get chatBlockConfirmTitle => 'Blochează utilizatorul?';
+
+  @override
+  String get chatBlockConfirmBody =>
+      'Nu vei mai vedea mesajele sale. Îl poți debloca din profilul său.';
+
+  @override
+  String get chatBlockSuccess => 'Utilizator blocat.';
+
+  @override
+  String get tosTitle => 'Termeni și Condiții';
+
+  @override
+  String get authAcceptTerms =>
+      'Accept Termenii și Politica de Confidențialitate';
+
+  @override
+  String get authAcceptTermsRequired =>
+      'Trebuie să accepți termenii pentru a continua.';
+
+  @override
+  String get settingsTerms => 'Termeni și condiții';
+
+  @override
   String get deleteComment => 'Șterge';
 
   @override

@@ -1509,3 +1509,14 @@ final unreadMessagesProvider = FutureProvider<int>((ref) async {
     return 0;
   }
 });
+
+final blockedUserIdsProvider = FutureProvider<List<String>>((ref) async {
+  final userId = ref.watch(currentUserIdProvider);
+  if (userId == null) return [];
+  try {
+    return await ref.read(messageRepositoryProvider).getBlockedUserIds(userId);
+  } catch (e) {
+    if (kDebugMode) debugPrint('[blockedUserIdsProvider] error: $e');
+    return [];
+  }
+});

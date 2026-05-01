@@ -5684,6 +5684,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportSent => 'Report sent. Thank you!';
 
   @override
+  String get reportReasonHateSpeech => 'Hate speech';
+
+  @override
+  String get reportMessageTitle => 'Report message';
+
+  @override
+  String get reportUserTitle => 'Report user';
+
+  @override
+  String get reportDetailsLabel => 'Details (optional)';
+
+  @override
+  String get reportDetailsHint => 'Tell us what happened...';
+
+  @override
+  String get chatBlockedBanner => 'You have blocked this user.';
+
+  @override
+  String get chatBlockConfirmTitle => 'Block user?';
+
+  @override
+  String get chatBlockConfirmBody =>
+      'You will no longer see their messages. You can unblock them from their profile.';
+
+  @override
+  String get chatBlockSuccess => 'User blocked.';
+
+  @override
+  String get tosTitle => 'Terms and Conditions';
+
+  @override
+  String get authAcceptTerms => 'I accept the Terms and Privacy Policy';
+
+  @override
+  String get authAcceptTermsRequired =>
+      'You must accept the terms to continue.';
+
+  @override
+  String get settingsTerms => 'Terms and conditions';
+
+  @override
   String get deleteComment => 'Delete';
 
   @override

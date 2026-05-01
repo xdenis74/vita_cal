@@ -31,6 +31,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
   bool _obscurePassword = true;
   bool _emailFocused = false;
   bool _passwordFocused = false;
+  bool _acceptedTerms = false;
 
   late final AnimationController _entranceController;
   late final Animation<double> _entranceOpacity;
@@ -670,7 +671,9 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                               ],
                       ),
                       child: MaterialButton(
-                        onPressed: _isLoading ? null : _submit,
+                        onPressed: (_isLoading || (!_isLogin && !_acceptedTerms))
+                            ? null
+                            : _submit,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                         ),
@@ -694,6 +697,51 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // ── Terms checkbox (sign-up only) ──
+                  if (!_isLogin) ...[
+                    GestureDetector(
+                      onTap: _isLoading
+                          ? null
+                          : () => setState(
+                                () => _acceptedTerms = !_acceptedTerms,
+                              ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Checkbox(
+                            value: _acceptedTerms,
+                            onChanged: _isLoading
+                                ? null
+                                : (v) => setState(
+                                      () => _acceptedTerms = v ?? false,
+                                    ),
+                            activeColor: AppColors.accent,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
+                            visualDensity: VisualDensity.compact,
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () => context.push('/terms'),
+                              child: Text.rich(
+                                TextSpan(
+                                  text: l10n.authAcceptTerms,
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: secondaryTextColor,
+                                    letterSpacing: -0.1,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
 
                   // ── Toggle login/signup ──
                   TextButton(

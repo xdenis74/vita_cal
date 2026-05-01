@@ -72,10 +72,12 @@ class MessageRepository {
   }
 
   /// Get paginated messages for a conversation.
+  /// Pass [blockedUserIds] to filter out messages from blocked users.
   Future<List<Map<String, dynamic>>> getMessages(
     String conversationId, {
     int limit = 50,
     DateTime? before,
+    List<String> blockedUserIds = const [],
   }) async {
     var query = _client
         .from('messages')
@@ -87,8 +89,15 @@ class MessageRepository {
     }
 
     final data = await query.order('created_at', ascending: false).limit(limit);
+    var messages = List<Map<String, dynamic>>.from(data);
 
-    return List<Map<String, dynamic>>.from(data);
+    if (blockedUserIds.isNotEmpty) {
+      messages = messages
+          .where((m) => !blockedUserIds.contains(m['sender_id'] as String?))
+          .toList();
+    }
+
+    return messages;
   }
 
   /// Send a message and update the conversation's last_message fields.
@@ -160,5 +169,74 @@ class MessageRepository {
   /// Delete a conversation and all its messages (cascade).
   Future<void> deleteConversation(String conversationId) async {
     await _client.from('conversations').delete().eq('id', conversationId);
+  }
+
+  // ── Block / Unblock ──────────────────────────────────────────
+
+  Future<List<String>> getBlockedUserIds(String userId) async {
+    final data = await _client
+        .from('blocked_users')
+        .select('blocked_id')
+        .eq('blocker_id', userId);
+    return (data as List)
+        .map((r) => r['blocked_id'] as String)
+        .toList();
+  }
+
+  Future<bool> isUserBlocked(String blockerId, String blockedId) async {
+    final result = await _client
+        .from('blocked_users')
+        .select('blocker_id')
+        .eq('blocker_id', blockerId)
+        .eq('blocked_id', blockedId)
+        .maybeSingle();
+    return result != null;
+  }
+
+  Future<void> blockUser(String blockerId, String blockedId) async {
+    await _client.from('blocked_users').upsert({
+      'blocker_id': blockerId,
+      'blocked_id': blockedId,
+    });
+  }
+
+  Future<void> unblockUser(String blockerId, String blockedId) async {
+    await _client
+        .from('blocked_users')
+        .delete()
+        .eq('blocker_id', blockerId)
+        .eq('blocked_id', blockedId);
+  }
+
+  // ── Reports ──────────────────────────────────────────────────
+
+  Future<void> reportMessage({
+    required String reporterId,
+    required String messageId,
+    required String reportedUserId,
+    required String reason,
+    String? details,
+  }) async {
+    await _client.from('reports').insert({
+      'reporter_id': reporterId,
+      'reported_message_id': messageId,
+      'reported_user_id': reportedUserId,
+      'reason': reason,
+      if (details != null && details.isNotEmpty) 'details': details,
+    });
+  }
+
+  Future<void> reportUser({
+    required String reporterId,
+    required String reportedUserId,
+    required String reason,
+    String? details,
+  }) async {
+    await _client.from('reports').insert({
+      'reporter_id': reporterId,
+      'reported_user_id': reportedUserId,
+      'reason': reason,
+      if (details != null && details.isNotEmpty) 'details': details,
+    });
   }
 }
