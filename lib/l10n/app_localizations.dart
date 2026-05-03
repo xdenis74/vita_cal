@@ -9642,6 +9642,30 @@ abstract class AppLocalizations {
   /// **'Ai atins limita de scanări gratuite'**
   String get scanLimitReached;
 
+  /// No description provided for @scanLimitDialogTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scanări gratuite epuizate'**
+  String get scanLimitDialogTitle;
+
+  /// No description provided for @scanLimitDialogBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai folosit cele 2 scanări AI gratuite de azi. Revino mâine sau activează Calora Pro pentru scanări nelimitate.'**
+  String get scanLimitDialogBody;
+
+  /// No description provided for @scanLimitActivatePro.
+  ///
+  /// In ro, this message translates to:
+  /// **'Activează Calora Pro'**
+  String get scanLimitActivatePro;
+
+  /// No description provided for @scanBadgeFree.
+  ///
+  /// In ro, this message translates to:
+  /// **'{used}/{max} scanări azi'**
+  String scanBadgeFree(int used, int max);
+
   /// No description provided for @scansRemaining.
   ///
   /// In ro, this message translates to:

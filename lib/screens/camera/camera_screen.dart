@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -146,19 +147,40 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
       final sub = ref.read(subscriptionProvider).valueOrNull;
       if (sub != null && !sub.canScan) {
         if (!mounted) return;
-        // Show paywall
-        final result = await Navigator.of(context).push<bool>(
-          MaterialPageRoute(
-            fullscreenDialog: true,
-            builder: (_) => const PaywallScreen(),
+        final l10n = AppLocalizations.of(context);
+        final goToPremium = await showCupertinoDialog<bool>(
+          context: context,
+          builder: (_) => CupertinoAlertDialog(
+            title: Text(l10n.scanLimitDialogTitle),
+            content: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(l10n.scanLimitDialogBody),
+            ),
+            actions: [
+              CupertinoDialogAction(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: Text(l10n.commonCancel),
+              ),
+              CupertinoDialogAction(
+                isDefaultAction: true,
+                onPressed: () => Navigator.of(context).pop(true),
+                child: Text(l10n.scanLimitActivatePro),
+              ),
+            ],
           ),
         );
         if (!mounted) return;
-        // If user didn't purchase, go back
-        if (result != true) {
-          context.pop();
-          return;
+        if (goToPremium == true) {
+          await Navigator.of(context).push<bool>(
+            MaterialPageRoute(
+              fullscreenDialog: true,
+              builder: (_) => const PaywallScreen(),
+            ),
+          );
         }
+        if (!mounted) return;
+        context.pop();
+        return;
       }
 
       final XFile? xfile = await _picker.pickImage(

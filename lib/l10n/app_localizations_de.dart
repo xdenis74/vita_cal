@@ -5132,6 +5132,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanLimitReached => 'Gratis-Scan-Limit erreicht';
 
   @override
+  String get scanLimitDialogTitle => 'Scanări gratuite epuizate';
+
+  @override
+  String get scanLimitDialogBody =>
+      'Ai folosit cele 2 scanări AI gratuite de azi. Revino mâine sau activează Calora Pro pentru scanări nelimitate.';
+
+  @override
+  String get scanLimitActivatePro => 'Activează Calora Pro';
+
+  @override
+  String scanBadgeFree(int used, int max) {
+    return '$used/$max scanări azi';
+  }
+
+  @override
   String scansRemaining(int count) {
     return '$count Scans übrig';
   }

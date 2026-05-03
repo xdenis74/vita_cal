@@ -1801,6 +1801,16 @@
   "onboardingPlanReady": "Your plan is ready!",
   "onboardingStartNow": "Start now",
   "scanLimitReached": "You've reached the free scan limit",
+  "scanLimitDialogTitle": "Free scans used up",
+  "scanLimitDialogBody": "You've used your 2 free AI scans for today. Come back tomorrow or upgrade to Calora Pro for unlimited scans.",
+  "scanLimitActivatePro": "Activate Calora Pro",
+  "scanBadgeFree": "{used}/{max} scans today",
+  "@scanBadgeFree": {
+    "placeholders": {
+      "used": {"type": "int"},
+      "max": {"type": "int"}
+    }
+  },
   "scansRemaining": "{count} scans remaining",
   "@scansRemaining": {
     "placeholders": {

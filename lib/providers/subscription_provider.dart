@@ -19,15 +19,10 @@ class SubscriptionState {
     this.packages = const [],
   });
 
-  /// First 7 days: 3 scans/day. After that: 1 scan/day. Premium: unlimited.
+  /// Free tier: 2 AI scans per day. Premium: unlimited.
   int get maxFreeScans {
     if (isPremium) return -1;
-    if (accountCreatedAt == null) return 3;
-    final daysSinceCreation = DateTime.now()
-        .toUtc()
-        .difference(accountCreatedAt!)
-        .inDays;
-    return daysSinceCreation <= 7 ? 3 : 1;
+    return 2;
   }
 
   bool get canScan => isPremium || scansToday < maxFreeScans;

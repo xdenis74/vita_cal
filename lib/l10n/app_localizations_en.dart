@@ -5112,6 +5112,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanLimitReached => 'You\'ve reached the free scan limit';
 
   @override
+  String get scanLimitDialogTitle => 'Free scans used up';
+
+  @override
+  String get scanLimitDialogBody =>
+      'You\'ve used your 2 free AI scans for today. Come back tomorrow or upgrade to Calora Pro for unlimited scans.';
+
+  @override
+  String get scanLimitActivatePro => 'Activate Calora Pro';
+
+  @override
+  String scanBadgeFree(int used, int max) {
+    return '$used/$max scans today';
+  }
+
+  @override
   String scansRemaining(int count) {
     return '$count scans remaining';
   }

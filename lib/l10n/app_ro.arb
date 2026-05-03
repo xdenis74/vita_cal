@@ -1801,6 +1801,16 @@
   "onboardingPlanReady": "Planul tău e gata!",
   "onboardingStartNow": "Începe acum",
   "scanLimitReached": "Ai atins limita de scanări gratuite",
+  "scanLimitDialogTitle": "Scanări gratuite epuizate",
+  "scanLimitDialogBody": "Ai folosit cele 2 scanări AI gratuite de azi. Revino mâine sau activează Calora Pro pentru scanări nelimitate.",
+  "scanLimitActivatePro": "Activează Calora Pro",
+  "scanBadgeFree": "{used}/{max} scanări azi",
+  "@scanBadgeFree": {
+    "placeholders": {
+      "used": {"type": "int"},
+      "max": {"type": "int"}
+    }
+  },
   "scansRemaining": "{count} scanări rămase",
   "@scansRemaining": {
     "placeholders": {
