@@ -41,14 +41,19 @@ import '../screens/leaderboard/group_detail_screen.dart';
 import '../screens/leaderboard/challenge_detail_screen.dart';
 import '../screens/messages/conversations_screen.dart';
 import '../screens/messages/chat_screen.dart';
+import '../demo/demo_data.dart' show kDemoMode;
 import '../widgets/shell_screen.dart';
 import '../models/barcode_product.dart';
 import '../models/fridge_analysis.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/splash',
+    // In demo mode skip splash/auth and land straight on home
+    initialLocation: kDemoMode ? '/home' : '/splash',
     redirect: (context, state) {
+      // Demo mode: no auth check, show all screens freely
+      if (kDemoMode) return null;
+
       final path = state.uri.path;
       // Public routes — never redirect
       if (path == '/splash' ||

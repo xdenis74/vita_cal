@@ -9,6 +9,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
+import 'demo/demo_data.dart' show kDemoMode;
+import 'demo/demo_overrides.dart';
 import 'providers/locale_provider.dart';
 import 'providers/theme_provider.dart';
 import 'router/app_router.dart';
@@ -39,11 +41,14 @@ void main() {
         anonKey: AppConstants.supabaseAnonKey,
       );
 
-      // Initialize RevenueCat
-      try {
-        await RevenueCatService.init();
-      } catch (e) {
-        if (kDebugMode) debugPrint('RevenueCat init error: $e');
+      // Skip heavy services in demo mode (screenshots only)
+      if (!kDemoMode) {
+        // Initialize RevenueCat
+        try {
+          await RevenueCatService.init();
+        } catch (e) {
+          if (kDebugMode) debugPrint('RevenueCat init error: $e');
+        }
       }
 
       // Transparent status bar — theme-aware brightness set in VitaCalApp
@@ -51,20 +56,27 @@ void main() {
         const SystemUiOverlayStyle(statusBarColor: Colors.transparent),
       );
 
-      await NotificationService.initialize();
+      if (!kDemoMode) {
+        await NotificationService.initialize();
 
-      // Initialize offline sync
-      try {
-        SyncService.init();
-      } catch (e) {
-        if (kDebugMode) debugPrint('SyncService init error: $e');
+        // Initialize offline sync
+        try {
+          SyncService.init();
+        } catch (e) {
+          if (kDebugMode) debugPrint('SyncService init error: $e');
+        }
       }
 
       await SystemChrome.setPreferredOrientations([
         DeviceOrientation.portraitUp,
       ]);
 
-      runApp(const ProviderScope(child: VitaCalApp()));
+      runApp(
+        ProviderScope(
+          overrides: kDemoMode ? demoOverrides : const [],
+          child: const VitaCalApp(),
+        ),
+      );
     },
     (error, stack) {
       if (kDebugMode) debugPrint('Uncaught error: $error');
