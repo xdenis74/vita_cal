@@ -28,6 +28,7 @@ class ShellScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final index = _currentIndex(context);
+    final location = GoRouterState.of(context).uri.path;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final popupKey = ref.watch(achievementPopupProvider);
     final unreadCount = ref.watch(unreadActivityCountProvider).valueOrNull ?? 0;
@@ -50,7 +51,7 @@ class ShellScreen extends ConsumerWidget {
         ],
       ),
       extendBody: true,
-      floatingActionButton: _CameraFAB(),
+      floatingActionButton: location == '/recipes/add' ? null : _CameraFAB(),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: _GlassBottomBar(
         currentIndex: index,

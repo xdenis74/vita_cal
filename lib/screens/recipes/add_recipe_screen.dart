@@ -241,7 +241,13 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
         ? AppColors.darkTextSecondary
         : AppColors.lightTextSecondary;
 
-    return Scaffold(
+    final bottomInset = MediaQuery.viewPaddingOf(context).bottom +
+        kBottomNavigationBarHeight +
+        10;
+
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
       appBar: AppBar(
         title: Text(
           l10n.addRecipeTitle,
@@ -252,12 +258,47 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
           ),
         ),
       ),
+      bottomNavigationBar: Container(
+        color: isDark ? AppColors.darkBackground : Colors.white,
+        padding: EdgeInsets.fromLTRB(20, 10, 20, bottomInset),
+        child: SizedBox(
+          height: 52,
+          child: ElevatedButton(
+            onPressed: _isSaving ? null : _save,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.accent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              elevation: 0,
+            ),
+            child: _isSaving
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : Text(
+                    l10n.addRecipeSave,
+                    style: const TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.4,
+                    ),
+                  ),
+          ),
+        ),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
           physics: const BouncingScrollPhysics(),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
           children: [
             // Latin proverb
             Text(
@@ -776,43 +817,10 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
               ),
             ),
 
-            const SizedBox(height: 32),
-
-            // Save button
-            SizedBox(
-              height: 52,
-              child: ElevatedButton(
-                onPressed: _isSaving ? null : _save,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.accent,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  elevation: 0,
-                ),
-                child: _isSaving
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : Text(
-                        l10n.addRecipeSave,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: -0.4,
-                        ),
-                      ),
-              ),
-            ),
           ],
         ),
       ),
+    ),
     );
   }
 
