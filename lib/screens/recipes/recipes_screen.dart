@@ -29,6 +29,7 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
 
   List<String> get _categories => [
     AppLocalizations.of(context).recipesCategoryAll,
+    AppLocalizations.of(context).recipesCategoryFavorite,
     AppLocalizations.of(context).recipesCategoryBreakfast,
     AppLocalizations.of(context).recipesCategoryLunch,
     AppLocalizations.of(context).recipesCategoryDinner,
@@ -43,20 +44,25 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     super.dispose();
   }
 
-  List<Recipe> _getFilteredRecipes() {
+  List<Recipe> _getFilteredRecipes(Set<String> likedIds) {
     final l10n = AppLocalizations.of(context);
-    return LocalRecipes.filter(
+    final isFavorite = _selectedCategory == l10n.recipesCategoryFavorite;
+    final effectiveCategory = isFavorite ? null : _selectedCategory;
+    final all = LocalRecipes.filter(
       l10n,
-      category: _selectedCategory,
+      category: effectiveCategory,
       query: _searchController.text.isEmpty ? null : _searchController.text,
     );
+    if (!isFavorite) return all;
+    return all.where((r) => likedIds.contains(r.id)).toList();
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     _selectedCategory ??= AppLocalizations.of(context).recipesCategoryAll;
-    final recipes = _getFilteredRecipes();
+    final likedIds = ref.watch(likedRecipeIdsProvider).valueOrNull ?? {};
+    final recipes = _getFilteredRecipes(likedIds);
 
     return Scaffold(
       body: SafeArea(
@@ -180,26 +186,45 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
                     },
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: selected
-                            ? AppColors.accent
+                            ? (cat == AppLocalizations.of(context).recipesCategoryFavorite
+                                ? const Color(0xFFFF6B6B)
+                                : AppColors.accent)
                             : (isDark
                                   ? AppColors.darkSurface
                                   : AppColors.lightSurface),
                         borderRadius: BorderRadius.circular(18),
                       ),
-                      child: Text(
-                        cat,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: selected
-                              ? FontWeight.w600
-                              : FontWeight.w500,
-                          letterSpacing: -0.2,
-                          color: selected ? Colors.white : null,
-                        ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (cat == AppLocalizations.of(context).recipesCategoryFavorite) ...[
+                            Icon(
+                              selected
+                                  ? CupertinoIcons.heart_fill
+                                  : CupertinoIcons.heart,
+                              size: 13,
+                              color: selected
+                                  ? Colors.white
+                                  : const Color(0xFFFF6B6B),
+                            ),
+                            const SizedBox(width: 5),
+                          ],
+                          Text(
+                            cat,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: selected
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                              letterSpacing: -0.2,
+                              color: selected ? Colors.white : null,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   );
@@ -932,13 +957,41 @@ class _InfoChip extends StatelessWidget {
 
 // ── Recipe Card (Kitchen Stories style) ──
 
-class _RecipeCard extends StatelessWidget {
+class _RecipeCard extends ConsumerStatefulWidget {
   final Recipe recipe;
   const _RecipeCard({required this.recipe});
 
+  @override
+  ConsumerState<_RecipeCard> createState() => _RecipeCardState();
+}
+
+class _RecipeCardState extends ConsumerState<_RecipeCard> {
+  // Optimistic override — non-null only while a toggle is in-flight.
+  bool? _optimistic;
+
+  bool _isLiked(Set<String> likedIds) =>
+      _optimistic ?? likedIds.contains(widget.recipe.id);
+
+  Future<void> _toggleLike(Set<String> likedIds) async {
+    if (_optimistic != null) return;
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null) return;
+    Haptics.medium();
+    final nowLiked = !_isLiked(likedIds);
+    setState(() => _optimistic = nowLiked);
+    try {
+      await ref.read(recipeRepositoryProvider).toggleLike(userId, widget.recipe.id);
+      ref.invalidate(likedRecipeIdsProvider);
+    } catch (_) {
+      if (mounted) setState(() => _optimistic = !nowLiked);
+    } finally {
+      if (mounted) setState(() => _optimistic = null);
+    }
+  }
+
   PastelTone _categoryTone(BuildContext context, PastelPalette p) {
     final l10n = AppLocalizations.of(context);
-    final cat = recipe.category;
+    final cat = widget.recipe.category;
     if (cat == l10n.recipeCatBreakfast) return p.peach;
     if (cat == l10n.recipeCatLunch) return p.mint;
     if (cat == l10n.recipeCatDinner) return p.lilac;
@@ -949,10 +1002,13 @@ class _RecipeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final recipe = widget.recipe;
     final extra = LocalRecipes.getExtra(recipe.id);
     final p = PastelPalette.of(context);
     final tone = _categoryTone(context, p);
     final catColor = tone.deep;
+    final likedIds = ref.watch(likedRecipeIdsProvider).valueOrNull ?? {};
+    final liked = _isLiked(likedIds);
 
     return GestureDetector(
       onTap: () {
@@ -1011,6 +1067,40 @@ class _RecipeCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     color: tone.deep,
                     letterSpacing: -0.1,
+                  ),
+                ),
+              ),
+            ),
+
+            // Heart button
+            Positioned(
+              right: 10,
+              top: 10,
+              child: GestureDetector(
+                onTap: () => _toggleLike(likedIds),
+                child: Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    shape: BoxShape.circle,
+                  ),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    transitionBuilder: (child, anim) => ScaleTransition(
+                      scale: anim,
+                      child: child,
+                    ),
+                    child: Icon(
+                      liked
+                          ? CupertinoIcons.heart_fill
+                          : CupertinoIcons.heart,
+                      key: ValueKey(liked),
+                      size: 18,
+                      color: liked
+                          ? const Color(0xFFFF6B6B)
+                          : Colors.white70,
+                    ),
                   ),
                 ),
               ),

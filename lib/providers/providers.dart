@@ -667,6 +667,20 @@ final recipeCommentsProvider =
       return ref.read(socialRepositoryProvider).getComments(recipeId);
     });
 
+// ── Liked Recipes ──
+
+/// Set of recipe IDs the current user has liked.
+final likedRecipeIdsProvider = FutureProvider<Set<String>>((ref) async {
+  final userId = ref.watch(currentUserIdProvider);
+  if (userId == null) return {};
+  try {
+    return await ref.read(recipeRepositoryProvider).getUserLikedRecipeIds(userId);
+  } catch (e) {
+    if (kDebugMode) debugPrint('[likedRecipeIdsProvider] error: $e');
+    return {};
+  }
+});
+
 // ── Saved Recipes ──
 
 /// Check if a recipe is saved.
