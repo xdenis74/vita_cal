@@ -17,15 +17,18 @@ ALTER TABLE public.recipes ADD COLUMN IF NOT EXISTS likes_count int NOT NULL DEF
 -- RLS
 ALTER TABLE public.recipe_likes ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY IF NOT EXISTS "Anyone can view recipe likes"
+DROP POLICY IF EXISTS "Anyone can view recipe likes" ON public.recipe_likes;
+CREATE POLICY "Anyone can view recipe likes"
   ON public.recipe_likes FOR SELECT
   USING (true);
 
-CREATE POLICY IF NOT EXISTS "Users can like recipes"
+DROP POLICY IF EXISTS "Users can like recipes" ON public.recipe_likes;
+CREATE POLICY "Users can like recipes"
   ON public.recipe_likes FOR INSERT
   WITH CHECK (auth.uid() = user_id);
 
-CREATE POLICY IF NOT EXISTS "Users can unlike recipes"
+DROP POLICY IF EXISTS "Users can unlike recipes" ON public.recipe_likes;
+CREATE POLICY "Users can unlike recipes"
   ON public.recipe_likes FOR DELETE
   USING (auth.uid() = user_id);
 
