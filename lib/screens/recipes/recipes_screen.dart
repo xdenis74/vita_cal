@@ -1,7 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -442,6 +441,9 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
 
   Widget _buildCommunityRecipes(bool isDark) {
     final communityAsync = ref.watch(communityRecipesProvider);
+    final likedIds = ref.watch(likedRecipeIdsProvider).valueOrNull ?? {};
+    final l10n = AppLocalizations.of(context);
+    final isFavorite = _selectedCategory == l10n.recipesCategoryFavorite;
     return communityAsync.when(
       loading: () => const Center(child: CupertinoActivityIndicator()),
       error: (err, _) => Center(
@@ -517,7 +519,10 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           ),
         ),
       ),
-      data: (recipes) {
+      data: (allRecipes) {
+        final recipes = isFavorite
+            ? allRecipes.where((r) => likedIds.contains(r.id)).toList()
+            : allRecipes;
         if (recipes.isEmpty) {
           return Center(
             child: Padding(
@@ -713,42 +718,42 @@ class _CommunityRecipeCard extends ConsumerStatefulWidget {
 }
 
 class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
-  late bool _liked;
+  bool? _optimistic; // non-null while toggle in-flight
   late int _likeCount;
-  bool _likeLoading = false;
+
+  bool _isLiked(Set<String> likedIds) =>
+      _optimistic ?? likedIds.contains(widget.recipe.id);
 
   @override
   void initState() {
     super.initState();
-    _liked = widget.recipe.isLiked;
     _likeCount = widget.recipe.likesCount;
   }
 
-  Future<void> _toggleLike() async {
-    if (_likeLoading) return;
-    HapticFeedback.lightImpact();
+  Future<void> _toggleLike(Set<String> likedIds) async {
+    if (_optimistic != null) return;
+    final userId = ref.read(currentUserIdProvider);
+    if (userId == null) return;
+    Haptics.medium();
+    final nowLiked = !_isLiked(likedIds);
     setState(() {
-      _likeLoading = true;
-      _liked = !_liked;
-      _likeCount += _liked ? 1 : -1;
+      _optimistic = nowLiked;
+      _likeCount += nowLiked ? 1 : -1;
     });
-
     try {
-      final userId = ref.read(currentUserIdProvider);
-      if (userId == null) return;
       await ref
           .read(recipeRepositoryProvider)
           .toggleLike(userId, widget.recipe.id);
+      ref.invalidate(likedRecipeIdsProvider);
     } catch (_) {
-      // Revert on error
       if (mounted) {
         setState(() {
-          _liked = !_liked;
-          _likeCount += _liked ? 1 : -1;
+          _optimistic = !nowLiked;
+          _likeCount -= nowLiked ? 1 : -1;
         });
       }
     } finally {
-      if (mounted) setState(() => _likeLoading = false);
+      if (mounted) setState(() => _optimistic = null);
     }
   }
 
@@ -756,6 +761,8 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
   Widget build(BuildContext context) {
     final recipe = widget.recipe;
     final isDark = widget.isDark;
+    final likedIds = ref.watch(likedRecipeIdsProvider).valueOrNull ?? {};
+    final liked = _isLiked(likedIds);
 
     return GestureDetector(
       onTap: () {
@@ -795,7 +802,7 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
               top: 12,
               right: 12,
               child: GestureDetector(
-                onTap: _toggleLike,
+                onTap: () => _toggleLike(likedIds),
                 child: Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
@@ -810,12 +817,12 @@ class _CommunityRecipeCardState extends ConsumerState<_CommunityRecipeCard> {
                         transitionBuilder: (child, animation) =>
                             ScaleTransition(scale: animation, child: child),
                         child: Icon(
-                          _liked
+                          liked
                               ? CupertinoIcons.heart_fill
                               : CupertinoIcons.heart,
-                          key: ValueKey(_liked),
+                          key: ValueKey(liked),
                           size: 18,
-                          color: _liked
+                          color: liked
                               ? const Color(0xFFFF6B6B)
                               : Colors.white,
                         ),
