@@ -738,6 +738,12 @@ abstract class AppLocalizations {
   /// **'Vegetarian'**
   String get recipesCategoryVegetarian;
 
+  /// No description provided for @recipesCategoryFavorite.
+  ///
+  /// In ro, this message translates to:
+  /// **'Apreciate'**
+  String get recipesCategoryFavorite;
+
   /// No description provided for @recipesNoResults.
   ///
   /// In ro, this message translates to:

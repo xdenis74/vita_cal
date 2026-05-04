@@ -119,6 +119,7 @@
   "recipesCategorySnack": "간식",
   "recipesCategoryQuick": "간편",
   "recipesCategoryVegetarian": "채식",
+  "recipesCategoryFavorite": "Favorites",
   "recipesNoResults": "레시피를 찾을 수 없습니다",
   "recipeNutritionPerServing": "1인분 영양 정보",
   "recipeIngredients": "재료",

@@ -320,6 +320,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recipesCategoryVegetarian => 'نباتي';
 
   @override
+  String get recipesCategoryFavorite => 'Favorites';
+
+  @override
   String get recipesNoResults => 'لم يتم العثور على وصفات';
 
   @override

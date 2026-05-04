@@ -322,6 +322,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get recipesCategoryVegetarian => 'Wegetariańskie';
 
   @override
+  String get recipesCategoryFavorite => 'Favorites';
+
+  @override
   String get recipesNoResults => 'Nie znaleziono przepisów';
 
   @override

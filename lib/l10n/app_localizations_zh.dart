@@ -319,6 +319,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recipesCategoryVegetarian => '素食';
 
   @override
+  String get recipesCategoryFavorite => 'Favorites';
+
+  @override
   String get recipesNoResults => '未找到食谱';
 
   @override

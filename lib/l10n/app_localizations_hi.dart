@@ -321,6 +321,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get recipesCategoryVegetarian => 'शाकाहारी';
 
   @override
+  String get recipesCategoryFavorite => 'Favorites';
+
+  @override
   String get recipesNoResults => 'कोई रेसिपी नहीं मिली';
 
   @override

@@ -319,6 +319,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recipesCategoryVegetarian => '채식';
 
   @override
+  String get recipesCategoryFavorite => 'Favorites';
+
+  @override
   String get recipesNoResults => '레시피를 찾을 수 없습니다';
 
   @override
