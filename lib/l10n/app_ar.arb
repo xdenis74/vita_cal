@@ -144,6 +144,7 @@
   "addRecipeSteps": "خطوات التحضير",
   "addRecipeDescribeStep": "صِف الخطوة...",
   "addRecipeAddStep": "إضافة خطوة",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "وقت التحضير (دقيقة)",
   "addRecipeServingsCount": "الحصص",
   "addRecipeCaloriesPerServing": "السعرات لكل حصة",

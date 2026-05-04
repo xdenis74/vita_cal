@@ -144,6 +144,7 @@
   "addRecipeSteps": "Pași de preparare",
   "addRecipeDescribeStep": "Descrie pasul...",
   "addRecipeAddStep": "Adaugă pas",
+  "addRecipeNextStep": "Adaugă pasul următor",
   "addRecipePrepTime": "Timp preparare (min)",
   "addRecipeServingsCount": "Porții",
   "addRecipeCaloriesPerServing": "Calorii per porție",

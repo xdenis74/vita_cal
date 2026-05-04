@@ -144,6 +144,7 @@
   "addRecipeSteps": "制作步骤",
   "addRecipeDescribeStep": "描述步骤...",
   "addRecipeAddStep": "添加步骤",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "准备时间（分钟）",
   "addRecipeServingsCount": "份数",
   "addRecipeCaloriesPerServing": "每份热量",

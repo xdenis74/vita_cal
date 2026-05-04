@@ -144,6 +144,7 @@
   "addRecipeSteps": "Шаги приготовления",
   "addRecipeDescribeStep": "Опишите шаг...",
   "addRecipeAddStep": "Добавить шаг",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "Время подготовки (мин)",
   "addRecipeServingsCount": "Порции",
   "addRecipeCaloriesPerServing": "Калории на порцию",

@@ -400,6 +400,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addRecipeAddStep => 'Добавить шаг';
 
   @override
+  String get addRecipeNextStep => 'Add next step';
+
+  @override
   String get addRecipePrepTime => 'Время подготовки (мин)';
 
   @override

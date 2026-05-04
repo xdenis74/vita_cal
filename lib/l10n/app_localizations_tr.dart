@@ -398,6 +398,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get addRecipeAddStep => 'Adım ekle';
 
   @override
+  String get addRecipeNextStep => 'Add next step';
+
+  @override
   String get addRecipePrepTime => 'Hazırlık süresi (dk)';
 
   @override

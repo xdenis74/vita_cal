@@ -30,7 +30,8 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
   final _fatController = TextEditingController();
 
   final List<_IngredientEntry> _ingredients = [_IngredientEntry()];
-  final List<TextEditingController> _steps = [TextEditingController()];
+  final List<_StepEntry> _steps = [_StepEntry()];
+  final Set<Key> _newStepKeys = {};
 
   String _selectedCategory = 'Mic dejun';
   XFile? _pickedImage;
@@ -54,12 +55,8 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
     _proteinController.dispose();
     _carbsController.dispose();
     _fatController.dispose();
-    for (final entry in _ingredients) {
-      entry.dispose();
-    }
-    for (final controller in _steps) {
-      controller.dispose();
-    }
+    for (final e in _ingredients) { e.dispose(); }
+    for (final e in _steps) { e.dispose(); }
     super.dispose();
   }
 
@@ -93,7 +90,14 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
 
   void _addStep() {
     Haptics.light();
-    setState(() => _steps.add(TextEditingController()));
+    final entry = _StepEntry();
+    setState(() {
+      _steps.add(entry);
+      _newStepKeys.add(entry.key);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _newStepKeys.remove(entry.key));
+    });
   }
 
   void _removeStep(int index) {
@@ -127,7 +131,7 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
       return;
     }
 
-    final hasSteps = _steps.any((c) => c.text.trim().isNotEmpty);
+    final hasSteps = _steps.any((e) => e.controller.text.trim().isNotEmpty);
     if (!hasSteps) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -164,7 +168,7 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
           .toList();
 
       final steps = _steps
-          .map((c) => c.text.trim())
+          .map((e) => e.controller.text.trim())
           .where((s) => s.isNotEmpty)
           .toList();
 
@@ -481,109 +485,68 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
 
             // Steps
             _buildSectionLabel(l10n.addRecipeSteps),
-            const SizedBox(height: 8),
-            Container(
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkCard : AppColors.lightCard,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.3 : 0.05),
-                    blurRadius: 12,
-                    offset: const Offset(0, 2),
+            const SizedBox(height: 10),
+            ReorderableListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: _steps.length,
+              onReorder: (oldIndex, newIndex) {
+                setState(() {
+                  if (newIndex > oldIndex) newIndex -= 1;
+                  final item = _steps.removeAt(oldIndex);
+                  _steps.insert(newIndex, item);
+                });
+              },
+              proxyDecorator: (child, index, animation) => Material(
+                color: Colors.transparent,
+                elevation: 8,
+                shadowColor: Colors.black38,
+                borderRadius: BorderRadius.circular(14),
+                child: child,
+              ),
+              itemBuilder: (context, index) {
+                final entry = _steps[index];
+                final isNew = _newStepKeys.contains(entry.key);
+                return TweenAnimationBuilder<double>(
+                  key: entry.key,
+                  tween: Tween(begin: isNew ? 0.0 : 1.0, end: 1.0),
+                  duration: const Duration(milliseconds: 320),
+                  curve: Curves.easeOutCubic,
+                  builder: (ctx, v, child) => Opacity(
+                    opacity: v,
+                    child: Transform.translate(
+                      offset: Offset(0, (1.0 - v) * 14),
+                      child: child,
+                    ),
                   ),
-                ],
-              ),
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                children: [
-                  ...List.generate(_steps.length, (index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(top: 14),
-                            child: Container(
-                              width: 24,
-                              height: 24,
-                              decoration: BoxDecoration(
-                                gradient: AppColors.accentGradient,
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                '${index + 1}',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: TextFormField(
-                              controller: _steps[index],
-                              style: const TextStyle(
-                                fontSize: 14,
-                                letterSpacing: -0.2,
-                              ),
-                              maxLines: 3,
-                              minLines: 1,
-                              decoration: _inputDecoration(
-                                l10n.addRecipeDescribeStep,
-                              ),
-                            ),
-                          ),
-                          if (_steps.length > 1)
-                            Padding(
-                              padding: const EdgeInsets.only(left: 4, top: 12),
-                              child: GestureDetector(
-                                onTap: () => _removeStep(index),
-                                child: Icon(
-                                  CupertinoIcons.minus_circle_fill,
-                                  size: 22,
-                                  color: AppColors.destructive.withValues(
-                                    alpha: 0.8,
-                                  ),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    );
-                  }),
-                ],
-              ),
+                  child: _buildStepCard(context, index, entry, isDark, l10n),
+                );
+              },
             ),
             const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: CupertinoButton(
+            // Add next step button
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
                 onPressed: _addStep,
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      CupertinoIcons.add_circled,
-                      size: 18,
-                      color: AppColors.accent,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      l10n.addRecipeAddStep,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: -0.2,
-                        color: AppColors.accent,
-                      ),
-                    ),
-                  ],
+                icon: const Icon(CupertinoIcons.add, size: 16),
+                label: Text(
+                  l10n.addRecipeNextStep,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.2,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.accent,
+                  side: BorderSide(
+                    color: AppColors.accent.withValues(alpha: 0.5),
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
               ),
             ),
@@ -824,6 +787,117 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
     );
   }
 
+  Widget _buildStepCard(
+    BuildContext context,
+    int index,
+    _StepEntry entry,
+    bool isDark,
+    AppLocalizations l10n,
+  ) {
+    final secondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.lightCard,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isDark
+              ? AppColors.darkDivider.withValues(alpha: 0.5)
+              : AppColors.lightDivider,
+          width: 0.8,
+        ),
+        boxShadow: isDark
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Drag handle
+          ReorderableDragStartListener(
+            index: index,
+            child: SizedBox(
+              width: 36,
+              height: 56,
+              child: Icon(
+                CupertinoIcons.line_horizontal_3,
+                size: 16,
+                color: secondary.withValues(alpha: 0.6),
+              ),
+            ),
+          ),
+          // Number circle
+          Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Container(
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(
+                gradient: AppColors.accentGradient,
+                shape: BoxShape.circle,
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                '${index + 1}',
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+          // TextField
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(10, 10, 8, 10),
+              child: TextFormField(
+                controller: entry.controller,
+                maxLines: null,
+                minLines: 2,
+                style: const TextStyle(fontSize: 14, letterSpacing: -0.2),
+                decoration: InputDecoration(
+                  hintText: l10n.addRecipeDescribeStep,
+                  border: InputBorder.none,
+                  hintStyle: TextStyle(
+                    fontSize: 14,
+                    color: secondary,
+                    letterSpacing: -0.2,
+                  ),
+                  contentPadding: EdgeInsets.zero,
+                  isDense: true,
+                ),
+              ),
+            ),
+          ),
+          // Remove / spacer
+          if (_steps.length > 1)
+            GestureDetector(
+              onTap: () => _removeStep(index),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Icon(
+                  CupertinoIcons.xmark_circle_fill,
+                  size: 20,
+                  color: AppColors.destructive.withValues(alpha: 0.7),
+                ),
+              ),
+            )
+          else
+            const SizedBox(width: 44),
+        ],
+      ),
+    );
+  }
+
   Widget _buildSectionLabel(String text) {
     return Text(
       text,
@@ -857,10 +931,22 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
   }
 }
 
-/// Helper class to manage a pair of controllers for each ingredient row.
+class _StepEntry {
+  final TextEditingController controller;
+  final Key key;
+  _StepEntry() : controller = TextEditingController(), key = UniqueKey();
+  void dispose() => controller.dispose();
+}
+
 class _IngredientEntry {
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController quantityController = TextEditingController();
+  final TextEditingController nameController;
+  final TextEditingController quantityController;
+  final Key key;
+
+  _IngredientEntry()
+      : nameController = TextEditingController(),
+        quantityController = TextEditingController(),
+        key = UniqueKey();
 
   void dispose() {
     nameController.dispose();

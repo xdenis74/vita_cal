@@ -397,6 +397,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get addRecipeAddStep => 'चरण जोड़ें';
 
   @override
+  String get addRecipeNextStep => 'Add next step';
+
+  @override
   String get addRecipePrepTime => 'तैयारी का समय (मिनट)';
 
   @override

@@ -396,6 +396,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addRecipeAddStep => 'إضافة خطوة';
 
   @override
+  String get addRecipeNextStep => 'Add next step';
+
+  @override
   String get addRecipePrepTime => 'وقت التحضير (دقيقة)';
 
   @override

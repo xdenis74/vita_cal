@@ -398,6 +398,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get addRecipeAddStep => 'Dodaj krok';
 
   @override
+  String get addRecipeNextStep => 'Add next step';
+
+  @override
   String get addRecipePrepTime => 'Czas przygotowania (min)';
 
   @override

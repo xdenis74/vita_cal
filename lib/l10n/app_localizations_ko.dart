@@ -394,6 +394,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get addRecipeAddStep => '단계 추가';
 
   @override
+  String get addRecipeNextStep => 'Add next step';
+
+  @override
   String get addRecipePrepTime => '조리 시간 (분)';
 
   @override

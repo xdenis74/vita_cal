@@ -144,6 +144,7 @@
   "addRecipeSteps": "Hazırlık adımları",
   "addRecipeDescribeStep": "Adımı açıklayın...",
   "addRecipeAddStep": "Adım ekle",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "Hazırlık süresi (dk)",
   "addRecipeServingsCount": "Porsiyon",
   "addRecipeCaloriesPerServing": "Porsiyon başına kalori",

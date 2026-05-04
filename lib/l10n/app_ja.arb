@@ -144,6 +144,7 @@
   "addRecipeSteps": "調理手順",
   "addRecipeDescribeStep": "手順を説明...",
   "addRecipeAddStep": "手順を追加",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "調理時間（分）",
   "addRecipeServingsCount": "人前",
   "addRecipeCaloriesPerServing": "1食分のカロリー",

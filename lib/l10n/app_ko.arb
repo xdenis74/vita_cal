@@ -144,6 +144,7 @@
   "addRecipeSteps": "조리 순서",
   "addRecipeDescribeStep": "단계를 설명하세요...",
   "addRecipeAddStep": "단계 추가",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "조리 시간 (분)",
   "addRecipeServingsCount": "인분",
   "addRecipeCaloriesPerServing": "1인분 칼로리",

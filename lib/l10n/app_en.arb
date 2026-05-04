@@ -144,6 +144,7 @@
   "addRecipeSteps": "Preparation steps",
   "addRecipeDescribeStep": "Describe the step...",
   "addRecipeAddStep": "Add step",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "Prep time (min)",
   "addRecipeServingsCount": "Servings",
   "addRecipeCaloriesPerServing": "Calories per serving",

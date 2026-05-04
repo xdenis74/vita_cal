@@ -888,6 +888,12 @@ abstract class AppLocalizations {
   /// **'Adaugă pas'**
   String get addRecipeAddStep;
 
+  /// No description provided for @addRecipeNextStep.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă pasul următor'**
+  String get addRecipeNextStep;
+
   /// No description provided for @addRecipePrepTime.
   ///
   /// In ro, this message translates to:

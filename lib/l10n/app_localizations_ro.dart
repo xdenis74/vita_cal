@@ -399,6 +399,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get addRecipeAddStep => 'Adaugă pas';
 
   @override
+  String get addRecipeNextStep => 'Adaugă pasul următor';
+
+  @override
   String get addRecipePrepTime => 'Timp preparare (min)';
 
   @override

@@ -144,6 +144,7 @@
   "addRecipeSteps": "बनाने की विधि",
   "addRecipeDescribeStep": "चरण का वर्णन करें...",
   "addRecipeAddStep": "चरण जोड़ें",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "तैयारी का समय (मिनट)",
   "addRecipeServingsCount": "सर्विंग",
   "addRecipeCaloriesPerServing": "प्रति सर्विंग कैलोरी",

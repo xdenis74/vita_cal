@@ -144,6 +144,7 @@
   "addRecipeSteps": "Bereidingsstappen",
   "addRecipeDescribeStep": "Beschrijf de stap...",
   "addRecipeAddStep": "Stap toevoegen",
+  "addRecipeNextStep": "Add next step",
   "addRecipePrepTime": "Bereidingstijd (min)",
   "addRecipeServingsCount": "Porties",
   "addRecipeCaloriesPerServing": "Calorieën per portie",

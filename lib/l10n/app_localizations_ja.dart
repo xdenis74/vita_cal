@@ -394,6 +394,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get addRecipeAddStep => '手順を追加';
 
   @override
+  String get addRecipeNextStep => 'Add next step';
+
+  @override
   String get addRecipePrepTime => '調理時間（分）';
 
   @override

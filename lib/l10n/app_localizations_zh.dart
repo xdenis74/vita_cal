@@ -394,6 +394,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get addRecipeAddStep => '添加步骤';
 
   @override
+  String get addRecipeNextStep => 'Add next step';
+
+  @override
   String get addRecipePrepTime => '准备时间（分钟）';
 
   @override
