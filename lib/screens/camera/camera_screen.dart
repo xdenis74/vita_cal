@@ -150,6 +150,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
         final l10n = AppLocalizations.of(context);
         final goToPremium = await showCupertinoDialog<bool>(
           context: context,
+          barrierDismissible: true,
           builder: (_) => CupertinoAlertDialog(
             title: Text(l10n.scanLimitDialogTitle),
             content: Padding(

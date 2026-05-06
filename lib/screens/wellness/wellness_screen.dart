@@ -335,6 +335,7 @@ class _WellnessScreenState extends ConsumerState<WellnessScreen>
 
     showCupertinoModalPopup(
       context: context,
+      barrierDismissible: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) {
           String quality;

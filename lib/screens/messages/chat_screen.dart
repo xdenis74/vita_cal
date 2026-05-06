@@ -221,6 +221,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
     await showCupertinoModalPopup<void>(
       context: context,
+      barrierDismissible: true,
       builder: (_) => CupertinoActionSheet(
         actions: [
           if (isBlocked)
@@ -329,6 +330,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
     await showCupertinoModalPopup<void>(
       context: context,
+      barrierDismissible: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModalState) {
           final reasons = [
@@ -463,6 +465,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
     await showCupertinoModalPopup<void>(
       context: context,
+      barrierDismissible: true,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModalState) {
           final reasons = [

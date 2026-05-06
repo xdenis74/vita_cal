@@ -65,6 +65,7 @@ class _BarcodeScannerScreenState extends State<BarcodeScannerScreen> {
 
     showCupertinoDialog(
       context: context,
+      barrierDismissible: true,
       builder: (ctx) => CupertinoAlertDialog(
         title: Text(l10n.barcodeProductNotFound),
         content: Text(l10n.barcodeProductNotFoundDesc),

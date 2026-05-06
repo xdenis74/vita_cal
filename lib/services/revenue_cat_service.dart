@@ -171,6 +171,7 @@ class RevenueCatService {
   static Future<void> _showUnavailableDialog(BuildContext context) {
     return showCupertinoDialog<void>(
       context: context,
+      barrierDismissible: true,
       builder: (_) => CupertinoAlertDialog(
         title: const Text('Premium momentan indisponibil'),
         content: const Text(

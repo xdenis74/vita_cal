@@ -388,6 +388,7 @@ class _TimeTile extends StatelessWidget {
     var selected = Duration(hours: time.hour, minutes: time.minute);
     showCupertinoModalPopup(
       context: context,
+      barrierDismissible: true,
       builder: (ctx) => Container(
         height: 260,
         color: Theme.of(context).brightness == Brightness.dark

@@ -447,6 +447,7 @@ class _HeaderSectionState extends ConsumerState<_HeaderSection> {
     final l10n = AppLocalizations.of(context);
     showCupertinoDialog(
       context: context,
+      barrierDismissible: true,
       builder: (ctx) => CupertinoAlertDialog(
         title: Text(l10n.profileChangeName),
         content: Padding(
@@ -1105,6 +1106,7 @@ void _showAddWeightDialog(BuildContext context, WidgetRef ref) {
 
   showCupertinoDialog(
     context: context,
+    barrierDismissible: true,
     builder: (ctx) => CupertinoAlertDialog(
       title: Text(l10n.profileAddWeight),
       content: Padding(

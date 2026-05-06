@@ -99,6 +99,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
     final l10n = AppLocalizations.of(context);
     return showCupertinoModalPopup<String>(
       context: context,
+      barrierDismissible: true,
       builder: (ctx) => CupertinoActionSheet(
         title: Text(l10n.reportReason),
         actions: [
@@ -131,6 +132,7 @@ class _UserProfileScreenState extends ConsumerState<UserProfileScreen> {
     final l10n = AppLocalizations.of(context);
     showCupertinoModalPopup(
       context: context,
+      barrierDismissible: true,
       builder: (ctx) => CupertinoActionSheet(
         actions: [
           CupertinoActionSheetAction(

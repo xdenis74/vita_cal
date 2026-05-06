@@ -253,6 +253,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                               Haptics.light();
                               showCupertinoModalPopup(
                                 context: context,
+                                barrierDismissible: true,
                                 builder: (ctx) => _XPLevelDetailSheet(
                                   totalXP: gamState.totalXP,
                                   currentLevel: level,
