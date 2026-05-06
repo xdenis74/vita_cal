@@ -312,14 +312,43 @@ class _VoiceLoggingScreenState extends ConsumerState<VoiceLoggingScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(height: 12),
-            // Handle bar
-            Container(
-              width: 36,
-              height: 5,
-              decoration: BoxDecoration(
-                color: isDark ? AppColors.darkDivider : const Color(0xFFD1D1D6),
-                borderRadius: BorderRadius.circular(2.5),
-              ),
+            // Handle bar + close button row
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Container(
+                  width: 36,
+                  height: 5,
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.darkDivider : const Color(0xFFD1D1D6),
+                    borderRadius: BorderRadius.circular(2.5),
+                  ),
+                ),
+                Positioned(
+                  right: 12,
+                  child: CupertinoButton(
+                    padding: EdgeInsets.zero,
+                    onPressed: () => context.pop(),
+                    child: Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? Colors.white.withValues(alpha: 0.1)
+                            : Colors.black.withValues(alpha: 0.06),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        CupertinoIcons.xmark,
+                        size: 14,
+                        color: isDark
+                            ? AppColors.darkTextSecondary
+                            : AppColors.lightTextSecondary,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             // Title

@@ -220,11 +220,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           child: Scaffold(
             backgroundColor: Colors.transparent,
             body: GestureDetector(
-              onTap: () => Navigator.of(context).pop(),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => context.pop(),
               child: Container(
                 color: Colors.black54,
                 alignment: Alignment.bottomCenter,
                 child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () {},
                   child: const VoiceLoggingScreen(),
                 ),
