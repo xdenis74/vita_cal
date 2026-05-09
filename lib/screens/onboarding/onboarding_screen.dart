@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:vita_cal/core/theme/app_colors.dart';
 import 'package:vita_cal/core/utils/calorie_calculator.dart';
@@ -1392,8 +1393,92 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
               ),
             ),
           ),
+          const SizedBox(height: 24),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isRo ? 'Baze științifice' : 'Scientific basis',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: theme.textTheme.bodySmall?.color?.withOpacity(0.5),
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                _citationLink(
+                  context,
+                  isRo
+                      ? '• Calorii: ecuația Mifflin-St Jeor (PMID 2305711)'
+                      : '• Calories: Mifflin-St Jeor equation (PMID 2305711)',
+                  'https://pubmed.ncbi.nlm.nih.gov/2305711/',
+                  theme,
+                ),
+                _citationLink(
+                  context,
+                  isRo
+                      ? '• Macronutrienți: intervalele AMDR (NIH)'
+                      : '• Macronutrients: AMDR ranges (NIH)',
+                  'https://www.ncbi.nlm.nih.gov/books/NBK56068/',
+                  theme,
+                ),
+                _citationLink(
+                  context,
+                  isRo
+                      ? '• IMC: clasificarea OMS (WHO)'
+                      : '• BMI: WHO classification',
+                  'https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations',
+                  theme,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  isRo
+                      ? 'Scorul de longevitate este un indicator estimativ, nu un diagnostic medical. Consultați un medic pentru sfaturi personalizate.'
+                      : 'The longevity score is an estimative indicator, not a medical diagnosis. Consult a physician for personalized advice.',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: theme.textTheme.bodySmall?.color?.withOpacity(0.4),
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                GestureDetector(
+                  onTap: () => context.push('/sources'),
+                  child: Text(
+                    isRo ? 'Vezi toate sursele →' : 'View all sources →',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.primary.withOpacity(0.8),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 48),
         ],
+      ),
+    );
+  }
+
+  Widget _citationLink(BuildContext context, String label, String url, ThemeData theme) {
+    return GestureDetector(
+      onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 3),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            color: theme.textTheme.bodySmall?.color?.withOpacity(0.5),
+            decoration: TextDecoration.underline,
+            decorationColor: theme.textTheme.bodySmall?.color?.withOpacity(0.3),
+          ),
+        ),
       ),
     );
   }

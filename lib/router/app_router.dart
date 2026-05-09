@@ -30,6 +30,7 @@ import '../screens/social/activity_feed_screen.dart';
 import '../screens/settings/notification_settings_screen.dart';
 import '../screens/settings/smart_notification_settings_screen.dart';
 import '../screens/settings/privacy_policy_screen.dart';
+import '../screens/settings/sources_screen.dart';
 import '../screens/legal/terms_of_service_screen.dart';
 import '../screens/reports/reports_screen.dart';
 import '../screens/reports/monthly_snapshot_screen.dart';
@@ -419,6 +420,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           child: ChatScreen(
             conversationId: state.pathParameters['id'] ?? '',
           ),
+        ),
+      ),
+      GoRoute(
+        path: '/sources',
+        pageBuilder: (context, state) => const CupertinoPage(
+          child: SourcesScreen(),
         ),
       ),
     ],

@@ -1507,6 +1507,19 @@ class _SettingsSection extends ConsumerWidget {
                 showDivider: true,
               ),
               _SettingsTile(
+                icon: CupertinoIcons.book,
+                label: Localizations.localeOf(context).languageCode == 'ro'
+                    ? 'Surse științifice'
+                    : 'Scientific Sources',
+                trailing: Icon(
+                  CupertinoIcons.chevron_right,
+                  size: 16,
+                  color: theme.textTheme.bodySmall?.color,
+                ),
+                onTap: () => context.push('/sources'),
+                showDivider: true,
+              ),
+              _SettingsTile(
                 icon: CupertinoIcons.creditcard_fill,
                 label: Localizations.localeOf(context).languageCode == 'ro'
                     ? 'Gestionează Abonamentul'
@@ -1519,6 +1532,35 @@ class _SettingsSection extends ConsumerWidget {
                 onTap: () async {
                   Haptics.light();
                   await RevenueCatService.presentCustomerCenterWithContext(context);
+                },
+                showDivider: true,
+              ),
+              _SettingsTile(
+                icon: CupertinoIcons.arrow_counterclockwise,
+                label: Localizations.localeOf(context).languageCode == 'ro'
+                    ? 'Restaurează Achizițiile'
+                    : 'Restore Purchases',
+                trailing: Icon(
+                  CupertinoIcons.chevron_right,
+                  size: 16,
+                  color: theme.textTheme.bodySmall?.color,
+                ),
+                onTap: () async {
+                  Haptics.light();
+                  final restored = await RevenueCatService.restore();
+                  if (context.mounted) {
+                    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          restored
+                              ? (isRo ? 'Achiziții restaurate cu succes!' : 'Purchases restored successfully!')
+                              : (isRo ? 'Nu s-au găsit achiziții anterioare.' : 'No previous purchases found.'),
+                        ),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                  }
                 },
                 showDivider: true,
               ),
