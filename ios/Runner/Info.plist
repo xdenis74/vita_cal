@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Calora Ai needs camera access to photograph your meals.</string>
+	<string>Calora Ai uses your camera to take photos of your meals so our AI can analyze them and calculate calories, macronutrients (protein, carbs, fat), and serving sizes. For example, take a photo of your lunch plate and Calora Ai will identify the foods and add them to your daily food log automatically.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Calora Ai uses the microphone for voice meal logging — describe what you ate and we'll track it instantly.</string>
+	<string>Calora Ai uses your microphone for voice meal logging. Describe what you ate out loud — for example, say "a bowl of oatmeal with banana and honey" — and Calora Ai will convert your speech to a calorie-tracked meal entry instantly.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Calora Ai uses speech recognition to convert your voice into meal entries for quick calorie tracking.</string>
+	<string>Calora Ai uses speech recognition to convert your spoken meal descriptions into tracked food entries. This lets you log meals hands-free without typing.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Calora Ai needs gallery access to select meal photos.</string>
+	<string>Calora Ai accesses your photo library so you can select existing meal photos for AI-powered calorie and nutrient analysis. Choose any food photo from your gallery to log it instantly to your daily food diary.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Calora Ai uses Apple Health data (steps, sleep, heart rate, HRV) to calculate your longevity and sleep scores.</string>
 	<key>NSHealthUpdateUsageDescription</key>
