@@ -2117,5 +2117,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sourcesTitle": "Sources scientifiques",
+  "sourcesCategoryCalories": "Calories & Métabolisme",
+  "sourcesCategoryMacros": "Macronutriments",
+  "sourcesCategoryBmi": "Indice de Masse Corporelle",
+  "sourcesCategoryLongevity": "Score de longévité",
+  "sourcesCaloriesDesc": "Équation standard pour calculer le Métabolisme de Base (MB), utilisée par Calora Ai pour estimer les besoins caloriques journaliers.",
+  "sourcesMacrosDesc": "Les fourchettes AMDR établies par l'Institute of Medicine, utilisées pour calculer les objectifs en protéines, glucides et lipides.",
+  "sourcesBmiDesc": "Classification de l'IMC utilisée par l'OMS pour les catégories insuffisance pondérale, poids normal, surpoids et obésité.",
+  "sourcesLongevityTitle": "Avertissement — Indicateur estimatif",
+  "sourcesLongevityDesc": "Le score de longévité affiché dans Calora Ai est un indicateur estimatif basé sur l'IMC, l'activité physique et les objectifs nutritionnels. Il ne constitue pas un diagnostic médical et ne remplace pas la consultation d'un médecin.",
+  "planCitationsHeading": "Base scientifique",
+  "planCitationCalories": "• Calories : équation Mifflin-St Jeor (PMID 2305711)",
+  "planCitationMacros": "• Macronutriments : fourchettes AMDR (NIH)",
+  "planCitationBmi": "• IMC : classification de l'OMS",
+  "planCitationLongevityDisclaimer": "Le score de longévité est un indicateur estimatif, pas un diagnostic médical. Consultez un médecin pour des conseils personnalisés.",
+  "planCitationViewAll": "Voir toutes les sources →",
+  "restorePurchasesTitle": "Restaurer les achats",
+  "restoreSuccess": "Achats restaurés avec succès !",
+  "restoreNoneFound": "Aucun achat précédent trouvé."
 }

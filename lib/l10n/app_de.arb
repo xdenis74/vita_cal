@@ -2117,5 +2117,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sourcesTitle": "Wissenschaftliche Quellen",
+  "sourcesCategoryCalories": "Kalorien & Stoffwechsel",
+  "sourcesCategoryMacros": "Makronährstoffe",
+  "sourcesCategoryBmi": "Body-Mass-Index",
+  "sourcesCategoryLongevity": "Langlebigkeitswert",
+  "sourcesCaloriesDesc": "Standardformel zur Berechnung des Grundumsatzes (GU), die von Calora Ai zur Schätzung des täglichen Kalorienbedarfs verwendet wird.",
+  "sourcesMacrosDesc": "Die vom Institute of Medicine festgelegten AMDR-Bereiche, die zur Berechnung der Protein-, Kohlenhydrat- und Fettziele verwendet werden.",
+  "sourcesBmiDesc": "BMI-Klassifikation der WHO für die Kategorien Untergewicht, Normalgewicht, Übergewicht und Adipositas.",
+  "sourcesLongevityTitle": "Hinweis — Schätzwert",
+  "sourcesLongevityDesc": "Der in Calora Ai angezeigte Langlebigkeitswert ist ein Schätzindikator, der auf BMI, körperlicher Aktivität und Ernährungszielen basiert. Er stellt keine medizinische Diagnose dar und ersetzt nicht die Beratung durch einen Arzt.",
+  "planCitationsHeading": "Wissenschaftliche Grundlage",
+  "planCitationCalories": "• Kalorien: Mifflin-St Jeor-Gleichung (PMID 2305711)",
+  "planCitationMacros": "• Makronährstoffe: AMDR-Bereiche (NIH)",
+  "planCitationBmi": "• BMI: WHO-Klassifikation",
+  "planCitationLongevityDisclaimer": "Der Langlebigkeitswert ist ein Schätzindikator und keine medizinische Diagnose. Konsultieren Sie einen Arzt für persönliche Empfehlungen.",
+  "planCitationViewAll": "Alle Quellen anzeigen →",
+  "restorePurchasesTitle": "Käufe wiederherstellen",
+  "restoreSuccess": "Käufe erfolgreich wiederhergestellt!",
+  "restoreNoneFound": "Keine früheren Käufe gefunden."
 }

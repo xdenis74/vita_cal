@@ -2117,5 +2117,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sourcesTitle": "Źródła naukowe",
+  "sourcesCategoryCalories": "Kalorie i metabolizm",
+  "sourcesCategoryMacros": "Makroskładniki",
+  "sourcesCategoryBmi": "Wskaźnik Masy Ciała",
+  "sourcesCategoryLongevity": "Wskaźnik długowieczności",
+  "sourcesCaloriesDesc": "Standardowe równanie do obliczania Podstawowej Przemiany Materii (PPM), używane przez Calora Ai do szacowania dziennego zapotrzebowania kalorycznego.",
+  "sourcesMacrosDesc": "Zakresy AMDR ustalone przez Institute of Medicine, używane do obliczania celów dla białka, węglowodanów i tłuszczów.",
+  "sourcesBmiDesc": "Klasyfikacja BMI stosowana przez WHO dla kategorii niedowagi, wagi prawidłowej, nadwagi i otyłości.",
+  "sourcesLongevityTitle": "Zastrzeżenie — Wskaźnik szacunkowy",
+  "sourcesLongevityDesc": "Wskaźnik długowieczności wyświetlany w Calora Ai jest szacunkowym wskaźnikiem obliczonym na podstawie BMI, aktywności fizycznej i celów żywieniowych. Nie stanowi diagnozy medycznej i nie zastępuje konsultacji z lekarzem.",
+  "planCitationsHeading": "Podstawy naukowe",
+  "planCitationCalories": "• Kalorie: równanie Mifflin-St Jeor (PMID 2305711)",
+  "planCitationMacros": "• Makroskładniki: zakresy AMDR (NIH)",
+  "planCitationBmi": "• BMI: klasyfikacja WHO",
+  "planCitationLongevityDisclaimer": "Wskaźnik długowieczności jest wskaźnikiem szacunkowym, a nie diagnozą medyczną. Skonsultuj się z lekarzem, aby uzyskać spersonalizowane porady.",
+  "planCitationViewAll": "Zobacz wszystkie źródła →",
+  "restorePurchasesTitle": "Przywróć zakupy",
+  "restoreSuccess": "Zakupy zostały pomyślnie przywrócone!",
+  "restoreNoneFound": "Nie znaleziono poprzednich zakupów."
 }

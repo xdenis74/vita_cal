@@ -2117,5 +2117,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sourcesTitle": "Wetenschappelijke bronnen",
+  "sourcesCategoryCalories": "Calorieën & Metabolisme",
+  "sourcesCategoryMacros": "Macronutriënten",
+  "sourcesCategoryBmi": "Body Mass Index",
+  "sourcesCategoryLongevity": "Levensduur score",
+  "sourcesCaloriesDesc": "Standaardvergelijking voor de berekening van de Basale Metabole Snelheid (BMR), gebruikt door Calora Ai om de dagelijkse caloriebehoefte te schatten.",
+  "sourcesMacrosDesc": "AMDR-bereiken vastgesteld door het Institute of Medicine, gebruikt om doelen voor eiwitten, koolhydraten en vetten te berekenen.",
+  "sourcesBmiDesc": "BMI-classificatie van de WHO voor de categorieën ondergewicht, normaal gewicht, overgewicht en obesitas.",
+  "sourcesLongevityTitle": "Disclaimer — Schattingsindicator",
+  "sourcesLongevityDesc": "De levensduur score in Calora Ai is een schattingsindicator op basis van BMI, lichamelijke activiteit en voedingsdoelen. Dit is geen medische diagnose en vervangt geen consultatie met een arts.",
+  "planCitationsHeading": "Wetenschappelijke basis",
+  "planCitationCalories": "• Calorieën: Mifflin-St Jeor vergelijking (PMID 2305711)",
+  "planCitationMacros": "• Macronutriënten: AMDR-bereiken (NIH)",
+  "planCitationBmi": "• BMI: WHO-classificatie",
+  "planCitationLongevityDisclaimer": "De levensduur score is een schattingsindicator, geen medische diagnose. Raadpleeg een arts voor persoonlijk advies.",
+  "planCitationViewAll": "Alle bronnen bekijken →",
+  "restorePurchasesTitle": "Aankopen herstellen",
+  "restoreSuccess": "Aankopen succesvol hersteld!",
+  "restoreNoneFound": "Geen eerdere aankopen gevonden."
 }

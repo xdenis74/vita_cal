@@ -1508,9 +1508,7 @@ class _SettingsSection extends ConsumerWidget {
               ),
               _SettingsTile(
                 icon: CupertinoIcons.book,
-                label: Localizations.localeOf(context).languageCode == 'ro'
-                    ? 'Surse științifice'
-                    : 'Scientific Sources',
+                label: AppLocalizations.of(context).sourcesTitle,
                 trailing: Icon(
                   CupertinoIcons.chevron_right,
                   size: 16,
@@ -1537,9 +1535,7 @@ class _SettingsSection extends ConsumerWidget {
               ),
               _SettingsTile(
                 icon: CupertinoIcons.arrow_counterclockwise,
-                label: Localizations.localeOf(context).languageCode == 'ro'
-                    ? 'Restaurează Achizițiile'
-                    : 'Restore Purchases',
+                label: AppLocalizations.of(context).restorePurchasesTitle,
                 trailing: Icon(
                   CupertinoIcons.chevron_right,
                   size: 16,
@@ -1549,13 +1545,11 @@ class _SettingsSection extends ConsumerWidget {
                   Haptics.light();
                   final restored = await RevenueCatService.restore();
                   if (context.mounted) {
-                    final isRo = Localizations.localeOf(context).languageCode == 'ro';
+                    final l10n = AppLocalizations.of(context);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          restored
-                              ? (isRo ? 'Achiziții restaurate cu succes!' : 'Purchases restored successfully!')
-                              : (isRo ? 'Nu s-au găsit achiziții anterioare.' : 'No previous purchases found.'),
+                          restored ? l10n.restoreSuccess : l10n.restoreNoneFound,
                         ),
                         behavior: SnackBarBehavior.floating,
                       ),

@@ -1400,47 +1400,39 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isRo ? 'Baze științifice' : 'Scientific basis',
+                  l10n.planCitationsHeading,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: theme.textTheme.bodySmall?.color?.withOpacity(0.5),
+                    color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5),
                     letterSpacing: 0.5,
                   ),
                 ),
                 const SizedBox(height: 6),
                 _citationLink(
                   context,
-                  isRo
-                      ? '• Calorii: ecuația Mifflin-St Jeor (PMID 2305711)'
-                      : '• Calories: Mifflin-St Jeor equation (PMID 2305711)',
+                  l10n.planCitationCalories,
                   'https://pubmed.ncbi.nlm.nih.gov/2305711/',
                   theme,
                 ),
                 _citationLink(
                   context,
-                  isRo
-                      ? '• Macronutrienți: intervalele AMDR (NIH)'
-                      : '• Macronutrients: AMDR ranges (NIH)',
+                  l10n.planCitationMacros,
                   'https://www.ncbi.nlm.nih.gov/books/NBK56068/',
                   theme,
                 ),
                 _citationLink(
                   context,
-                  isRo
-                      ? '• IMC: clasificarea OMS (WHO)'
-                      : '• BMI: WHO classification',
+                  l10n.planCitationBmi,
                   'https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations',
                   theme,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  isRo
-                      ? 'Scorul de longevitate este un indicator estimativ, nu un diagnostic medical. Consultați un medic pentru sfaturi personalizate.'
-                      : 'The longevity score is an estimative indicator, not a medical diagnosis. Consult a physician for personalized advice.',
+                  l10n.planCitationLongevityDisclaimer,
                   style: TextStyle(
                     fontSize: 10,
-                    color: theme.textTheme.bodySmall?.color?.withOpacity(0.4),
+                    color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.4),
                     height: 1.5,
                   ),
                 ),
@@ -1448,10 +1440,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
                 GestureDetector(
                   onTap: () => context.push('/sources'),
                   child: Text(
-                    isRo ? 'Vezi toate sursele →' : 'View all sources →',
+                    l10n.planCitationViewAll,
                     style: TextStyle(
                       fontSize: 11,
-                      color: AppColors.primary.withOpacity(0.8),
+                      color: AppColors.primary.withValues(alpha: 0.8),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -1474,9 +1466,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
           label,
           style: TextStyle(
             fontSize: 11,
-            color: theme.textTheme.bodySmall?.color?.withOpacity(0.5),
+            color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.5),
             decoration: TextDecoration.underline,
-            decorationColor: theme.textTheme.bodySmall?.color?.withOpacity(0.3),
+            decorationColor: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.3),
           ),
         ),
       ),

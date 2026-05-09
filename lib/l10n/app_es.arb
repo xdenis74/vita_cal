@@ -2117,5 +2117,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sourcesTitle": "Fuentes científicas",
+  "sourcesCategoryCalories": "Calorías y metabolismo",
+  "sourcesCategoryMacros": "Macronutrientes",
+  "sourcesCategoryBmi": "Índice de Masa Corporal",
+  "sourcesCategoryLongevity": "Puntuación de longevidad",
+  "sourcesCaloriesDesc": "Ecuación estándar para calcular la Tasa Metabólica Basal (TMB), utilizada por Calora Ai para estimar las necesidades calóricas diarias.",
+  "sourcesMacrosDesc": "Rangos AMDR establecidos por el Institute of Medicine, utilizados para calcular los objetivos de proteínas, carbohidratos y grasas.",
+  "sourcesBmiDesc": "Clasificación del IMC utilizada por la OMS para las categorías de bajo peso, peso normal, sobrepeso y obesidad.",
+  "sourcesLongevityTitle": "Aviso legal — Indicador estimativo",
+  "sourcesLongevityDesc": "La puntuación de longevidad que muestra Calora Ai es un indicador estimativo basado en el IMC, la actividad física y los objetivos nutricionales. No constituye un diagnóstico médico ni reemplaza la consulta con un médico.",
+  "planCitationsHeading": "Base científica",
+  "planCitationCalories": "• Calorías: ecuación Mifflin-St Jeor (PMID 2305711)",
+  "planCitationMacros": "• Macronutrientes: rangos AMDR (NIH)",
+  "planCitationBmi": "• IMC: clasificación de la OMS",
+  "planCitationLongevityDisclaimer": "La puntuación de longevidad es un indicador estimativo, no un diagnóstico médico. Consulta a un médico para obtener asesoramiento personalizado.",
+  "planCitationViewAll": "Ver todas las fuentes →",
+  "restorePurchasesTitle": "Restaurar compras",
+  "restoreSuccess": "¡Compras restauradas correctamente!",
+  "restoreNoneFound": "No se encontraron compras anteriores."
 }

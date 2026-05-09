@@ -2117,5 +2117,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sourcesTitle": "科学的根拠",
+  "sourcesCategoryCalories": "カロリーと代謝",
+  "sourcesCategoryMacros": "マクロ栄養素",
+  "sourcesCategoryBmi": "体格指数（BMI）",
+  "sourcesCategoryLongevity": "長寿スコア",
+  "sourcesCaloriesDesc": "基礎代謝量（BMR）を算出するための標準式で、Calora Ai が1日のカロリー必要量を推定するために使用しています。",
+  "sourcesMacrosDesc": "Institute of Medicine が定めたAMDR範囲を使用して、タンパク質・炭水化物・脂質の目標値を算出しています。",
+  "sourcesBmiDesc": "WHOが採用するBMI分類で、低体重・普通体重・過体重・肥満のカテゴリを定義しています。",
+  "sourcesLongevityTitle": "免責事項 — 推定指標について",
+  "sourcesLongevityDesc": "Calora Ai に表示される長寿スコアは、BMI・身体活動・栄養目標に基づく推定指標です。医学的診断を意味するものではなく、医師への相談に代わるものでもありません。",
+  "planCitationsHeading": "科学的根拠",
+  "planCitationCalories": "• カロリー：Mifflin-St Jeor 式（PMID 2305711）",
+  "planCitationMacros": "• マクロ栄養素：AMDR範囲（NIH）",
+  "planCitationBmi": "• BMI：WHO分類",
+  "planCitationLongevityDisclaimer": "長寿スコアは推定指標であり、医学的診断ではありません。個別のアドバイスについては医師にご相談ください。",
+  "planCitationViewAll": "すべての情報源を見る →",
+  "restorePurchasesTitle": "購入を復元",
+  "restoreSuccess": "購入が正常に復元されました！",
+  "restoreNoneFound": "以前の購入が見つかりませんでした。"
 }

@@ -2117,5 +2117,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sourcesTitle": "المصادر العلمية",
+  "sourcesCategoryCalories": "السعرات الحرارية والتمثيل الغذائي",
+  "sourcesCategoryMacros": "المغذيات الكبرى",
+  "sourcesCategoryBmi": "مؤشر كتلة الجسم",
+  "sourcesCategoryLongevity": "نقاط العمر المتوقع",
+  "sourcesCaloriesDesc": "المعادلة القياسية لحساب معدل الأيض الأساسي (BMR)، تستخدمها Calora Ai لتقدير الاحتياجات اليومية من السعرات الحرارية.",
+  "sourcesMacrosDesc": "نطاقات AMDR التي وضعها معهد الطب، وتُستخدم لحساب أهداف البروتين والكربوهيدرات والدهون.",
+  "sourcesBmiDesc": "تصنيف BMI الذي تعتمده منظمة الصحة العالمية لفئات نقص الوزن والوزن الطبيعي وزيادة الوزن والسمنة.",
+  "sourcesLongevityTitle": "إخلاء المسؤولية — مؤشر تقديري",
+  "sourcesLongevityDesc": "نقاط العمر المتوقع المعروضة في Calora Ai هي مؤشر تقديري يستند إلى BMI والنشاط البدني والأهداف الغذائية. لا تمثل تشخيصاً طبياً ولا تغني عن استشارة الطبيب.",
+  "planCitationsHeading": "الأساس العلمي",
+  "planCitationCalories": "• السعرات الحرارية: معادلة Mifflin-St Jeor (PMID 2305711)",
+  "planCitationMacros": "• المغذيات الكبرى: نطاقات AMDR (NIH)",
+  "planCitationBmi": "• BMI: تصنيف منظمة الصحة العالمية",
+  "planCitationLongevityDisclaimer": "نقاط العمر المتوقع مؤشر تقديري وليس تشخيصاً طبياً. استشر طبيبك للحصول على نصائح مخصصة.",
+  "planCitationViewAll": "عرض جميع المصادر →",
+  "restorePurchasesTitle": "استعادة المشتريات",
+  "restoreSuccess": "تمت استعادة المشتريات بنجاح!",
+  "restoreNoneFound": "لم يتم العثور على مشتريات سابقة."
 }

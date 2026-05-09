@@ -2117,5 +2117,24 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sourcesTitle": "Bilimsel Kaynaklar",
+  "sourcesCategoryCalories": "Kalori ve Metabolizma",
+  "sourcesCategoryMacros": "Makro Besinler",
+  "sourcesCategoryBmi": "Vücut Kitle İndeksi",
+  "sourcesCategoryLongevity": "Uzun Ömür Skoru",
+  "sourcesCaloriesDesc": "Bazal Metabolizma Hızı'nı (BMR) hesaplamak için standart denklem; Calora Ai günlük kalori ihtiyacınızı tahmin etmek için bu denklemi kullanır.",
+  "sourcesMacrosDesc": "Institute of Medicine tarafından belirlenen AMDR aralıkları, protein, karbonhidrat ve yağ hedeflerini hesaplamak için kullanılır.",
+  "sourcesBmiDesc": "DSÖ tarafından zayıf, normal, fazla kilolu ve obezite kategorileri için kullanılan BMI sınıflandırması.",
+  "sourcesLongevityTitle": "Uyarı — Tahmini Gösterge",
+  "sourcesLongevityDesc": "Calora Ai'de gösterilen uzun ömür skoru; BMI, fiziksel aktivite ve beslenme hedeflerine dayalı tahmini bir göstergedir. Tıbbi bir tanı niteliği taşımaz ve bir doktora danışmanın yerini tutmaz.",
+  "planCitationsHeading": "Bilimsel temel",
+  "planCitationCalories": "• Kalori: Mifflin-St Jeor denklemi (PMID 2305711)",
+  "planCitationMacros": "• Makro besinler: AMDR aralıkları (NIH)",
+  "planCitationBmi": "• BMI: DSÖ sınıflandırması",
+  "planCitationLongevityDisclaimer": "Uzun ömür skoru tahmini bir göstergedir, tıbbi tanı değildir. Kişiselleştirilmiş tavsiye için bir doktora danışın.",
+  "planCitationViewAll": "Tüm kaynakları görüntüle →",
+  "restorePurchasesTitle": "Satın Almaları Geri Yükle",
+  "restoreSuccess": "Satın almalar başarıyla geri yüklendi!",
+  "restoreNoneFound": "Önceki satın alma bulunamadı."
 }
