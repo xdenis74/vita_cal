@@ -32,10 +32,16 @@ class NotificationService {
   }
 
   static Future<void> requestPermissions() async {
+    // iOS
     await _plugin
         .resolvePlatformSpecificImplementation<
             IOSFlutterLocalNotificationsPlugin>()
         ?.requestPermissions(alert: true, badge: true, sound: true);
+    // Android 13+ (API 33) — POST_NOTIFICATIONS is a runtime permission
+    await _plugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestNotificationsPermission();
   }
 
   // ── Permission flag ──
