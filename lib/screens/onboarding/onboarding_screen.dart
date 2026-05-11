@@ -87,6 +87,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen>
       vsync: this,
       duration: const Duration(milliseconds: 1600),
     );
+
+    // If the user signed in with Apple and Apple provided their name,
+    // pre-fill it and skip past the name step — Apple's guidelines (G4)
+    // forbid asking users to re-enter information already supplied by Apple.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final appleName = ref.read(appleProvidedNameProvider);
+      if (appleName != null && appleName.isNotEmpty) {
+        _nameController.text = appleName;
+        // Clear the stored name so it isn't re-used on next onboarding
+        ref.read(appleProvidedNameProvider.notifier).state = null;
+        // Jump to step 2 (Age) — name is already known from Apple
+        _pageController.jumpToPage(2);
+        setState(() => _currentPage = 2);
+      }
+    });
   }
 
   @override

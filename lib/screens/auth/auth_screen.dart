@@ -157,8 +157,13 @@ class _AuthScreenState extends ConsumerState<AuthScreen>
     Haptics.medium();
     setState(() => _isLoading = true);
     try {
-      await ref.read(authRepositoryProvider).signInWithApple();
+      final result = await ref.read(authRepositoryProvider).signInWithApple();
       if (!mounted) return;
+      // Store Apple-provided name so onboarding can pre-fill it
+      // (Apple only returns name on the very first sign-in)
+      if (result.appleName != null) {
+        ref.read(appleProvidedNameProvider.notifier).state = result.appleName;
+      }
       await _navigateAfterAuth();
     } catch (e) {
       if (!mounted) return;

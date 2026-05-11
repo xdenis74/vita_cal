@@ -33,7 +33,9 @@ class AuthRepository {
     );
   }
 
-  Future<AuthResponse> signInWithApple() async {
+  /// Returns both the Supabase AuthResponse and the name Apple provided
+  /// (only populated on the user's first sign-in; null on subsequent ones).
+  Future<({AuthResponse response, String? appleName})> signInWithApple() async {
     final rawNonce = _generateNonce();
     final hashedNonce = sha256.convert(utf8.encode(rawNonce)).toString();
 
@@ -56,7 +58,15 @@ class AuthRepository {
       nonce: rawNonce,
     );
 
-    return response;
+    // Build the display name from what Apple returned (only available on
+    // first sign-in; null on all subsequent sign-ins).
+    final nameParts = [
+      credential.givenName?.trim(),
+      credential.familyName?.trim(),
+    ].where((s) => s != null && s.isNotEmpty);
+    final appleName = nameParts.isNotEmpty ? nameParts.join(' ') : null;
+
+    return (response: response, appleName: appleName);
   }
 
   /// Google Sign-In requires:

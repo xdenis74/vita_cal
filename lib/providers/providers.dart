@@ -104,6 +104,10 @@ final currentUserIdProvider = Provider<String?>(
 /// Pending profile collected during onboarding BEFORE account creation.
 final pendingOnboardingProfileProvider = StateProvider<Profile?>((ref) => null);
 
+/// Name provided by Apple Sign In — used to pre-fill onboarding name field
+/// so the user is not asked to re-enter information Apple already supplied.
+final appleProvidedNameProvider = StateProvider<String?>((ref) => null);
+
 // ── Profile ──
 final profileProvider = AsyncNotifierProvider<ProfileNotifier, Profile?>(
   ProfileNotifier.new,
