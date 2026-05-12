@@ -6610,4 +6610,64 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => '科学来源';
+
+  @override
+  String get sourcesCategoryCalories => '卡路里与代谢';
+
+  @override
+  String get sourcesCategoryMacros => '宏量营养素';
+
+  @override
+  String get sourcesCategoryBmi => '体质指数（BMI）';
+
+  @override
+  String get sourcesCategoryLongevity => '长寿评分';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      '计算基础代谢率（BMR）的标准方程，Calora Ai 使用此方程估算每日卡路里需求。';
+
+  @override
+  String get sourcesMacrosDesc => '由医学研究所制定的 AMDR 范围，用于计算蛋白质、碳水化合物和脂肪的目标摄入量。';
+
+  @override
+  String get sourcesBmiDesc => '世卫组织用于低体重、正常体重、超重和肥胖分类的 BMI 标准。';
+
+  @override
+  String get sourcesLongevityTitle => '免责声明 — 估算指标';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Calora Ai 中显示的长寿评分是基于 BMI、体力活动和营养目标的估算指标，不代表医学诊断，也不能替代医生的专业建议。';
+
+  @override
+  String get planCitationsHeading => '科学依据';
+
+  @override
+  String get planCitationCalories => '• 卡路里：Mifflin-St Jeor 方程（PMID 2305711）';
+
+  @override
+  String get planCitationMacros => '• 宏量营养素：AMDR 范围（NIH）';
+
+  @override
+  String get planCitationBmi => '• BMI：世卫组织分类标准';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      '长寿评分为估算指标，并非医学诊断。如需个性化建议，请咨询医生。';
+
+  @override
+  String get planCitationViewAll => '查看所有来源 →';
+
+  @override
+  String get restorePurchasesTitle => '恢复购买';
+
+  @override
+  String get restoreSuccess => '购买已成功恢复！';
+
+  @override
+  String get restoreNoneFound => '未找到之前的购买记录。';
 }

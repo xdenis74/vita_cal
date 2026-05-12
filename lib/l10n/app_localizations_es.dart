@@ -6934,4 +6934,67 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Fuentes científicas';
+
+  @override
+  String get sourcesCategoryCalories => 'Calorías y metabolismo';
+
+  @override
+  String get sourcesCategoryMacros => 'Macronutrientes';
+
+  @override
+  String get sourcesCategoryBmi => 'Índice de Masa Corporal';
+
+  @override
+  String get sourcesCategoryLongevity => 'Puntuación de longevidad';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Ecuación estándar para calcular la Tasa Metabólica Basal (TMB), utilizada por Calora Ai para estimar las necesidades calóricas diarias.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Rangos AMDR establecidos por el Institute of Medicine, utilizados para calcular los objetivos de proteínas, carbohidratos y grasas.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'Clasificación del IMC utilizada por la OMS para las categorías de bajo peso, peso normal, sobrepeso y obesidad.';
+
+  @override
+  String get sourcesLongevityTitle => 'Aviso legal — Indicador estimativo';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'La puntuación de longevidad que muestra Calora Ai es un indicador estimativo basado en el IMC, la actividad física y los objetivos nutricionales. No constituye un diagnóstico médico ni reemplaza la consulta con un médico.';
+
+  @override
+  String get planCitationsHeading => 'Base científica';
+
+  @override
+  String get planCitationCalories =>
+      '• Calorías: ecuación Mifflin-St Jeor (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Macronutrientes: rangos AMDR (NIH)';
+
+  @override
+  String get planCitationBmi => '• IMC: clasificación de la OMS';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'La puntuación de longevidad es un indicador estimativo, no un diagnóstico médico. Consulta a un médico para obtener asesoramiento personalizado.';
+
+  @override
+  String get planCitationViewAll => 'Ver todas las fuentes →';
+
+  @override
+  String get restorePurchasesTitle => 'Restaurar compras';
+
+  @override
+  String get restoreSuccess => '¡Compras restauradas correctamente!';
+
+  @override
+  String get restoreNoneFound => 'No se encontraron compras anteriores.';
 }

@@ -6928,4 +6928,67 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Descoperă rețete din ingrediente';
+
+  @override
+  String get sourcesTitle => 'Surse științifice';
+
+  @override
+  String get sourcesCategoryCalories => 'Calorii & Metabolism';
+
+  @override
+  String get sourcesCategoryMacros => 'Macronutrienți';
+
+  @override
+  String get sourcesCategoryBmi => 'Indicele de Masă Corporală';
+
+  @override
+  String get sourcesCategoryLongevity => 'Scor de Longevitate';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Ecuația standard pentru calculul ratei metabolice bazale (RMB), utilizată de Calora Ai pentru estimarea necesarului caloric zilnic.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Intervalele AMDR stabilite de Institute of Medicine, utilizate pentru calculul țintelor de proteine, carbohidrați și grăsimi.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'Clasificarea IMC utilizată de Organizația Mondială a Sănătății pentru categoriile subponderal, normal, supraponderal și obezitate.';
+
+  @override
+  String get sourcesLongevityTitle => 'Disclaimer — Indicator estimativ';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Scorul de longevitate afișat în Calora Ai este un indicator estimativ calculat pe baza IMC, activității fizice și obiectivelor nutriționale. Nu reprezintă un diagnostic medical și nu înlocuiește consultul unui medic specialist.';
+
+  @override
+  String get planCitationsHeading => 'Baze științifice';
+
+  @override
+  String get planCitationCalories =>
+      '• Calorii: ecuația Mifflin-St Jeor (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Macronutrienți: intervalele AMDR (NIH)';
+
+  @override
+  String get planCitationBmi => '• IMC: clasificarea OMS (WHO)';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'Scorul de longevitate este un indicator estimativ, nu un diagnostic medical. Consultați un medic pentru sfaturi personalizate.';
+
+  @override
+  String get planCitationViewAll => 'Vezi toate sursele →';
+
+  @override
+  String get restorePurchasesTitle => 'Restaurează Achizițiile';
+
+  @override
+  String get restoreSuccess => 'Achiziții restaurate cu succes!';
+
+  @override
+  String get restoreNoneFound => 'Nu s-au găsit achiziții anterioare.';
 }

@@ -6835,4 +6835,67 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'वैज्ञानिक स्रोत';
+
+  @override
+  String get sourcesCategoryCalories => 'कैलोरी और चयापचय';
+
+  @override
+  String get sourcesCategoryMacros => 'मैक्रोन्यूट्रिएंट्स';
+
+  @override
+  String get sourcesCategoryBmi => 'बॉडी मास इंडेक्स';
+
+  @override
+  String get sourcesCategoryLongevity => 'दीर्घायु स्कोर';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'बेसल मेटाबॉलिक रेट (BMR) की गणना के लिए मानक समीकरण, जिसका उपयोग Calora Ai दैनिक कैलोरी आवश्यकताओं का अनुमान लगाने के लिए करता है।';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Institute of Medicine द्वारा स्थापित AMDR रेंज, जिनका उपयोग प्रोटीन, कार्बोहाइड्रेट और वसा के लक्ष्यों की गणना के लिए किया जाता है।';
+
+  @override
+  String get sourcesBmiDesc =>
+      'WHO द्वारा उपयोग किया जाने वाला BMI वर्गीकरण, जो कम वजन, सामान्य, अधिक वजन और मोटापे की श्रेणियों को परिभाषित करता है।';
+
+  @override
+  String get sourcesLongevityTitle => 'अस्वीकरण — अनुमानित संकेतक';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Calora Ai में दिखाया गया दीर्घायु स्कोर BMI, शारीरिक गतिविधि और पोषण संबंधी लक्ष्यों पर आधारित एक अनुमानित संकेतक है। यह किसी चिकित्सीय निदान का प्रतिनिधित्व नहीं करता और डॉक्टर से परामर्श का विकल्प नहीं है।';
+
+  @override
+  String get planCitationsHeading => 'वैज्ञानिक आधार';
+
+  @override
+  String get planCitationCalories =>
+      '• कैलोरी: Mifflin-St Jeor समीकरण (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• मैक्रोन्यूट्रिएंट्स: AMDR रेंज (NIH)';
+
+  @override
+  String get planCitationBmi => '• BMI: WHO वर्गीकरण';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'दीर्घायु स्कोर एक अनुमानित संकेतक है, न कि चिकित्सीय निदान। व्यक्तिगत सलाह के लिए किसी डॉक्टर से परामर्श लें।';
+
+  @override
+  String get planCitationViewAll => 'सभी स्रोत देखें →';
+
+  @override
+  String get restorePurchasesTitle => 'खरीदारी पुनर्स्थापित करें';
+
+  @override
+  String get restoreSuccess => 'खरीदारी सफलतापूर्वक पुनर्स्थापित हो गई!';
+
+  @override
+  String get restoreNoneFound => 'कोई पिछली खरीदारी नहीं मिली।';
 }

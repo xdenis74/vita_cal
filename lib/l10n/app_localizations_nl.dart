@@ -6912,4 +6912,67 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Wetenschappelijke bronnen';
+
+  @override
+  String get sourcesCategoryCalories => 'Calorieën & Metabolisme';
+
+  @override
+  String get sourcesCategoryMacros => 'Macronutriënten';
+
+  @override
+  String get sourcesCategoryBmi => 'Body Mass Index';
+
+  @override
+  String get sourcesCategoryLongevity => 'Levensduur score';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Standaardvergelijking voor de berekening van de Basale Metabole Snelheid (BMR), gebruikt door Calora Ai om de dagelijkse caloriebehoefte te schatten.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'AMDR-bereiken vastgesteld door het Institute of Medicine, gebruikt om doelen voor eiwitten, koolhydraten en vetten te berekenen.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'BMI-classificatie van de WHO voor de categorieën ondergewicht, normaal gewicht, overgewicht en obesitas.';
+
+  @override
+  String get sourcesLongevityTitle => 'Disclaimer — Schattingsindicator';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'De levensduur score in Calora Ai is een schattingsindicator op basis van BMI, lichamelijke activiteit en voedingsdoelen. Dit is geen medische diagnose en vervangt geen consultatie met een arts.';
+
+  @override
+  String get planCitationsHeading => 'Wetenschappelijke basis';
+
+  @override
+  String get planCitationCalories =>
+      '• Calorieën: Mifflin-St Jeor vergelijking (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Macronutriënten: AMDR-bereiken (NIH)';
+
+  @override
+  String get planCitationBmi => '• BMI: WHO-classificatie';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'De levensduur score is een schattingsindicator, geen medische diagnose. Raadpleeg een arts voor persoonlijk advies.';
+
+  @override
+  String get planCitationViewAll => 'Alle bronnen bekijken →';
+
+  @override
+  String get restorePurchasesTitle => 'Aankopen herstellen';
+
+  @override
+  String get restoreSuccess => 'Aankopen succesvol hersteld!';
+
+  @override
+  String get restoreNoneFound => 'Geen eerdere aankopen gevonden.';
 }

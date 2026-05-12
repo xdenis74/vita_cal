@@ -6788,4 +6788,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'المصادر العلمية';
+
+  @override
+  String get sourcesCategoryCalories => 'السعرات الحرارية والتمثيل الغذائي';
+
+  @override
+  String get sourcesCategoryMacros => 'المغذيات الكبرى';
+
+  @override
+  String get sourcesCategoryBmi => 'مؤشر كتلة الجسم';
+
+  @override
+  String get sourcesCategoryLongevity => 'نقاط العمر المتوقع';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'المعادلة القياسية لحساب معدل الأيض الأساسي (BMR)، تستخدمها Calora Ai لتقدير الاحتياجات اليومية من السعرات الحرارية.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'نطاقات AMDR التي وضعها معهد الطب، وتُستخدم لحساب أهداف البروتين والكربوهيدرات والدهون.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'تصنيف BMI الذي تعتمده منظمة الصحة العالمية لفئات نقص الوزن والوزن الطبيعي وزيادة الوزن والسمنة.';
+
+  @override
+  String get sourcesLongevityTitle => 'إخلاء المسؤولية — مؤشر تقديري';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'نقاط العمر المتوقع المعروضة في Calora Ai هي مؤشر تقديري يستند إلى BMI والنشاط البدني والأهداف الغذائية. لا تمثل تشخيصاً طبياً ولا تغني عن استشارة الطبيب.';
+
+  @override
+  String get planCitationsHeading => 'الأساس العلمي';
+
+  @override
+  String get planCitationCalories =>
+      '• السعرات الحرارية: معادلة Mifflin-St Jeor (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• المغذيات الكبرى: نطاقات AMDR (NIH)';
+
+  @override
+  String get planCitationBmi => '• BMI: تصنيف منظمة الصحة العالمية';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'نقاط العمر المتوقع مؤشر تقديري وليس تشخيصاً طبياً. استشر طبيبك للحصول على نصائح مخصصة.';
+
+  @override
+  String get planCitationViewAll => 'عرض جميع المصادر →';
+
+  @override
+  String get restorePurchasesTitle => 'استعادة المشتريات';
+
+  @override
+  String get restoreSuccess => 'تمت استعادة المشتريات بنجاح!';
+
+  @override
+  String get restoreNoneFound => 'لم يتم العثور على مشتريات سابقة.';
 }

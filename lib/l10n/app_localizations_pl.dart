@@ -6874,4 +6874,67 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Źródła naukowe';
+
+  @override
+  String get sourcesCategoryCalories => 'Kalorie i metabolizm';
+
+  @override
+  String get sourcesCategoryMacros => 'Makroskładniki';
+
+  @override
+  String get sourcesCategoryBmi => 'Wskaźnik Masy Ciała';
+
+  @override
+  String get sourcesCategoryLongevity => 'Wskaźnik długowieczności';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Standardowe równanie do obliczania Podstawowej Przemiany Materii (PPM), używane przez Calora Ai do szacowania dziennego zapotrzebowania kalorycznego.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Zakresy AMDR ustalone przez Institute of Medicine, używane do obliczania celów dla białka, węglowodanów i tłuszczów.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'Klasyfikacja BMI stosowana przez WHO dla kategorii niedowagi, wagi prawidłowej, nadwagi i otyłości.';
+
+  @override
+  String get sourcesLongevityTitle => 'Zastrzeżenie — Wskaźnik szacunkowy';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Wskaźnik długowieczności wyświetlany w Calora Ai jest szacunkowym wskaźnikiem obliczonym na podstawie BMI, aktywności fizycznej i celów żywieniowych. Nie stanowi diagnozy medycznej i nie zastępuje konsultacji z lekarzem.';
+
+  @override
+  String get planCitationsHeading => 'Podstawy naukowe';
+
+  @override
+  String get planCitationCalories =>
+      '• Kalorie: równanie Mifflin-St Jeor (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Makroskładniki: zakresy AMDR (NIH)';
+
+  @override
+  String get planCitationBmi => '• BMI: klasyfikacja WHO';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'Wskaźnik długowieczności jest wskaźnikiem szacunkowym, a nie diagnozą medyczną. Skonsultuj się z lekarzem, aby uzyskać spersonalizowane porady.';
+
+  @override
+  String get planCitationViewAll => 'Zobacz wszystkie źródła →';
+
+  @override
+  String get restorePurchasesTitle => 'Przywróć zakupy';
+
+  @override
+  String get restoreSuccess => 'Zakupy zostały pomyślnie przywrócone!';
+
+  @override
+  String get restoreNoneFound => 'Nie znaleziono poprzednich zakupów.';
 }

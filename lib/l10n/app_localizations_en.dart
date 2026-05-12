@@ -6906,4 +6906,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Scientific Sources';
+
+  @override
+  String get sourcesCategoryCalories => 'Calories & Metabolism';
+
+  @override
+  String get sourcesCategoryMacros => 'Macronutrients';
+
+  @override
+  String get sourcesCategoryBmi => 'Body Mass Index';
+
+  @override
+  String get sourcesCategoryLongevity => 'Longevity Score';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Standard equation for calculating Basal Metabolic Rate (BMR), used by Calora Ai to estimate daily caloric needs.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'AMDR ranges established by the Institute of Medicine, used to calculate protein, carbohydrate, and fat targets.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'BMI classification used by the World Health Organization for underweight, normal, overweight, and obesity categories.';
+
+  @override
+  String get sourcesLongevityTitle => 'Disclaimer — Estimative Indicator';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'The longevity score displayed in Calora Ai is an estimative indicator based on BMI, physical activity, and nutritional goals. It does not represent a medical diagnosis and does not replace consultation with a physician.';
+
+  @override
+  String get planCitationsHeading => 'Scientific basis';
+
+  @override
+  String get planCitationCalories =>
+      '• Calories: Mifflin-St Jeor equation (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Macronutrients: AMDR ranges (NIH)';
+
+  @override
+  String get planCitationBmi => '• BMI: WHO classification';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'The longevity score is an estimative indicator, not a medical diagnosis. Consult a physician for personalized advice.';
+
+  @override
+  String get planCitationViewAll => 'View all sources →';
+
+  @override
+  String get restorePurchasesTitle => 'Restore Purchases';
+
+  @override
+  String get restoreSuccess => 'Purchases restored successfully!';
+
+  @override
+  String get restoreNoneFound => 'No previous purchases found.';
 }

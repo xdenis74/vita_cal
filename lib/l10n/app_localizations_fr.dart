@@ -6936,4 +6936,67 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Sources scientifiques';
+
+  @override
+  String get sourcesCategoryCalories => 'Calories & Métabolisme';
+
+  @override
+  String get sourcesCategoryMacros => 'Macronutriments';
+
+  @override
+  String get sourcesCategoryBmi => 'Indice de Masse Corporelle';
+
+  @override
+  String get sourcesCategoryLongevity => 'Score de longévité';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Équation standard pour calculer le Métabolisme de Base (MB), utilisée par Calora Ai pour estimer les besoins caloriques journaliers.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Les fourchettes AMDR établies par l\'Institute of Medicine, utilisées pour calculer les objectifs en protéines, glucides et lipides.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'Classification de l\'IMC utilisée par l\'OMS pour les catégories insuffisance pondérale, poids normal, surpoids et obésité.';
+
+  @override
+  String get sourcesLongevityTitle => 'Avertissement — Indicateur estimatif';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Le score de longévité affiché dans Calora Ai est un indicateur estimatif basé sur l\'IMC, l\'activité physique et les objectifs nutritionnels. Il ne constitue pas un diagnostic médical et ne remplace pas la consultation d\'un médecin.';
+
+  @override
+  String get planCitationsHeading => 'Base scientifique';
+
+  @override
+  String get planCitationCalories =>
+      '• Calories : équation Mifflin-St Jeor (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Macronutriments : fourchettes AMDR (NIH)';
+
+  @override
+  String get planCitationBmi => '• IMC : classification de l\'OMS';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'Le score de longévité est un indicateur estimatif, pas un diagnostic médical. Consultez un médecin pour des conseils personnalisés.';
+
+  @override
+  String get planCitationViewAll => 'Voir toutes les sources →';
+
+  @override
+  String get restorePurchasesTitle => 'Restaurer les achats';
+
+  @override
+  String get restoreSuccess => 'Achats restaurés avec succès !';
+
+  @override
+  String get restoreNoneFound => 'Aucun achat précédent trouvé.';
 }

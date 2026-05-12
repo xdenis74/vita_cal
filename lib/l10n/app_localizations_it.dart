@@ -6918,4 +6918,67 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Fonti scientifiche';
+
+  @override
+  String get sourcesCategoryCalories => 'Calorie e metabolismo';
+
+  @override
+  String get sourcesCategoryMacros => 'Macronutrienti';
+
+  @override
+  String get sourcesCategoryBmi => 'Indice di Massa Corporea';
+
+  @override
+  String get sourcesCategoryLongevity => 'Punteggio di longevità';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Equazione standard per il calcolo del Metabolismo Basale (MB), utilizzata da Calora Ai per stimare il fabbisogno calorico giornaliero.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Intervalli AMDR stabiliti dall\'Institute of Medicine, utilizzati per calcolare gli obiettivi di proteine, carboidrati e grassi.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'Classificazione dell\'IMC utilizzata dall\'OMS per le categorie sottopeso, normopeso, sovrappeso e obesità.';
+
+  @override
+  String get sourcesLongevityTitle => 'Avvertenza — Indicatore stimato';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Il punteggio di longevità visualizzato in Calora Ai è un indicatore stimato basato su IMC, attività fisica e obiettivi nutrizionali. Non rappresenta una diagnosi medica e non sostituisce la consulenza di un medico.';
+
+  @override
+  String get planCitationsHeading => 'Base scientifica';
+
+  @override
+  String get planCitationCalories =>
+      '• Calorie: equazione Mifflin-St Jeor (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Macronutrienti: intervalli AMDR (NIH)';
+
+  @override
+  String get planCitationBmi => '• IMC: classificazione OMS';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'Il punteggio di longevità è un indicatore stimato, non una diagnosi medica. Consulta un medico per consigli personalizzati.';
+
+  @override
+  String get planCitationViewAll => 'Vedi tutte le fonti →';
+
+  @override
+  String get restorePurchasesTitle => 'Ripristina acquisti';
+
+  @override
+  String get restoreSuccess => 'Acquisti ripristinati con successo!';
+
+  @override
+  String get restoreNoneFound => 'Nessun acquisto precedente trovato.';
 }

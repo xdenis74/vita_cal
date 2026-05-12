@@ -6944,4 +6944,67 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Wissenschaftliche Quellen';
+
+  @override
+  String get sourcesCategoryCalories => 'Kalorien & Stoffwechsel';
+
+  @override
+  String get sourcesCategoryMacros => 'Makronährstoffe';
+
+  @override
+  String get sourcesCategoryBmi => 'Body-Mass-Index';
+
+  @override
+  String get sourcesCategoryLongevity => 'Langlebigkeitswert';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Standardformel zur Berechnung des Grundumsatzes (GU), die von Calora Ai zur Schätzung des täglichen Kalorienbedarfs verwendet wird.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Die vom Institute of Medicine festgelegten AMDR-Bereiche, die zur Berechnung der Protein-, Kohlenhydrat- und Fettziele verwendet werden.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'BMI-Klassifikation der WHO für die Kategorien Untergewicht, Normalgewicht, Übergewicht und Adipositas.';
+
+  @override
+  String get sourcesLongevityTitle => 'Hinweis — Schätzwert';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Der in Calora Ai angezeigte Langlebigkeitswert ist ein Schätzindikator, der auf BMI, körperlicher Aktivität und Ernährungszielen basiert. Er stellt keine medizinische Diagnose dar und ersetzt nicht die Beratung durch einen Arzt.';
+
+  @override
+  String get planCitationsHeading => 'Wissenschaftliche Grundlage';
+
+  @override
+  String get planCitationCalories =>
+      '• Kalorien: Mifflin-St Jeor-Gleichung (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Makronährstoffe: AMDR-Bereiche (NIH)';
+
+  @override
+  String get planCitationBmi => '• BMI: WHO-Klassifikation';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'Der Langlebigkeitswert ist ein Schätzindikator und keine medizinische Diagnose. Konsultieren Sie einen Arzt für persönliche Empfehlungen.';
+
+  @override
+  String get planCitationViewAll => 'Alle Quellen anzeigen →';
+
+  @override
+  String get restorePurchasesTitle => 'Käufe wiederherstellen';
+
+  @override
+  String get restoreSuccess => 'Käufe erfolgreich wiederhergestellt!';
+
+  @override
+  String get restoreNoneFound => 'Keine früheren Käufe gefunden.';
 }

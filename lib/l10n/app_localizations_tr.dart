@@ -6872,4 +6872,67 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Bilimsel Kaynaklar';
+
+  @override
+  String get sourcesCategoryCalories => 'Kalori ve Metabolizma';
+
+  @override
+  String get sourcesCategoryMacros => 'Makro Besinler';
+
+  @override
+  String get sourcesCategoryBmi => 'Vücut Kitle İndeksi';
+
+  @override
+  String get sourcesCategoryLongevity => 'Uzun Ömür Skoru';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Bazal Metabolizma Hızı\'nı (BMR) hesaplamak için standart denklem; Calora Ai günlük kalori ihtiyacınızı tahmin etmek için bu denklemi kullanır.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Institute of Medicine tarafından belirlenen AMDR aralıkları, protein, karbonhidrat ve yağ hedeflerini hesaplamak için kullanılır.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'DSÖ tarafından zayıf, normal, fazla kilolu ve obezite kategorileri için kullanılan BMI sınıflandırması.';
+
+  @override
+  String get sourcesLongevityTitle => 'Uyarı — Tahmini Gösterge';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Calora Ai\'de gösterilen uzun ömür skoru; BMI, fiziksel aktivite ve beslenme hedeflerine dayalı tahmini bir göstergedir. Tıbbi bir tanı niteliği taşımaz ve bir doktora danışmanın yerini tutmaz.';
+
+  @override
+  String get planCitationsHeading => 'Bilimsel temel';
+
+  @override
+  String get planCitationCalories =>
+      '• Kalori: Mifflin-St Jeor denklemi (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Makro besinler: AMDR aralıkları (NIH)';
+
+  @override
+  String get planCitationBmi => '• BMI: DSÖ sınıflandırması';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'Uzun ömür skoru tahmini bir göstergedir, tıbbi tanı değildir. Kişiselleştirilmiş tavsiye için bir doktora danışın.';
+
+  @override
+  String get planCitationViewAll => 'Tüm kaynakları görüntüle →';
+
+  @override
+  String get restorePurchasesTitle => 'Satın Almaları Geri Yükle';
+
+  @override
+  String get restoreSuccess => 'Satın almalar başarıyla geri yüklendi!';
+
+  @override
+  String get restoreNoneFound => 'Önceki satın alma bulunamadı.';
 }

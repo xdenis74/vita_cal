@@ -6621,4 +6621,65 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => '科学的根拠';
+
+  @override
+  String get sourcesCategoryCalories => 'カロリーと代謝';
+
+  @override
+  String get sourcesCategoryMacros => 'マクロ栄養素';
+
+  @override
+  String get sourcesCategoryBmi => '体格指数（BMI）';
+
+  @override
+  String get sourcesCategoryLongevity => '長寿スコア';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      '基礎代謝量（BMR）を算出するための標準式で、Calora Ai が1日のカロリー必要量を推定するために使用しています。';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Institute of Medicine が定めたAMDR範囲を使用して、タンパク質・炭水化物・脂質の目標値を算出しています。';
+
+  @override
+  String get sourcesBmiDesc => 'WHOが採用するBMI分類で、低体重・普通体重・過体重・肥満のカテゴリを定義しています。';
+
+  @override
+  String get sourcesLongevityTitle => '免責事項 — 推定指標について';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Calora Ai に表示される長寿スコアは、BMI・身体活動・栄養目標に基づく推定指標です。医学的診断を意味するものではなく、医師への相談に代わるものでもありません。';
+
+  @override
+  String get planCitationsHeading => '科学的根拠';
+
+  @override
+  String get planCitationCalories => '• カロリー：Mifflin-St Jeor 式（PMID 2305711）';
+
+  @override
+  String get planCitationMacros => '• マクロ栄養素：AMDR範囲（NIH）';
+
+  @override
+  String get planCitationBmi => '• BMI：WHO分類';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      '長寿スコアは推定指標であり、医学的診断ではありません。個別のアドバイスについては医師にご相談ください。';
+
+  @override
+  String get planCitationViewAll => 'すべての情報源を見る →';
+
+  @override
+  String get restorePurchasesTitle => '購入を復元';
+
+  @override
+  String get restoreSuccess => '購入が正常に復元されました！';
+
+  @override
+  String get restoreNoneFound => '以前の購入が見つかりませんでした。';
 }

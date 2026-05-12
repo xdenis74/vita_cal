@@ -12905,6 +12905,120 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Descoperă rețete din ingrediente'**
   String get addFoodFridgeSub;
+
+  /// No description provided for @sourcesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Surse științifice'**
+  String get sourcesTitle;
+
+  /// No description provided for @sourcesCategoryCalories.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calorii & Metabolism'**
+  String get sourcesCategoryCalories;
+
+  /// No description provided for @sourcesCategoryMacros.
+  ///
+  /// In ro, this message translates to:
+  /// **'Macronutrienți'**
+  String get sourcesCategoryMacros;
+
+  /// No description provided for @sourcesCategoryBmi.
+  ///
+  /// In ro, this message translates to:
+  /// **'Indicele de Masă Corporală'**
+  String get sourcesCategoryBmi;
+
+  /// No description provided for @sourcesCategoryLongevity.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scor de Longevitate'**
+  String get sourcesCategoryLongevity;
+
+  /// No description provided for @sourcesCaloriesDesc.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ecuația standard pentru calculul ratei metabolice bazale (RMB), utilizată de Calora Ai pentru estimarea necesarului caloric zilnic.'**
+  String get sourcesCaloriesDesc;
+
+  /// No description provided for @sourcesMacrosDesc.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intervalele AMDR stabilite de Institute of Medicine, utilizate pentru calculul țintelor de proteine, carbohidrați și grăsimi.'**
+  String get sourcesMacrosDesc;
+
+  /// No description provided for @sourcesBmiDesc.
+  ///
+  /// In ro, this message translates to:
+  /// **'Clasificarea IMC utilizată de Organizația Mondială a Sănătății pentru categoriile subponderal, normal, supraponderal și obezitate.'**
+  String get sourcesBmiDesc;
+
+  /// No description provided for @sourcesLongevityTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Disclaimer — Indicator estimativ'**
+  String get sourcesLongevityTitle;
+
+  /// No description provided for @sourcesLongevityDesc.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scorul de longevitate afișat în Calora Ai este un indicator estimativ calculat pe baza IMC, activității fizice și obiectivelor nutriționale. Nu reprezintă un diagnostic medical și nu înlocuiește consultul unui medic specialist.'**
+  String get sourcesLongevityDesc;
+
+  /// No description provided for @planCitationsHeading.
+  ///
+  /// In ro, this message translates to:
+  /// **'Baze științifice'**
+  String get planCitationsHeading;
+
+  /// No description provided for @planCitationCalories.
+  ///
+  /// In ro, this message translates to:
+  /// **'• Calorii: ecuația Mifflin-St Jeor (PMID 2305711)'**
+  String get planCitationCalories;
+
+  /// No description provided for @planCitationMacros.
+  ///
+  /// In ro, this message translates to:
+  /// **'• Macronutrienți: intervalele AMDR (NIH)'**
+  String get planCitationMacros;
+
+  /// No description provided for @planCitationBmi.
+  ///
+  /// In ro, this message translates to:
+  /// **'• IMC: clasificarea OMS (WHO)'**
+  String get planCitationBmi;
+
+  /// No description provided for @planCitationLongevityDisclaimer.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scorul de longevitate este un indicator estimativ, nu un diagnostic medical. Consultați un medic pentru sfaturi personalizate.'**
+  String get planCitationLongevityDisclaimer;
+
+  /// No description provided for @planCitationViewAll.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vezi toate sursele →'**
+  String get planCitationViewAll;
+
+  /// No description provided for @restorePurchasesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Restaurează Achizițiile'**
+  String get restorePurchasesTitle;
+
+  /// No description provided for @restoreSuccess.
+  ///
+  /// In ro, this message translates to:
+  /// **'Achiziții restaurate cu succes!'**
+  String get restoreSuccess;
+
+  /// No description provided for @restoreNoneFound.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu s-au găsit achiziții anterioare.'**
+  String get restoreNoneFound;
 }
 
 class _AppLocalizationsDelegate

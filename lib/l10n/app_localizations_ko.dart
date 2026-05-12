@@ -6632,4 +6632,66 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => '과학적 출처';
+
+  @override
+  String get sourcesCategoryCalories => '칼로리 및 대사';
+
+  @override
+  String get sourcesCategoryMacros => '다량 영양소';
+
+  @override
+  String get sourcesCategoryBmi => '체질량지수(BMI)';
+
+  @override
+  String get sourcesCategoryLongevity => '장수 점수';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      '기초 대사율(BMR)을 계산하는 표준 방정식으로, Calora Ai가 일일 칼로리 필요량을 추정하는 데 사용합니다.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Institute of Medicine이 설정한 AMDR 범위를 사용하여 단백질, 탄수화물, 지방 목표치를 산출합니다.';
+
+  @override
+  String get sourcesBmiDesc => 'WHO가 저체중, 정상, 과체중, 비만 범주에 사용하는 BMI 분류 기준입니다.';
+
+  @override
+  String get sourcesLongevityTitle => '면책 조항 — 추정 지표';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Calora Ai에 표시되는 장수 점수는 BMI, 신체 활동 및 영양 목표를 기반으로 한 추정 지표입니다. 의학적 진단을 의미하지 않으며 의사 상담을 대체하지 않습니다.';
+
+  @override
+  String get planCitationsHeading => '과학적 근거';
+
+  @override
+  String get planCitationCalories =>
+      '• 칼로리: Mifflin-St Jeor 방정식 (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• 다량 영양소: AMDR 범위 (NIH)';
+
+  @override
+  String get planCitationBmi => '• BMI: WHO 분류';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      '장수 점수는 추정 지표이며 의학적 진단이 아닙니다. 개인별 맞춤 조언은 의사와 상담하세요.';
+
+  @override
+  String get planCitationViewAll => '모든 출처 보기 →';
+
+  @override
+  String get restorePurchasesTitle => '구매 복원';
+
+  @override
+  String get restoreSuccess => '구매가 성공적으로 복원되었습니다!';
+
+  @override
+  String get restoreNoneFound => '이전 구매 내역을 찾을 수 없습니다.';
 }

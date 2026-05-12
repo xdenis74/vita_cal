@@ -6879,4 +6879,67 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get addFoodFridgeSub => 'Discover recipes from ingredients';
+
+  @override
+  String get sourcesTitle => 'Научные источники';
+
+  @override
+  String get sourcesCategoryCalories => 'Калории и метаболизм';
+
+  @override
+  String get sourcesCategoryMacros => 'Макронутриенты';
+
+  @override
+  String get sourcesCategoryBmi => 'Индекс массы тела';
+
+  @override
+  String get sourcesCategoryLongevity => 'Показатель долголетия';
+
+  @override
+  String get sourcesCaloriesDesc =>
+      'Стандартное уравнение для расчёта базального уровня метаболизма (BMR), которое Calora Ai использует для оценки суточной потребности в калориях.';
+
+  @override
+  String get sourcesMacrosDesc =>
+      'Диапазоны AMDR, установленные Институтом медицины, используемые для расчёта целевых показателей по белкам, углеводам и жирам.';
+
+  @override
+  String get sourcesBmiDesc =>
+      'Классификация ИМТ, применяемая ВОЗ для категорий дефицита массы тела, нормального веса, избыточного веса и ожирения.';
+
+  @override
+  String get sourcesLongevityTitle => 'Предупреждение — Оценочный показатель';
+
+  @override
+  String get sourcesLongevityDesc =>
+      'Показатель долголетия в Calora Ai является оценочным индикатором, рассчитанным на основе ИМТ, физической активности и целей питания. Он не является медицинским диагнозом и не заменяет консультацию врача.';
+
+  @override
+  String get planCitationsHeading => 'Научная основа';
+
+  @override
+  String get planCitationCalories =>
+      '• Калории: уравнение Mifflin-St Jeor (PMID 2305711)';
+
+  @override
+  String get planCitationMacros => '• Макронутриенты: диапазоны AMDR (NIH)';
+
+  @override
+  String get planCitationBmi => '• ИМТ: классификация ВОЗ';
+
+  @override
+  String get planCitationLongevityDisclaimer =>
+      'Показатель долголетия — оценочный индикатор, а не медицинский диагноз. Для получения персональных рекомендаций проконсультируйтесь с врачом.';
+
+  @override
+  String get planCitationViewAll => 'Посмотреть все источники →';
+
+  @override
+  String get restorePurchasesTitle => 'Восстановить покупки';
+
+  @override
+  String get restoreSuccess => 'Покупки успешно восстановлены!';
+
+  @override
+  String get restoreNoneFound => 'Предыдущие покупки не найдены.';
 }
