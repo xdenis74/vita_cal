@@ -5113,18 +5113,18 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scanLimitReached => 'Gratis scanlimiet bereikt';
 
   @override
-  String get scanLimitDialogTitle => 'Scanări gratuite epuizate';
+  String get scanLimitDialogTitle => 'Free scans used up';
 
   @override
   String get scanLimitDialogBody =>
-      'Ai folosit cele 2 scanări AI gratuite de azi. Revino mâine sau activează Calora Pro pentru scanări nelimitate.';
+      'You\'ve used your 2 free AI scans for today. Come back tomorrow or upgrade to Calora Pro for unlimited scans.';
 
   @override
-  String get scanLimitActivatePro => 'Activează Calora Pro';
+  String get scanLimitActivatePro => 'Activate Calora Pro';
 
   @override
   String scanBadgeFree(int used, int max) {
-    return '$used/$max scanări azi';
+    return '$used/$max scans today';
   }
 
   @override
@@ -5136,359 +5136,355 @@ class AppLocalizationsNl extends AppLocalizations {
   String get scansUnlimited => 'Onbeperkt scannen';
 
   @override
-  String get onboardingGoalStepTitle => 'Alege obiectivul';
+  String get onboardingGoalStepTitle => 'Choose your goal';
 
   @override
-  String get onboardingGoalStepSubtitle => 'Ce vrei să atingi cu Calora?';
+  String get onboardingGoalStepSubtitle =>
+      'What do you want to achieve with Calora?';
 
   @override
-  String get onboardingGoalSlabireTitle => 'Slăbire';
+  String get onboardingGoalSlabireTitle => 'Weight loss';
 
   @override
   String get onboardingGoalSlabireDesc =>
-      'Pierde în greutate sănătos, fără dietă drastică.';
+      'Lose weight healthily, without a drastic diet.';
 
   @override
-  String get onboardingGoalMasaTitle => 'Masă musculară';
+  String get onboardingGoalMasaTitle => 'Build muscle';
 
   @override
   String get onboardingGoalMasaDesc =>
-      'Crește masa musculară cu surplus controlat.';
+      'Build muscle mass with controlled surplus.';
 
   @override
-  String get onboardingGoalMentinTitle => 'Menținere';
+  String get onboardingGoalMentinTitle => 'Maintenance';
 
   @override
   String get onboardingGoalMentinDesc =>
-      'Menține-ți greutatea și stilul de viață echilibrat.';
+      'Maintain your weight and balanced lifestyle.';
 
   @override
-  String get onboardingAboutYouTitle => 'Despre tine';
+  String get onboardingAboutYouTitle => 'About you';
 
   @override
-  String get onboardingActivityLevelLabel => 'Nivel de activitate';
+  String get onboardingActivityLevelLabel => 'Activity level';
 
   @override
-  String get onboardingAgeSuffix => 'ani';
+  String get onboardingAgeSuffix => 'years';
 
   @override
-  String get onboardingPlanSubtitle => 'Iată ce am calculat pentru tine';
+  String get onboardingPlanSubtitle => 'Here\'s what we calculated for you';
 
   @override
-  String get onboardingDailyMacros => 'Macronutrienți zilnici';
+  String get onboardingDailyMacros => 'Daily macronutrients';
 
   @override
   String get onboardingLongevityScore => 'Longevity Score';
 
   @override
-  String get onboardingStartingPoint => 'Punct de start';
+  String get onboardingStartingPoint => 'Starting point';
 
   @override
-  String get onboardingMotivation => 'Fiecare zi contează. Hai să începem!';
+  String get onboardingMotivation => 'Every day counts. Let\'s start!';
 
   @override
-  String get paywallFeatureScans => 'Scanări AI nelimitate';
+  String get paywallFeatureScans => 'Unlimited AI scans';
 
   @override
-  String get paywallFeatureCoach => 'AI Coach personal';
+  String get paywallFeatureCoach => 'Personal AI Coach';
 
   @override
-  String get paywallFeatureWorkout => 'Workout plans complete';
+  String get paywallFeatureWorkout => 'Complete workout plans';
 
   @override
-  String get paywallFeatureRecipes => 'Rețete premium';
+  String get paywallFeatureRecipes => 'Premium recipes';
 
   @override
-  String get paywallFeatureExport => 'Export date PDF';
+  String get paywallFeatureExport => 'PDF data export';
 
   @override
-  String get paywallFeatureBadge => 'Badge Premium exclusiv';
+  String get paywallFeatureBadge => 'Exclusive Premium badge';
 
   @override
   String paywallMonthlyPrice(String price) {
-    return '$price/lună';
+    return '$price/month';
   }
 
   @override
   String paywallMonthlyDisclaimer(String price) {
-    return 'Abonamentul se reînnoiește automat cu $price/lună dacă nu dezactivezi auto-reînnoirea cu cel puțin 24 h înainte de expirare. Gestionează în Setări → ID Apple → Abonamente.';
+    return 'Subscription auto-renews at $price/month unless cancelled at least 24 hours before the renewal date. Manage in Settings → Apple ID → Subscriptions.';
   }
 
   @override
-  String get paywallStartFreeTrial => 'Începe 7 zile GRATUIT';
+  String get paywallStartFreeTrial => 'Start 7 days FREE';
 
   @override
-  String get paywallRestorePurchase => 'Restaurează achiziția';
+  String get paywallRestorePurchase => 'Restore purchase';
 
   @override
-  String get paywallStoreSoon => 'Magazinul va fi disponibil în curând!';
+  String get paywallStoreSoon => 'Store will be available soon!';
 
   @override
-  String get paywallNoPurchaseFound =>
-      'Nu am găsit nicio achiziție anterioară.';
+  String get paywallNoPurchaseFound => 'No previous purchase found.';
 
   @override
-  String get paywallRestoreError => 'Eroare la restaurarea achiziției.';
+  String get paywallRestoreError => 'Error restoring purchase.';
 
   @override
-  String get streakLostTitle => 'Streak pierdut...';
+  String get streakLostTitle => 'Streak lost...';
 
   @override
   String streakLostSubtitle(int days) {
-    return 'Ai ținut $days zile consecutive — asta e extraordinar!';
+    return 'You held $days consecutive days — that\'s extraordinary!';
   }
 
   @override
   String streakLostRecord(int days) {
-    return 'Recordul tău de $days zile rămâne pentru totdeauna';
+    return 'Your record of $days days stays forever';
   }
 
   @override
-  String get streakLostRestart => 'Reîncepe azi';
+  String get streakLostRestart => 'Restart today';
 
   @override
   String streakLostBuyFreeze(int xp) {
-    return 'Cumpără Streak Freeze ($xp XP)';
+    return 'Buy Streak Freeze ($xp XP)';
   }
 
   @override
   String get streakLostMotivation =>
-      'Chiar și campionii au zile proaste. Important e să revii.';
+      'Even champions have bad days. What matters is coming back.';
 
   @override
-  String get streakProgress => 'Progres streak';
+  String get streakProgress => 'Streak progress';
 
   @override
   String streakDaysLabel(int current, int total) {
-    return '$current / $total zile';
+    return '$current / $total days';
   }
 
   @override
-  String get streakConsecutiveDays => 'zile consecutiv';
+  String get streakConsecutiveDays => 'consecutive days';
 
   @override
-  String get emptyMealsTitle => 'Cum a fost micul tău dejun?';
+  String get emptyMealsTitle => 'How was your breakfast?';
 
   @override
   String get emptyMealsSubtitle =>
-      'Scanează prima masă și descoperă nutrienții';
+      'Scan your first meal and discover the nutrients';
 
   @override
-  String get emptyMealsButton => 'Scanează acum';
+  String get emptyMealsButton => 'Scan now';
 
   @override
-  String get emptyMealsFooter => 'Durează sub 30 de secunde';
+  String get emptyMealsFooter => 'Takes less than 30 seconds';
 
   @override
   String emptyFirstDayTitle(String name) {
-    return 'Bun venit, $name!';
+    return 'Welcome, $name!';
   }
 
   @override
-  String get emptyFirstDaySubtitle => 'Ești la 1 pas de primul tău badge';
+  String get emptyFirstDaySubtitle =>
+      'You\'re 1 step away from your first badge';
 
   @override
-  String get emptyFirstDayButton => 'Fă prima scanare';
+  String get emptyFirstDayButton => 'Make your first scan';
 
   @override
-  String get emptyNoRecipeTitle => 'Nicio rețetă găsită';
+  String get emptyNoRecipeTitle => 'No recipe found';
 
   @override
   String get emptyNoRecipeSubtitle =>
-      'Încearcă să schimbi filtrul sau caută altceva';
+      'Try changing the filter or search for something else';
 
   @override
-  String get emptyNoRecipeButton => 'Șterge filtrele';
+  String get emptyNoRecipeButton => 'Clear filters';
 
   @override
-  String get emptyWellnessTitle => 'Longevity Score-ul tău se construiește...';
+  String get emptyWellnessTitle => 'Your Longevity Score is building...';
 
   @override
   String get emptyWellnessSubtitle =>
-      'Loghează 7 zile consecutive pentru date complete';
+      'Log 7 consecutive days for complete data';
 
   @override
-  String get emptyWellnessFooter => 'Continuă să scanezi mesele zilnic';
+  String get emptyWellnessFooter => 'Keep scanning your meals daily';
 
   @override
-  String get emptyNoFriendsTitle => 'Fii primul din cercul tău!';
+  String get emptyNoFriendsTitle => 'Be the first in your circle!';
 
   @override
-  String get emptyNoFriendsSubtitle => 'Invită prieteni pentru a te compara';
+  String get emptyNoFriendsSubtitle => 'Invite friends to compare';
 
   @override
-  String get emptyNoFriendsButton => 'Invită prieteni';
+  String get emptyNoFriendsButton => 'Invite friends';
 
   @override
-  String get emptyNoBadgesTitle => 'Începe colecția de badge-uri!';
+  String get emptyNoBadgesTitle => 'Start your badge collection!';
 
   @override
-  String get emptyNoBadgesSubtitle => 'Loghează prima masă pentru primul badge';
+  String get emptyNoBadgesSubtitle => 'Log your first meal for the first badge';
 
   @override
-  String get emptyNoBadgesButton => 'Fă prima scanare';
+  String get emptyNoBadgesButton => 'Make your first scan';
 
   @override
-  String get emptyNoWeightTitle => 'Adaugă prima măsurătoare';
+  String get emptyNoWeightTitle => 'Add your first measurement';
 
   @override
-  String get emptyNoWeightSubtitle =>
-      'Urmărește progresul corpului tău în timp';
+  String get emptyNoWeightSubtitle => 'Track your body\'s progress over time';
 
   @override
-  String get emptyNoWeightButton => '+ Adaugă greutate';
+  String get emptyNoWeightButton => '+ Add weight';
 
   @override
-  String get emptyNoWorkoutTitle => 'Primul antrenament te așteaptă';
+  String get emptyNoWorkoutTitle => 'Your first workout awaits';
 
   @override
-  String get emptyNoWorkoutSubtitle => 'Alege un plan bazat pe obiectivul tău';
+  String get emptyNoWorkoutSubtitle => 'Choose a plan based on your goal';
 
   @override
-  String get emptyNoWorkoutButton => 'Alege Plan Workout';
+  String get emptyNoWorkoutButton => 'Choose Workout Plan';
 
   @override
   String get voiceLoggingTitle => 'Voice Logging';
 
   @override
-  String get voiceDescribeFood => 'Descrie ce ai mâncat';
+  String get voiceDescribeFood => 'Describe what you ate';
 
   @override
-  String get voicePressAndSpeak => 'Apasă și vorbește';
+  String get voicePressAndSpeak => 'Press and speak';
 
   @override
   String get voiceExample =>
-      'Ex: \"Am mâncat o salată cu pui și un pahar de suc\"';
+      'Ex: \"I had a chicken salad and a glass of juice\"';
 
   @override
-  String get voiceListening => 'Te ascult...';
+  String get voiceListening => 'Listening...';
 
   @override
-  String get voiceStop => 'Oprește';
+  String get voiceStop => 'Stop';
 
   @override
-  String get voiceAnalyzing => 'Analizez...';
+  String get voiceAnalyzing => 'Analyzing...';
 
   @override
   String voiceHealthScore(int score) {
-    return 'Scor sănătate: $score/10';
+    return 'Health score: $score/10';
   }
 
   @override
   String voiceAddCalories(int calories) {
-    return 'Adaugă $calories kcal';
+    return 'Add $calories kcal';
   }
 
   @override
-  String get voiceRetry => 'Reîncearcă';
+  String get voiceRetry => 'Retry';
 
   @override
   String voiceMealAdded(String name, int calories) {
-    return '$name adăugat — $calories kcal';
+    return '$name added — $calories kcal';
   }
 
   @override
   String voiceSaveError(String error) {
-    return 'Eroare la salvare: $error';
+    return 'Error saving: $error';
   }
 
   @override
-  String get voiceNotUnderstood =>
-      'Nu am înțeles — încearcă din nou sau scanează';
+  String get voiceNotUnderstood => 'Didn\'t understand — try again or scan';
 
   @override
   String get voiceSpeechUnavailable =>
-      'Speech recognition nu este disponibil pe acest dispozitiv';
+      'Speech recognition is not available on this device';
 
   @override
-  String get voiceAnalysisError => 'Eroare la analiză — verifică conexiunea';
+  String get voiceAnalysisError => 'Analysis error — check your connection';
 
   @override
   String get aiCoachTitle => 'AI Coach';
 
   @override
-  String get aiCoachEmptyTitle => 'Coach-ul tău personal';
+  String get aiCoachEmptyTitle => 'Your personal coach';
 
   @override
   String get aiCoachEmptySubtitle =>
-      'Întreabă orice despre nutriție\nși primește sfaturi personalizate';
+      'Ask anything about nutrition\nand get personalized advice';
 
   @override
-  String get aiCoachHint => 'Întreabă-l pe Coach...';
+  String get aiCoachHint => 'Ask Coach...';
 
   @override
-  String get aiCoachSuggestion1 => 'Ce să mănânc la cină?';
+  String get aiCoachSuggestion1 => 'What should I eat for dinner?';
 
   @override
-  String get aiCoachSuggestion2 => 'Cum pot mânca mai sănătos?';
+  String get aiCoachSuggestion2 => 'How can I eat healthier?';
 
   @override
-  String get aiCoachSuggestion3 => 'Analizează-mi săptămâna';
+  String get aiCoachSuggestion3 => 'Analyze my week';
 
   @override
-  String get aiCoachError =>
-      'Ne pare rău, a apărut o eroare. Încearcă din nou.';
+  String get aiCoachError => 'Sorry, an error occurred. Try again.';
 
   @override
-  String get aiCoachNoResponse =>
-      'Nu am putut genera un răspuns. Încearcă din nou.';
+  String get aiCoachNoResponse => 'Could not generate a response. Try again.';
 
   @override
-  String get aiCoachPremiumTitle => 'Funcție Premium';
+  String get aiCoachPremiumTitle => 'Premium Feature';
 
   @override
   String get aiCoachPremiumSubtitle =>
-      'Deblochează AI Coach pentru\nsfaturi personalizate nelimitate';
+      'Unlock AI Coach for\nunlimited personalized advice';
 
   @override
-  String get aiCoachPremiumCTA => 'Vezi planuri';
+  String get aiCoachPremiumCTA => 'See plans';
 
   @override
   String workoutError(String error) {
-    return 'Eroare: $error';
+    return 'Error: $error';
   }
 
   @override
-  String get workoutProfileUnavailable => 'Profil indisponibil';
+  String get workoutProfileUnavailable => 'Profile unavailable';
 
   @override
   String workoutDaysPerWeek(int count) {
-    return '$count zile / săptămână';
+    return '$count days / week';
   }
 
   @override
   String workoutDayTab(int number) {
-    return 'Ziua $number';
+    return 'Day $number';
   }
 
   @override
   String workoutExercisesCount(int count) {
-    return '$count exerciții';
+    return '$count exercises';
   }
 
   @override
   String workoutRestSeconds(int seconds) {
-    return '${seconds}s pauză';
+    return '${seconds}s rest';
   }
 
   @override
-  String get workoutComplete => 'Antrenament complet!';
+  String get workoutComplete => 'Workout complete!';
 
   @override
-  String get workoutCongrats => 'Felicitări! Ai terminat toate exercițiile.';
+  String get workoutCongrats => 'Congratulations! You finished all exercises.';
 
   @override
-  String get workoutPremiumTitle =>
-      'Deblochează planuri de antrenament personalizate';
+  String get workoutPremiumTitle => 'Unlock personalized workout plans';
 
   @override
-  String get workoutPremiumSubtitle => 'Apasă pentru a vedea opțiunile';
+  String get workoutPremiumSubtitle => 'Tap to see options';
 
   @override
-  String get homeDailyMissions => 'Misiuni zilnice';
+  String get homeDailyMissions => 'Daily missions';
 
   @override
-  String get homeInsightsAvailable => 'Insights săptămânale disponibile';
+  String get homeInsightsAvailable => 'Weekly insights available';
 
   @override
   String homeLevel(String name) {
@@ -5497,279 +5493,278 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String goalGradientStreakWarningEvening(int days) {
-    return 'O masă și streak-ul tău de $days zile e în siguranță!';
+    return 'One meal and your $days-day streak is safe!';
   }
 
   @override
   String goalGradientStreakWarning(int days) {
-    return 'Loghează azi pentru a continua streak-ul de $days zile!';
+    return 'Log today to continue your $days-day streak!';
   }
 
   @override
-  String get goalGradientTargetPerfect => 'Target atins perfect! Zi excelentă!';
+  String get goalGradientTargetPerfect =>
+      'Target hit perfectly! Excellent day!';
 
   @override
   String goalGradientOverCalories(int count) {
-    return 'Ai depășit cu $count kcal — mâine e o nouă zi';
+    return 'You exceeded by $count kcal — tomorrow is a new day';
   }
 
   @override
   String goalGradientAlmostLimit(int count) {
-    return 'Aproape de limită — $count kcal rămase';
+    return 'Close to the limit — $count kcal remaining';
   }
 
   @override
   String goalGradientAlmostDone(int count) {
-    return 'Aproape! Doar $count kcal rămase — fii atent la cină';
+    return 'Almost there! Only $count kcal left — watch dinner';
   }
 
   @override
   String goalGradientHalfway(int count) {
-    return 'Pe jumătate! $count kcal mai poți consuma azi';
+    return 'Halfway! $count kcal more you can have today';
   }
 
   @override
   String goalGradientGoingWell(int count) {
-    return 'Merge bine! Ai $count kcal rămase — gândește-te la prânz';
+    return 'Going well! $count kcal remaining — think about lunch';
   }
 
   @override
   String goalGradientGoodDay(int count) {
-    return 'Zi bună! Ai $count kcal disponibile pentru azi';
+    return 'Good day! $count kcal available for today';
   }
 
   @override
   String goalGradientProtein100(int count) {
-    return 'Mai ai ${count}g proteine — echivalent cu două piepturi de pui';
+    return '${count}g protein left — equivalent to two chicken breasts';
   }
 
   @override
   String goalGradientProtein60(int count) {
-    return 'Mai ai ${count}g proteine — echivalent cu un piept de pui';
+    return '${count}g protein left — equivalent to a chicken breast';
   }
 
   @override
   String goalGradientProtein30(int count) {
-    return 'Mai ai ${count}g proteine — echivalent cu o cutie de ton';
+    return '${count}g protein left — equivalent to a can of tuna';
   }
 
   @override
   String goalGradientProteinSmall(int count) {
-    return 'Mai ai ${count}g proteine — echivalent cu un ou fiert';
+    return '${count}g protein left — equivalent to a boiled egg';
   }
 
   @override
   String goalGradientWaterRemaining(int count) {
-    return '$count pahare rămase pentru hidratare perfectă';
+    return '$count glasses remaining for perfect hydration';
   }
 
   @override
-  String get goalGradientWaterComplete => 'Hidratare perfectă azi!';
+  String get goalGradientWaterComplete => 'Perfect hydration today!';
 
   @override
-  String get goalGradientAllMissions =>
-      'Zi Perfectă! Toate misiunile completate!';
+  String get goalGradientAllMissions => 'Perfect Day! All missions completed!';
 
   @override
   String goalGradientAlmostPerfect(int completed, int total) {
-    return '$completed/$total misiuni completate — una mai și ai Perfect Day!';
+    return '$completed/$total missions completed — one more and you get Perfect Day!';
   }
 
   @override
-  String get missionScan2Meals => 'Scanează 2 mese';
+  String get missionScan2Meals => 'Scan 2 meals';
 
   @override
-  String get missionHitProtein => 'Atinge target proteine';
+  String get missionHitProtein => 'Hit protein target';
 
   @override
-  String get missionStayUnderCal => 'Rămâi sub target calorii';
+  String get missionStayUnderCal => 'Stay under calorie target';
 
   @override
-  String get missionBreakfastEarly => 'Mic dejun înainte de 9:00';
+  String get missionBreakfastEarly => 'Breakfast before 9:00';
 
   @override
-  String get missionDinnerEarly => 'Cină înainte de 20:00';
+  String get missionDinnerEarly => 'Dinner before 20:00';
 
   @override
-  String get missionLogAll3 => 'Loghează toate 3 mesele';
+  String get missionLogAll3 => 'Log all 3 meals';
 
   @override
-  String get missionDrink8Water => 'Bea 8 pahare de apă';
+  String get missionDrink8Water => 'Drink 8 glasses of water';
 
   @override
-  String get missionWaterEarly => 'Apă înainte de 9:00';
+  String get missionWaterEarly => 'Water before 9:00';
 
   @override
-  String get missionPerfectHydration => 'Hidratare perfectă';
+  String get missionPerfectHydration => 'Perfect hydration';
 
   @override
-  String get missionCompleteWorkout => 'Completează un antrenament';
+  String get missionCompleteWorkout => 'Complete a workout';
 
   @override
-  String get missionMaintainStreak => 'Menține streak-ul';
+  String get missionMaintainStreak => 'Maintain your streak';
 
   @override
-  String get missionOpenApp3 => 'Deschide app de 3 ori';
+  String get missionOpenApp3 => 'Open app 3 times';
 
   @override
-  String get missionScanNewFood => 'Scanează un aliment nou';
+  String get missionScanNewFood => 'Scan a new food';
 
   @override
-  String get missionViewReport => 'Vezi raportul zilnic';
+  String get missionViewReport => 'View daily report';
 
   @override
-  String get missionTryRecipe => 'Încearcă o rețetă';
+  String get missionTryRecipe => 'Try a recipe';
 
   @override
-  String get missionCheckLongevity => 'Verifică scorul longevitate';
+  String get missionCheckLongevity => 'Check longevity score';
 
   @override
-  String get commentsTitle => 'Comentarii';
+  String get commentsTitle => 'Comments';
 
   @override
-  String get commentsEmpty => 'Fii primul care comentează!';
+  String get commentsEmpty => 'Be the first to comment!';
 
   @override
-  String get commentsAddHint => 'Adaugă un comentariu...';
+  String get commentsAddHint => 'Add a comment...';
 
   @override
-  String get commentsDeleteTitle => 'Șterge comentariu';
+  String get commentsDeleteTitle => 'Delete comment';
 
   @override
   String get commentsDeleteConfirm =>
-      'Ești sigur că vrei să ștergi acest comentariu?';
+      'Are you sure you want to delete this comment?';
 
   @override
-  String get activityTitle => 'Activitate';
+  String get activityTitle => 'Activity';
 
   @override
-  String get activityEmpty => 'Nicio activitate încă';
+  String get activityEmpty => 'No activity yet';
 
   @override
-  String get activityLiked => 'a apreciat rețeta ta';
+  String get activityLiked => 'liked your recipe';
 
   @override
-  String get activityCommented => 'a comentat la';
+  String get activityCommented => 'commented on';
 
   @override
-  String get activityFollowed => 'a început să te urmărească';
+  String get activityFollowed => 'started following you';
 
   @override
-  String get activityNewRecipe => 'a distribuit o rețetă nouă';
+  String get activityNewRecipe => 'shared a new recipe';
 
   @override
-  String get savedRecipes => 'Rețete salvate';
+  String get savedRecipes => 'Saved recipes';
 
   @override
-  String get recipeSaved => 'Rețetă salvată!';
+  String get recipeSaved => 'Recipe saved!';
 
   @override
-  String get recipeUnsaved => 'Rețetă eliminată din salvate';
+  String get recipeUnsaved => 'Recipe removed from saved';
 
   @override
-  String get blockUser => 'Blochează utilizatorul';
+  String get blockUser => 'Block user';
 
   @override
   String get blockUserConfirm =>
-      'Ești sigur că vrei să blochezi acest utilizator? Nu vei mai vedea conținutul său.';
+      'Are you sure you want to block this user? You will no longer see their content.';
 
   @override
-  String get blockUserDone => 'Utilizator blocat';
+  String get blockUserDone => 'User blocked';
 
   @override
-  String get unblockUser => 'Deblochează utilizatorul';
+  String get unblockUser => 'Unblock user';
 
   @override
-  String get reportUser => 'Raportează utilizatorul';
+  String get reportUser => 'Report user';
 
   @override
-  String get reportContent => 'Raportează';
+  String get reportContent => 'Report';
 
   @override
-  String get reportReason => 'De ce raportezi acest conținut?';
+  String get reportReason => 'Why are you reporting this content?';
 
   @override
   String get reportReasonSpam => 'Spam';
 
   @override
-  String get reportReasonInappropriate => 'Conținut inadecvat';
+  String get reportReasonInappropriate => 'Inappropriate content';
 
   @override
-  String get reportReasonHarassment => 'Hărțuire';
+  String get reportReasonHarassment => 'Harassment';
 
   @override
-  String get reportReasonOther => 'Altele';
+  String get reportReasonOther => 'Other';
 
   @override
-  String get reportSent => 'Raport trimis. Mulțumim!';
+  String get reportSent => 'Report sent. Thank you!';
 
   @override
-  String get reportReasonHateSpeech => 'Discurs de ură';
+  String get reportReasonHateSpeech => 'Hate speech';
 
   @override
-  String get reportMessageTitle => 'Raportează mesaj';
+  String get reportMessageTitle => 'Report message';
 
   @override
-  String get reportUserTitle => 'Raportează utilizatorul';
+  String get reportUserTitle => 'Report user';
 
   @override
-  String get reportDetailsLabel => 'Detalii (opțional)';
+  String get reportDetailsLabel => 'Details (optional)';
 
   @override
-  String get reportDetailsHint => 'Spune-ne ce s-a întâmplat...';
+  String get reportDetailsHint => 'Tell us what happened...';
 
   @override
-  String get chatBlockedBanner => 'Ai blocat acest utilizator.';
+  String get chatBlockedBanner => 'You have blocked this user.';
 
   @override
-  String get chatBlockConfirmTitle => 'Blochează utilizatorul?';
+  String get chatBlockConfirmTitle => 'Block user?';
 
   @override
   String get chatBlockConfirmBody =>
-      'Nu vei mai vedea mesajele sale. Îl poți debloca din profilul său.';
+      'You will no longer see their messages. You can unblock them from their profile.';
 
   @override
-  String get chatBlockSuccess => 'Utilizator blocat.';
+  String get chatBlockSuccess => 'User blocked.';
 
   @override
-  String get tosTitle => 'Termeni și Condiții';
+  String get tosTitle => 'Terms and Conditions';
 
   @override
-  String get authAcceptTerms =>
-      'Accept Termenii și Politica de Confidențialitate';
+  String get authAcceptTerms => 'I accept the Terms and Privacy Policy';
 
   @override
   String get authAcceptTermsRequired =>
-      'Trebuie să accepți termenii pentru a continua.';
+      'You must accept the terms to continue.';
 
   @override
-  String get settingsTerms => 'Termeni și condiții';
+  String get settingsTerms => 'Terms and conditions';
 
   @override
-  String get deleteComment => 'Șterge';
+  String get deleteComment => 'Delete';
 
   @override
-  String get reportComment => 'Raportează';
+  String get reportComment => 'Report';
 
   @override
-  String get commonConfirm => 'Confirmă';
+  String get commonConfirm => 'Confirm';
 
   @override
-  String get justNow => 'acum';
+  String get justNow => 'just now';
 
   @override
   String minutesAgo(int count) {
-    return 'acum ${count}m';
+    return '${count}m ago';
   }
 
   @override
   String hoursAgo(int count) {
-    return 'acum ${count}h';
+    return '${count}h ago';
   }
 
   @override
   String daysAgo(int count) {
-    return 'acum ${count}z';
+    return '${count}d ago';
   }
 
   @override
@@ -6701,7 +6696,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get workoutCustom => 'Aangepast';
 
   @override
-  String get workoutHome => 'Acasă';
+  String get workoutHome => 'Home';
 
   @override
   String get workoutCreateYour => 'Maak je eigen';
@@ -6753,171 +6748,168 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get monthlySnapshotPageTitle => 'Raport Lunar';
+  String get monthlySnapshotPageTitle => 'Monthly Report';
 
   @override
-  String get authRequiredBody => 'Trebuie să fii autentificat.';
+  String get authRequiredBody => 'You need to be logged in.';
 
   @override
-  String get notifTestSent => 'Notificare trimisă!';
+  String get notifTestSent => 'Notification sent!';
 
   @override
-  String get commonBack => 'Înapoi';
+  String get commonBack => 'Back';
 
   @override
-  String get monthlySnapshotLoading => 'Generăm raportul tău...';
+  String get monthlySnapshotLoading => 'Generating your report...';
 
   @override
-  String get monthlySnapshotError => 'Nu am putut genera raportul.';
+  String get monthlySnapshotError => 'Could not generate the report.';
 
   @override
   String get monthlySnapshotNoData =>
-      'Nu există date suficiente pentru raport.';
+      'Not enough data available for the report.';
 
   @override
-  String get convDeleteTitle => 'Șterge conversația';
+  String get convDeleteTitle => 'Delete conversation';
 
   @override
   String get convDeleteBody =>
-      'Ești sigur că vrei să ștergi această conversație?';
+      'Are you sure you want to delete this conversation?';
 
   @override
-  String get commonRefresh => 'Reîmprospătează';
+  String get commonRefresh => 'Refresh';
 
   @override
-  String get commonPasswordShow => 'Arată parola';
+  String get commonPasswordShow => 'Show password';
 
   @override
-  String get commonPasswordHide => 'Ascunde parola';
+  String get commonPasswordHide => 'Hide password';
 
   @override
-  String get recipeLike => 'Apreciază rețeta';
+  String get recipeLike => 'Like recipe';
 
   @override
-  String get recipeBookmark => 'Salvează rețeta';
+  String get recipeBookmark => 'Save recipe';
 
   @override
-  String get convNewMessage => 'Mesaj nou';
+  String get convNewMessage => 'New message';
 
   @override
-  String get messagesTitle => 'Mesaje';
+  String get messagesTitle => 'Messages';
 
   @override
-  String get messagesLoadError => 'Eroare la încărcare';
+  String get messagesLoadError => 'Error loading conversations';
 
   @override
-  String get messagesEmpty => 'Nicio conversație';
+  String get messagesEmpty => 'No conversations yet';
 
   @override
-  String get messagesEmptyHint => 'Trimite un mesaj cuiva pentru a începe';
+  String get messagesEmptyHint => 'Send a message to someone to get started';
 
   @override
-  String get commonFindPeople => 'Caută utilizatori';
+  String get commonFindPeople => 'Find people';
 
   @override
-  String get timeNow => 'acum';
+  String get timeNow => 'now';
 
   @override
-  String get commonUser => 'Utilizator';
+  String get commonUser => 'User';
 
   @override
-  String get chatMessageHint => 'Scrie un mesaj...';
+  String get chatMessageHint => 'Message...';
 
   @override
-  String get onboardingAgeSubtitle =>
-      'Vârsta influențează metabolismul tău zilnic.';
+  String get onboardingAgeSubtitle => 'Your age affects your daily metabolism.';
 
   @override
-  String get onboardingHeightTitle => 'Înălțimea ta';
+  String get onboardingHeightTitle => 'Your height';
 
   @override
-  String get onboardingHeightSubtitle =>
-      'Necesarul caloric depinde și de înălțimea ta.';
+  String get onboardingHeightSubtitle => 'Calorie needs depend on your height.';
 
   @override
-  String get onboardingWeightTitle => 'Greutatea ta';
+  String get onboardingWeightTitle => 'Your weight';
 
   @override
   String get onboardingWeightSubtitle =>
-      'Vom ajusta planul pe măsură ce progresezi.';
+      'We\'ll adjust your plan as you progress.';
 
   @override
-  String get dateToday => 'Astăzi';
+  String get dateToday => 'Today';
 
   @override
-  String get dateYesterday => 'Ieri';
+  String get dateYesterday => 'Yesterday';
 
   @override
-  String get notifPermTitle => 'Rămâi motivat(ă)';
+  String get notifPermTitle => 'Stay motivated';
 
   @override
   String get notifPermSubtitle =>
-      'Trimite-ți remindere prietenoase pentru a-ți atinge obiectivul zilnic.';
+      'Get friendly reminders to hit your daily goal.';
 
   @override
-  String get notifPermActivate => 'Activează notificările';
+  String get notifPermActivate => 'Enable notifications';
 
   @override
-  String get notifPermSkip => 'Nu acum';
+  String get notifPermSkip => 'Not now';
 
   @override
-  String get notifPreview1Title => 'Nu uita de prânz!';
+  String get notifPreview1Title => 'Don\'t forget lunch!';
 
   @override
-  String get notifPreview1Body => 'E momentul perfect să loghezi masa.';
+  String get notifPreview1Body => 'Perfect time to log your meal.';
 
   @override
-  String get notifPreview2Title => 'Streak-ul tău contează!';
+  String get notifPreview2Title => 'Your streak matters!';
 
   @override
-  String get notifPreview2Body =>
-      '5 zile consecutive — ești pe drumul cel bun.';
+  String get notifPreview2Body => '5 days in a row — keep going!';
 
   @override
-  String get notifPreview3Title => 'Ai băut suficientă apă?';
+  String get notifPreview3Title => 'Had enough water?';
 
   @override
-  String get notifPreview3Body => 'Hidratarea îți susține metabolismul.';
+  String get notifPreview3Body => 'Hydration supports your metabolism.';
 
   @override
-  String get addFoodTitle => 'Adaugă alimente';
+  String get addFoodTitle => 'Add food';
 
   @override
-  String get addFoodSubtitle => 'Alege cum vrei să loghezi';
+  String get addFoodSubtitle => 'Choose how to log';
 
   @override
-  String get addFoodScan => 'Scanează mâncarea';
+  String get addFoodScan => 'Scan food';
 
   @override
-  String get addFoodScanSub => 'Detectare automată cu AI';
+  String get addFoodScanSub => 'Automatic AI detection';
 
   @override
-  String get addFoodBarcode => 'Cod de bare';
+  String get addFoodBarcode => 'Barcode';
 
   @override
-  String get addFoodBarcodeSub => 'Scanează codul produsului';
+  String get addFoodBarcodeSub => 'Scan product barcode';
 
   @override
-  String get addFoodLabel => 'Etichetă nutrițională';
+  String get addFoodLabel => 'Nutrition label';
 
   @override
-  String get addFoodLabelSub => 'Fotografiază eticheta';
+  String get addFoodLabelSub => 'Photograph the label';
 
   @override
-  String get addFoodManual => 'Adaugă manual';
+  String get addFoodManual => 'Add manually';
 
   @override
-  String get addFoodManualSub => 'Introdu valorile nutriționale';
+  String get addFoodManualSub => 'Enter nutrition values';
 
   @override
   String get addFoodVoice => 'Voice Logging';
 
   @override
-  String get addFoodVoiceSub => 'Descrie ce ai mâncat cu vocea';
+  String get addFoodVoiceSub => 'Describe your meal with voice';
 
   @override
-  String get addFoodFridge => 'Scanează frigiderul';
+  String get addFoodFridge => 'Scan fridge';
 
   @override
-  String get addFoodFridgeSub => 'Descoperă rețete din ingrediente';
+  String get addFoodFridgeSub => 'Discover recipes from ingredients';
 }

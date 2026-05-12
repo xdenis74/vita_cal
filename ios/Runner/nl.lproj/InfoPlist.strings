@@ -1,0 +1,6 @@
+NSCameraUsageDescription = "Calora Ai heeft cameratoegang nodig om je maaltijden te fotograferen.";
+NSMicrophoneUsageDescription = "Calora Ai gebruikt de microfoon voor het registreren van maaltijden met je stem — beschrijf wat je hebt gegeten en wij volgen het direct.";
+NSSpeechRecognitionUsageDescription = "Calora Ai gebruikt spraakherkenning om je stem om te zetten in maaltijdregistraties, voor snelle calorietelling.";
+NSPhotoLibraryUsageDescription = "Calora Ai heeft galerijtoegang nodig om maaltijdfoto's te selecteren.";
+NSHealthShareUsageDescription = "Calora Ai gebruikt Apple Gezondheid-data (stappen, slaap, hartslag, HRV) om je levensduur- en slaapscores te berekenen.";
+NSHealthUpdateUsageDescription = "Calora Ai kan activiteitendata naar Apple Gezondheid schrijven.";

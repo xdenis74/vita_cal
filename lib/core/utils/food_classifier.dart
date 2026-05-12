@@ -145,7 +145,7 @@ class FoodClassifier {
       if (lower.contains(keyword.toLowerCase())) {
         return FoodClassification(
           category: FoodCategory.ultraProcessed,
-          label: 'Procesată',
+          label: 'Processed',
           emoji: '',
           color: const Color(0xFFFF3B30),
           backgroundColor: const Color(0xFFFF3B30).withValues(alpha: 0.15),
@@ -158,12 +158,12 @@ class FoodClassifier {
     // Default: neutral
     return FoodClassification(
       category: FoodCategory.neutral,
-      label: 'Neutru',
+      label: 'Neutral',
       emoji: '',
       color: const Color(0xFFFF9500),
       backgroundColor: const Color(0xFFFF9500).withValues(alpha: 0.15),
       longevityPoints: 0.0,
-      explanation: 'Această masă e ok nutritiv dar neutră pentru longevitate.',
+      explanation: 'This meal is nutritionally fine but neutral for longevity.',
     );
   }
 
@@ -193,70 +193,70 @@ class FoodClassifier {
         backgroundColor: const Color(0xFF34C759).withValues(alpha: 0.15),
         longevityPoints: totalPoints / foodNames.length,
         explanation:
-            'Anti-aging \u00b7 $antiAgingCount ingrediente benefice detectate',
+            'Anti-aging \u00b7 $antiAgingCount beneficial ingredients detected',
       );
     } else if (processedCount > 0 && processedCount >= antiAgingCount) {
       return FoodClassification(
         category: FoodCategory.ultraProcessed,
-        label: 'Procesat\u0103',
+        label: 'Processed',
         emoji: '',
         color: const Color(0xFFFF3B30),
         backgroundColor: const Color(0xFFFF3B30).withValues(alpha: 0.15),
         longevityPoints: totalPoints / foodNames.length,
-        explanation: 'Ultra-procesat\u0103 \u00b7 Cu modera\u021bie',
+        explanation: 'Ultra-processed \u00b7 In moderation',
       );
     }
 
     return FoodClassification(
       category: FoodCategory.neutral,
-      label: 'Neutru',
+      label: 'Neutral',
       emoji: '',
       color: const Color(0xFFFF9500),
       backgroundColor: const Color(0xFFFF9500).withValues(alpha: 0.15),
       longevityPoints: totalPoints / foodNames.length,
-      explanation: 'Masă neutră · Impact moderat longevitate',
+      explanation: 'Neutral meal · Moderate longevity impact',
     );
   }
 
   static String _getAntiAgingExplanation(String foodName) {
     if (foodName.contains('somon') || foodName.contains('salmon')) {
-      return 'Somonul conține EPA și DHA (omega-3) care reduc inflamația cronică și susțin sănătatea cardiovasculară și cognitivă.';
+      return 'Salmon contains EPA and DHA (omega-3) which reduce chronic inflammation and support cardiovascular and cognitive health.';
     }
     if (foodName.contains('afine') || foodName.contains('blueberr')) {
-      return 'Afinele sunt bogate în antocianine care protejează celulele de stresul oxidativ și susțin sănătatea creierului.';
+      return 'Blueberries are rich in anthocyanins which protect cells from oxidative stress and support brain health.';
     }
     if (foodName.contains('spanac') || foodName.contains('spinach')) {
-      return 'Spanacul conține luteină, vitamina K și folat care susțin sănătatea oaselor și funcția cognitivă.';
+      return 'Spinach contains lutein, vitamin K and folate which support bone health and cognitive function.';
     }
     if (foodName.contains('broccoli')) {
-      return 'Broccoli conține sulforafan care activează mecanismele naturale de detoxifiere celulară.';
+      return 'Broccoli contains sulforaphane which activates natural cellular detoxification mechanisms.';
     }
     if (foodName.contains('nuci') || foodName.contains('walnut')) {
-      return 'Nucile conțin omega-3, antioxidanți și polifenoli care susțin sănătatea cardiovasculară.';
+      return 'Walnuts contain omega-3, antioxidants and polyphenols which support cardiovascular health.';
     }
     if (foodName.contains('avocado')) {
-      return 'Avocado conține grăsimi monoinsaturate și potasiu care susțin sănătatea inimii.';
+      return 'Avocado contains monounsaturated fats and potassium which support heart health.';
     }
     if (foodName.contains('ceai verde') || foodName.contains('green tea')) {
-      return 'Ceaiul verde conține EGCG și catechine cu proprietăți anti-inflamatoare puternice.';
+      return 'Green tea contains EGCG and catechins with powerful anti-inflammatory properties.';
     }
-    return 'Acest aliment conține nutrienți benefici pentru longevitate și sănătate pe termen lung.';
+    return 'This food contains nutrients beneficial for longevity and long-term health.';
   }
 
   static String _getUltraProcessedExplanation(String foodName) {
     if (foodName.contains('chips')) {
-      return 'Chips-urile conțin acrilamidă formată la temperaturi înalte și grăsimi trans care accelerează aging-ul celular.';
+      return 'Chips contain acrylamide formed at high temperatures and trans fats which accelerate cellular aging.';
     }
     if (foodName.contains('salam') ||
         foodName.contains('cârnați') ||
         foodName.contains('sausage')) {
-      return 'Mezelurile conțin nitrați și conservanți asociați cu inflamație cronică. Moderația e cheia.';
+      return 'Processed meats contain nitrates and preservatives associated with chronic inflammation. Moderation is key.';
     }
     if (foodName.contains('cola') ||
         foodName.contains('suc artificial') ||
         foodName.contains('energy')) {
-      return 'Băuturile zaharate contribuie la rezistența la insulină și inflamație sistemică.';
+      return 'Sugary drinks contribute to insulin resistance and systemic inflammation.';
     }
-    return 'Alimentele ultra-procesate cresc markerii inflamatori. Nu sunt interzise, dar moderația e cheia longevității.';
+    return 'Ultra-processed foods raise inflammation markers. Not forbidden, but moderation is key for longevity.';
   }
 }

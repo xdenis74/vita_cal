@@ -1,4 +1,6 @@
 NSCameraUsageDescription = "Calora Ai needs camera access to photograph your meals.";
+NSMicrophoneUsageDescription = "Calora Ai uses the microphone for voice meal logging — describe what you ate and we'll track it instantly.";
+NSSpeechRecognitionUsageDescription = "Calora Ai uses speech recognition to convert your voice into meal entries for quick calorie tracking.";
 NSPhotoLibraryUsageDescription = "Calora Ai needs gallery access to select meal photos.";
-NSHealthShareUsageDescription = "Calora Ai uses Apple Health data (steps, heart rate, HRV) to calculate your longevity score.";
+NSHealthShareUsageDescription = "Calora Ai uses Apple Health data (steps, sleep, heart rate, HRV) to calculate your longevity and sleep scores.";
 NSHealthUpdateUsageDescription = "Calora Ai can write activity data to Apple Health.";

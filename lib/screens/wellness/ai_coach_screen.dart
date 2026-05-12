@@ -162,58 +162,12 @@ class _AiCoachScreenState extends ConsumerState<AiCoachScreen>
       final decoded = jsonDecode(data.toString());
       return decoded['reply'] as String? ?? 'Could not generate a response.';
     } catch (e) {
-      // Fallback: provide a helpful offline response
-      return _generateFallbackResponse(
-        message,
-        todayCals,
-        profile?.dailyCalorieTarget ?? 2000,
-        recentMeals,
-      );
+      // Network/edge function failed — return localized error.
+      // (Previously returned hardcoded Romanian fallback advice; that leaked
+      // Romanian into other locales and got the app rejected by Apple Review.)
+      if (!mounted) return 'Could not generate a response. Try again.';
+      return AppLocalizations.of(context).aiCoachError;
     }
-  }
-
-  String _generateFallbackResponse(
-    String question,
-    int todayCalories,
-    int target,
-    List<Map<String, dynamic>> meals,
-  ) {
-    final remaining = target - todayCalories;
-    final q = question.toLowerCase();
-
-    if (q.contains('cina') || q.contains('seara')) {
-      if (remaining > 400) {
-        return 'Mai ai $remaining kcal disponibile azi. '
-            'Pentru cină, îți recomand o porție de pește la grătar '
-            'cu legume la abur și o salată verde. '
-            'Această combinație îți oferă proteine de calitate și fibre.';
-      }
-      return 'Ai deja $todayCalories kcal azi din $target. '
-          'Pentru cină, alege ceva ușor: o supă de legume '
-          'sau o salată cu piept de pui la grătar.';
-    }
-
-    if (q.contains('sanatos') || q.contains('sanatat')) {
-      return 'Câteva sfaturi pentru o alimentație mai sănătoasă:\n\n'
-          '1. Mănâncă cel puțin 5 porții de fructe și legume pe zi\n'
-          '2. Alege cereale integrale în loc de cele rafinate\n'
-          '3. Bea minim 2 litri de apă pe zi\n'
-          '4. Limitează zaharurile adăugate\n'
-          '5. Include proteine la fiecare masă';
-    }
-
-    if (q.contains('saptamana') || q.contains('analiz')) {
-      final mealCount = meals.length;
-      return 'Azi ai logat $mealCount mese, '
-          'totalizând $todayCalories kcal din $target țintă. '
-          '${remaining > 0 ? "Mai ai $remaining kcal disponibile." : "Ai depășit ținta cu ${-remaining} kcal."}\n\n'
-          'Sfat: Încearcă să loghezi toate mesele pentru o analiză mai precisă.';
-    }
-
-    return 'Ai consumat $todayCalories kcal din $target azi. '
-        '${remaining > 0 ? "Mai ai $remaining kcal disponibile." : "Ai depășit ținta cu ${-remaining} kcal."}\n\n'
-        'Întreabă-mă orice despre nutriție '
-        'și îți voi oferi sfaturi personalizate!';
   }
 
   void _scrollToBottom() {

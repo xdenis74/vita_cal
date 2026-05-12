@@ -1,0 +1,6 @@
+NSCameraUsageDescription = "Calora Ai, öğünlerinizi fotoğraflamak için kameraya erişim gerektirir.";
+NSMicrophoneUsageDescription = "Calora Ai, sesli öğün kaydı için mikrofonu kullanır — ne yediğinizi anlatın, biz anında takip edelim.";
+NSSpeechRecognitionUsageDescription = "Calora Ai, sesinizi öğün girişine dönüştürerek hızlı kalori takibi için ses tanıma kullanır.";
+NSPhotoLibraryUsageDescription = "Calora Ai, öğün fotoğraflarını seçmek için galeriye erişim gerektirir.";
+NSHealthShareUsageDescription = "Calora Ai, yaşam süresi ve uyku puanlarınızı hesaplamak için Apple Sağlık verilerini (adım, uyku, kalp atışı, HRV) kullanır.";
+NSHealthUpdateUsageDescription = "Calora Ai, etkinlik verilerini Apple Sağlık'a yazabilir.";

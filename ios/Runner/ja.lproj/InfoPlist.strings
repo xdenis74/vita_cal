@@ -1,0 +1,6 @@
+NSCameraUsageDescription = "Calora Aiは食事を撮影するためにカメラへのアクセスが必要です。";
+NSMicrophoneUsageDescription = "Calora Aiは音声で食事を記録するためにマイクを使用します — 食べたものを話していただければ、即座に記録します。";
+NSSpeechRecognitionUsageDescription = "Calora Aiは音声認識を使って音声を食事の記録に変換し、素早くカロリーを追跡します。";
+NSPhotoLibraryUsageDescription = "Calora Aiは食事の写真を選択するためにギャラリーへのアクセスが必要です。";
+NSHealthShareUsageDescription = "Calora AiはAppleヘルスケアのデータ（歩数、睡眠、心拍数、HRV）を使って長寿と睡眠のスコアを計算します。";
+NSHealthUpdateUsageDescription = "Calora AiはAppleヘルスケアにアクティビティデータを書き込めます。";
