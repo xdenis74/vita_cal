@@ -1,0 +1,6 @@
+NSCameraUsageDescription = "Calora Ai ha bisogno dell'accesso alla fotocamera per fotografare i tuoi pasti.";
+NSMicrophoneUsageDescription = "Calora Ai usa il microfono per registrare i pasti tramite voce — descrivi cosa hai mangiato e lo tracceremo all'istante.";
+NSSpeechRecognitionUsageDescription = "Calora Ai usa il riconoscimento vocale per convertire la tua voce in voci di pasto, per un rapido conteggio delle calorie.";
+NSPhotoLibraryUsageDescription = "Calora Ai ha bisogno dell'accesso alla galleria per selezionare le foto dei pasti.";
+NSHealthShareUsageDescription = "Calora Ai usa i dati di Apple Salute (passi, sonno, frequenza cardiaca, HRV) per calcolare i tuoi punteggi di longevità e sonno.";
+NSHealthUpdateUsageDescription = "Calora Ai può scrivere dati di attività su Apple Salute.";

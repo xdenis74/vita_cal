@@ -1,4 +1,6 @@
-NSCameraUsageDescription = "Calora Ai are nevoie de camera pentru a fotografia mesele tale.";
+NSCameraUsageDescription = "Calora Ai are nevoie de acces la cameră pentru a fotografia mesele tale.";
+NSMicrophoneUsageDescription = "Calora Ai folosește microfonul pentru logarea meselor prin voce — spune-ne ce ai mâncat și înregistrăm instant.";
+NSSpeechRecognitionUsageDescription = "Calora Ai folosește recunoașterea vocală pentru a converti vocea în înregistrări de mese pentru tracking rapid al caloriilor.";
 NSPhotoLibraryUsageDescription = "Calora Ai are nevoie de acces la galerie pentru a selecta poze cu mese.";
-NSHealthShareUsageDescription = "Calora Ai foloseste datele din Apple Health (pasi, ritm cardiac, HRV) pentru a calcula scorul tau de longevitate.";
-NSHealthUpdateUsageDescription = "Calora Ai poate scrie date de activitate in Apple Health.";
+NSHealthShareUsageDescription = "Calora Ai folosește datele din Apple Health (pași, somn, ritm cardiac, HRV) pentru a calcula scorurile tale de longevitate și somn.";
+NSHealthUpdateUsageDescription = "Calora Ai poate scrie date de activitate în Apple Health.";

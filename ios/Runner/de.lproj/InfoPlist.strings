@@ -1,0 +1,6 @@
+NSCameraUsageDescription = "Calora Ai benötigt Kamerazugriff, um deine Mahlzeiten zu fotografieren.";
+NSMicrophoneUsageDescription = "Calora Ai verwendet das Mikrofon zum Erfassen von Mahlzeiten per Sprache — beschreibe, was du gegessen hast, und wir verfolgen es sofort.";
+NSSpeechRecognitionUsageDescription = "Calora Ai nutzt Spracherkennung, um deine Stimme in Mahlzeiteneinträge umzuwandeln, für eine schnelle Kalorienverfolgung.";
+NSPhotoLibraryUsageDescription = "Calora Ai benötigt Galeriezugriff, um Mahlzeitenfotos auszuwählen.";
+NSHealthShareUsageDescription = "Calora Ai nutzt Daten aus Apple Health (Schritte, Schlaf, Herzfrequenz, HRV), um deine Langlebigkeits- und Schlafwerte zu berechnen.";
+NSHealthUpdateUsageDescription = "Calora Ai kann Aktivitätsdaten in Apple Health schreiben.";

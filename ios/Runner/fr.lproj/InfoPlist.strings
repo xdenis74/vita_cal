@@ -1,0 +1,6 @@
+NSCameraUsageDescription = "Calora Ai a besoin d'accéder à la caméra pour photographier vos repas.";
+NSMicrophoneUsageDescription = "Calora Ai utilise le microphone pour enregistrer vos repas à la voix — décrivez ce que vous avez mangé et nous le suivrons instantanément.";
+NSSpeechRecognitionUsageDescription = "Calora Ai utilise la reconnaissance vocale pour convertir votre voix en entrées de repas, pour un suivi rapide des calories.";
+NSPhotoLibraryUsageDescription = "Calora Ai a besoin d'accéder à la galerie pour sélectionner des photos de repas.";
+NSHealthShareUsageDescription = "Calora Ai utilise les données d'Apple Santé (pas, sommeil, fréquence cardiaque, VFC) pour calculer vos scores de longévité et de sommeil.";
+NSHealthUpdateUsageDescription = "Calora Ai peut écrire des données d'activité dans Apple Santé.";

@@ -1,0 +1,6 @@
+NSCameraUsageDescription = "Calora Ai को आपके भोजन की तस्वीरें लेने के लिए कैमरा एक्सेस की आवश्यकता है।";
+NSMicrophoneUsageDescription = "Calora Ai आवाज़ से भोजन रिकॉर्ड करने के लिए माइक्रोफ़ोन का उपयोग करता है — आपने क्या खाया बताएं और हम तुरंत ट्रैक करेंगे।";
+NSSpeechRecognitionUsageDescription = "Calora Ai तेज़ कैलोरी ट्रैकिंग के लिए आपकी आवाज़ को भोजन प्रविष्टियों में बदलने के लिए स्पीच पहचान का उपयोग करता है।";
+NSPhotoLibraryUsageDescription = "Calora Ai को भोजन की तस्वीरें चुनने के लिए गैलरी एक्सेस की आवश्यकता है।";
+NSHealthShareUsageDescription = "Calora Ai आपके दीर्घायु और नींद के स्कोर की गणना के लिए Apple Health डेटा (कदम, नींद, हृदय गति, HRV) का उपयोग करता है।";
+NSHealthUpdateUsageDescription = "Calora Ai Apple Health में गतिविधि डेटा लिख सकता है।";
